@@ -370,6 +370,85 @@ def validate_literal_ranges(candidate, target_data, target_rodata, ranges):
     return len(candidate)
 
 
+def verify_relocated_jump_tables(object_bytes, target_data, target, tables,
+                                 function_name, function_address, function_size,
+                                 relocated_targets):
+    """Authenticate original function-local absolute i386 switch tables.
+
+    GNU as stores section-relative offsets in .rodata and relocates them to
+    .text on linking. The raw candidate bytes must not be mistaken for string
+    literals or directly compared to the original linked addresses. Resolve
+    every table entry from a genuine R_386_32 section relocation, then compare
+    all entries to the original ELF. Reject any uncovered candidate data.
+    """
+    if not tables:
+        return 0
+    sections, headers = elf_sections(object_bytes)
+    symtab = sections.get(".symtab")
+    if symtab is None:
+        raise ValueError("jump table requires ELF symbol table")
+    symbols = []
+    symsec = symtab[1]
+    names = section_bytes(object_bytes, headers[symsec[6]])
+    for position in range(symsec[4], symsec[4] + symsec[5], decomp.SYM.size):
+        entry = decomp.SYM.unpack_from(object_bytes, position)
+        symbols.append((decomp.cstr(names, entry[0]), entry))
+    functions = [entry for label, entry in symbols if
+                 label == function_name and (entry[3] & 15) == 2 and entry[4] == 0]
+    if len(functions) != 1 or functions[0][2] != function_size:
+        raise ValueError("jump table function ownership mismatch")
+    function = functions[0]
+    original_rodata = next(s for s in target["sections"] if s["name"] == ".rodata")
+    total = 0
+    for section_name, table in tables.items():
+        if (not section_name.startswith(".rodata") or not isinstance(table, dict)
+                or section_name not in sections or section_name not in relocated_targets):
+            raise ValueError("invalid jump table section/mapping")
+        entries = table.get("entries")
+        address_text = table.get("address")
+        if (type(entries) is not int or entries < 1 or not isinstance(address_text, str)
+                or int(address_text, 0) != int(relocated_targets[section_name], 0)):
+            raise ValueError("invalid jump table entry count or original address")
+        section_index, sec = sections[section_name]
+        candidate = section_bytes(object_bytes, sec)
+        if len(candidate) != entries * 4:
+            raise ValueError("jump table has extra or missing candidate data")
+        relocation_section = sections.get(".rel" + section_name)
+        if (relocation_section is None or relocation_section[1][1] != 9
+                or relocation_section[1][7] != section_index
+                or relocation_section[1][9] != 8):
+            raise ValueError("missing or invalid jump table relocation section")
+        rel = section_bytes(object_bytes, relocation_section[1])
+        if len(rel) != 8 * entries:
+            raise ValueError("jump table relocation coverage is incomplete")
+        original_address = int(address_text, 0)
+        original_offset = (original_rodata["offset"] +
+                           original_address - original_rodata["address"])
+        if (original_address < original_rodata["address"] or
+                original_address + len(candidate) >
+                original_rodata["address"] + original_rodata["size"]):
+            raise ValueError("jump table outside original ELF .rodata")
+        for i in range(entries):
+            offset, info = struct.unpack_from("<II", rel, i * 8)
+            symbol_index, kind = info >> 8, info & 255
+            if offset != i * 4 or kind != 1 or symbol_index >= len(symbols):
+                raise ValueError("jump table relocation is not one R_386_32 per entry")
+            _, reference = symbols[symbol_index]
+            if (reference[3] & 15) != 3 or reference[5] != function[5]:
+                raise ValueError("jump table target is not in function text section")
+            addend = struct.unpack_from("<i", candidate, offset)[0]
+            offset_from_function = addend + reference[1] - function[1]
+            if not 0 <= offset_from_function < function_size:
+                raise ValueError("jump table destination outside original function")
+            relocated = function_address + offset_from_function
+            actual = struct.unpack_from("<I", target_data, original_offset + offset)[0]
+            if relocated != actual:
+                raise ValueError("jump table original destination mismatch at entry " +
+                                 str(i))
+        total += len(candidate)
+    return total
+
+
 def compare(candidate, original):
     if len(candidate) != len(original):
         raise ValueError("function lengths differ: %d vs %d" % (len(candidate), len(original)))
@@ -397,10 +476,25 @@ def run(object_path, config_path=CONFIG):
         raise ValueError("compiler-generated constructor source file mismatch")
     object_bytes = Path(object_path).read_bytes()
     literal_ranges = config.get("relocation_literals", {})
+    jump_tables = config.get("relocation_jump_tables", {})
+    if (not isinstance(jump_tables, dict) or
+            any(section in literal_ranges for section in jump_tables)):
+        raise ValueError("ambiguous jump table and literal mappings")
     if any(section in config["relocations"] for section in literal_ranges):
         raise ValueError("ambiguous whole-section and range literal mappings")
-    literal_count = compare_string_sections(object_bytes, config["relocations"], data, target)
+    literal_relocations = {key: value for key, value in config["relocations"].items()
+                           if key not in jump_tables}
+    literal_count = compare_string_sections(object_bytes, literal_relocations, data, target)
     literal_count += verify_literal_ranges(object_bytes, data, target, literal_ranges)
+    jump_count = verify_relocated_jump_tables(
+        object_bytes, data, target, jump_tables, config["function"],
+        original_address, original_size, config["relocations"])
+    verified_reference_objects = config.get("verified_reference_objects", {})
+    verify_original_objects(data, target, verified_reference_objects)
+    for objects in verified_reference_objects.values():
+        for symbol, address in objects.items():
+            if config["relocations"].get(symbol) != address:
+                raise ValueError("verified original object relocation mismatch: " + symbol)
     object_map = config.get("relocation_objects", {})
     verify_original_objects(data, target, object_map)
     got = config.get("pic_got")
@@ -413,6 +507,7 @@ def run(object_path, config_path=CONFIG):
     result = compare(candidate, original)
     result["relocations"] = reloc_count
     result["verified_literal_bytes"] = literal_count
+    result["verified_jump_table_bytes"] = jump_count
     result["compiler_object"] = str(object_path)
     result["function"] = config["function"]
     return result

@@ -21,9 +21,15 @@ class CoverageTests(unittest.TestCase):
 
     def test_every_original_function_is_accounted_for(self):
         self.assertEqual(len(self.rows), 298)
-        self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 211)
+        self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 212)
         self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 33)
-        self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 54)
+        self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 53)
+
+    def test_ir_operator_dispatch_is_exact(self):
+        op = next(r for r in self.rows if r[0] == 0x0806e310)
+        self.assertEqual(op[1], 663)
+        self.assertEqual(op[2], "EXACT")
+        self.assertEqual(op[4], "vuc/src/TranslateOperatorDispatch.cpp")
 
     def test_original_glibc_init_and_fini_are_both_exact(self):
         for name, address in (("__libc_csu_init", 0x08071f70),

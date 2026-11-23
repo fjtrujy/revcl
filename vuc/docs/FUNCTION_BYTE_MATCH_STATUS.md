@@ -10,11 +10,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **211** exact functions, **17,081** verified exact instruction bytes.
-- Exact functions occupy **17,081/163,241** original bytes across all named function extents (**10.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **212** exact functions, **17,744** verified exact instruction bytes.
+- Exact functions occupy **17,744/163,241** original bytes across all named function extents (**10.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
 - **33** selected experimental functions, **32** eligible original-length partials matching **6,857/10,776** bytes
   within those partial functions only.
-- **54** unresolved symbols, including **6** zero-sized symbols.
+- **53** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)

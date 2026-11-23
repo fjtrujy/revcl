@@ -4,8 +4,11 @@ This directory isolates the historical VUC reconstruction from VCL's source
 and compiler ABI, while both projects share the top-level CMake build.
 
 The current [full per-function byte-match inventory](docs/FUNCTION_BYTE_MATCH_STATUS.md)
-lists all 298 original symbols, including 211 byte-exact functions, 33
-experimental candidates and 54 unresolved symbols. The latest
+lists all 298 original symbols, including 212 byte-exact functions, 33
+experimental candidates and 53 unresolved symbols. The latest
+[14-case IR operator dispatch recovery](docs/2026-11-23-translate-operator-dispatch-byte-exact.md)
+reproduces its 663 instruction bytes, 39 code relocations and all 14
+relocated jump-table entries. The earlier
 [AsmOutput prologue source-order recovery](docs/2026-11-23-asmoutput-prologue-byte-exact.md)
 builds the genuine AlignString function before the 30-byte prologue,
 preserving both byte-exact functions. The earlier
@@ -29,7 +32,7 @@ cmake --build --preset macos --target vuc  # just VUC source objects
 ```
 
 The native default builds two **separate CMake targets**: `vcl`, the complete
-executable, and `vuc`, an **object library containing 89 compilable source
+executable, and `vuc`, an **object library containing 90 compilable source
 units**. VUC is not linked into VCL and is **not yet a runnable compiler**.
 Five other VUC C++ units require GCC 3.3's internal libstdc++ definitions
 and four additional source-owner units are retained as historical

@@ -5,6 +5,7 @@ from pathlib import Path
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "vuc/scripts/match_probe.py"
@@ -206,6 +207,65 @@ class MatchProbeTests(unittest.TestCase):
         self.assertEqual(result["different_offsets"], [2])
         with self.assertRaisesRegex(ValueError, "lengths differ"):
             match.compare(original[:-1], original)
+
+    def test_relocated_gcc_switch_table_requires_every_original_destination(self):
+        # Synthetic ELF32 *section contents*, not a synthetic accepted VUC
+        # function. Exercise the original-address check without requiring the
+        # historical i386 compiler on the host running the unit tests.
+        func_name = "sample_function"
+        def fixture(offsets=(5, 10, 20), relocation_kinds=(1, 1, 1)):
+            rodata = struct.pack("<3i", *offsets)
+            relocations = b"".join(
+                struct.pack("<II", i * 4, 2 << 8 | kind)
+                for i, kind in enumerate(relocation_kinds))
+            symbols = b"".join((
+                match.decomp.SYM.pack(0, 0, 0, 0, 0, 0),
+                match.decomp.SYM.pack(1, 0, 40, 2, 0, 1),
+                match.decomp.SYM.pack(0, 0, 0, 3, 0, 1),
+            ))
+            names = b"\0sample_function\0"
+            offsets_in_object = (0, 0, len(rodata),
+                                 len(rodata) + len(relocations),
+                                 len(rodata) + len(relocations) + len(symbols))
+            obj = rodata + relocations + symbols + names
+            def header(type_id, start, size, link=0, info=0, entry_size=0):
+                return (0, type_id, 0, 0, start, size, link, info, 1, entry_size)
+            headers = [
+                header(0, 0, 0),
+                header(1, 0, 0),
+                header(1, offsets_in_object[1], 12),
+                header(9, offsets_in_object[2], 24, 4, 2, 8),
+                header(2, offsets_in_object[3], len(symbols), 5),
+                header(3, offsets_in_object[4], len(names)),
+            ]
+            sections = {
+                ".text": (1, headers[1]),
+                ".rodata": (2, headers[2]),
+                ".rel.rodata": (3, headers[3]),
+                ".symtab": (4, headers[4]),
+                ".strtab": (5, headers[5]),
+            }
+            return obj, sections, headers
+        raw_reference = struct.pack("<3I", 0x2005, 0x200a, 0x2014)
+        original = {"sections":[{"name":".rodata","address":0x1000,
+                                 "offset":0,"size":12}]}
+        tables = {".rodata":{"address":"0x1000","entries":3}}
+        targets = {".rodata":"0x1000"}
+        def check(offsets=(5, 10, 20), kinds=(1, 1, 1), reference=raw_reference):
+            obj, sections, headers = fixture(offsets, kinds)
+            with patch.object(match, "elf_sections", return_value=(sections, headers)):
+                return match.verify_relocated_jump_tables(
+                    obj, reference, original, tables, func_name, 0x2000,
+                    40, targets)
+        self.assertEqual(check(), 12)
+        with self.assertRaisesRegex(ValueError, "destination mismatch"):
+            check(offsets=(5, 10, 21))
+        with self.assertRaisesRegex(ValueError, "outside original function"):
+            check(offsets=(5, 10, 40))
+        with self.assertRaisesRegex(ValueError, "one R_386_32 per entry"):
+            check(kinds=(1, 2, 1))
+        with self.assertRaisesRegex(ValueError, "destination mismatch"):
+            check(reference=struct.pack("<3I", 0x2005, 0x200b, 0x2014))
 
     def test_probe_function_exists_in_archive(self):
         _, target = match.decomp.load()
