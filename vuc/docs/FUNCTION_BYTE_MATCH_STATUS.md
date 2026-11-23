@@ -67,7 +67,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | — |
 | 0x08050920 | `Canonize_Reduce(IR::Stmt_Data*)` | 608 | — |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | — |
-| 0x0806e310 | `Translate(ASTBinExpr::Operator, Type, unsigned int, unsigned int)` | 663 | — |
 | 0x0805b040 | `std::vector<std::string, std::allocator<std::string>>::_M_insert_aux(__gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string>>>, std::string const&)` | 668 | — |
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | — |
 | 0x08050f00 | `GenInlineAsm(MLGameString&, std::vector<AsmVariable, std::allocator<AsmVariable>>&, InstructionList&)` | 711 | — |
@@ -272,6 +271,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806e2e0 | `IR::Stmt_Data::zzzzMakeRTTIWork()` | 5 | 5/5 |
 | 0x0806e2f0 | `IR::Fragment_Data::zzzzMakeRTTIWork()` | 5 | 5/5 |
 | 0x0806e300 | `IR::Module_Data::zzzzMakeRTTIWork()` | 5 | 5/5 |
+| 0x0806e310 | `Translate(ASTBinExpr::Operator, Type, unsigned int, unsigned int)` | 663 | 663/663 |
 | 0x0806e6f0 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
 | 0x0806e740 | `Value::Value()` | 44 | 44/44 |
 | 0x0806e770 | `Value::Value()` | 44 | 44/44 |
