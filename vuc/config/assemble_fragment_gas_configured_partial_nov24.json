@@ -1,0 +1,54 @@
+{
+  "function": "_Z8AssemblePN2IR13Fragment_DataER15InstructionList",
+  "address": "0x08054550",
+  "size": 457,
+  "relocations": {
+    "_ZNK12MLGameString5c_strEv": "0x08071800",
+    "_ZN15InstructionList3AddEPKcz": "0x08051570",
+    "_ZN12MLTempStringC1EPKcz": "0x08071bb0",
+    "_ZN12MLTempStringplERKS_": "0x08071dc0",
+    "_ZN12MLTempStringpLERKS_": "0x08071d80",
+    "_Z8AssemblePN2IR9Stmt_DataER15InstructionList": "0x08054720",
+    "_ZN15InstructionList4AddLERK12MLGameString": "0x080516b0"
+  },
+  "source": "vuc/probes/AssembleFragmentGasNov24.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 16,
+        "address": "0x8072862"
+      },
+      {
+        "offset": 16,
+        "size": 14,
+        "address": "0x8072872"
+      },
+      {
+        "offset": 30,
+        "size": 2,
+        "address": "0x80730a7"
+      },
+      {
+        "offset": 32,
+        "size": 8,
+        "address": "0x8072880"
+      },
+      {
+        "offset": 40,
+        "size": 5,
+        "address": "0x80727df"
+      },
+      {
+        "offset": 45,
+        "size": 6,
+        "address": "0x80721ea"
+      }
+    ]
+  },
+  "relocation_jump_tables": {}
+}

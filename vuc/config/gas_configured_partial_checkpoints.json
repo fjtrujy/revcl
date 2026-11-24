@@ -31,5 +31,13 @@
     "exact_bytes_floor": 1104,
     "relocations": 58,
     "verified_literal_bytes": 256
+  },
+  "vuc/config/assemble_fragment_gas_configured_partial_nov24.json": {
+    "function": "_Z8AssemblePN2IR13Fragment_DataER15InstructionList",
+    "address": "0x08054550",
+    "original_size": 457,
+    "exact_bytes_floor": 408,
+    "relocations": 25,
+    "verified_literal_bytes": 51
   }
 }
