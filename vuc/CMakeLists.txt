@@ -80,6 +80,7 @@ set(VUC_PORTABLE_SOURCES
   src/SymbolTableUnit.cpp
   src/TranslateConst.cpp
   src/TranslateFrag.cpp
+  src/TranslateFragLists.cpp
   src/TranslateOperatorDispatch.cpp
   src/TranslateTypeUnit.cpp
   src/TypeAssignable.cpp
