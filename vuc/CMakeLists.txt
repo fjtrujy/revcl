@@ -82,6 +82,8 @@ set(VUC_PORTABLE_SOURCES
   src/SymbolTableFind.cpp
   src/SymbolTableUnit.cpp
   src/TranslateConst.cpp
+  src/TranslateExprList.cpp
+  src/TranslateStmtList.cpp
   src/TranslateFrag.cpp
   src/TranslateFragLists.cpp
   src/TranslateOperatorDispatch.cpp
@@ -122,6 +124,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/MLTempStringDefaultC2Owner.cpp
   src/MLTempStringFormattedC2Owner.cpp
   src/MLTempStringSetExactOwner.cpp
+  src/PrintASTLValOwner.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new
