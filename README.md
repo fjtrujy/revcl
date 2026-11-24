@@ -2,7 +2,7 @@
 
 REVCL develops two independent historical PlayStation 2 VU compiler
 reconstructions: **VCL 1.4 beta 7** (complete and byte-exact) and
-**VUC 2004.1** (ongoing, 234 of 298 named functions byte-exact;
+**VUC 2004.1** (ongoing, 235 of 298 named functions byte-exact;
 [full function inventory](vuc/docs/FUNCTION_BYTE_MATCH_STATUS.md)).
 
 The VCL reconstruction reproduces

@@ -3,6 +3,5 @@
   "vuc/config/bind_ast_fun_call_gas_configured_partial_nov24.json",
   "vuc/config/binder_module_gas_configured_partial_nov24.json",
   "vuc/config/listfile_generate_gas_configured_partial_nov24.json",
-  "vuc/config/assemble_fragment_gas_configured_partial_nov24.json",
   "vuc/config/assemble_fun_call_gas_configured_partial_nov24.json"
 ]

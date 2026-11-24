@@ -18,5 +18,6 @@
   "vuc/config/value_logical_and_gas_configured_exact_nov24.json",
   "vuc/config/print_ast_lval_gas_configured_exact_nov24.json",
   "vuc/config/translate_expr_list_gas_configured_exact_nov24.json",
-  "vuc/config/translate_stmt_list_gas_configured_exact_nov24.json"
+  "vuc/config/translate_stmt_list_gas_configured_exact_nov24.json",
+  "vuc/config/assemble_fragment_gas_configured_exact_nov24.json"
 ]
