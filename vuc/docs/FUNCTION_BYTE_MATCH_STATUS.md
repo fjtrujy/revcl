@@ -10,11 +10,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **212** exact functions, **17,744** verified exact instruction bytes.
-- Exact functions occupy **17,744/163,241** original bytes across all named function extents (**10.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **213** exact functions, **18,352** verified exact instruction bytes.
+- Exact functions occupy **18,352/163,241** original bytes across all named function extents (**11.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
 - **33** selected experimental functions, **32** eligible original-length partials matching **6,857/10,776** bytes
   within those partial functions only.
-- **53** unresolved symbols, including **6** zero-sized symbols.
+- **52** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -65,7 +65,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | — |
 | 0x08054550 | `Assemble(IR::Fragment_Data*, InstructionList&)` | 457 | — |
 | 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | — |
-| 0x08050920 | `Canonize_Reduce(IR::Stmt_Data*)` | 608 | — |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | — |
 | 0x0805b040 | `std::vector<std::string, std::allocator<std::string>>::_M_insert_aux(__gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string>>>, std::string const&)` | 668 | — |
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | — |
@@ -158,6 +157,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x080502b0 | `__tcf_2` | 16 | 16/16 |
 | 0x08050540 | `bool ReduceBinOp<unsigned int>(IR::Operator_Data*, unsigned int const&, unsigned int const&, unsigned int&)` | 315 | 315/315 |
 | 0x08050680 | `bool ReduceBinOp<int>(IR::Operator_Data*, int const&, int const&, int&)` | 315 | 315/315 |
+| 0x08050920 | `Canonize_Reduce(IR::Stmt_Data*)` | 608 | 608/608 |
 | 0x08050b80 | `_GLOBAL__I__Z10IsFoldablePN2IR13Operator_DataE` | 31 | 31/31 |
 | 0x08050ba0 | `MLHashTable<MLGameString, MLGameString, MLHashFun<MLGameString>, 513>::FindPtr(MLGameString const&)` | 114 | 114/114 |
 | 0x08050c20 | `IR::Type_Data::zzzzMakeRTTIWork()` | 5 | 5/5 |

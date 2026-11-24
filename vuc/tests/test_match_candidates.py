@@ -14,6 +14,21 @@ spec.loader.exec_module(suite)
 
 
 class CandidateSuiteTests(unittest.TestCase):
+    def test_canonize_stmt_is_exact_with_authenticated_environment(self):
+        path = "vuc/config/canonize_stmt_exact_nov24.json"
+        self.assertIn(path, json.loads(suite.EXACT_MANIFEST.read_text()))
+        self.assertIn(path, json.loads(suite.DEFAULT_MANIFEST.read_text()))
+        config = json.loads(suite.within_repo(path).read_text())
+        self.assertEqual(config["address"], "0x08050920")
+        self.assertEqual(config["size"], 608)
+        self.assertEqual(config["source"], "vuc/src/CanonizeStmt.cpp")
+        self.assertEqual(config["verified_reference_objects"],
+                         {".bss": {"localEnv": "0x0808b460"}})
+        self.assertEqual(config["relocations"][".rodata"], "0x08072971")
+        source = suite.within_repo(config["source"]).read_text()
+        self.assertIn("if (s->otherwise) Canonize_Reduce(s->otherwise)", source)
+        self.assertIn("Env::Node *node = new Env::Node", source)
+
     def test_asm_variable_vector_insert_is_generated_by_real_inline_asm_unit(self):
         """Historical vector code is emitted from a real AST binding method."""
         path = "vuc/config/asm_variable_vector_insert_exact_oct15i.json"
@@ -66,7 +81,7 @@ class CandidateSuiteTests(unittest.TestCase):
     def test_baseline_manifest_has_unique_original_symbol_addresses(self):
         configs = json.loads(suite.DEFAULT_MANIFEST.read_text())
         records = [json.loads(suite.within_repo(p).read_text()) for p in configs]
-        self.assertEqual(len(records), 245)
+        self.assertEqual(len(records), 246)
         # Local function spelling may repeat across original C++ units.
         self.assertEqual(len({(r["function"], r["address"]) for r in records}), len(records))
 
@@ -91,7 +106,7 @@ class CandidateSuiteTests(unittest.TestCase):
     def test_exact_regression_set_is_subset_of_diagnostics(self):
         all_configs = set(json.loads(suite.DEFAULT_MANIFEST.read_text()))
         exact_configs = json.loads(suite.EXACT_MANIFEST.read_text())
-        self.assertEqual(len(exact_configs), 212)
+        self.assertEqual(len(exact_configs), 213)
         self.assertTrue(set(exact_configs).issubset(all_configs))
         for manifest in exact_configs:
             source = json.loads(suite.within_repo(manifest).read_text())["source"]

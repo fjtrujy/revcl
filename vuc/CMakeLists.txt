@@ -13,6 +13,7 @@ set(VUC_PORTABLE_SOURCES
   src/AsmOutputUnit.cpp
   src/AssembleModule.cpp
   src/BindLists.cpp
+  src/CanonizeStmt.cpp
   src/CheckASTFunCall.cpp
   src/CheckExprList.cpp
   src/CheckLists.cpp
