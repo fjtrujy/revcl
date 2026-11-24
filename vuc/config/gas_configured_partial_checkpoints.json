@@ -39,5 +39,13 @@
     "exact_bytes_floor": 447,
     "relocations": 25,
     "verified_literal_bytes": 51
+  },
+  "vuc/config/get_next_word_gas_configured_partial_nov24.json": {
+    "function": "_Z11GetNextWordPKc",
+    "address": "0x080511e0",
+    "original_size": 135,
+    "exact_bytes_floor": 133,
+    "relocations": 5,
+    "verified_literal_bytes": 0
   }
 }

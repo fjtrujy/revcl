@@ -1,0 +1,24 @@
+{
+  "function": "_Z11GetNextWordPKc",
+  "address": "0x080511e0",
+  "size": 135,
+  "source": "vuc/probes/GetNextWordGasGlobalNov24.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {
+    "currentPosition": "0x0808bc68",
+    "wordPosition": "0x0808bc70",
+    "word": "0x08077440"
+  },
+  "verified_reference_objects": {
+    ".bss": {
+      "currentPosition": "0x0808bc68",
+      "wordPosition": "0x0808bc70"
+    },
+    ".data": {
+      "word": "0x08077440"
+    }
+  }
+}
