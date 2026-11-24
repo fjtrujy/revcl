@@ -22,8 +22,8 @@ class CoverageTests(unittest.TestCase):
     def test_every_original_function_is_accounted_for(self):
         self.assertEqual(len(self.rows), 298)
         self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 214)
-        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 35)
-        self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 49)
+        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 38)
+        self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 46)
 
     def test_ir_operator_dispatch_is_exact(self):
         op = next(r for r in self.rows if r[0] == 0x0806e310)

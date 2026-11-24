@@ -270,5 +270,31 @@
     "exact_bytes_floor": 449,
     "relocations": 61,
     "verified_literal_bytes": 28
+  },
+  "vuc/config/print_ast_expr_partial_nov24.json": {
+    "function": "_Z5PrintP7ASTExprRSo",
+    "address": "0x0805c0a0",
+    "original_size": 1089,
+    "exact_bytes_floor": 1081,
+    "relocations": 70,
+    "verified_literal_bytes": 16,
+    "verified_jump_table_bytes": 24
+  },
+  "vuc/config/print_ast_decl_partial_nov24.json": {
+    "function": "_Z5PrintP7ASTDeclRSo",
+    "address": "0x0805c7f0",
+    "original_size": 844,
+    "exact_bytes_floor": 833,
+    "relocations": 53,
+    "verified_literal_bytes": 8,
+    "verified_jump_table_bytes": 20
+  },
+  "vuc/config/print_ast_lval_partial_nov24.json": {
+    "function": "_Z5PrintP11ASTLValExprRSo",
+    "address": "0x0805c4f0",
+    "original_size": 765,
+    "exact_bytes_floor": 759,
+    "relocations": 46,
+    "verified_literal_bytes": 6
   }
 }

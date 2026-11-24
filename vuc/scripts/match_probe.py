@@ -332,7 +332,7 @@ def resolve_literal_range(ranges, offset):
     return int(item["address"], 0) + offset - item["offset"]
 
 
-def verify_literal_ranges(object_bytes, target_data, target, mapping):
+def verify_literal_ranges(object_bytes, target_data, target, mapping, jump_tables=None):
     """Require exact byte coverage of candidate literals, with no guessed layout."""
     if not mapping:
         return 0
@@ -344,13 +344,26 @@ def verify_literal_ranges(object_bytes, target_data, target, mapping):
                 or not isinstance(ranges, list) or not ranges):
             raise ValueError("invalid literal section range mapping")
         candidate = section_bytes(object_bytes, sections[section_name][1])
-        count += validate_literal_ranges(candidate, target_data, target_rodata, ranges)
+        table = (jump_tables or {}).get(section_name)
+        excluded = [] if table is None else [(table["offset"], table["entries"] * 4)]
+        count += validate_literal_ranges(candidate, target_data, target_rodata, ranges,
+                                         excluded)
     return count
 
 
-def validate_literal_ranges(candidate, target_data, target_rodata, ranges):
-    """Prove complete, disjoint literal coverage with original byte identity."""
+def validate_literal_ranges(candidate, target_data, target_rodata, ranges, excluded=()):
+    """Prove disjoint original-byte coverage outside authenticated table ranges.
+
+    Exclusions are only passed by run() after relocated table verification.
+    A section with no exclusions retains the original full-coverage contract.
+    """
     covered = bytearray(len(candidate))
+    for offset, length in excluded:
+        if (type(offset) is not int or type(length) is not int
+                or offset < 0 or length <= 0 or offset + length > len(candidate)
+                or any(covered[offset:offset + length])):
+            raise ValueError("invalid or overlapping jump table range")
+        covered[offset:offset + length] = b"\x01" * length
     for item in ranges:
         offset, length = item["offset"], item["size"]
         address = int(item["address"], 0)
@@ -367,19 +380,21 @@ def validate_literal_ranges(candidate, target_data, target_rodata, ranges):
         covered[offset:offset + length] = b"\x01" * length
     if not all(covered):
         raise ValueError("candidate literal section contains unmapped bytes")
-    return len(candidate)
+    return len(candidate) - sum(length for _, length in excluded)
 
 
 def verify_relocated_jump_tables(object_bytes, target_data, target, tables,
                                  function_name, function_address, function_size,
-                                 relocated_targets):
+                                 relocated_targets, literal_ranges=None):
     """Authenticate original function-local absolute i386 switch tables.
 
     GNU as stores section-relative offsets in .rodata and relocates them to
     .text on linking. The raw candidate bytes must not be mistaken for string
     literals or directly compared to the original linked addresses. Resolve
     every table entry from a genuine R_386_32 section relocation, then compare
-    all entries to the original ELF. Reject any uncovered candidate data.
+    all entries to the original ELF. A mixed section explicitly names the
+    table offset and leaves the complement to full literal-range verification;
+    otherwise the table must occupy the entire section.
     """
     if not tables:
         return 0
@@ -402,17 +417,25 @@ def verify_relocated_jump_tables(object_bytes, target_data, target, tables,
     total = 0
     for section_name, table in tables.items():
         if (not section_name.startswith(".rodata") or not isinstance(table, dict)
-                or section_name not in sections or section_name not in relocated_targets):
+                or section_name not in sections):
             raise ValueError("invalid jump table section/mapping")
         entries = table.get("entries")
         address_text = table.get("address")
+        mixed = section_name in (literal_ranges or {})
+        table_offset = table.get("offset", 0)
         if (type(entries) is not int or entries < 1 or not isinstance(address_text, str)
-                or int(address_text, 0) != int(relocated_targets[section_name], 0)):
-            raise ValueError("invalid jump table entry count or original address")
+                or type(table_offset) is not int or table_offset < 0
+                or table_offset % 4 or int(address_text, 0) % 4
+                or (mixed and section_name in relocated_targets)
+                or (not mixed and (table_offset != 0 or section_name not in relocated_targets
+                    or int(address_text, 0) != int(relocated_targets[section_name], 0)))):
+            raise ValueError("invalid jump table entry count, offset or original address")
         section_index, sec = sections[section_name]
-        candidate = section_bytes(object_bytes, sec)
-        if len(candidate) != entries * 4:
+        section_data = section_bytes(object_bytes, sec)
+        end = table_offset + entries * 4
+        if end > len(section_data) or (not mixed and end != len(section_data)):
             raise ValueError("jump table has extra or missing candidate data")
+        candidate = section_data[table_offset:end]
         relocation_section = sections.get(".rel" + section_name)
         if (relocation_section is None or relocation_section[1][1] != 9
                 or relocation_section[1][7] != section_index
@@ -431,17 +454,17 @@ def verify_relocated_jump_tables(object_bytes, target_data, target, tables,
         for i in range(entries):
             offset, info = struct.unpack_from("<II", rel, i * 8)
             symbol_index, kind = info >> 8, info & 255
-            if offset != i * 4 or kind != 1 or symbol_index >= len(symbols):
+            if offset != table_offset + i * 4 or kind != 1 or symbol_index >= len(symbols):
                 raise ValueError("jump table relocation is not one R_386_32 per entry")
             _, reference = symbols[symbol_index]
             if (reference[3] & 15) != 3 or reference[5] != function[5]:
                 raise ValueError("jump table target is not in function text section")
-            addend = struct.unpack_from("<i", candidate, offset)[0]
+            addend = struct.unpack_from("<i", candidate, i * 4)[0]
             offset_from_function = addend + reference[1] - function[1]
             if not 0 <= offset_from_function < function_size:
                 raise ValueError("jump table destination outside original function")
             relocated = function_address + offset_from_function
-            actual = struct.unpack_from("<I", target_data, original_offset + offset)[0]
+            actual = struct.unpack_from("<I", target_data, original_offset + i * 4)[0]
             if relocated != actual:
                 raise ValueError("jump table original destination mismatch at entry " +
                                  str(i))
@@ -477,18 +500,32 @@ def run(object_path, config_path=CONFIG):
     object_bytes = Path(object_path).read_bytes()
     literal_ranges = config.get("relocation_literals", {})
     jump_tables = config.get("relocation_jump_tables", {})
-    if (not isinstance(jump_tables, dict) or
-            any(section in literal_ranges for section in jump_tables)):
-        raise ValueError("ambiguous jump table and literal mappings")
+    if not isinstance(jump_tables, dict):
+        raise ValueError("invalid jump table mappings")
+    mixed_tables = {section: table for section, table in jump_tables.items()
+                    if section in literal_ranges}
+    for table in mixed_tables.values():
+        if (not isinstance(table, dict) or type(table.get("offset")) is not int
+                or type(table.get("entries")) is not int):
+            raise ValueError("mixed jump table requires explicit offset and entry count")
     if any(section in config["relocations"] for section in literal_ranges):
         raise ValueError("ambiguous whole-section and range literal mappings")
     literal_relocations = {key: value for key, value in config["relocations"].items()
                            if key not in jump_tables}
     literal_count = compare_string_sections(object_bytes, literal_relocations, data, target)
-    literal_count += verify_literal_ranges(object_bytes, data, target, literal_ranges)
     jump_count = verify_relocated_jump_tables(
         object_bytes, data, target, jump_tables, config["function"],
-        original_address, original_size, config["relocations"])
+        original_address, original_size, config["relocations"], literal_ranges)
+    literal_count += verify_literal_ranges(object_bytes, data, target, literal_ranges,
+                                           mixed_tables)
+    # Resolve mixed section references only after both the relocated table and
+    # every remaining byte of the section have independently been checked.
+    resolved_ranges = dict(literal_ranges)
+    for section, table in mixed_tables.items():
+        resolved_ranges[section] = [*literal_ranges[section],
+                                    {"offset": table["offset"],
+                                     "size": table["entries"] * 4,
+                                     "address": table["address"]}]
     verified_reference_objects = config.get("verified_reference_objects", {})
     verify_original_objects(data, target, verified_reference_objects)
     for objects in verified_reference_objects.values():
@@ -501,7 +538,7 @@ def run(object_path, config_path=CONFIG):
     verify_original_pic_symbols(data, target, got, config["relocations"])
     candidate, reloc_count = prepare_named_function(object_bytes, config["function"],
                                                     config["relocations"], original_address,
-                                                    object_map, literal_ranges,
+                                                    object_map, resolved_ranges,
                                                     config.get("compiler_generated_unit"),
                                                     None if got is None else int(got, 0))
     result = compare(candidate, original)

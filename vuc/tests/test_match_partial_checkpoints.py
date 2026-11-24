@@ -40,6 +40,17 @@ class PartialCheckpointTests(unittest.TestCase):
         renamed = dict(self.valid, address="0x08050001")
         self.assertIn("address changed", partials.check_baseline([renamed], baseline)[0])
 
+    def test_jump_table_coverage_cannot_silently_regress(self):
+        row = dict(self.valid, verified_jump_table_bytes=24)
+        baseline = partials.checkpoint_rows([row])
+        self.assertEqual(baseline[row["manifest"]]["verified_jump_table_bytes"], 24)
+        self.assertEqual(partials.check_baseline([row], baseline), [])
+        self.assertIn("verified_jump_table_bytes changed",
+                      partials.check_baseline([self.valid], baseline)[0])
+        self.assertIn("verified_jump_table_bytes changed",
+                      partials.check_baseline([dict(row, verified_jump_table_bytes=20)],
+                                              baseline)[0])
+
     def test_improvement_requires_authenticated_original_offsets(self):
         baseline = partials.checkpoint_rows([self.valid])
         improved = dict(self.valid, exact_bytes=10, status="EXACT_READY")
@@ -54,8 +65,8 @@ class PartialCheckpointTests(unittest.TestCase):
         selected = partials.read_manifest(partials.SELECTED)
         open_entries = [path for path in selected if path not in accepted]
         self.assertEqual(len(accepted), 214)
-        self.assertEqual(len(open_entries), 35)
-        self.assertEqual(len(json.loads(partials.DEFAULT_BASELINE.read_text())), 34)
+        self.assertEqual(len(open_entries), 38)
+        self.assertEqual(len(json.loads(partials.DEFAULT_BASELINE.read_text())), 37)
         for kind in ("unsigned", "signed"):
             self.assertNotIn("vuc/config/reduce_binop_"+kind+"_partial_oct15o.json",
                              open_entries)

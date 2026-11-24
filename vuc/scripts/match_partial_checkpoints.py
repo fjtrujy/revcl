@@ -97,6 +97,7 @@ def diagnostic(compiler, output, entries, accepted, compare=matcher.run):
                            exact_bytes=score["exact_bytes"],
                            relocations=score["relocations"],
                            verified_literal_bytes=score["verified_literal_bytes"],
+                           verified_jump_table_bytes=score.get("verified_jump_table_bytes", 0),
                            different_offsets=score["different_offsets"])
             except (OSError, ValueError, KeyError) as exc:
                 row.update(status="UNVERIFIED", error=str(exc))
@@ -112,6 +113,8 @@ def checkpoint_rows(rows):
                 "exact_bytes_floor": r["exact_bytes"],
                 "relocations": r["relocations"],
                 "verified_literal_bytes": r["verified_literal_bytes"],
+                **({"verified_jump_table_bytes": r["verified_jump_table_bytes"]}
+                   if r.get("verified_jump_table_bytes") else {}),
             }
             for r in rows if r["status"] in ("PARTIAL", "EXACT_READY")}
 
@@ -131,8 +134,11 @@ def check_baseline(rows, baseline):
                                   ("original_size", required["original_size"]),
                                   ("function", required["function"]),
                                   ("relocations", required["relocations"]),
-                                  ("verified_literal_bytes", required["verified_literal_bytes"])):
-                if item[key] != expected:
+                                  ("verified_literal_bytes", required["verified_literal_bytes"]),
+                                  ("verified_jump_table_bytes",
+                                   required.get("verified_jump_table_bytes", 0))):
+                actual = item.get(key, 0) if key == "verified_jump_table_bytes" else item[key]
+                if actual != expected:
                     failures.append(manifest + ": authenticated " + key + " changed")
             if item["exact_bytes"] < required["exact_bytes_floor"]:
                 failures.append(manifest + ": " + str(item["exact_bytes"]) + " fell below " +

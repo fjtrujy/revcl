@@ -4,8 +4,11 @@ This directory isolates the historical VUC reconstruction from VCL's source
 and compiler ABI, while both projects share the top-level CMake build.
 
 The current [full per-function byte-match inventory](docs/FUNCTION_BYTE_MATCH_STATUS.md)
-lists all 298 original symbols, including 214 byte-exact functions, 35
-experimental candidates and 49 unresolved symbols. The latest
+lists all 298 original symbols, including 214 byte-exact functions, 38
+experimental candidates and 46 unresolved symbols. The latest
+[AST printer recovery](docs/2026-11-24-ast-printer-recovery.md) authenticates
+2673/2698 instruction bytes across three printer functions and their mixed
+read-only data. The
 [AST expression binding recovery](docs/2026-11-24-ast-expression-binding.md)
 recovers all 959 bytes of the expression binder and establishes an authenticated
 449/911-byte lvalue binder candidate. The
@@ -50,7 +53,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 207 accepted function-manifest entries
+`ctest` additionally checks that all 214 accepted function-manifest entries
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 

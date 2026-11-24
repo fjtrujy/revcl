@@ -92,10 +92,27 @@ class CandidateSuiteTests(unittest.TestCase):
         self.assertIn(partial, json.loads(suite.DEFAULT_MANIFEST.read_text()))
         self.assertNotIn(partial, json.loads(suite.EXACT_MANIFEST.read_text()))
 
+    def test_ast_printer_partials_authenticate_mixed_readonly_data(self):
+        selected = set(json.loads(suite.DEFAULT_MANIFEST.read_text()))
+        accepted = set(json.loads(suite.EXACT_MANIFEST.read_text()))
+        for stem, size, offset, entries, address in (
+                ("expr", 1089, 16, 6, "0x08072fd8"),
+                ("decl", 844, 8, 5, "0x08072ff0")):
+            path = "vuc/config/print_ast_" + stem + "_partial_nov24.json"
+            self.assertIn(path, selected)
+            self.assertNotIn(path, accepted)
+            cfg = json.loads(suite.within_repo(path).read_text())
+            self.assertEqual(cfg["size"], size)
+            self.assertEqual(cfg["relocation_jump_tables"][".rodata"],
+                             {"offset": offset, "entries": entries, "address": address})
+            self.assertEqual(sum(r["size"] for r in cfg["relocation_literals"][".rodata"]),
+                             offset)
+            self.assertNotIn(".rodata", cfg["relocations"])
+
     def test_baseline_manifest_has_unique_original_symbol_addresses(self):
         configs = json.loads(suite.DEFAULT_MANIFEST.read_text())
         records = [json.loads(suite.within_repo(p).read_text()) for p in configs]
-        self.assertEqual(len(records), 249)
+        self.assertEqual(len(records), 252)
         # Local function spelling may repeat across original C++ units.
         self.assertEqual(len({(r["function"], r["address"]) for r in records}), len(records))
 

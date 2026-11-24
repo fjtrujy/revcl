@@ -1,0 +1,56 @@
+{
+  "function": "_Z5PrintP7ASTDeclRSo",
+  "address": "0x0805c7f0",
+  "size": 844,
+  "source": "vuc/probes/PrintASTDeclFreshNov24.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {
+    "matchStack": "0x0808abe4",
+    "_Znaj": "0x080499ac",
+    "_Z5PrintP7ASTStmtRSo": "0x0805b7e0",
+    "_Z5PrintIP10ASTVarDeclEvR11ASTNodeListIT_ERSoPKc": "0x0805cc40",
+    "_ZNK12MLGameString5c_strEv": "0x08071800",
+    "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc": "0x080497bc",
+    "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c": "0x080499fc",
+    "_Unwind_Resume": "0x0804998c"
+  },
+  "verified_reference_objects": {
+    ".bss": {
+      "matchStack": "0x0808abe4"
+    }
+  },
+  "relocation_literals": {
+    ".rodata": [
+      {
+        "offset": 0,
+        "size": 2,
+        "address": "0x8075c5d"
+      },
+      {
+        "offset": 2,
+        "size": 3,
+        "address": "0x80730a6"
+      },
+      {
+        "offset": 5,
+        "size": 2,
+        "address": "0x8072803"
+      },
+      {
+        "offset": 7,
+        "size": 1,
+        "address": "0x8072faf"
+      }
+    ]
+  },
+  "relocation_jump_tables": {
+    ".rodata": {
+      "offset": 8,
+      "entries": 5,
+      "address": "0x08072ff0"
+    }
+  }
+}

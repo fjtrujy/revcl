@@ -247,5 +247,8 @@
   "vuc/config/canonize_stmt_exact_nov24.json",
   "vuc/config/assemble_fun_call_partial_nov24.json",
   "vuc/config/bind_ast_expr_exact_nov24.json",
-  "vuc/config/bind_ast_lval_partial_nov24.json"
+  "vuc/config/bind_ast_lval_partial_nov24.json",
+  "vuc/config/print_ast_expr_partial_nov24.json",
+  "vuc/config/print_ast_decl_partial_nov24.json",
+  "vuc/config/print_ast_lval_partial_nov24.json"
 ]

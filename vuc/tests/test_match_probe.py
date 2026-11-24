@@ -213,10 +213,10 @@ class MatchProbeTests(unittest.TestCase):
         # function. Exercise the original-address check without requiring the
         # historical i386 compiler on the host running the unit tests.
         func_name = "sample_function"
-        def fixture(offsets=(5, 10, 20), relocation_kinds=(1, 1, 1)):
-            rodata = struct.pack("<3i", *offsets)
+        def fixture(offsets=(5, 10, 20), relocation_kinds=(1, 1, 1), prefix=b""):
+            rodata = prefix + struct.pack("<3i", *offsets)
             relocations = b"".join(
-                struct.pack("<II", i * 4, 2 << 8 | kind)
+                struct.pack("<II", len(prefix) + i * 4, 2 << 8 | kind)
                 for i, kind in enumerate(relocation_kinds))
             symbols = b"".join((
                 match.decomp.SYM.pack(0, 0, 0, 0, 0, 0),
@@ -233,7 +233,7 @@ class MatchProbeTests(unittest.TestCase):
             headers = [
                 header(0, 0, 0),
                 header(1, 0, 0),
-                header(1, offsets_in_object[1], 12),
+                header(1, offsets_in_object[1], len(rodata)),
                 header(9, offsets_in_object[2], 24, 4, 2, 8),
                 header(2, offsets_in_object[3], len(symbols), 5),
                 header(3, offsets_in_object[4], len(names)),
@@ -266,6 +266,47 @@ class MatchProbeTests(unittest.TestCase):
             check(kinds=(1, 2, 1))
         with self.assertRaisesRegex(ValueError, "destination mismatch"):
             check(reference=struct.pack("<3I", 0x2005, 0x200b, 0x2014))
+
+        # A compiler may put strings and a relocated table in one section.
+        # The table must have exactly its own relocations and the complement
+        # must be independently authenticated, not simply ignored.
+        mixed_reference = b"ab\x00\x00" + raw_reference
+        mixed_original = {"sections":[{"name":".rodata","address":0x1000,
+                                      "offset":0,"size":len(mixed_reference)}]}
+        mixed_tables = {".rodata":{"address":"0x1004","offset":4,"entries":3}}
+        mixed_ranges = {".rodata":[{"offset":0,"size":4,"address":"0x1000"}]}
+        obj, sections, headers = fixture(prefix=b"ab\x00\x00")
+        with patch.object(match, "elf_sections", return_value=(sections, headers)):
+            self.assertEqual(match.verify_relocated_jump_tables(
+                obj, mixed_reference, mixed_original, mixed_tables,
+                func_name, 0x2000, 40, {}, mixed_ranges), 12)
+            self.assertEqual(match.verify_literal_ranges(
+                obj, mixed_reference, mixed_original, mixed_ranges,
+                mixed_tables), 4)
+            with self.assertRaisesRegex(ValueError, "unmapped bytes"):
+                match.verify_literal_ranges(
+                    obj, mixed_reference, mixed_original,
+                    {".rodata":[{"offset":0,"size":3,"address":"0x1000"}]},
+                    mixed_tables)
+            with self.assertRaisesRegex(ValueError, "overlapping"):
+                match.verify_literal_ranges(
+                    obj, mixed_reference, mixed_original,
+                    {".rodata":[{"offset":0,"size":5,"address":"0x1000"}]},
+                    mixed_tables)
+            with self.assertRaisesRegex(ValueError, "bytes differ"):
+                match.verify_literal_ranges(
+                    obj, b"zz"+mixed_reference[2:], mixed_original,
+                    mixed_ranges, mixed_tables)
+            with self.assertRaisesRegex(ValueError, "one R_386_32 per entry"):
+                match.verify_relocated_jump_tables(
+                    obj, mixed_reference, mixed_original,
+                    {".rodata":dict(mixed_tables[".rodata"], offset=0)},
+                    func_name, 0x2000, 40, {}, mixed_ranges)
+            with self.assertRaisesRegex(ValueError, "destination mismatch"):
+                match.verify_relocated_jump_tables(
+                    obj, mixed_reference, mixed_original,
+                    {".rodata":dict(mixed_tables[".rodata"], address="0x1000")},
+                    func_name, 0x2000, 40, {}, mixed_ranges)
 
     def test_probe_function_exists_in_archive(self):
         _, target = match.decomp.load()
