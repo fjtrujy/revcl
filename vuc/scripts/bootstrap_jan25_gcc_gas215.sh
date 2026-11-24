@@ -36,7 +36,7 @@ cd gcc
 grep -q '^#define HAVE_GAS_MAX_SKIP_P2ALIGN 1' auto-host.h
 grep -q '^#define HAVE_GAS_SHF_MERGE 1' auto-host.h
 BISON_PKGDATADIR="$root/old-bison/usr/share/bison" \
-    make -j"$jobs" xgcc cc1plus BISON="$root/old-bison/usr/bin/bison" \
+    make -j"$jobs" xgcc cc1 cc1plus BISON="$root/old-bison/usr/bin/bison" \
     BOOT_CFLAGS='-O0 -fgnu89-inline' CFLAGS='-O0 -fgnu89-inline' > ../compiler.log 2>&1
 make -j"$jobs" stmp-int-hdrs CFLAGS='-O0 -fgnu89-inline' > ../headers.log 2>&1
 cat > "$build/g++-jan25-gas215-configured" <<EOF

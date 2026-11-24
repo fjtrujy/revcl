@@ -59,3 +59,30 @@ results are in `/tmp/vuc-gas-recovery-nov24/results.json`.
 
 The original compiler identity, whole linked ELF and translation-unit
 ownership beyond verified functions remain open.
+
+## Follow-up: vector insertion and C front end
+
+Scanning the actual compiled historical source owners, rather than only
+selected function manifests, found the original 668-byte
+`std::vector<std::string>::_M_insert_aux` at 0x0805b040 in
+`ListFileUnit.cpp`. Its genuine existing recipe uses
+`-O2 -frename-registers -fuse-cxa-atexit -ffunction-sections`.
+All 668 bytes and 18 relocations are exact. The old configuration emits
+700 bytes from the same source and flags. The separate exact suite now
+passes 3/3 functions and 1002/1002 bytes, for a disjoint total of 217
+exact functions and 20,313 bytes across both suites.
+
+Building cc1 from the same normally configured historical source also
+recovers the two runtime C functions, 84/84 and 80/80, with
+`-fno-merge-constants`. Together with the earlier audit this verifies
+all 214 original accepted function recipes under the corrected compiler
+with constant merging disabled. The bootstrap now builds both front ends.
+The default oracle remains available unchanged.
+
+`replay_gas_near_matches_nov24.py` recompiled 84 distinct recipes from
+prior evaluator outputs across Canonize_Reduce(Expr_Data*), BindInlineAsm,
+Translate(ASTDecl*) and GenInlineAsm. No new authenticated original-size
+matches: the closest lengths were 933/955, 452/450, 1171/1170 and 687/711,
+respectively. Results: /tmp/vuc-gas-near-matches-nov24/results.json.
+The earlier 455-byte binder and 1171-byte declaration candidates remain
+structural hypotheses. Do not count their overlap as verified bytes.

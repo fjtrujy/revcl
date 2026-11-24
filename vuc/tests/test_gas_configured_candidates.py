@@ -1,0 +1,39 @@
+"""Additional exact and partial identities retain separate compiler provenance."""
+import json
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+CONFIG = ROOT / "vuc/config"
+
+
+def entries(name):
+    paths = json.loads((CONFIG / name).read_text())
+    records = [json.loads((ROOT / path).read_text()) for path in paths]
+    keys = {(r["function"], int(r["address"], 0), r["size"]) for r in records}
+    if len(keys) != len(records):
+        raise ValueError("duplicate function identity")
+    return keys, records
+
+
+class GasConfiguredCandidatesTests(unittest.TestCase):
+    def test_exact_suites_are_disjoint(self):
+        old, _ = entries("exact_candidates.json")
+        new, records = entries("gas_configured_exact_candidates.json")
+        self.assertFalse(old & new)
+        self.assertEqual(len(new), 3)
+        self.assertEqual(sum(r["size"] for r in records), 1002)
+        self.assertEqual({r["address"] for r in records},
+                         {"0x0806a330", "0x0806a840", "0x0805b040"})
+        for r in records:
+            self.assertTrue(r["source"].startswith("vuc/src/"))
+            self.assertTrue((ROOT / r["source"]).is_file())
+
+    def test_separate_partial_suite_does_not_overlap_any_exact(self):
+        old, _ = entries("exact_candidates.json")
+        new, _ = entries("gas_configured_exact_candidates.json")
+        partials, records = entries("gas_configured_partial_candidates.json")
+        self.assertFalse(partials & (old | new))
+        for r in records:
+            self.assertTrue(r["source"].startswith("vuc/probes/"))
+            self.assertTrue((ROOT / r["source"]).is_file())
