@@ -55,5 +55,13 @@
     "exact_bytes_floor": 116,
     "relocations": 3,
     "verified_literal_bytes": 0
+  },
+  "vuc/config/assemble_fun_call_gas_configured_partial_nov24.json": {
+    "function": "_Z15AssembleFunCallRKN2IR11FunCallInfoERKNS_8RegisterERK12MLGameStringR11ASTNodeListIPNS_9Expr_DataEER15InstructionList",
+    "address": "0x080541b0",
+    "original_size": 919,
+    "exact_bytes_floor": 644,
+    "relocations": 28,
+    "verified_literal_bytes": 11
   }
 }

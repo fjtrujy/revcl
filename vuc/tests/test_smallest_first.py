@@ -57,8 +57,7 @@ class SmallestFirstTests(unittest.TestCase):
 
     def test_real_original_elf_drives_queue(self):
         _, original = small.module("decomp").load()
-        exact = json.loads((small.CONFIG / "exact_candidates.json").read_text())
-        selected = json.loads((small.CONFIG / "selected_candidates.json").read_text())
+        exact, selected = small.module("coverage").combined_manifests()
         rows = small.module("coverage").classify(original, exact, selected)
         result = small.make_queue(rows, {}, {}, max_size=64)
         self.assertTrue(result["pending"])

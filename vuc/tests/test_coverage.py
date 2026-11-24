@@ -15,15 +15,47 @@ class CoverageTests(unittest.TestCase):
     def setUpClass(cls):
         _, info = coverage.decomp.load()
         cls.info = info
-        cls.exact = json.loads((coverage.CONFIG / "exact_candidates.json").read_text())
-        cls.exploratory = json.loads((coverage.CONFIG / "selected_candidates.json").read_text())
+        cls.exact, cls.exploratory = coverage.combined_manifests()
         cls.rows = coverage.classify(info, cls.exact, cls.exploratory)
 
     def test_every_original_function_is_accounted_for(self):
         self.assertEqual(len(self.rows), 298)
-        self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 214)
-        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 38)
-        self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 46)
+        self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 231)
+        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 29)
+        self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 38)
+
+    def test_documented_status_matches_current_inventory(self):
+        report = (ROOT / "vuc/docs/FUNCTION_BYTE_MATCH_STATUS.md").read_text()
+        readme = (ROOT / "vuc/README.md").read_text()
+        exact = [r for r in self.rows if r[2] == "EXACT"]
+        experimental = [r for r in self.rows if r[2] == "EXPERIMENTAL"]
+        unresolved = [r for r in self.rows if r[2] == "UNRESOLVED"]
+        floors = {}
+        for filename in ("partial_byte_checkpoints.json",
+                         "gas_configured_partial_checkpoints.json"):
+            floors.update(json.loads((coverage.CONFIG / filename).read_text()))
+        verified = [floors[r[3]] for r in experimental if r[3] in floors]
+        exact_bytes = sum(r[1] for r in exact)
+        matched = sum(r["exact_bytes_floor"] for r in verified)
+        partial_size = sum(r["original_size"] for r in verified)
+        self.assertIn(f"**{len(exact)}** exact functions", report)
+        self.assertIn(f"**{exact_bytes:,}** verified exact instruction bytes", report)
+        self.assertIn(f"**{len(experimental)}** selected experimental functions", report)
+        self.assertIn(f"**{matched:,}/{partial_size:,}** bytes", report)
+        self.assertIn(f"**{len(unresolved)}** unresolved symbols", report)
+        self.assertIn(f"**{len(exact)} ({len(exact) / len(self.rows):.2%})**", readme)
+        self.assertIn(f"**{exact_bytes:,}**", readme)
+        self.assertIn(f"| Authenticated partial | {len(verified)} | {matched:,} / {partial_size:,} |", readme)
+        self.assertIn(f"| Unresolved | {len(unresolved)} |", readme)
+        for address, size, state, manifest, _, _ in self.rows:
+            prefix = f"| {address:#010x} | "
+            lines = [line for line in report.splitlines() if line.startswith(prefix)]
+            self.assertEqual(len(lines), 1, prefix)
+            if state == "EXACT":
+                self.assertTrue(lines[0].endswith(f"| {size}/{size} |"), prefix)
+            elif state == "EXPERIMENTAL" and manifest in floors:
+                score = floors[manifest]["exact_bytes_floor"]
+                self.assertTrue(lines[0].endswith(f"| {score}/{size} | {size - score} |"), prefix)
 
     def test_ir_operator_dispatch_is_exact(self):
         op = next(r for r in self.rows if r[0] == 0x0806e310)

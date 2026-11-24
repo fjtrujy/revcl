@@ -3,30 +3,39 @@
 This directory isolates the historical VUC reconstruction from VCL's source
 and compiler ABI, while both projects share the top-level CMake build.
 
-The current [full per-function byte-match inventory](docs/FUNCTION_BYTE_MATCH_STATUS.md)
-lists all 298 original symbols, including 214 byte-exact functions, 38
-experimental candidates and 46 unresolved symbols. The latest
-[AST printer recovery](docs/2026-11-24-ast-printer-recovery.md) authenticates
-2673/2698 instruction bytes across three printer functions and their mixed
-read-only data. The
-[AST expression binding recovery](docs/2026-11-24-ast-expression-binding.md)
-recovers all 959 bytes of the expression binder and establishes an authenticated
-449/911-byte lvalue binder candidate. The
-[statement reduction and inline assembly investigation](docs/2026-11-24-statement-reduction-inline-assembly.md)
-recovers all 608 bytes of the statement reducer. The
-[14-case IR operator dispatch recovery](docs/2026-11-23-translate-operator-dispatch-byte-exact.md)
-reproduces its 663 instruction bytes, 39 code relocations and all 14
-relocated jump-table entries. The earlier
-[AsmOutput prologue source-order recovery](docs/2026-11-23-asmoutput-prologue-byte-exact.md)
-builds the genuine AlignString function before the 30-byte prologue,
-preserving both byte-exact functions. The earlier
-[MLTempString Set byte-exact milestone](docs/2026-11-23-mltemp-set-byte-exact.md)
-extends the earlier [dual C2 constructor discovery](docs/2026-11-23-mltemp-dual-c2-byte-exact.md)
-using genuine operator and constructor definition order. Earlier
-[VCL-inspired inline/source-unit experiments](docs/2026-11-23-vcl-inlining-tu-controls.md)
-record both successes and failed hypotheses. VUC still has **no complete
-linked ELF** and must not be merged into `main` before byte-for-byte identity
-with the historical VUC executable is independently demonstrated.
+## Current reconstruction status
+
+The authoritative [per-function byte-match inventory](docs/FUNCTION_BYTE_MATCH_STATUS.md)
+and [machine-readable function ledger](config/function_status.tsv) include
+all **298** original named text symbols:
+
+| State | Functions | Verified instruction bytes |
+| --- | ---: | ---: |
+| Exact (legacy GCC configuration) | 214 | 19,311 |
+| Exact (GAS-configured GCC) | 17 | 4,315 |
+| **Total exact** | **231 (77.52%)** | **23,626** |
+| Authenticated partial | 29 | 13,597 / 17,031 |
+| Unresolved | 38 | Not scored |
+
+The unresolved count includes six zero-sized symbols. These are named
+function statistics, not whole-executable byte matching. VUC still has
+**no complete linked ELF** and must not be merged into `main` before the
+historical executable is independently reproduced byte-for-byte.
+
+The older compiler recipes remain in `config/exact_candidates.json`
+and `config/partial_byte_checkpoints.json`. The independently recovered
+GCC snapshots with correct GAS 2.15 feature detection use
+`config/gas_configured_exact_candidates.json` and
+`config/gas_configured_partial_checkpoints.json`. Project-wide reports
+combine these suites by original symbol identity, exclude promoted
+partials, and select the strongest protected partial checkpoint.
+
+Latest recoveries and negative controls are documented in the
+[November 24 research notes](docs/2026-11-24-gas-configured-partial-replay.md),
+[logical conjunction milestone](docs/2026-11-24-value-logical-and-gas-exact.md)
+and [tracking synchronization](docs/2026-11-24-combined-tracking.md).
+The sections below include chronological research history; historical
+counts and candidate scores are snapshots, not the current inventory.
 
 ## Shared CMake build (VCL + VUC)
 
@@ -53,7 +62,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 214 accepted function-manifest entries
+`ctest` additionally checks that all 231 accepted function-manifest entries across both suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
@@ -73,7 +82,9 @@ cmake --build tmp/cmake/vuc-check --target vuc-exact-candidates
 # or: ctest --test-dir tmp/cmake/vuc-check -R '^vuc-exact-candidates$' --output-on-failure
 ```
 
-This reuses the strict existing `vuc/scripts/match_candidates.py` with its
+This optional CMake target runs the legacy exact suite only; run the
+configured suite separately as described below. It reuses the strict
+`vuc/scripts/match_candidates.py` with its
 per-function flags. Its results are **function-scoped**, never a claim that
 VUC is fully reconstructed or that the native objects match the original.
 It is deliberately **opt-in**: CMake does not download or redistribute the
@@ -176,8 +187,10 @@ The audit reports checked bytes and exact candidate functions, **not** a
 whole-program matching percentage. Multi-function object files are supported
 as long as the requested function and its relocations can be resolved.
 
-The **mandatory exact-only gate** is `vuc/config/exact_candidates.json`
-(the default for `match_candidates.py`). It compiles the accepted source
+The **legacy exact-only gate** is `vuc/config/exact_candidates.json`
+(the default for `match_candidates.py`). The second exact gate is
+`vuc/config/gas_configured_exact_candidates.json`, run with a configured
+compiler wrapper as documented below. It compiles the accepted source
 fragments in `vuc/src/` and returns a nonzero exit status on **any** non-exact
 function. Per-function compiler flags are recorded explicitly in the JSON
 manifests; they are tested hypotheses, not authenticated original TU flags.
@@ -190,42 +203,65 @@ limactl shell revcl-oracle -- python3 \
   --out /tmp/vuc-binutils215/exact-suite
 ```
 
-The strict gate now checks **195 independently verified exact function-symbol records**
-covering 13992/13992 instruction bytes, including the original relocation for
-`Instruction::ToString()`. The exploratory manifest
-`vuc/config/selected_candidates.json` also includes the **unmatched** prologue;
-it must fail when supplied with `--manifest`. Unmatched sources remain in
-`vuc/probes/`, never in the accepted source tree. This is candidate-scoped
-verification; final completion requires byte equality for the **entire VUC
-binary**, not just its selected functions. See
-`vuc/docs/exact-match-contract.md` for the acceptance contract.
+The legacy gate checks **214 exact function-symbol records** covering
+19,311 instruction bytes. The configured gate checks another **17** records
+covering 4,315 bytes. The legacy selected manifest also retains historical
+partial candidates; passing it as an exact suite is expected to fail until
+those particular recipes are exact. Unaccepted reconstruction candidates
+remain in `vuc/probes/`. Final completion requires equality of the entire
+VUC binary, not just the selected functions. See the
+[acceptance contract](docs/exact-match-contract.md).
 
-### Partial-byte checkpoints (October 2026)
+### Reproduce the current combined inventory
 
-The exact-only manifest has subsequently grown to **207/207** verified
-functions (**16,723/16,723** code bytes). In addition, the 37
-selected-but-not-exact experiments can now be scored separately with
-`vuc/scripts/match_partial_checkpoints.py`. Its baseline
-`vuc/config/partial_byte_checkpoints.json` preserves **36 authenticated
-original-length partials**, with **7,183/11,134 original-offset bytes**
-inside those *experimental functions only*. The remaining
-`SymbolTable::Enter` experiment is wrong-sized and deliberately unscored.
+Run the suites separately in the historical Linux guest, from the repository
+root (the original vendor ZIP must be available). The legacy compiler recipe
+is intentionally kept separate from the correctly GAS-configured build.
 
 ```sh
-limactl shell revcl-oracle -- python3 \
-  /path/to/revcl/vuc/scripts/match_partial_checkpoints.py \
-  --compiler /tmp/vuc-binutils215/g++-jan25-as215 \
-  --out /tmp/vuc-partials
+legacy=/tmp/vuc-binutils215/g++-jan25-as215
+gas=/tmp/vuc-gcc333-jan25-gas215-configured/g++-jan25-gas215-configured
+dec=/tmp/vuc-gcc333-dec06-gas215-configured/g++-dec06-gas215-configured
+
+python3 vuc/scripts/match_candidates.py --compiler "$legacy" --out /tmp/vuc-legacy-exact
+python3 vuc/scripts/match_candidates.py --compiler "$gas" \
+  --manifest vuc/config/gas_configured_exact_candidates.json --out /tmp/vuc-gas-exact
+python3 vuc/scripts/match_candidates.py --compiler "$dec" \
+  --manifest vuc/config/gas_configured_exact_candidates.json --out /tmp/vuc-dec-exact
+
+python3 vuc/scripts/match_partial_checkpoints.py --compiler "$legacy" --out /tmp/vuc-legacy-partial
+python3 vuc/scripts/match_partial_checkpoints.py --compiler "$gas" \
+  --manifest vuc/config/gas_configured_partial_candidates.json \
+  --baseline vuc/config/gas_configured_partial_checkpoints.json --out /tmp/vuc-gas-partial
+
+python3 vuc/scripts/coverage.py --write
+python3 vuc/scripts/render_byte_status.py \
+  --partial-report /tmp/vuc-legacy-partial/partial_checkpoint_report.json \
+  --gas-partial-report /tmp/vuc-gas-partial/partial_checkpoint_report.json \
+  --out vuc/docs/FUNCTION_BYTE_MATCH_STATUS.md
+python3 vuc/scripts/smallest_first.py --top 30
+python3 vuc/scripts/nonexact_work_queue.py --top 20
 ```
 
-The command rejects silent partial-byte regressions. After a genuine
-original-offset improvement, inspect the report and explicitly run it
-with `--refresh-baseline` to commit the new floor. A wrong-sized source
-is a **structural experiment**, not a byte-match claim: the best saved
-`ASTLValExpr` direction is `vuc/probes/PrintASTLValLiveChildrenOct23.cpp`
-(**755** compiled bytes versus **765** original). Partial scores never
-count as accepted exact functions or as a linked executable percentage.
-See `vuc/docs/2026-10-23-partial-byte-checkpoint-policy.md`.
+On macOS, run the historical commands through `limactl shell revcl-oracle`.
+Copy the two partial report JSON files back to the host before rendering
+there, to preserve the host demangler's stable formatting.
+
+The configured compilers can be rebuilt using
+`vuc/scripts/bootstrap_jan25_gcc_gas215.sh` and
+`vuc/scripts/bootstrap_dec06_gcc_gas215.sh`. See the
+[GAS configuration investigation](docs/2026-11-24-gas-configured-compiler-and-statement-printer.md).
+These are compatible historical source snapshots, not authenticated original
+Debian compiler binaries.
+
+After a genuine improvement, review the appropriate compiler-specific report
+and explicitly refresh its baseline if applicable. A wrong-sized function
+is a structural experiment, not a byte score. Preserve historical recipes
+when promoting a function with the other compiler. Regenerate both tracking
+files after every accepted exact or partial improvement; run the tests and
+commit the reports together with the source and manifest changes.
+
+### Historical reconstruction notes
 
 Two previously 300/315-byte experimental `ReduceBinOp<int/unsigned>`
 templates now match their entire original **315/315** bodies under
@@ -383,8 +419,7 @@ locally scoped text-function records. Regenerate these with
 `python3 vuc/scripts/source_units.py --write`. Global functions are not
 assigned to source units merely from symbol-table ordering.
 Regenerate the exhaustive **298-symbol** reconstruction queue using
-`python3 vuc/scripts/coverage.py --write` (currently 204 EXACT,
-38 EXPERIMENTAL and 56 UNRESOLVED). The complete original
+`python3 vuc/scripts/coverage.py --write` (see the current status above). The complete original
 `MLGameString` class member-function cluster is byte-exact (9/9 functions,
 273/273 instruction bytes). The next string-data/hash-table milestone is
 documented in `vuc/docs/string-data-hash-milestone.md`.
@@ -503,7 +538,7 @@ the original ZIP-backed DWARF provenance, and see
 `vuc/docs/dwarf-evidence-and-get.md`. `MLGameStringTable::Get()` is
 under experimental source reconstruction, not accepted as byte-exact.
 
-## Milestones
+## Historical milestones
 
 - **V0 — Inventory and isolation:** initial canonical manifest and entrypoint
   completed; still characterize all executable/data symbols and DWARF units.

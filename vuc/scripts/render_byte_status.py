@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Render all original VUC symbol-function byte scores from verified manifests.
 
-Exact scores come from exact_candidates.json after historical candidate tests.
-Partial scores come only from a passed historical partial-checkpoint report.
+Exact scores come from both compiler-specific manifests after candidate tests.
+Partial scores come only from passed compiler-specific partial-checkpoint reports.
 This is not a whole-linked-ELF byte-score or proof of exact final binary.
 """
 import argparse
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -37,24 +38,50 @@ def demangle(names):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--partial-report", type=Path, required=True)
+    ap.add_argument("--partial-report", type=Path, required=True,
+                    help="legacy compiler checkpoint report")
+    ap.add_argument("--gas-partial-report", type=Path, required=True,
+                    help="configured GAS compiler checkpoint report")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
-    partial = json.loads(args.partial_report.read_text())
-    if (partial["regressions"] or partial["whole_binary_score"] is not None or
-            partial["exact_acceptance"] or
-            partial["scope"] != "selected_nonexact_original_function_experiments"):
-        raise ValueError("Not a valid passed partial checkpoint report")
-    exact = json.loads((CONFIG / "exact_candidates.json").read_text())
-    selected = json.loads((CONFIG / "selected_candidates.json").read_text())
-    parts = {entry["manifest"]: entry for entry in partial["results"]}
-    if (len(parts) != len(partial["results"]) or
-            set(parts) != set(selected) - set(exact)):
-        raise ValueError("Partial report does not match accepted/selected manifests")
-
+    coverage = load_module(VUC / "scripts/coverage.py", "vuc_cov_report")
+    exact, selected = coverage.combined_manifests()
+    parts = {}
+    legacy = set(json.loads((CONFIG / "selected_candidates.json").read_text())) - set(
+        json.loads((CONFIG / "exact_candidates.json").read_text()))
+    configured = set(json.loads((CONFIG / "gas_configured_partial_candidates.json").read_text()))
+    partial_matcher = load_module(VUC / "scripts/match_partial_checkpoints.py", "vuc_partial_report")
+    for filename, expected, baseline_name in (
+            (args.partial_report, legacy, "partial_byte_checkpoints.json"),
+            (args.gas_partial_report, configured, "gas_configured_partial_checkpoints.json")):
+        report = json.loads(filename.read_text())
+        if (report["regressions"] or report["whole_binary_score"] is not None or
+                report["exact_acceptance"] or
+                report["scope"] != "selected_nonexact_original_function_experiments"):
+            raise ValueError("Not a valid passed partial checkpoint report: " + str(filename))
+        entries = {r["manifest"]: r for r in report["results"]}
+        if len(entries) != len(report["results"]) or set(entries) != expected:
+            raise ValueError("Partial report does not match compiler-specific manifest: " + str(filename))
+        verified = [r for r in entries.values() if r["status"] in ("PARTIAL", "EXACT_READY")]
+        if (sum(r["exact_bytes"] for r in verified) != report["verified_partial_bytes"] or
+                sum(r["original_size"] for r in verified) != report["verified_original_function_bytes"]):
+            raise ValueError("Partial report totals differ: " + str(filename))
+        baseline = json.loads((CONFIG / baseline_name).read_text())
+        if partial_matcher.check_baseline(list(entries.values()), baseline):
+            raise ValueError("Partial report falls below current protected checkpoints: " + str(filename))
+        for path, entry in entries.items():
+            identity = (entry["function"], int(entry["address"], 0), entry["original_size"])
+            if identity != coverage.manifest_identity(path):
+                raise ValueError("Stale partial identity: " + path)
+            config = json.loads((ROOT / path).read_text())
+            source_hash = hashlib.sha256((ROOT / config["source"]).read_bytes()).hexdigest()
+            if (entry["source"] != config["source"] or
+                    entry["source_sha256"] != source_hash or
+                    entry["flags"] != config.get("flags", ["-O2"])):
+                raise ValueError("Stale partial source or compiler flags: " + path)
+        parts.update(entries)
     _, elf = load_module(VUC / "scripts/decomp.py", "vuc_d_report").load()
-    rows = load_module(VUC / "scripts/coverage.py", "vuc_cov_report").classify(
-        elf, exact, selected)
+    rows = coverage.classify(elf, exact, selected)
     names = demangle([row[5] for row in rows])
     exact_rows, partial_rows, unresolved_rows = [], [], []
     for row, name in zip(rows, names):
@@ -80,17 +107,17 @@ def main():
     scored = [r for r in partial_rows if r[2] is not None]
     all_original_named_bytes = sum(r[1] for r in exact_rows + partial_rows + unresolved_rows)
     exact_original_named_bytes = sum(r[1] for r in exact_rows)
-    if (len(exact_rows) != len(exact) or
-            sum(r[2] for r in scored) != partial["verified_partial_bytes"] or
-            sum(r[1] for r in scored) != partial["verified_original_function_bytes"]):
-        raise ValueError("Manifest or partial score totals differ")
+    if len(exact_rows) != len(exact):
+        raise ValueError("Exact manifest totals differ")
 
     lines = [
         "# VUC 2004.1 — original-function byte-match inventory",
         "",
         "Generated from the canonical VUC ELF symbol inventory, accepted exact",
-        "function manifests, and a successful historical GCC 3.3.3",
-        "relocation/literal-verified partial-checkpoint run.",
+        "function manifests, and successful historical GCC 3.3.3",
+        "relocation/literal-verified partial-checkpoint runs for both compiler",
+        "configurations. Promoted identities are counted once; selected partials",
+        "use the strongest protected checkpoint.",
         "",
         "**Function scores do not measure the entire linked ELF.** No runnable",
         "or complete byte-exact VUC executable has been reconstructed yet.",
@@ -98,7 +125,7 @@ def main():
         "## Totals",
         "",
         f"- Named text symbols: **{len(rows)}**.",
-        f"- **{len(exact_rows)}** exact functions, **{sum(r[1] for r in exact_rows):,}**"
+        f"- **{len(exact_rows)}** exact functions ({len(exact_rows) / len(rows):.2%} of named symbols), **{sum(r[1] for r in exact_rows):,}**"
         " verified exact instruction bytes.",
         f"- Exact functions occupy **{exact_original_named_bytes:,}/{all_original_named_bytes:,}** "
         f"original bytes across all named function extents (**{exact_original_named_bytes / all_original_named_bytes:.1%}**). "
@@ -145,8 +172,8 @@ def main():
         "",
         "This inventory is a dated verification snapshot. The historical source",
         "compiler and original vendor reference are obtained separately and",
-        "are not committed. To regenerate: run the exact matcher, then the",
-        "partial checkpoint matcher, then this report renderer.",
+        "are not committed. To regenerate: run both compiler-specific exact and",
+        "partial checkpoint suites, then this report renderer with both reports.",
         "",
     ]
     args.out.parent.mkdir(parents=True, exist_ok=True)

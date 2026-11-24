@@ -1,3 +1,7 @@
+> Historical handoff from November 20. For the active workspace, current
+> metrics, compiler paths and remaining work, use [the current resume
+> instructions](resume-vuc-current.md).
+
 # Resume VUC — historical GCC 3.3.3 byte-exact reconstruction
 
 Continue the VUC 2004.1 ELF32-i386 decompilation/reconstruction in the REVCL repository, **not VCL**. Another agent is independently working on VCL in the canonical checkout, so **do not switch or modify its active `main` checkout, clean its untracked files, create Git worktrees, or use subagents**.

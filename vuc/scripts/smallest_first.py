@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prioritize VUC byte-exact reconstruction by ORIGINAL function size.
 
-The queue is independently derived from the ZIP-backed ELF and exact manifest.
+The queue is independently derived from the ZIP-backed ELF and both compiler-specific exact manifests.
 Local source ownership and disk probe counts are triage hints, NOT acceptance.
 Zero-sized symbols have no independently verifiable function extent and are
 listed separately. No byte-matching percentage is inferred from this queue.
@@ -95,11 +95,11 @@ def main():
         parser.error("--top and --max-size must be positive")
 
     _, info = module("decomp").load()
-    exact = json.loads((CONFIG / "exact_candidates.json").read_text())
-    selected = json.loads((CONFIG / "selected_candidates.json").read_text())
-    rows = module("coverage").classify(info, exact, selected)
+    coverage = module("coverage")
+    exact, selected = coverage.combined_manifests()
+    rows = coverage.classify(info, exact, selected)
     owners = module("nonexact_work_queue").local_source_map(CONFIG / "source_units.tsv")
-    probes = probe_index(CONFIG.glob("*probe.json"))
+    probes = probe_index(CONFIG.glob("*.json"))
     report = make_queue(rows, owners, probes, args.max_size)
     if args.json:
         args.json.write_text(json.dumps(report, indent=2) + "\n")

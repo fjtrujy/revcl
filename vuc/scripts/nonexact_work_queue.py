@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Find original VUC functions and unaccepted symbol-order stretches.
 
-All identities come from the authenticated original ZIP and the exact-only
-manifest. This is a *source reconstruction work queue*, never a binary score:
+All identities come from the authenticated original ZIP and both compiler-specific exact
+manifests. This is a *source reconstruction work queue*, never a binary score:
 unaligned text, stripped functions, padding, relocation/data bytes, and the
 full linker image are deliberately not counted as matched.
 """
@@ -125,8 +125,7 @@ def main():
     decomp = load_module("decomp")
     coverage = load_module("coverage")
     _, info = decomp.load()
-    exact = json.loads((CONFIG / "exact_candidates.json").read_text())
-    selected = json.loads((CONFIG / "selected_candidates.json").read_text())
+    exact, selected = coverage.combined_manifests()
     rows = coverage.classify(info, exact, selected)
     result = build_queue(rows, local_source_map(CONFIG / "source_units.tsv"), args.top)
     if args.json:

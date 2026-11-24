@@ -2,7 +2,8 @@
 """Inventory every original VUC function as EXACT, EXPERIMENTAL or UNRESOLVED.
 
 This is a symbol-level work queue, not a byte score or evidence of TU
-ownership for global symbols. Only exact_candidates.json grants EXACT status.
+ownership for global symbols. Both compiler-specific exact manifests grant
+EXACT status; historical partials for promoted identities are not counted twice.
 """
 import argparse
 import importlib.util
@@ -15,6 +16,43 @@ decomp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(decomp)
 CONFIG = ROOT / "vuc/config"
 OUTPUT = CONFIG / "function_status.tsv"
+
+
+def manifest_identity(path):
+    config = json.loads((ROOT / path).read_text())
+    return config["function"], int(config["address"], 0), config["size"]
+
+
+def combined_manifests():
+    """Combine accepted identities and select the strongest verified partial.
+
+    The legacy selected list deliberately retains old compiler recipes. The
+    configured list is independent; neither compiler suite is rewritten.
+    This projection is for project-wide tracking only.
+    """
+    exact = (json.loads((CONFIG / "exact_candidates.json").read_text()) +
+             json.loads((CONFIG / "gas_configured_exact_candidates.json").read_text()))
+    accepted = {manifest_identity(path) for path in exact}
+    if len(accepted) != len(exact):
+        raise ValueError("duplicate exact identity across compiler suites")
+    selected = (json.loads((CONFIG / "selected_candidates.json").read_text()) +
+                json.loads((CONFIG / "gas_configured_partial_candidates.json").read_text()))
+    floors = {}
+    for filename in ("partial_byte_checkpoints.json",
+                     "gas_configured_partial_checkpoints.json"):
+        for path, row in json.loads((CONFIG / filename).read_text()).items():
+            identity = (row["function"], int(row["address"], 0), row["original_size"])
+            if manifest_identity(path) != identity:
+                raise ValueError("stale checkpoint identity: " + path)
+            floors[path] = row["exact_bytes_floor"]
+    best = {}
+    for path in selected:
+        identity = manifest_identity(path)
+        if identity in accepted:
+            continue
+        if identity not in best or floors.get(path, -1) > floors.get(best[identity], -1):
+            best[identity] = path
+    return exact, list(best.values())
 
 
 def classify(info, exact_paths, exploratory_paths):
@@ -64,8 +102,7 @@ def main():
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     _, info = decomp.load()
-    exact = json.loads((CONFIG / "exact_candidates.json").read_text())
-    exploratory = json.loads((CONFIG / "selected_candidates.json").read_text())
+    exact, exploratory = combined_manifests()
     result = classify(info, exact, exploratory)
     for state in ("EXACT", "EXPERIMENTAL", "UNRESOLVED"):
         print("%s: %d function symbols" % (state, sum(x[2] == state for x in result)))

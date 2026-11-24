@@ -2,7 +2,8 @@
 
 REVCL develops two independent historical PlayStation 2 VU compiler
 reconstructions: **VCL 1.4 beta 7** (complete and byte-exact) and
-**VUC 2004.1** (ongoing, verified function-level reconstruction).
+**VUC 2004.1** (ongoing, 231 of 298 named functions byte-exact;
+[full function inventory](vuc/docs/FUNCTION_BYTE_MATCH_STATUS.md)).
 
 The VCL reconstruction reproduces
 the SHA-256 of the original stripped Linux i386 executable when built with the

@@ -93,8 +93,7 @@ class NonexactWorkQueueTests(unittest.TestCase):
     def test_canonical_rows_are_derived_from_authenticated_elf(self):
         _, info = queue.load_module("decomp").load()
         import json
-        exact = json.loads((queue.CONFIG / "exact_candidates.json").read_text())
-        selected = json.loads((queue.CONFIG / "selected_candidates.json").read_text())
+        exact, selected = queue.load_module("coverage").combined_manifests()
         rows = queue.load_module("coverage").classify(info, exact, selected)
         report = queue.build_queue(rows, queue.local_source_map(
             queue.CONFIG / "source_units.tsv"))

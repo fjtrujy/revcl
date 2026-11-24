@@ -2,6 +2,13 @@
 
 ## Contract
 
+The [generated current inventory](FUNCTION_BYTE_MATCH_STATUS.md) supersedes
+the historical candidate table below. Accepted functions are split between
+the legacy and GAS-configured compiler suites. The combined ledger and
+work queues count each original symbol identity once. All original
+compiler-specific exact and partial recipes remain reproducible separately.
+See the [current reproduction procedure](../README.md#reproduce-the-current-combined-inventory).
+
 The requested objective is a **byte-for-byte reconstruction of the complete
 canonical VUC 2004.1 Linux i386 executable**, not behavioral equivalence and
 not a best-effort percentage. Final acceptance requires all original bytes,
@@ -37,7 +44,7 @@ Non-local/global symbols appear in a separate portion of the ELF symbol table:
 the inventory **does not invent global-function ownership** from that
 ordering. This is an inventory, not a recovered link map or source tree.
 
-## Current exact-only regression baseline
+## Historical exact-only regression baseline
 
 Compiler: source-date GCC `3.3.3 20040125 (prerelease)`, built in the
 existing `revcl-oracle` Linux VM. The original Debian `0pre3` patch set,
@@ -208,7 +215,11 @@ python3 vuc/scripts/source_units.py --write
 
 The first command checks `vuc/config/exact_candidates.json` by default.
 It returns nonzero if any exact regression deteriorates. The second
-intentionally includes the still-unmatched prologue, so **failure is correct**.
+intentionally includes historical non-exact candidates, so **failure is correct**.
+The GAS-configured exact and partial suites must also be checked separately
+using the current README procedure. Regenerate the combined status TSV and
+Markdown report after accepted progress; never promote a partial by editing
+a score or a report.
 A generated `candidate_summary.json` includes
 `acceptance: PASS/FAIL`, `all_candidates_exact: true/false` and
 `whole_binary_score: null`. It must never silently accept a partial
