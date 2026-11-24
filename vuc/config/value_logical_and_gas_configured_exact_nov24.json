@@ -1,0 +1,14 @@
+{
+  "function": "_ZNK5ValueaaERKS_",
+  "address": "0x0806f340",
+  "size": 325,
+  "source": "vuc/src/ValueLogicalOr.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-ffast-math"
+  ],
+  "relocations": {
+    "_ZN5Value11TypeConvertERKS_S1_RS_S2_": "0x0806f7d0"
+  }
+}
