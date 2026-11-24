@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 VUC=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(VUC/"scripts"))
 import match_probe as m
-base=subprocess.check_output(["git","show","9e804cd6:vuc/src/TranslateFragLists.cpp"],cwd=VUC.parent,text=True)
+base=(VUC/"probes/TranslateFragListsBaseNov24.cpp").read_text()
 head,body=base.split("template <class T>\nASTNodeList<IR::Fragment_Data *> TranslateFragList",1)
 frag=(VUC/"src/TranslateFrag.cpp").read_text()
 frag=frag[frag.index('#include'):]

@@ -5,5 +5,6 @@
   "vuc/config/translate_const_gas_configured_exact_nov24.json",
   "vuc/config/translate_frag_list_var_gas_configured_exact_nov24.json",
   "vuc/config/translate_frag_list_decl_gas_configured_exact_nov24.json",
-  "vuc/config/translate_frag_list_string_gas_configured_exact_nov24.json"
+  "vuc/config/translate_frag_list_string_gas_configured_exact_nov24.json",
+  "vuc/config/get_next_word_gas_configured_exact_nov24.json"
 ]

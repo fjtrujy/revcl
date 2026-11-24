@@ -1,5 +1,5 @@
 // VUC original-era partial source-unit reconstruction.
-// Only the accepted startup callback, not the large application body, is byte-exact.
+// The startup callback, vector helper and scanner are accepted byte-exact.
 // Source-level hypothesis for original InlineAsm.cpp compiler context.
 // Real original APIs and parser storage; neither application body is accepted.
 #include <iostream>
@@ -51,19 +51,38 @@ void GenInlineAsm(MLGameString &source, std::vector<AsmVariable> &vars,
         if (text[it->offset]) instructions.Add(it->symbol);
     }
 }
+// Recovered original whitespace and delimiter dispatch, 0x080511e0.
 const char *GetNextWord(const char *input)
 {
-    while (*input == '\t' || *input == '\n' || *input == ' ') {
+    for (;;) {
+        char c = *input;
+        switch (c) {
+        case '\t': case '\n': case ' ':
+            break;
+        case '\0':
+        default:
+            goto start;
+        }
         ++currentPosition;
         ++input;
     }
+start:
     wordPosition = currentPosition;
     char *dest = word;
-    while (*input && *input != ',' && *input != '.' && *input != '[' &&
-           *input != ' ' && *input != '\t' && *input != '\n') {
-        *dest++ = *input++;
+    for (;;) {
+        char c = *input;
+        switch (c) {
+        case '\0': case '\t': case ' ': case ',': case '.': case '[':
+            goto done;
+        default:
+            break;
+        }
+        *dest = c;
         ++currentPosition;
+        ++input;
+        ++dest;
     }
+done:
     *dest = 0;
     return input;
 }
