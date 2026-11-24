@@ -1,3 +1,5 @@
+#include <cstdio>
+#include "MLGameString.h"
 // Recovered VUC Value arithmetic source-unit context.
 // Original addition, subtraction and multiplication appear in this order.
 // Experimental VUC typed arithmetic using original Value record layout.
@@ -12,6 +14,7 @@ struct Value {
     Value operator*(const Value &other) const;
     Value operator-(const Value &other) const;
     Value operator/(const Value &other) const;
+    MLGameString ToString() const;
 };
 Value Value::operator+(const Value &other) const
 {
@@ -86,4 +89,23 @@ Value Value::operator/(const Value &other) const
         }
     }
     return result;
+}
+
+MLGameString Value::ToString() const
+{
+    char buffer[64] = "";
+    switch (type) {
+    case 1:
+    case 2:
+        std::sprintf(buffer, "%d", bits);
+        break;
+    case 3:
+        std::sprintf(buffer, "%f", values[0]);
+        break;
+    case 4:
+        std::sprintf(buffer, "%f,%f,%f,%f",
+                     values[0], values[1], values[2], values[3]);
+        break;
+    }
+    return MLGameString(buffer, false);
 }
