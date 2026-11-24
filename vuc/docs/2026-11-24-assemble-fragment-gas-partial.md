@@ -21,3 +21,18 @@ no wrong-sized candidate is counted. Results:
 
 The separate partial regression suite passes five functions,
 4564/4750 bytes, with no regressions.
+
+## Follow-up: genuine string temporaries
+
+75 further controls using explicit assignment-field references and
+nested MLTempString construction improved the checkpoint to 447/457
+(+39 bytes) without changing any of the 25 relocations or 51 literal
+bytes. The macro body now agrees entirely; only ten register-selection
+bytes remain in the import/constant branches (offsets 49, 52, 64, 66,
+72, 76, 86, 92, 116 and 126). The original 408-byte source is retained
+as the reproducible experiment input. The selected source is now
+AssembleFragmentGasTempsNov24.cpp.
+
+Evaluator: evaluate_assemble_fragment_temps_gas_nov24.py.
+Guest results: /tmp/vuc-assemble-fragment-temps-gas-nov24/results.json.
+The independent partial regression run passes 5/5, 4603/4750 bytes.
