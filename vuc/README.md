@@ -40,7 +40,7 @@ cmake --build --preset macos --target vuc  # just VUC source objects
 ```
 
 The native default builds two **separate CMake targets**: `vcl`, the complete
-executable, and `vuc`, an **object library containing 95 compilable source
+executable, and `vuc`, an **object library containing 97 compilable source
 units**. VUC is not linked into VCL and is **not yet a runnable compiler**.
 Five other VUC C++ units require GCC 3.3's internal libstdc++ definitions
 and four additional source-owner units are retained as historical

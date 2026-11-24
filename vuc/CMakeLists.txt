@@ -11,10 +11,12 @@ set(VUC_PORTABLE_SOURCES
   src/AlignString.cpp
   src/AsmOutput.cpp
   src/AsmOutputUnit.cpp
+  src/AssembleBinOp.cpp
   src/AssembleModule.cpp
   src/BindASTExpr.cpp
   src/BindLists.cpp
   src/CanonizeStmt.cpp
+  src/ConcatenateBinOp.cpp
   src/CheckASTFunCall.cpp
   src/CheckExprList.cpp
   src/CheckLists.cpp
