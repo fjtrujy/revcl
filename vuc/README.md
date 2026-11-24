@@ -4,8 +4,8 @@ This directory isolates the historical VUC reconstruction from VCL's source
 and compiler ABI, while both projects share the top-level CMake build.
 
 The current [full per-function byte-match inventory](docs/FUNCTION_BYTE_MATCH_STATUS.md)
-lists all 298 original symbols, including 213 byte-exact functions, 33
-experimental candidates and 52 unresolved symbols. The
+lists all 298 original symbols, including 213 byte-exact functions, 34
+experimental candidates and 51 unresolved symbols. The
 [statement reduction and inline assembly investigation](docs/2026-11-24-statement-reduction-inline-assembly.md)
 recovers all 608 bytes of the statement reducer. The latest
 [14-case IR operator dispatch recovery](docs/2026-11-23-translate-operator-dispatch-byte-exact.md)

@@ -12,9 +12,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **213** exact functions, **18,352** verified exact instruction bytes.
 - Exact functions occupy **18,352/163,241** original bytes across all named function extents (**11.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **33** selected experimental functions, **32** eligible original-length partials matching **6,857/10,776** bytes
+- **34** selected experimental functions, **33** eligible original-length partials matching **7,464/11,695** bytes
   within those partial functions only.
-- **52** unresolved symbols, including **6** zero-sized symbols.
+- **51** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -51,6 +51,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804ffb0 | `bool Canonize_TryReduceExpr<unsigned int>(IR::Expr_Data*, unsigned int&)` | 359 | 116/359 | 243 |
 | 0x08050120 | `bool Canonize_TryReduceExpr<int>(IR::Expr_Data*, int&)` | 359 | 116/359 | 243 |
 | 0x0806a9b0 | `Translate(Type const&, unsigned int, int)` | 352 | 64/352 | 288 |
+| 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 607/919 | 312 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 72/410 | 338 |
 | 0x0806e7d0 | `Value::Set(ASTConstValExpr const*)` | 455 | 67/455 | 388 |
 | 0x0806a330 | `SymbolTable::Enter(MLGameString const&, SymbolTableEntry*)` | 185 | UNVERIFIED | — |
@@ -73,7 +74,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | — |
 | 0x0805c7f0 | `Print(ASTDecl*, std::ostream&)` | 844 | — |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | — |
-| 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | — |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | — |
 | 0x0804b830 | `Bind(ASTExpr*, SymbolTable&)` | 959 | — |
 | 0x0805c0a0 | `Print(ASTExpr*, std::ostream&)` | 1089 | — |
