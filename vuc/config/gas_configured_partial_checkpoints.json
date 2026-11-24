@@ -23,5 +23,13 @@
     "exact_bytes_floor": 548,
     "relocations": 24,
     "verified_literal_bytes": 21
+  },
+  "vuc/config/listfile_generate_gas_configured_partial_nov24.json": {
+    "function": "_ZN8ListFile8GenerateEPKc",
+    "address": "0x0805a610",
+    "original_size": 1206,
+    "exact_bytes_floor": 1104,
+    "relocations": 58,
+    "verified_literal_bytes": 256
   }
 }
