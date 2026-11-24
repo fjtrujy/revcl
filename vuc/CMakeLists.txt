@@ -78,6 +78,7 @@ set(VUC_PORTABLE_SOURCES
   src/SymbolTableBeginScope.cpp
   src/SymbolTableFind.cpp
   src/SymbolTableUnit.cpp
+  src/TranslateConst.cpp
   src/TranslateFrag.cpp
   src/TranslateOperatorDispatch.cpp
   src/TranslateTypeUnit.cpp

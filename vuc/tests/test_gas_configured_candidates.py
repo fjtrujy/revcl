@@ -21,10 +21,10 @@ class GasConfiguredCandidatesTests(unittest.TestCase):
         old, _ = entries("exact_candidates.json")
         new, records = entries("gas_configured_exact_candidates.json")
         self.assertFalse(old & new)
-        self.assertEqual(len(new), 3)
-        self.assertEqual(sum(r["size"] for r in records), 1002)
+        self.assertEqual(len(new), 4)
+        self.assertEqual(sum(r["size"] for r in records), 1292)
         self.assertEqual({r["address"] for r in records},
-                         {"0x0806a330", "0x0806a840", "0x0805b040"})
+                         {"0x0806a330", "0x0806a840", "0x0805b040", "0x0806bdd0"})
         for r in records:
             self.assertTrue(r["source"].startswith("vuc/src/"))
             self.assertTrue((ROOT / r["source"]).is_file())
