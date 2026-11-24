@@ -1,0 +1,48 @@
+{
+  "function": "_Z9TranslateP7ASTDecl",
+  "address": "0x0806ce20",
+  "size": 1170,
+  "source": "vuc/probes/TranslateASTDeclFreshNov24.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {
+    "matchStack": "0x0808abe4",
+    "_Znaj": "0x080499ac",
+    "_ZNK12MLGameString5c_strEv": "0x08071800",
+    "_Unwind_Resume": "0x0804998c",
+    "_Z9TranslateP7ASTStmt": "0x0806af20",
+    "_ZN12MLGameStringC1ERK12MLTempString": "0x080717c0",
+    "_ZN12MLGameStringC1ERKS_": "0x08071770",
+    "_ZN12MLTempStringC1EPKcz": "0x08071bb0",
+    "_ZN12MLTempStringplERKS_": "0x08071dc0",
+    "_ZN15InstructionList6GenTmpEPKc": "0x08051840"
+  },
+  "verified_reference_objects": {
+    ".bss": {
+      "matchStack": "0x0808abe4"
+    }
+  },
+  "relocation_literals": {
+    ".rodata": [
+      {
+        "offset": 0,
+        "size": 2,
+        "address": "0x08075f7d"
+      },
+      {
+        "offset": 2,
+        "size": 2,
+        "address": "0x08072fae"
+      }
+    ]
+  },
+  "relocation_jump_tables": {
+    ".rodata": {
+      "offset": 4,
+      "entries": 5,
+      "address": "0x08075fd8"
+    }
+  }
+}

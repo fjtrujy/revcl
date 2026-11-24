@@ -1,0 +1,19 @@
+{
+  "vuc/config/print_ast_stmt_gas_configured_partial_nov24.json": {
+    "function": "_Z5PrintP7ASTStmtRSo",
+    "address": "0x0805b7e0",
+    "original_size": 2231,
+    "exact_bytes_floor": 2204,
+    "relocations": 151,
+    "verified_literal_bytes": 53,
+    "verified_jump_table_bytes": 40
+  },
+  "vuc/config/bind_ast_fun_call_gas_configured_partial_nov24.json": {
+    "function": "_Z4BindP10ASTFunCallR11SymbolTable",
+    "address": "0x0804aad0",
+    "original_size": 304,
+    "exact_bytes_floor": 300,
+    "relocations": 23,
+    "verified_literal_bytes": 65
+  }
+}
