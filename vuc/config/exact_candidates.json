@@ -211,5 +211,6 @@
   "vuc/config/reduce_binop_unsigned_partial_oct15o.json",
   "vuc/config/reduce_binop_signed_partial_oct15o.json",
   "vuc/config/translate_operator_dispatch_exact_probe.json",
-  "vuc/config/canonize_stmt_exact_nov24.json"
+  "vuc/config/canonize_stmt_exact_nov24.json",
+  "vuc/config/bind_ast_expr_exact_nov24.json"
 ]

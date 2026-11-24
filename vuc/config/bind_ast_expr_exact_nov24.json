@@ -1,0 +1,30 @@
+{
+  "function": "_Z4BindP7ASTExprR11SymbolTable",
+  "address": "0x0804b830",
+  "size": 959,
+  "relocations": {
+    ".rodata": "0x080723a0",
+    "_Z4BindP7ASTExprR11SymbolTable": "0x0804b830",
+    "_Z4BindP11ASTLValExprR11SymbolTable": "0x0804bbf0",
+    "_Z4BindP10ASTFunCallR11SymbolTable": "0x0804aad0",
+    "_Znaj": "0x080499ac",
+    "_Unwind_Resume": "0x0804998c",
+    "matchStack": "0x0808abe4"
+  },
+  "verified_reference_objects": {
+    ".bss": {
+      "matchStack": "0x0808abe4"
+    }
+  },
+  "relocation_jump_tables": {
+    ".rodata": {
+      "address": "0x080723a0",
+      "entries": 6
+    }
+  },
+  "source": "vuc/src/BindASTExpr.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ]
+}

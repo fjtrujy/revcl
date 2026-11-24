@@ -262,5 +262,13 @@
     "exact_bytes_floor": 607,
     "relocations": 28,
     "verified_literal_bytes": 11
+  },
+  "vuc/config/bind_ast_lval_partial_nov24.json": {
+    "function": "_Z4BindP11ASTLValExprR11SymbolTable",
+    "address": "0x0804bbf0",
+    "original_size": 911,
+    "exact_bytes_floor": 449,
+    "relocations": 61,
+    "verified_literal_bytes": 28
   }
 }

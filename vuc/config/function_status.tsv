@@ -24,8 +24,8 @@ address	size	status	manifest	candidate_source	symbol
 0x0804a940	393	EXACT	vuc/config/export_module_static_initializer_probe.json	vuc/src/ScopeVectorLifecycle.cpp	_Z41__static_initialization_and_destruction_0ii
 0x0804aad0	304	UNRESOLVED	-	-	_Z4BindP10ASTFunCallR11SymbolTable
 0x0804ac00	3119	UNRESOLVED	-	-	_Z4BindP7ASTStmtR11SymbolTable
-0x0804b830	959	UNRESOLVED	-	-	_Z4BindP7ASTExprR11SymbolTable
-0x0804bbf0	911	UNRESOLVED	-	-	_Z4BindP11ASTLValExprR11SymbolTable
+0x0804b830	959	EXACT	vuc/config/bind_ast_expr_exact_nov24.json	vuc/src/BindASTExpr.cpp	_Z4BindP7ASTExprR11SymbolTable
+0x0804bbf0	911	EXPERIMENTAL	vuc/config/bind_ast_lval_partial_nov24.json	vuc/probes/BindASTLValPartialNov24.cpp	_Z4BindP11ASTLValExprR11SymbolTable
 0x0804bf80	2726	UNRESOLVED	-	-	_Z4BindP7ASTDeclR11SymbolTable
 0x0804ca30	754	EXPERIMENTAL	vuc/config/try_open_file_partial_oct15t.json	vuc/probes/TryOpenFileSuccessFirstOct15t.cpp	_Z11TryOpenFilePKc
 0x0804cd30	2691	UNRESOLVED	-	-	_Z4BindR12MLGameStringR11SymbolTable

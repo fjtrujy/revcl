@@ -10,11 +10,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **213** exact functions, **18,352** verified exact instruction bytes.
-- Exact functions occupy **18,352/163,241** original bytes across all named function extents (**11.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **34** selected experimental functions, **33** eligible original-length partials matching **7,464/11,695** bytes
+- **214** exact functions, **19,311** verified exact instruction bytes.
+- Exact functions occupy **19,311/163,241** original bytes across all named function extents (**11.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **35** selected experimental functions, **34** eligible original-length partials matching **7,913/12,606** bytes
   within those partial functions only.
-- **51** unresolved symbols, including **6** zero-sized symbols.
+- **49** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -54,6 +54,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 607/919 | 312 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 72/410 | 338 |
 | 0x0806e7d0 | `Value::Set(ASTConstValExpr const*)` | 455 | 67/455 | 388 |
+| 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 449/911 | 462 |
 | 0x0806a330 | `SymbolTable::Enter(MLGameString const&, SymbolTableEntry*)` | 185 | UNVERIFIED | — |
 
 ## Unresolved function symbols
@@ -73,9 +74,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0805c4f0 | `Print(ASTLValExpr*, std::ostream&)` | 765 | — |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | — |
 | 0x0805c7f0 | `Print(ASTDecl*, std::ostream&)` | 844 | — |
-| 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | — |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | — |
-| 0x0804b830 | `Bind(ASTExpr*, SymbolTable&)` | 959 | — |
 | 0x0805c0a0 | `Print(ASTExpr*, std::ostream&)` | 1089 | — |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | — |
 | 0x08069be0 | `Check(ASTDecl*)` | 1183 | — |
@@ -133,6 +132,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804a8f0 | `__tcf_1` | 46 | 46/46 |
 | 0x0804a920 | `_GLOBAL__I__ZN7ASTNode3memE` | 31 | 31/31 |
 | 0x0804a940 | `__static_initialization_and_destruction_0(int, int)` | 393 | 393/393 |
+| 0x0804b830 | `Bind(ASTExpr*, SymbolTable&)` | 959 | 959/959 |
 | 0x0804ebb0 | `__tcf_0` | 16 | 16/16 |
 | 0x0804ebc0 | `__tcf_1` | 107 | 107/107 |
 | 0x0804ec30 | `_GLOBAL__I_exportModule` | 31 | 31/31 |

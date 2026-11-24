@@ -78,10 +78,24 @@ class CandidateSuiteTests(unittest.TestCase):
         self.assertEqual(config["source"], "vuc/src/MLGameStringTableAdd.cpp")
         self.assertEqual(len(config["relocations"]), 8)
 
+    def test_bind_ast_expr_exact_authenticates_switch_table_and_stack(self):
+        path = "vuc/config/bind_ast_expr_exact_nov24.json"
+        self.assertIn(path, json.loads(suite.EXACT_MANIFEST.read_text()))
+        config = json.loads(suite.within_repo(path).read_text())
+        self.assertEqual(config["address"], "0x0804b830")
+        self.assertEqual(config["size"], 959)
+        self.assertEqual(config["relocation_jump_tables"],
+                         {".rodata": {"address": "0x080723a0", "entries": 6}})
+        self.assertEqual(config["verified_reference_objects"],
+                         {".bss": {"matchStack": "0x0808abe4"}})
+        partial = "vuc/config/bind_ast_lval_partial_nov24.json"
+        self.assertIn(partial, json.loads(suite.DEFAULT_MANIFEST.read_text()))
+        self.assertNotIn(partial, json.loads(suite.EXACT_MANIFEST.read_text()))
+
     def test_baseline_manifest_has_unique_original_symbol_addresses(self):
         configs = json.loads(suite.DEFAULT_MANIFEST.read_text())
         records = [json.loads(suite.within_repo(p).read_text()) for p in configs]
-        self.assertEqual(len(records), 247)
+        self.assertEqual(len(records), 249)
         # Local function spelling may repeat across original C++ units.
         self.assertEqual(len({(r["function"], r["address"]) for r in records}), len(records))
 
@@ -106,7 +120,7 @@ class CandidateSuiteTests(unittest.TestCase):
     def test_exact_regression_set_is_subset_of_diagnostics(self):
         all_configs = set(json.loads(suite.DEFAULT_MANIFEST.read_text()))
         exact_configs = json.loads(suite.EXACT_MANIFEST.read_text())
-        self.assertEqual(len(exact_configs), 213)
+        self.assertEqual(len(exact_configs), 214)
         self.assertTrue(set(exact_configs).issubset(all_configs))
         for manifest in exact_configs:
             source = json.loads(suite.within_repo(manifest).read_text())["source"]
