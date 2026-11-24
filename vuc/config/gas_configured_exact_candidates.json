@@ -7,5 +7,6 @@
   "vuc/config/translate_frag_list_decl_gas_configured_exact_nov24.json",
   "vuc/config/translate_frag_list_string_gas_configured_exact_nov24.json",
   "vuc/config/get_next_word_gas_configured_exact_nov24.json",
-  "vuc/config/print_ast_fun_gas_configured_exact_nov24.json"
+  "vuc/config/print_ast_fun_gas_configured_exact_nov24.json",
+  "vuc/config/canonize_fragment_gas_configured_exact_nov24.json"
 ]

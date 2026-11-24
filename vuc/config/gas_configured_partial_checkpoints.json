@@ -55,13 +55,5 @@
     "exact_bytes_floor": 116,
     "relocations": 3,
     "verified_literal_bytes": 0
-  },
-  "vuc/config/canonize_fragment_gas_configured_partial_nov24.json": {
-    "function": "_Z15Canonize_ReducePN2IR13Fragment_DataE",
-    "address": "0x08050460",
-    "original_size": 224,
-    "exact_bytes_floor": 222,
-    "relocations": 11,
-    "verified_literal_bytes": 0
   }
 }
