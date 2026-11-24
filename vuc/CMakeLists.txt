@@ -61,6 +61,7 @@ set(VUC_PORTABLE_SOURCES
   src/MLTempStringFormatted.cpp
   src/MLTempVFormatExact.cpp
   src/Main.cpp
+  src/PrintASTFunCall.cpp
   src/PrintASTLists.cpp
   src/PrintASTVarList.cpp
   src/Printer.cpp
