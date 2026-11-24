@@ -11,6 +11,7 @@ struct Value {
     Value operator+(const Value &other) const;
     Value operator*(const Value &other) const;
     Value operator-(const Value &other) const;
+    Value operator/(const Value &other) const;
 };
 Value Value::operator+(const Value &other) const
 {
@@ -62,6 +63,25 @@ Value Value::operator*(const Value &other) const
             result.values[1] *= temporary.values[1];
             result.values[2] *= temporary.values[2];
             result.values[3] *= temporary.values[3];
+            break;
+        }
+    }
+    return result;
+}
+
+Value Value::operator/(const Value &other) const
+{
+    Value result;
+    Value temporary;
+    if (TypeConvert(*this, other, result, temporary)) {
+        switch (result.type) {
+        case 1: result.bits = (int)result.bits / (int)temporary.bits; break;
+        case 3: { float divisor = temporary.values[0]; result.values[0] /= divisor; break; }
+        case 4:
+            result.values[0] *= 1.0f / temporary.values[0];
+            result.values[1] *= 1.0f / temporary.values[1];
+            result.values[2] *= 1.0f / temporary.values[2];
+            result.values[3] *= 1.0f / temporary.values[3];
             break;
         }
     }

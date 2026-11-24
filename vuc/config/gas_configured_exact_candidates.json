@@ -9,5 +9,6 @@
   "vuc/config/get_next_word_gas_configured_exact_nov24.json",
   "vuc/config/print_ast_fun_gas_configured_exact_nov24.json",
   "vuc/config/canonize_fragment_gas_configured_exact_nov24.json",
-  "vuc/config/value_addition_gas_configured_exact_nov24.json"
+  "vuc/config/value_addition_gas_configured_exact_nov24.json",
+  "vuc/config/value_division_gas_configured_exact_nov24.json"
 ]
