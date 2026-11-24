@@ -15,5 +15,13 @@
     "exact_bytes_floor": 300,
     "relocations": 23,
     "verified_literal_bytes": 65
+  },
+  "vuc/config/binder_module_gas_configured_partial_nov24.json": {
+    "function": "_Z11Binder_BindP9ASTModule",
+    "address": "0x0804e980",
+    "original_size": 552,
+    "exact_bytes_floor": 548,
+    "relocations": 24,
+    "verified_literal_bytes": 21
   }
 }
