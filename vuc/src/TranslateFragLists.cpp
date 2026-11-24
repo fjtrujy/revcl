@@ -1,8 +1,28 @@
-// VUC fragment-list translation: exact 240-byte variable and declaration
-// instantiations using GCC 3.3.3 configured against GNU as 2.15.
+#include "MLGameString.h"
+namespace IR {
+class Fragment_Data {
+public:
+    virtual void zzzzMakeRTTIWork();
+    int kind;
+    Fragment_Data(int type) : kind(type) {}
+};
+class FragImport_Data : public Fragment_Data {
+public:
+    MLGameString name;
+    explicit FragImport_Data(const MLGameString &text)
+        : Fragment_Data(0), name(text) {}
+};
+}
+static inline IR::Fragment_Data *TranslateFrag(const MLGameString &name)
+{
+    return new IR::FragImport_Data(name);
+}
+
+// Exact import, variable and declaration fragment-list instantiations.
+// GCC 3.3.3 configured against GNU as 2.15.
+struct ASTExpr {};
 struct ASTDecl {};
 struct ASTVarDecl : ASTDecl {};
-namespace IR { struct Fragment_Data; }
 IR::Fragment_Data *TranslateFrag(ASTDecl *);
 
 template <class T> struct ASTNodeList {
@@ -37,6 +57,8 @@ ASTNodeList<IR::Fragment_Data *> TranslateFragList(ASTNodeList<T> &input)
     return result;
 }
 
+template ASTNodeList<IR::Fragment_Data *>
+TranslateFragList<MLGameString>(ASTNodeList<MLGameString> &);
 template ASTNodeList<IR::Fragment_Data *>
 TranslateFragList<ASTVarDecl *>(ASTNodeList<ASTVarDecl *> &);
 template ASTNodeList<IR::Fragment_Data *>

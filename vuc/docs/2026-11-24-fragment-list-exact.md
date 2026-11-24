@@ -33,3 +33,29 @@ ordinary configuration recovered both functions. An independent
 statement-list control batch did not improve the prior 60/119 checkpoint.
 Native CMake compilation and 14/14 CTest tests passed.
 The complete linked executable is not yet verified.
+
+## Import fragments and expression-list follow-up
+
+The third fragment-list instantiation, TranslateFragList<MLGameString>
+at 0x0806e5b0, now matches all 306 bytes and six relocations. Inlining
+the real TranslateFrag(const MLGameString &) helper in the template
+owner exposes its allocation and string-copy constructor. The
+accepted source uses the actual RTTI-confirmed FragImport_Data
+subclass, and the comparator authenticates the original vtable
+symbol at 0x08076068. The variable and declaration instantiations
+remain exact. Both configured historical compiler suites pass 7/7
+(2078/2078 bytes). The independent older TranslateFrag owner and
+default compiler recipes are preserved.
+
+The expression-list translator at 0x0806ae20 improves from 112/256
+to 231/256 by restoring the old length before publishing capacity.
+Its two original relocations authenticate. This is a partial result,
+not exact acceptance. The configured partial regression suite passes
+7/7 (4967/5141 bytes) without regression.
+
+Reproducers: evaluate_translate_list_followup_nov24.py and
+evaluate_translate_string_inline_nov24.py. The guest output directories
+are /tmp/vuc-translate-list-followup-nov24 and
+/tmp/vuc-translate-string-inline-nov24. The historical input is pinned
+to the preceding committed list owner. Native CMake and CTest 14/14
+pass. This does not establish whole-executable equivalence.

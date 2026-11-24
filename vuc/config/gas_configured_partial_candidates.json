@@ -4,5 +4,6 @@
   "vuc/config/binder_module_gas_configured_partial_nov24.json",
   "vuc/config/listfile_generate_gas_configured_partial_nov24.json",
   "vuc/config/assemble_fragment_gas_configured_partial_nov24.json",
-  "vuc/config/get_next_word_gas_configured_partial_nov24.json"
+  "vuc/config/get_next_word_gas_configured_partial_nov24.json",
+  "vuc/config/translate_expr_list_gas_configured_partial_nov24.json"
 ]

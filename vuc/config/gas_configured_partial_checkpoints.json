@@ -47,5 +47,13 @@
     "exact_bytes_floor": 133,
     "relocations": 5,
     "verified_literal_bytes": 0
+  },
+  "vuc/config/translate_expr_list_gas_configured_partial_nov24.json": {
+    "function": "_Z9TranslateR11ASTNodeListIP7ASTExprE",
+    "address": "0x0806ae20",
+    "original_size": 256,
+    "exact_bytes_floor": 231,
+    "relocations": 2,
+    "verified_literal_bytes": 0
   }
 }
