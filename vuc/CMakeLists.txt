@@ -131,6 +131,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/PrintASTExprOwner.cpp
   src/InstructionArenaCleanupOwner.cpp
   src/CanonizeRotate.cpp
+  src/BinderModuleFloat4Owner.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new

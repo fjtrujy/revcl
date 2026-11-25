@@ -10,16 +10,18 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 25 checkpoint has 241 exact functions (31,014 instruction
-bytes), 30 partials and 27 unresolved symbols of 298 named text functions.
+The November 25 checkpoint has 242 exact functions (31,566 instruction
+bytes), 29 partials and 27 unresolved symbols of 298 named text functions.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
-Prioritize all 21 remaining nonzero-sized unresolved functions: establish a
-strictly authenticated original-length partial or exact candidate for each.
-Preserve the current partial floors and do not repeatedly spend entire
-rounds on the final bytes of the same near-exact candidates. Six zero-sized
-original symbols require independent extent research.
+Prioritize exact closure of selected near-exact partial functions.
+Start with script_error (155/161), Check(ASTDecl*) (1174/1183),
+scope vector insertion (733/746), and Translate_Translate (649/673).
+Use targeted source and genuine neighboring translation-unit ownership.
+The 21 nonzero-sized unresolved functions remain in the work queue,
+but breadth is secondary to exact closure. Six zero-sized symbols
+require independent extent research.
 
 Use genuine historical C++03 source, real class layouts and template/source
 unit ownership. No inline ASM, binary patching, artificial padding,

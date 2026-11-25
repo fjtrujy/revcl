@@ -12,9 +12,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **241** exact functions (80.87% of named symbols), **31,014** verified exact instruction bytes.
-- Exact functions occupy **31,014/163,241** original bytes across all named function extents (**19.0%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **30** selected experimental functions, **30** eligible original-length partials matching **15,342/21,891** bytes
+- **242** exact functions (81.21% of named symbols), **31,566** verified exact instruction bytes.
+- Exact functions occupy **31,566/163,241** original bytes across all named function extents (**19.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **29** selected experimental functions, **29** eligible original-length partials matching **14,794/21,339** bytes
   within those partial functions only.
 - **27** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -23,7 +23,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | 548/552 | 4 |
 | 0x0806fa80 | `script_error(char const*)` | 161 | 155/161 | 6 |
 | 0x08069be0 | `Check(ASTDecl*)` | 1183 | 1174/1183 | 9 |
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
@@ -109,6 +108,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804a940 | `__static_initialization_and_destruction_0(int, int)` | 393 | 393/393 |
 | 0x0804aad0 | `Bind(ASTFunCall*, SymbolTable&)` | 304 | 304/304 |
 | 0x0804b830 | `Bind(ASTExpr*, SymbolTable&)` | 959 | 959/959 |
+| 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | 552/552 |
 | 0x0804ebb0 | `__tcf_0` | 16 | 16/16 |
 | 0x0804ebc0 | `__tcf_1` | 107 | 107/107 |
 | 0x0804ec30 | `_GLOBAL__I_exportModule` | 31 | 31/31 |

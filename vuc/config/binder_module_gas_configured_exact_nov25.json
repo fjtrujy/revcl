@@ -1,0 +1,127 @@
+{
+  "function": "_Z11Binder_BindP9ASTModule",
+  "address": "0x0804e980",
+  "size": 552,
+  "relocations": {
+    "_ZN11SymbolTable10BeginScopeEv": "0x0806a470",
+    "_Z16AddFloat4MembersR11SymbolTable": "0x0804d7c0",
+    "_ZNSt6vectorI11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS1_ELi513EESaIS6_EE7reserveEj": "0x0804ec50",
+    "_Z4BindI12MLGameStringEvR11ASTNodeListIT_ER11SymbolTable": "0x0804f060",
+    "_Z4BindIP10ASTVarDeclEvR11ASTNodeListIT_ER11SymbolTable": "0x0804edd0",
+    "_Z4BindIP7ASTDeclEvR11ASTNodeListIT_ER11SymbolTable": "0x0804f0a0",
+    "_ZN12MLGameStringC1EPKcb": "0x08071720",
+    "_ZN11SymbolTable4FindERK12MLGameStringb": "0x0806a3f0",
+    "_ZN11SymbolTable8EndScopeEv": "0x0806a500",
+    "_ZN11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS0_ELi513EE5clearEv": "0x0804f020",
+    "_ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj": "0x0804997c",
+    "_Unwind_Resume": "0x0804998c",
+    "float4MemSymbols": "0x0808ac08",
+    "exportModule": "0x0808abfd"
+  },
+  "verified_reference_objects": {
+    ".bss": {
+      "float4MemSymbols": "0x0808ac08",
+      "exportModule": "0x0808abfd"
+    }
+  },
+  "source": "vuc/src/BinderModuleFloat4Owner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 2,
+        "address": "0x80721d8"
+      },
+      {
+        "offset": 2,
+        "size": 1,
+        "address": "0x8072286"
+      },
+      {
+        "offset": 3,
+        "size": 2,
+        "address": "0x80722e8"
+      },
+      {
+        "offset": 5,
+        "size": 2,
+        "address": "0x8072c3a"
+      },
+      {
+        "offset": 7,
+        "size": 2,
+        "address": "0x807303e"
+      },
+      {
+        "offset": 9,
+        "size": 3,
+        "address": "0x80722e7"
+      },
+      {
+        "offset": 12,
+        "size": 3,
+        "address": "0x80722ea"
+      },
+      {
+        "offset": 15,
+        "size": 3,
+        "address": "0x80722ed"
+      },
+      {
+        "offset": 18,
+        "size": 3,
+        "address": "0x80722f1"
+      },
+      {
+        "offset": 21,
+        "size": 3,
+        "address": "0x80722f5"
+      },
+      {
+        "offset": 24,
+        "size": 3,
+        "address": "0x80722fe"
+      },
+      {
+        "offset": 27,
+        "size": 4,
+        "address": "0x80722f0"
+      },
+      {
+        "offset": 31,
+        "size": 4,
+        "address": "0x80722f4"
+      },
+      {
+        "offset": 35,
+        "size": 4,
+        "address": "0x80722f8"
+      },
+      {
+        "offset": 39,
+        "size": 4,
+        "address": "0x80722fd"
+      },
+      {
+        "offset": 43,
+        "size": 5,
+        "address": "0x80722fc"
+      },
+      {
+        "offset": 48,
+        "size": 5,
+        "address": "0x8072301"
+      },
+      {
+        "offset": 53,
+        "size": 16,
+        "address": "0x8072306"
+      }
+    ]
+  },
+  "relocation_jump_tables": {}
+}

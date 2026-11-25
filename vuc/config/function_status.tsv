@@ -30,7 +30,7 @@ address	size	status	manifest	candidate_source	symbol
 0x0804ca30	754	EXPERIMENTAL	vuc/config/try_open_file_partial_oct15t.json	vuc/probes/TryOpenFileSuccessFirstOct15t.cpp	_Z11TryOpenFilePKc
 0x0804cd30	2691	UNRESOLVED	-	-	_Z4BindR12MLGameStringR11SymbolTable
 0x0804d7c0	4538	UNRESOLVED	-	-	_Z16AddFloat4MembersR11SymbolTable
-0x0804e980	552	EXPERIMENTAL	vuc/config/binder_module_gas_configured_partial_nov24.json	vuc/probes/BinderBindASTModuleFreshOct15s.cpp	_Z11Binder_BindP9ASTModule
+0x0804e980	552	EXACT	vuc/config/binder_module_gas_configured_exact_nov25.json	vuc/src/BinderModuleFloat4Owner.cpp	_Z11Binder_BindP9ASTModule
 0x0804ebb0	16	EXACT	vuc/config/iostream_cleanup_0804ebb0_probe.json	vuc/src/IostreamInit.cpp	__tcf_0
 0x0804ebc0	107	EXACT	vuc/config/scope_vector_teardown_probe.json	vuc/src/ScopeVectorLifecycle.cpp	__tcf_1
 0x0804ec30	31	EXACT	vuc/config/export_module_scope_wrapper_probe.json	vuc/src/ScopeVectorLifecycle.cpp	_GLOBAL__I_exportModule
