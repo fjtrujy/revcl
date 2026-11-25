@@ -308,6 +308,71 @@ class MatchProbeTests(unittest.TestCase):
                     {".rodata":dict(mixed_tables[".rodata"], address="0x1000")},
                     func_name, 0x2000, 40, {}, mixed_ranges)
 
+    def test_shared_switch_tables_authenticate_every_owner_and_entry(self):
+        # Two genuine independent table owners in one read-only section.
+        # Synthetic ELF section fixtures test the verifier, never acceptance.
+        def fixture(values=(5, 9, 3, 12), owners=(3, 3, 4, 4), kinds=(1, 1, 1, 1)):
+            rodata = struct.pack("<4i", *values)
+            rel = b"".join(struct.pack("<II", i * 4, owner << 8 | kind)
+                           for i, (owner, kind) in enumerate(zip(owners, kinds)))
+            symbols = b"".join((
+                match.decomp.SYM.pack(0, 0, 0, 0, 0, 0),
+                match.decomp.SYM.pack(1, 0, 40, 2, 0, 1),
+                match.decomp.SYM.pack(7, 0, 30, 2, 0, 2),
+                match.decomp.SYM.pack(0, 0, 0, 3, 0, 1),
+                match.decomp.SYM.pack(0, 0, 0, 3, 0, 2),
+            ))
+            names = b"\0first\0second\0"
+            obj = rodata + rel + symbols + names
+            def header(kind, start, size, link=0, info=0, entsize=0):
+                return (0, kind, 0, 0, start, size, link, info, 1, entsize)
+            headers = [
+                header(0, 0, 0), header(1, 0, 0), header(1, 0, 0),
+                header(1, 0, len(rodata)),
+                header(9, len(rodata), len(rel), 5, 3, 8),
+                header(2, len(rodata) + len(rel), len(symbols), 6),
+                header(3, len(rodata) + len(rel) + len(symbols), len(names)),
+            ]
+            sections = {name: (i, headers[i]) for i, name in enumerate(
+                ("", ".text.first", ".text.second", ".rodata", ".rel.rodata",
+                 ".symtab", ".strtab"))}
+            return obj, sections, headers
+
+        original = {"sections": [{"name": ".rodata", "offset": 0,
+                                  "address": 0x1000, "size": 16}],
+                    "functions": [{"name": "first", "address": 0x2000, "size": 40},
+                                  {"name": "second", "address": 0x3000, "size": 30}]}
+        # The original linked order is the reverse of the compiler's order.
+        reference = struct.pack("<4I", 0x3003, 0x300c, 0x2005, 0x2009)
+        tables = [{"offset": 0, "entries": 2, "address": "0x1008",
+                   "function": "first", "function_address": "0x2000"},
+                  {"offset": 8, "entries": 2, "address": "0x1000",
+                   "function": "second", "function_address": "0x3000"}]
+        def check(records=tables, values=(5, 9, 3, 12),
+                  owners=(3, 3, 4, 4), kinds=(1, 1, 1, 1)):
+            obj, sections, headers = fixture(values, owners, kinds)
+            with patch.object(match, "elf_sections", return_value=(sections, headers)):
+                return match.verify_shared_jump_tables(
+                    obj, reference, original, {".rodata": records}, "second", 0x3000)
+
+        count, mapped = check()
+        self.assertEqual(count, 16)
+        self.assertEqual(match.resolve_literal_range(mapped[".rodata"], 8), 0x1000)
+        with self.assertRaisesRegex(ValueError, "destination mismatch"):
+            check(values=(5, 10, 3, 12))  # Even the neighboring table is mandatory.
+        with self.assertRaisesRegex(ValueError, "wrong function owner"):
+            check(owners=(3, 3, 3, 4))
+        with self.assertRaisesRegex(ValueError, "one R_386_32"):
+            check(kinds=(1, 1, 2, 1))
+        with self.assertRaisesRegex(ValueError, "ownership mismatch"):
+            check(records=[tables[0], dict(tables[1], function_address="0x3004")])
+        with self.assertRaisesRegex(ValueError, "overlapping shared jump table"):
+            check(records=[tables[0], dict(tables[1], offset=4)])
+        with self.assertRaisesRegex(ValueError, "coverage is incomplete"):
+            check(records=[tables[0], dict(tables[1], entries=1)])
+        with self.assertRaisesRegex(ValueError, "overlapping original shared jump table"):
+            check(records=[tables[0], dict(tables[1], address="0x1008")])
+
     def test_probe_function_exists_in_archive(self):
         _, target = match.decomp.load()
         original = next(f for f in target["functions"] if f["address"] == 0x08049b40)

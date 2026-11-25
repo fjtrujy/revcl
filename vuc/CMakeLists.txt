@@ -127,6 +127,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/PrintASTLValOwner.cpp
   src/PrintASTDeclOwner.cpp
   src/PrintASTStmtOwner.cpp
+  src/PrintASTExprOwner.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new

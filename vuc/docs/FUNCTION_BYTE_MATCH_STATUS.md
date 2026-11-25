@@ -12,9 +12,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **237** exact functions (79.53% of named symbols), **28,298** verified exact instruction bytes.
-- Exact functions occupy **28,298/163,241** original bytes across all named function extents (**17.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **23** selected experimental functions, **23** eligible original-length partials matching **9,128/12,359** bytes
+- **238** exact functions (79.87% of named symbols), **29,387** verified exact instruction bytes.
+- Exact functions occupy **29,387/163,241** original bytes across all named function extents (**18.0%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **22** selected experimental functions, **22** eligible original-length partials matching **8,047/11,270** bytes
   within those partial functions only.
 - **38** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -27,7 +27,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804aad0 | `Bind(ASTFunCall*, SymbolTable&)` | 304 | 300/304 | 4 |
 | 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | 548/552 | 4 |
 | 0x0806fa80 | `script_error(char const*)` | 161 | 155/161 | 6 |
-| 0x0805c0a0 | `Print(ASTExpr*, std::ostream&)` | 1089 | 1081/1089 | 8 |
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
 | 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 481/525 | 44 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 334/382 | 48 |
@@ -193,6 +192,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0805b720 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
 | 0x0805b770 | `Print(ASTFunCall*, std::ostream&)` | 98 | 98/98 |
 | 0x0805b7e0 | `Print(ASTStmt*, std::ostream&)` | 2231 | 2231/2231 |
+| 0x0805c0a0 | `Print(ASTExpr*, std::ostream&)` | 1089 | 1089/1089 |
 | 0x0805c4f0 | `Print(ASTLValExpr*, std::ostream&)` | 765 | 765/765 |
 | 0x0805c7f0 | `Print(ASTDecl*, std::ostream&)` | 844 | 844/844 |
 | 0x0805cb40 | `Printer_UglyPrint(ASTModule*, std::ostream&)` | 40 | 40/40 |

@@ -472,6 +472,111 @@ def verify_relocated_jump_tables(object_bytes, target_data, target, tables,
     return total
 
 
+
+def verify_shared_jump_tables(object_bytes, target_data, target, groups,
+                              function_name, function_address):
+    """Authenticate multiple complete switch tables sharing one ELF section.
+
+    Each table has a canonical original function owner. Require full byte
+    coverage and exactly one real R_386_32 relocation per word, including
+    tables belonging to neighboring functions rather than the selected one.
+    Return range mappings only after all destinations have been verified.
+    """
+    if not isinstance(groups, dict):
+        raise ValueError("invalid shared jump table mappings")
+    if not groups:
+        return 0, {}
+    sections, headers = elf_sections(object_bytes)
+    symsec = sections[".symtab"][1]
+    names = section_bytes(object_bytes, headers[symsec[6]])
+    symbols = []
+    for pos in range(symsec[4], symsec[4] + symsec[5], decomp.SYM.size):
+        entry = decomp.SYM.unpack_from(object_bytes, pos)
+        symbols.append((decomp.cstr(names, entry[0]), entry))
+    rodata = next(s for s in target["sections"] if s["name"] == ".rodata")
+    ranges = {}
+    total = 0
+    for name, tables in groups.items():
+        if (not name.startswith(".rodata") or name not in sections
+                or not isinstance(tables, list) or len(tables) < 2):
+            raise ValueError("invalid shared jump table section")
+        index, header = sections[name]
+        candidate = section_bytes(object_bytes, header)
+        relsec = sections.get(".rel" + name)
+        if (relsec is None or relsec[1][1] != 9 or relsec[1][7] != index
+                or relsec[1][9] != 8 or relsec[1][6] != sections[".symtab"][0]):
+            raise ValueError("invalid shared jump table relocation section")
+        relocations = section_bytes(object_bytes, relsec[1])
+        if len(relocations) % 8:
+            raise ValueError("invalid shared jump table relocation size")
+        rel = {}
+        for offset, info in struct.iter_unpack("<II", relocations):
+            if offset in rel:
+                raise ValueError("duplicate shared jump table relocation")
+            rel[offset] = info
+        covered = bytearray(len(candidate))
+        mapped = []
+        original_spans = []
+        selected = False
+        for table in tables:
+            if not isinstance(table, dict):
+                raise ValueError("invalid shared jump table record")
+            offset, count = table.get("offset"), table.get("entries")
+            owner = table.get("function")
+            if (type(offset) is not int or type(count) is not int
+                    or offset < 0 or offset % 4 or count < 1
+                    or not isinstance(owner, str)
+                    or not isinstance(table.get("function_address"), str)
+                    or not isinstance(table.get("address"), str)):
+                raise ValueError("invalid shared jump table record")
+            address = int(table["address"], 0)
+            owner_address = int(table["function_address"], 0)
+            end = offset + count * 4
+            if end > len(candidate) or any(covered[offset:end]):
+                raise ValueError("invalid or overlapping shared jump table range")
+            if (address % 4 or address < rodata["address"]
+                    or address + count * 4 > rodata["address"] + rodata["size"]
+                    or any(address < hi and lo < address + count * 4
+                           for lo, hi in original_spans)):
+                raise ValueError("invalid or overlapping original shared jump table")
+            original_spans.append((address, address + count * 4))
+            originals = [f for f in target["functions"]
+                         if f["name"] == owner and f["address"] == owner_address]
+            actuals = [e for n, e in symbols
+                       if n == owner and e[3] & 15 == 2 and e[4] == 0
+                       and 0 < e[5] < len(headers)]
+            if (len(originals) != 1 or len(actuals) != 1
+                    or actuals[0][2] != originals[0]["size"]):
+                raise ValueError("shared jump table function ownership mismatch")
+            function = actuals[0]
+            if owner == function_name and owner_address == function_address:
+                selected = True
+            original_offset = rodata["offset"] + address - rodata["address"]
+            for i in range(count):
+                pos = offset + i * 4
+                info = rel.pop(pos, None)
+                if info is None or info & 255 != 1 or info >> 8 >= len(symbols):
+                    raise ValueError("shared jump table requires one R_386_32 per entry")
+                reference = symbols[info >> 8][1]
+                if reference[3] & 15 != 3 or reference[5] != function[5]:
+                    raise ValueError("shared jump table target has wrong function owner")
+                relative = struct.unpack_from("<i", candidate, pos)[0] + reference[1] - function[1]
+                if not 0 <= relative < function[2]:
+                    raise ValueError("shared jump table destination outside function")
+                expected = struct.unpack_from("<I", target_data, original_offset + i * 4)[0]
+                if owner_address + relative != expected:
+                    raise ValueError("shared jump table original destination mismatch")
+            covered[offset:end] = b"\x01" * (end - offset)
+            mapped.append({"offset": offset, "size": end - offset, "address": table["address"]})
+        if rel or not all(covered):
+            raise ValueError("shared jump table section coverage is incomplete")
+        if not selected:
+            raise ValueError("shared jump table has no selected function owner")
+        ranges[name] = mapped
+        total += len(candidate)
+    return total, ranges
+
+
 def compare(candidate, original):
     if len(candidate) != len(original):
         raise ValueError("function lengths differ: %d vs %d" % (len(candidate), len(original)))
@@ -526,6 +631,15 @@ def run(object_path, config_path=CONFIG):
                                     {"offset": table["offset"],
                                      "size": table["entries"] * 4,
                                      "address": table["address"]}]
+    shared_tables = config.get("relocation_shared_jump_tables", {})
+    if not isinstance(shared_tables, dict):
+        raise ValueError("invalid shared jump table mappings")
+    if set(shared_tables) & (set(config["relocations"]) | set(resolved_ranges) | set(jump_tables)):
+        raise ValueError("ambiguous shared jump table mapping")
+    shared_count, shared_ranges = verify_shared_jump_tables(
+        object_bytes, data, target, shared_tables, config["function"], original_address)
+    jump_count += shared_count
+    resolved_ranges.update(shared_ranges)
     verified_reference_objects = config.get("verified_reference_objects", {})
     verify_original_objects(data, target, verified_reference_objects)
     for objects in verified_reference_objects.values():
