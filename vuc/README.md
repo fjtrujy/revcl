@@ -14,7 +14,7 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 38 | 17,968 |
 | **Total exact** | **252 (84.56%)** | **37,279** |
-| Authenticated partial | 24 | 18,858 / 26,164 |
+| Authenticated partial | 24 | 18,945 / 26,164 |
 | Unresolved | 22 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[AST declaration translation near-exact](docs/2026-11-25-translate-ast-decl-near-exact.md),
 [AST declaration checker exact](docs/2026-11-25-check-ast-decl-exact.md),
 [AST declaration translation partial](docs/2026-11-25-translate-ast-decl.md),
 [Declaration fragment translation partial](docs/2026-11-25-translate-frag-decl.md),

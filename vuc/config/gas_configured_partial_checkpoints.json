@@ -150,7 +150,7 @@
     "function": "_Z9TranslateP7ASTDecl",
     "address": "0x0806ce20",
     "original_size": 1170,
-    "exact_bytes_floor": 1077,
+    "exact_bytes_floor": 1164,
     "relocations": 61,
     "verified_literal_bytes": 2,
     "verified_jump_table_bytes": 20

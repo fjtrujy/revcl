@@ -74,4 +74,4 @@ Previously unresolved Translate(ASTExpr*,unsigned,int) now matches 2335/2501 on 
 
 Previously unresolved TranslateFrag(ASTDecl*) now matches 2096/2659 on both historical GCC snapshots (98 relocations, 11 literal bytes, all five switch destinations). See `vuc/docs/2026-11-25-translate-frag-decl.md`. Reuse the raw-storage ASTNodeList and append/accessor ownership for the remaining translation bodies.
 
-Previously unresolved Translate(ASTDecl*) now matches 1077/1170 on both historical GCC snapshots (61 relocations, two literal bytes, all five switch destinations). See `vuc/docs/2026-11-25-translate-ast-decl.md`. Reuse the early register-name reference and null-initializer branch prediction; the remaining 93 bytes include Type and string temporary scheduling and null-return cleanup.
+Translate(ASTDecl*) now matches 1164/1170 on both historical GCC snapshots (61 relocations, two literal bytes, all five switch destinations). See `vuc/docs/2026-11-25-translate-ast-decl-near-exact.md`. Reuse the by-value Type accessor, register-name pointer and inline generated-register helper; the remaining six bytes are register encodings at offsets 366, 369, 879, 886, 1154 and 1157.
