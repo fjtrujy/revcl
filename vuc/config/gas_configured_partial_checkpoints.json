@@ -47,14 +47,6 @@
     "relocations": 22,
     "verified_literal_bytes": 0
   },
-  "vuc/config/gen_inline_asm_partial_nov25.json": {
-    "function": "_Z12GenInlineAsmR12MLGameStringRSt6vectorI11AsmVariableSaIS2_EER15InstructionList",
-    "address": "0x08050f00",
-    "original_size": 711,
-    "exact_bytes_floor": 642,
-    "relocations": 23,
-    "verified_literal_bytes": 3
-  },
   "vuc/config/check_ast_decl_partial_nov25.json": {
     "function": "_Z5CheckP7ASTDecl",
     "address": "0x08069be0",

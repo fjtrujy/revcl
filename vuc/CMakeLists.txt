@@ -133,6 +133,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/CanonizeRotate.cpp
   src/BinderModuleFloat4Owner.cpp
   src/ValueTypeConvertForceOwner.cpp
+  src/GenInlineAsmScannerOwner.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new

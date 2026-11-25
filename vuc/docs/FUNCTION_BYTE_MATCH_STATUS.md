@@ -12,9 +12,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **243** exact functions (81.54% of named symbols), **31,823** verified exact instruction bytes.
-- Exact functions occupy **31,823/163,241** original bytes across all named function extents (**19.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **28** selected experimental functions, **28** eligible original-length partials matching **14,690/21,082** bytes
+- **244** exact functions (81.88% of named symbols), **32,534** verified exact instruction bytes.
+- Exact functions occupy **32,534/163,241** original bytes across all named function extents (**19.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **27** selected experimental functions, **27** eligible original-length partials matching **14,048/20,371** bytes
   within those partial functions only.
 - **27** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -30,7 +30,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 347/382 | 35 |
 | 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 489/525 | 36 |
-| 0x08050f00 | `GenInlineAsm(MLGameString&, std::vector<AsmVariable, std::allocator<AsmVariable>>&, InstructionList&)` | 711 | 642/711 | 69 |
 | 0x0805abc0 | `ListFile::WriteToFile(char const*)` | 1071 | 1001/1071 | 70 |
 | 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 682/754 | 72 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
@@ -145,6 +144,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08050c50 | `IsCommutative(IR::Operator_Data*)` | 66 | 66/66 |
 | 0x08050ca0 | `MLHashTable<MLGameString, MLGameString, MLHashFun<MLGameString>, 513>::clear()` | 64 | 64/64 |
 | 0x08050ce0 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
+| 0x08050f00 | `GenInlineAsm(MLGameString&, std::vector<AsmVariable, std::allocator<AsmVariable>>&, InstructionList&)` | 711 | 711/711 |
 | 0x080511d0 | `__tcf_0` | 16 | 16/16 |
 | 0x080511e0 | `GetNextWord(char const*)` | 135 | 135/135 |
 | 0x08051270 | `_GLOBAL__I__Z13BindInlineAsmP10ASTAsmStmtR11SymbolTable` | 31 | 31/31 |
