@@ -30,5 +30,13 @@
     "exact_bytes_floor": 1001,
     "relocations": 58,
     "verified_literal_bytes": 6
+  },
+  "vuc/config/translate_module_derived_research_nov25.json": {
+    "function": "_Z19Translate_TranslateP9ASTModule",
+    "address": "0x0806dd90",
+    "original_size": 673,
+    "exact_bytes_floor": 649,
+    "relocations": 10,
+    "verified_literal_bytes": 0
   }
 }

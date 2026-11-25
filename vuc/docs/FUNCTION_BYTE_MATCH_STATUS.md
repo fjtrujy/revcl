@@ -14,9 +14,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **240** exact functions (80.54% of named symbols), **29,737** verified exact instruction bytes.
 - Exact functions occupy **29,737/163,241** original bytes across all named function extents (**18.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **20** selected experimental functions, **20** eligible original-length partials matching **7,702/10,920** bytes
+- **21** selected experimental functions, **21** eligible original-length partials matching **8,351/11,593** bytes
   within those partial functions only.
-- **38** unresolved symbols, including **6** zero-sized symbols.
+- **37** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -26,6 +26,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | 548/552 | 4 |
 | 0x0806fa80 | `script_error(char const*)` | 161 | 155/161 | 6 |
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
+| 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
 | 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 481/525 | 44 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 334/382 | 48 |
 | 0x0806f8b0 | `Value::TypeConvertForce(TypeID, Value const&, Value const&, Value&, Value&)` | 257 | 193/257 | 64 |
@@ -50,7 +51,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | --- | --- | ---: | ---: |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | — |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | — |
-| 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | — |
 | 0x08050f00 | `GenInlineAsm(MLGameString&, std::vector<AsmVariable, std::allocator<AsmVariable>>&, InstructionList&)` | 711 | — |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | — |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | — |

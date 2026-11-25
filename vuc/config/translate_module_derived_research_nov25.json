@@ -1,0 +1,25 @@
+{
+  "function": "_Z19Translate_TranslateP9ASTModule",
+  "address": "0x0806dd90",
+  "size": 673,
+  "relocations": {
+    "_Z17TranslateFragListI12MLGameStringE11ASTNodeListIPN2IR13Fragment_DataEERS1_IT_E": "0x0806e5b0",
+    "_Z17TranslateFragListIP10ASTVarDeclE11ASTNodeListIPN2IR13Fragment_DataEERS2_IT_E": "0x0806e0a0",
+    "_Z17TranslateFragListIP7ASTDeclE11ASTNodeListIPN2IR13Fragment_DataEERS2_IT_E": "0x0806e190",
+    "_Znaj": "0x080499ac",
+    "_Znwj": "0x080499ec",
+    "_ZTVN2IR14OrdModule_DataE": "0x08076038",
+    "_ZdlPv": "0x0804973c",
+    "_Unwind_Resume": "0x0804998c"
+  },
+  "verified_reference_objects": {
+    ".rodata": {
+      "_ZTVN2IR14OrdModule_DataE": "0x08076038"
+    }
+  },
+  "source": "vuc/probes/TranslateModuleDerivedOwnerNov25.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ]
+}
