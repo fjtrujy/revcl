@@ -14,7 +14,7 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 37 | 16,785 |
 | **Total exact** | **251 (84.23%)** | **36,096** |
-| Authenticated partial | 20 | 12,182 / 16,809 |
+| Authenticated partial | 20 | 12,209 / 16,809 |
 | Unresolved | 27 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[Type vector Binder context](docs/2026-11-25-type-vector-binder-context.md),
 [Type stream and scanner controls](docs/2026-11-25-type-stream-scanner-controls.md),
 [Value constant parser exact](docs/2026-11-25-value-constval-exact.md),
 [ListFile writer exact](docs/2026-11-25-listfile-writer-exact.md),
