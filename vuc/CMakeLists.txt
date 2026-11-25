@@ -130,6 +130,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/PrintASTStmtOwner.cpp
   src/PrintASTExprOwner.cpp
   src/InstructionArenaCleanupOwner.cpp
+  src/CanonizeRotate.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new

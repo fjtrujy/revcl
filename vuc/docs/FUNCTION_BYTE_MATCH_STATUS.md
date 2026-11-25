@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **240** exact functions (80.54% of named symbols), **29,737** verified exact instruction bytes.
-- Exact functions occupy **29,737/163,241** original bytes across all named function extents (**18.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **241** exact functions (80.87% of named symbols), **31,014** verified exact instruction bytes.
+- Exact functions occupy **31,014/163,241** original bytes across all named function extents (**19.0%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
 - **25** selected experimental functions, **25** eligible original-length partials matching **10,287/14,581** bytes
   within those partial functions only.
-- **33** unresolved symbols, including **6** zero-sized symbols.
+- **32** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -56,7 +56,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | — |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | — |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | — |
-| 0x0804fa50 | `Canonize_Rotate(IR::Expr_Data*)` | 1277 | — |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | — |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | — |
@@ -129,6 +128,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804f5d0 | `ConvVal(MLGameString const&, float&)` | 51 | 51/51 |
 | 0x0804f610 | `ConvVal(MLGameString const&, int&)` | 60 | 60/60 |
 | 0x0804f650 | `ConvVal(MLGameString const&, unsigned int&)` | 60 | 60/60 |
+| 0x0804fa50 | `Canonize_Rotate(IR::Expr_Data*)` | 1277 | 1277/1277 |
 | 0x0804ff50 | `Canonize2_Reduce(IR::Module_Data*)` | 85 | 85/85 |
 | 0x08050290 | `__tcf_0` | 16 | 16/16 |
 | 0x080502a0 | `__tcf_1` | 16 | 16/16 |
