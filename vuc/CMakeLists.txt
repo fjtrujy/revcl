@@ -135,6 +135,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/ValueTypeConvertForceOwner.cpp
   src/GenInlineAsmScannerOwner.cpp
   src/FlexLexerNextBufferOwner.cpp
+  src/TranslateTypeRecoveredOwner.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new

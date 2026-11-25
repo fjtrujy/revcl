@@ -12,9 +12,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **245** exact functions (82.21% of named symbols), **33,084** verified exact instruction bytes.
-- Exact functions occupy **33,084/163,241** original bytes across all named function extents (**20.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **26** selected experimental functions, **26** eligible original-length partials matching **13,618/19,821** bytes
+- **246** exact functions (82.55% of named symbols), **33,436** verified exact instruction bytes.
+- Exact functions occupy **33,436/163,241** original bytes across all named function extents (**20.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **25** selected experimental functions, **25** eligible original-length partials matching **13,554/19,469** bytes
   within those partial functions only.
 - **27** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -40,7 +40,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804ffb0 | `bool Canonize_TryReduceExpr<unsigned int>(IR::Expr_Data*, unsigned int&)` | 359 | 116/359 | 243 |
 | 0x08050120 | `bool Canonize_TryReduceExpr<int>(IR::Expr_Data*, int&)` | 359 | 116/359 | 243 |
 | 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 644/919 | 275 |
-| 0x0806a9b0 | `Translate(Type const&, unsigned int, int)` | 352 | 64/352 | 288 |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 72/410 | 338 |
 | 0x0806e7d0 | `Value::Set(ASTConstValExpr const*)` | 455 | 67/455 | 388 |
@@ -253,6 +252,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806a840 | `__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>> std::__uninitialized_copy_aux<__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, __gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>>(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, __gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, __gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, __false_type)` | 149 | 149/149 |
 | 0x0806a8e0 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::FindCopy(MLGameString const&)` | 114 | 114/114 |
 | 0x0806a960 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
+| 0x0806a9b0 | `Translate(Type const&, unsigned int, int)` | 352 | 352/352 |
 | 0x0806ada0 | `Translate(ASTNodeList<ASTStmt*>&)` | 119 | 119/119 |
 | 0x0806ae20 | `Translate(ASTNodeList<ASTExpr*>&)` | 256 | 256/256 |
 | 0x0806bdd0 | `TranslateConst(MLGameString const&, Type const&)` | 290 | 290/290 |

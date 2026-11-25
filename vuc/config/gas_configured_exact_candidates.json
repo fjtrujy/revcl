@@ -29,5 +29,6 @@
   "vuc/config/binder_module_gas_configured_exact_nov25.json",
   "vuc/config/value_type_convert_force_exact_nov25.json",
   "vuc/config/gen_inline_asm_exact_nov25.json",
-  "vuc/config/yy_get_next_buffer_exact_nov25.json"
+  "vuc/config/yy_get_next_buffer_exact_nov25.json",
+  "vuc/config/translate_type_exact_nov25.json"
 ]

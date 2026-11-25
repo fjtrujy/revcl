@@ -20,8 +20,8 @@ class CoverageTests(unittest.TestCase):
 
     def test_every_original_function_is_accounted_for(self):
         self.assertEqual(len(self.rows), 298)
-        self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 245)
-        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 26)
+        self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 246)
+        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 25)
         self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 27)
 
     def test_documented_status_matches_current_inventory(self):
