@@ -1,5 +1,4 @@
 [
-  "vuc/config/print_ast_stmt_gas_configured_partial_nov24.json",
   "vuc/config/bind_ast_fun_call_gas_configured_partial_nov24.json",
   "vuc/config/binder_module_gas_configured_partial_nov24.json",
   "vuc/config/listfile_generate_gas_configured_partial_nov24.json",
