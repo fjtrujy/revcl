@@ -139,6 +139,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/CanonizeTryReduce.cpp
   src/BroadcastMoveSharedOwner.cpp
   src/ListFileRecoveredOwner.cpp
+  src/ValueConstValSetRecoveredOwner.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new

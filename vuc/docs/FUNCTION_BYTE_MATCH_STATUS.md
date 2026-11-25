@@ -12,9 +12,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **250** exact functions (83.89% of named symbols), **35,641** verified exact instruction bytes.
-- Exact functions occupy **35,641/163,241** original bytes across all named function extents (**21.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **21** selected experimental functions, **21** eligible original-length partials matching **12,249/17,264** bytes
+- **251** exact functions (84.23% of named symbols), **36,096** verified exact instruction bytes.
+- Exact functions occupy **36,096/163,241** original bytes across all named function extents (**22.1%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **20** selected experimental functions, **20** eligible original-length partials matching **12,182/16,809** bytes
   within those partial functions only.
 - **27** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -38,7 +38,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 191/410 | 219 |
 | 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 644/919 | 275 |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
-| 0x0806e7d0 | `Value::Set(ASTConstValExpr const*)` | 455 | 67/455 | 388 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 449/911 | 462 |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 76/644 | 568 |
@@ -273,6 +272,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806e740 | `Value::Value()` | 44 | 44/44 |
 | 0x0806e770 | `Value::Value()` | 44 | 44/44 |
 | 0x0806e7a0 | `Value::Set(ASTExpr const*)` | 42 | 42/42 |
+| 0x0806e7d0 | `Value::Set(ASTConstValExpr const*)` | 455 | 455/455 |
 | 0x0806e9a0 | `Value::Set(ASTLValExpr const*)` | 5 | 5/5 |
 | 0x0806e9b0 | `Value::operator+(Value const&) const` | 219 | 219/219 |
 | 0x0806ea90 | `Value::operator-(Value const&) const` | 221 | 221/221 |
