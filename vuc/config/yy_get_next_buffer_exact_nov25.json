@@ -1,0 +1,34 @@
+{
+  "function": "_ZN11yyFlexLexer18yy_get_next_bufferEv",
+  "address": "0x080611c0",
+  "size": 550,
+  "source": "vuc/src/FlexLexerNextBufferOwner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {
+    "realloc": "0x0804988c"
+  },
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 29,
+        "address": "0x8075ba6"
+      }
+    ],
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 64,
+        "address": "0x8074d40"
+      },
+      {
+        "offset": 64,
+        "size": 56,
+        "address": "0x8074d80"
+      }
+    ]
+  }
+}

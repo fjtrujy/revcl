@@ -12,9 +12,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **244** exact functions (81.88% of named symbols), **32,534** verified exact instruction bytes.
-- Exact functions occupy **32,534/163,241** original bytes across all named function extents (**19.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **27** selected experimental functions, **27** eligible original-length partials matching **14,048/20,371** bytes
+- **245** exact functions (82.21% of named symbols), **33,084** verified exact instruction bytes.
+- Exact functions occupy **33,084/163,241** original bytes across all named function extents (**20.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **26** selected experimental functions, **26** eligible original-length partials matching **13,618/19,821** bytes
   within those partial functions only.
 - **27** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -36,7 +36,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x0806fb30 | `ParseFile()` | 2059 | 1947/2059 | 112 |
-| 0x080611c0 | `yyFlexLexer::yy_get_next_buffer()` | 550 | 430/550 | 120 |
 | 0x08051b30 | `BroadcastMove(IR::Register const&, IR::Register const&, InstructionList&)` | 416 | 191/416 | 225 |
 | 0x0804ffb0 | `bool Canonize_TryReduceExpr<unsigned int>(IR::Expr_Data*, unsigned int&)` | 359 | 116/359 | 243 |
 | 0x08050120 | `bool Canonize_TryReduceExpr<int>(IR::Expr_Data*, int&)` | 359 | 116/359 | 243 |
@@ -214,6 +213,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x080610d0 | `yyFlexLexer::switch_streams(std::istream*, std::ostream*)` | 96 | 96/96 |
 | 0x08061130 | `yyFlexLexer::LexerInput(char*, int)` | 97 | 97/97 |
 | 0x080611a0 | `yyFlexLexer::LexerOutput(char const*, int)` | 18 | 18/18 |
+| 0x080611c0 | `yyFlexLexer::yy_get_next_buffer()` | 550 | 550/550 |
 | 0x080613f0 | `yyFlexLexer::yy_get_previous_state()` | 205 | 205/205 |
 | 0x080614c0 | `yyFlexLexer::yy_try_NUL_trans(int)` | 161 | 161/161 |
 | 0x08061570 | `yyFlexLexer::yyunput(int, char*)` | 167 | 167/167 |
