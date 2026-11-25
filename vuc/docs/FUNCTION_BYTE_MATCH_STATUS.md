@@ -14,9 +14,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **251** exact functions (84.23% of named symbols), **36,096** verified exact instruction bytes.
 - Exact functions occupy **36,096/163,241** original bytes across all named function extents (**22.1%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **20** selected experimental functions, **20** eligible original-length partials matching **12,209/16,809** bytes
+- **21** selected experimental functions, **21** eligible original-length partials matching **13,826/18,507** bytes
   within those partial functions only.
-- **27** unresolved symbols, including **6** zero-sized symbols.
+- **26** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -31,6 +31,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 347/382 | 35 |
 | 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 682/754 | 72 |
+| 0x08060810 | `yyFlexLexer::yylex()` | 1698 | 1617/1698 | 81 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
@@ -51,7 +52,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | — |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | — |
-| 0x08060810 | `yyFlexLexer::yylex()` | 1698 | — |
 | 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | — |
 | 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type>> const&, MLGameString const&)` | 2510 | — |
 | 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | — |

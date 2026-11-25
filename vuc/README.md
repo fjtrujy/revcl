@@ -14,8 +14,8 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 37 | 16,785 |
 | **Total exact** | **251 (84.23%)** | **36,096** |
-| Authenticated partial | 20 | 12,209 / 16,809 |
-| Unresolved | 27 | Not scored |
+| Authenticated partial | 21 | 13,826 / 18,507 |
+| Unresolved | 26 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
 function statistics, not whole-executable byte matching. VUC still has
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[Full Flex scanner partial](docs/2026-11-25-yylex-recovered-actions.md),
 [Type vector final register controls](docs/2026-11-25-type-vector-final-register-controls.md),
 [Type vector Binder context](docs/2026-11-25-type-vector-binder-context.md),
 [Type stream and scanner controls](docs/2026-11-25-type-stream-scanner-controls.md),

@@ -150,7 +150,7 @@ address	size	status	manifest	candidate_source	symbol
 0x08060790	31	EXACT	vuc/config/script_debug_real_parser_oct13_probe.json	vuc/src/ScriptParserUnit.cpp	_GLOBAL__I_script_debug
 0x080607b0	5	EXACT	vuc/config/noop_080607b0_probe.json	vuc/src/EmptyHooks.cpp	_ZN7ASTNode3apaEv
 0x080607c0	66	EXACT	vuc/config/iostream_static_080607c0_probe.json	vuc/src/IostreamInit.cpp	_Z41__static_initialization_and_destruction_0ii
-0x08060810	1698	UNRESOLVED	-	-	_ZN11yyFlexLexer5yylexEv
+0x08060810	1698	EXPERIMENTAL	vuc/config/yylex_recovered_actions_partial_nov25.json	vuc/probes/YyLexRecoveredActionsNov25.cpp	_ZN11yyFlexLexer5yylexEv
 0x08060ec0	138	EXACT	vuc/config/flex_ctor_c2_oct12_probe.json	vuc/src/FlexLexerConstructors.cpp	_ZN11yyFlexLexerC2EPSiPSo
 0x08060f50	138	EXACT	vuc/config/flex_ctor_c1_oct12_probe.json	vuc/src/FlexLexerConstructors.cpp	_ZN11yyFlexLexerC1EPSiPSo
 0x08060fe0	78	EXACT	vuc/config/yy_destructor_D2_probe.json	vuc/src/FlexLexerDestructors.cpp	_ZN11yyFlexLexerD2Ev

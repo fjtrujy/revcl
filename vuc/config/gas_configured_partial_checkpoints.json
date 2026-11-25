@@ -119,5 +119,14 @@
     "exact_bytes_floor": 516,
     "relocations": 9,
     "verified_literal_bytes": 0
+  },
+  "vuc/config/yylex_recovered_actions_partial_nov25.json": {
+    "function": "_ZN11yyFlexLexer5yylexEv",
+    "address": "0x08060810",
+    "original_size": 1698,
+    "exact_bytes_floor": 1617,
+    "relocations": 55,
+    "verified_literal_bytes": 115,
+    "verified_jump_table_bytes": 260
   }
 }
