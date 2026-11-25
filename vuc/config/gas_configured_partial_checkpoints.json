@@ -111,5 +111,21 @@
     "exact_bytes_floor": 347,
     "relocations": 26,
     "verified_literal_bytes": 412
+  },
+  "vuc/config/type_vector_copy_assignment_partial_nov25.json": {
+    "function": "_ZNSt6vectorI4TypeSaIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S2_EERKS0_",
+    "address": "0x0804ee10",
+    "original_size": 525,
+    "exact_bytes_floor": 489,
+    "relocations": 9,
+    "verified_literal_bytes": 0
+  },
+  "vuc/config/try_open_file_binder_owner_partial_nov25.json": {
+    "function": "_Z11TryOpenFilePKc",
+    "address": "0x0804ca30",
+    "original_size": 754,
+    "exact_bytes_floor": 682,
+    "relocations": 44,
+    "verified_literal_bytes": 0
   }
 }

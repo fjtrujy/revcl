@@ -14,7 +14,7 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 29 | 12,512 |
 | **Total exact** | **243 (81.54%)** | **31,823** |
-| Authenticated partial | 28 | 14,650 / 21,082 |
+| Authenticated partial | 28 | 14,690 / 21,082 |
 | Unresolved | 27 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[focused vector and stream recovery](docs/2026-11-25-vector-stream-closure.md),
 [forced value conversion exact](docs/2026-11-25-value-force-exact.md),
 [assembly output and printer closure](docs/2026-11-25-asmoutput-printer-closure.md),
 [assembly output near-exact](docs/2026-11-25-asmoutput-emit-near-exact.md),

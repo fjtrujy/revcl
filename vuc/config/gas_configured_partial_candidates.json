@@ -12,5 +12,7 @@
   "vuc/config/translate_lval_partial_nov25.json",
   "vuc/config/parsefile_partial_nov25.json",
   "vuc/config/asmoutput_emit_corrected_owner_partial_nov25.json",
-  "vuc/config/asmoutput_printer_inline_constant_partial_nov25.json"
+  "vuc/config/asmoutput_printer_inline_constant_partial_nov25.json",
+  "vuc/config/type_vector_copy_assignment_partial_nov25.json",
+  "vuc/config/try_open_file_binder_owner_partial_nov25.json"
 ]

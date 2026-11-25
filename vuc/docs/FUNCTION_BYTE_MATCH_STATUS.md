@@ -14,7 +14,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **243** exact functions (81.54% of named symbols), **31,823** verified exact instruction bytes.
 - Exact functions occupy **31,823/163,241** original bytes across all named function extents (**19.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **28** selected experimental functions, **28** eligible original-length partials matching **14,650/21,082** bytes
+- **28** selected experimental functions, **28** eligible original-length partials matching **14,690/21,082** bytes
   within those partial functions only.
 - **27** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -29,12 +29,12 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 347/382 | 35 |
-| 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 481/525 | 44 |
+| 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 489/525 | 36 |
 | 0x08050f00 | `GenInlineAsm(MLGameString&, std::vector<AsmVariable, std::allocator<AsmVariable>>&, InstructionList&)` | 711 | 642/711 | 69 |
 | 0x0805abc0 | `ListFile::WriteToFile(char const*)` | 1071 | 1001/1071 | 70 |
+| 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 682/754 | 72 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
-| 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 650/754 | 104 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x0806fb30 | `ParseFile()` | 2059 | 1947/2059 | 112 |
 | 0x080611c0 | `yyFlexLexer::yy_get_next_buffer()` | 550 | 430/550 | 120 |
