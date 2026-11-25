@@ -28,7 +28,7 @@
     "function": "_ZN8ListFile8GenerateEPKc",
     "address": "0x0805a610",
     "original_size": 1206,
-    "exact_bytes_floor": 1104,
+    "exact_bytes_floor": 1114,
     "relocations": 58,
     "verified_literal_bytes": 256
   },
@@ -39,5 +39,13 @@
     "exact_bytes_floor": 644,
     "relocations": 28,
     "verified_literal_bytes": 11
+  },
+  "vuc/config/listfile_write_to_file_gas_configured_partial_nov24.json": {
+    "function": "_ZN8ListFile11WriteToFileEPKc",
+    "address": "0x0805abc0",
+    "original_size": 1071,
+    "exact_bytes_floor": 1001,
+    "relocations": 58,
+    "verified_literal_bytes": 6
   }
 }

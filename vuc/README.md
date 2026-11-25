@@ -14,7 +14,7 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 21 | 5,912 |
 | **Total exact** | **235 (78.86%)** | **25,223** |
-| Authenticated partial | 25 | 12,029 / 15,434 |
+| Authenticated partial | 25 | 12,165 / 15,434 |
 | Unresolved | 38 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[ListFile context recovery](docs/2026-11-25-listfile-context-recovery.md),
 [fragment assembly milestone](docs/2026-11-24-fragment-assembly-owner-exact.md),
 [lvalue printer and list translator milestone](docs/2026-11-24-printer-list-context-exact.md),
 [November 24 research notes](docs/2026-11-24-gas-configured-partial-replay.md),

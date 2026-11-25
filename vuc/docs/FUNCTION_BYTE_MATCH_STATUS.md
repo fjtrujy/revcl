@@ -14,7 +14,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **235** exact functions (78.86% of named symbols), **25,223** verified exact instruction bytes.
 - Exact functions occupy **25,223/163,241** original bytes across all named function extents (**15.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **25** selected experimental functions, **25** eligible original-length partials matching **12,029/15,434** bytes
+- **25** selected experimental functions, **25** eligible original-length partials matching **12,165/15,434** bytes
   within those partial functions only.
 - **38** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -34,12 +34,12 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 481/525 | 44 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 334/382 | 48 |
 | 0x0806f8b0 | `Value::TypeConvertForce(TypeID, Value const&, Value const&, Value&, Value&)` | 257 | 193/257 | 64 |
+| 0x0805abc0 | `ListFile::WriteToFile(char const*)` | 1071 | 1001/1071 | 70 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
-| 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1104/1206 | 102 |
+| 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
 | 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 650/754 | 104 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x080611c0 | `yyFlexLexer::yy_get_next_buffer()` | 550 | 430/550 | 120 |
-| 0x0805abc0 | `ListFile::WriteToFile(char const*)` | 1071 | 875/1071 | 196 |
 | 0x08051b30 | `BroadcastMove(IR::Register const&, IR::Register const&, InstructionList&)` | 416 | 191/416 | 225 |
 | 0x0804ffb0 | `bool Canonize_TryReduceExpr<unsigned int>(IR::Expr_Data*, unsigned int&)` | 359 | 116/359 | 243 |
 | 0x08050120 | `bool Canonize_TryReduceExpr<int>(IR::Expr_Data*, int&)` | 359 | 116/359 | 243 |
