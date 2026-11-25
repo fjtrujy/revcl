@@ -103,5 +103,13 @@
     "exact_bytes_floor": 1947,
     "relocations": 145,
     "verified_literal_bytes": 279
+  },
+  "vuc/config/asmoutput_emit_partial_nov25.json": {
+    "function": "_Z14AsmOutput_EmitR15InstructionList",
+    "address": "0x08049e70",
+    "original_size": 2168,
+    "exact_bytes_floor": 2124,
+    "relocations": 128,
+    "verified_literal_bytes": 369
   }
 }
