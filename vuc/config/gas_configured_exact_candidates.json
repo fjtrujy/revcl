@@ -26,5 +26,6 @@
   "vuc/config/instruction_arena_cleanup_gas_configured_exact_nov25.json",
   "vuc/config/bind_ast_fun_call_gas_configured_exact_nov25.json",
   "vuc/config/canonize_rotate_gas_configured_exact_nov25.json",
-  "vuc/config/binder_module_gas_configured_exact_nov25.json"
+  "vuc/config/binder_module_gas_configured_exact_nov25.json",
+  "vuc/config/value_type_convert_force_exact_nov25.json"
 ]

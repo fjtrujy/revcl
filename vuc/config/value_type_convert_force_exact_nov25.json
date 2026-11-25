@@ -1,0 +1,12 @@
+{
+  "function": "_ZN5Value16TypeConvertForceE6TypeIDRKS_S2_RS_S3_",
+  "address": "0x0806f8b0",
+  "size": 257,
+  "source": "vuc/src/ValueTypeConvertForceOwner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-falign-jumps=1"
+  ],
+  "relocations": {}
+}
