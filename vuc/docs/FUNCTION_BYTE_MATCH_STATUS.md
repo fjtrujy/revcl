@@ -14,9 +14,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **251** exact functions (84.23% of named symbols), **36,096** verified exact instruction bytes.
 - Exact functions occupy **36,096/163,241** original bytes across all named function extents (**22.1%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **21** selected experimental functions, **21** eligible original-length partials matching **13,826/18,507** bytes
+- **22** selected experimental functions, **22** eligible original-length partials matching **14,524/21,017** bytes
   within those partial functions only.
-- **26** unresolved symbols, including **6** zero-sized symbols.
+- **25** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -44,6 +44,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 76/644 | 568 |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 207/777 | 570 |
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | 119/1351 | 1232 |
+| 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type>> const&, MLGameString const&)` | 2510 | 698/2510 | 1812 |
 
 ## Unresolved function symbols
 
@@ -53,7 +54,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | — |
 | 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | — |
-| 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type>> const&, MLGameString const&)` | 2510 | — |
 | 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | — |
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | — |
 | 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | — |

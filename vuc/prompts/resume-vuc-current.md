@@ -11,7 +11,7 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 25 checkpoint has 251 exact functions (36,096 instruction
-bytes), 21 partials and 26 unresolved symbols of 298 named text functions.
+bytes), 22 partials and 25 unresolved symbols of 298 named text functions.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
@@ -66,3 +66,5 @@ Type vector Binder context: see `vuc/docs/2026-11-25-type-vector-binder-context.
 Type vector final register controls: see `vuc/docs/2026-11-25-type-vector-final-register-controls.md`. Still 516/525. Original import caller before explicit instantiation can eliminate the original exception path; do not accept shorter candidates. Switch to a different existing partial before further register-only sweeps.
 
 Previously unresolved yyFlexLexer::yylex now has an authenticated 1617/1698 checkpoint with 55 relocations, 115 literal bytes and all 65 switch destinations (260 bytes) on both GCC snapshots. See `vuc/docs/2026-11-25-yylex-recovered-actions.md`. Prioritize its remaining 81 bytes before repeating the declaration/register-lowering size grids.
+
+Previously unresolved CheckActualParamList now has a protected 698/2510 checkpoint on both GCC snapshots, 167 relocations and 144 literal bytes. See `vuc/docs/2026-11-25-check-actual-param-list.md`. The recovered by-value Type stream formatter is also useful for Check(ASTExpr*) and Check(ASTStmt*) diagnostics.
