@@ -10,8 +10,8 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 25 checkpoint has 249 exact functions (34,570 instruction
-bytes), 22 partials and 27 unresolved symbols of 298 named text functions.
+The November 25 checkpoint has 250 exact functions (35,641 instruction
+bytes), 21 partials and 27 unresolved symbols of 298 named text functions.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 

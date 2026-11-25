@@ -33,5 +33,6 @@
   "vuc/config/translate_type_exact_nov25.json",
   "vuc/config/canonize_try_reduce_unsigned_exact_nov25.json",
   "vuc/config/canonize_try_reduce_signed_exact_nov25.json",
-  "vuc/config/broadcast_move_exact_nov25.json"
+  "vuc/config/broadcast_move_exact_nov25.json",
+  "vuc/config/listfile_write_to_file_exact_nov25.json"
 ]

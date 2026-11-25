@@ -12,9 +12,9 @@ all **298** original named text symbols:
 | State | Functions | Verified instruction bytes |
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
-| Exact (GAS-configured GCC) | 35 | 15,259 |
-| **Total exact** | **249 (83.56%)** | **34,570** |
-| Authenticated partial | 22 | 13,250 / 18,335 |
+| Exact (GAS-configured GCC) | 36 | 16,330 |
+| **Total exact** | **250 (83.89%)** | **35,641** |
+| Authenticated partial | 21 | 12,249 / 17,264 |
 | Unresolved | 27 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[ListFile writer exact](docs/2026-11-25-listfile-writer-exact.md),
 [stream cleanup negative controls](docs/2026-11-25-near-exact-stream-cleanup-controls.md),
 [fold-expression nested dispatch](docs/2026-11-25-fold-nested-dispatch.md),
 [broadcast move exact](docs/2026-11-25-broadcast-move-exact.md),
@@ -89,7 +90,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 249 accepted function-manifest entries across both suites
+`ctest` additionally checks that all 250 accepted function-manifest entries across both suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
@@ -231,8 +232,8 @@ limactl shell revcl-oracle -- python3 \
 ```
 
 The legacy gate checks **214 exact function-symbol records** covering
-19,311 instruction bytes. The configured gate checks another **35** records
-covering 15,259 bytes. The legacy selected manifest also retains historical
+19,311 instruction bytes. The configured gate checks another **36** records
+covering 16,330 bytes. The legacy selected manifest also retains historical
 partial candidates; passing it as an exact suite is expected to fail until
 those particular recipes are exact. Unaccepted reconstruction candidates
 remain in `vuc/probes/`. Final completion requires equality of the entire

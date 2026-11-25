@@ -121,7 +121,7 @@ address	size	status	manifest	candidate_source	symbol
 0x0805a610	1206	EXPERIMENTAL	vuc/config/listfile_generate_gas_configured_partial_nov24.json	vuc/probes/ListFileGenerateGasContextNov24.cpp	_ZN8ListFile8GenerateEPKc
 0x0805aad0	133	EXACT	vuc/config/listfile_printline_probe.json	vuc/src/ListFilePrintLine.cpp	_ZN8ListFile9PrintLineEiRSt14basic_ofstreamIcSt11char_traitsIcEE
 0x0805ab60	88	EXACT	vuc/config/listfile_print_probe.json	vuc/src/ListFile.cpp	_ZN8ListFile5PrintEiiRSt14basic_ofstreamIcSt11char_traitsIcEE
-0x0805abc0	1071	EXPERIMENTAL	vuc/config/listfile_write_to_file_gas_configured_partial_nov24.json	vuc/probes/ListFileWriteToFileGasContextNov24.cpp	_ZN8ListFile11WriteToFileEPKc
+0x0805abc0	1071	EXACT	vuc/config/listfile_write_to_file_exact_nov25.json	vuc/src/ListFileRecoveredOwner.cpp	_ZN8ListFile11WriteToFileEPKc
 0x0805aff0	18	EXACT	vuc/config/list_file_lines_probe.json	vuc/src/ListFile.cpp	_ZN8ListFile11GetNumLinesEv
 0x0805b010	16	EXACT	vuc/config/iostream_cleanup_0805b010_probe.json	vuc/src/IostreamInit.cpp	__tcf_0
 0x0805b020	31	EXACT	vuc/config/iostream_listfile_real_oct13_probe.json	vuc/src/ListFileUnit.cpp	_GLOBAL__I__ZN8ListFile8GenerateEPKc

@@ -15,14 +15,6 @@
     "relocations": 28,
     "verified_literal_bytes": 11
   },
-  "vuc/config/listfile_write_to_file_gas_configured_partial_nov24.json": {
-    "function": "_ZN8ListFile11WriteToFileEPKc",
-    "address": "0x0805abc0",
-    "original_size": 1071,
-    "exact_bytes_floor": 1001,
-    "relocations": 58,
-    "verified_literal_bytes": 6
-  },
   "vuc/config/translate_module_derived_research_nov25.json": {
     "function": "_Z19Translate_TranslateP9ASTModule",
     "address": "0x0806dd90",
