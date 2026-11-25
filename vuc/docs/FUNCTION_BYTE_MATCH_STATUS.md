@@ -14,9 +14,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **251** exact functions (84.23% of named symbols), **36,096** verified exact instruction bytes.
 - Exact functions occupy **36,096/163,241** original bytes across all named function extents (**22.1%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **23** selected experimental functions, **23** eligible original-length partials matching **16,859/23,518** bytes
+- **24** selected experimental functions, **24** eligible original-length partials matching **18,955/26,177** bytes
   within those partial functions only.
-- **24** unresolved symbols, including **6** zero-sized symbols.
+- **23** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -42,6 +42,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 449/911 | 462 |
+| 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2096/2659 | 563 |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 76/644 | 568 |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 207/777 | 570 |
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | 119/1351 | 1232 |
@@ -54,7 +55,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | — |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | — |
-| 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | — |
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | — |
 | 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | — |
 | 0x0804ac00 | `Bind(ASTStmt*, SymbolTable&)` | 3119 | — |

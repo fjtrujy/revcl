@@ -1,0 +1,54 @@
+{
+  "function": "_Z13TranslateFragP7ASTDecl",
+  "address": "0x0806d2c0",
+  "size": 2659,
+  "relocations": {
+    ".rodata": "0x08075fec",
+    "matchStack": "0x0808abe4",
+    "_Znaj": "0x080499ac",
+    "_Znwj": "0x080499ec",
+    "_ZdlPv": "0x0804973c",
+    "_Unwind_Resume": "0x0804998c",
+    "_Z9TranslateP7ASTStmt": "0x0806af20",
+    "_Z9TranslateIP10ASTVarDeclEvR11ASTNodeListIT_E": "0x0806e070",
+    "_ZNK12MLGameString5c_strEv": "0x08071800",
+    "_ZN12MLTempStringC1EPKcz": "0x08071bb0",
+    "_ZN12MLTempStringplERKS_": "0x08071dc0",
+    "_ZN12MLGameStringC1ERK12MLTempString": "0x080717c0",
+    "_ZN12MLGameStringC1ERKS_": "0x08071770",
+    "_ZN15InstructionList6GenTmpEPKc": "0x08051840",
+    "_ZN15InstructionList8GenLabelEPKc": "0x080517e0",
+    "_ZTVN2IR17FragConstant_DataE": "0x08076058",
+    "_ZTVN2IR17FragFunction_DataE": "0x08076048"
+  },
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 2,
+        "address": "0x08075f7d"
+      },
+      {
+        "offset": 2,
+        "size": 7,
+        "address": "0x080731ee"
+      },
+      {
+        "offset": 9,
+        "size": 2,
+        "address": "0x08075f73"
+      }
+    ]
+  },
+  "relocation_jump_tables": {
+    ".rodata": {
+      "entries": 5,
+      "address": "0x08075fec"
+    }
+  },
+  "source": "vuc/probes/TranslateFragDeclAuthenticatedNov25.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ]
+}

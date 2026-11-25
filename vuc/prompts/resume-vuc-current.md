@@ -11,7 +11,7 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 25 checkpoint has 251 exact functions (36,096 instruction
-bytes), 23 partials and 24 unresolved symbols of 298 named text functions.
+bytes), 24 partials and 23 unresolved symbols of 298 named text functions.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
@@ -70,3 +70,5 @@ Previously unresolved yyFlexLexer::yylex now has an authenticated 1617/1698 chec
 Previously unresolved CheckActualParamList now has a protected 698/2510 checkpoint on both GCC snapshots, 167 relocations and 144 literal bytes. See `vuc/docs/2026-11-25-check-actual-param-list.md`. The recovered by-value Type stream formatter is also useful for Check(ASTExpr*) and Check(ASTStmt*) diagnostics.
 
 Previously unresolved Translate(ASTExpr*,unsigned,int) now matches 2335/2501 on both historical GCC snapshots (104 relocations, 2 literal bytes, all 11 switch destinations). See `vuc/docs/2026-11-25-translate-ast-expr.md`. Use the recovered unary dispatch, legacy list-copy and callee traversal context for further closure.
+
+Previously unresolved TranslateFrag(ASTDecl*) now matches 2096/2659 on both historical GCC snapshots (98 relocations, 11 literal bytes, all five switch destinations). See `vuc/docs/2026-11-25-translate-frag-decl.md`. Reuse the raw-storage ASTNodeList and append/accessor ownership for the remaining translation bodies.
