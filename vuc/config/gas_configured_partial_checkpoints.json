@@ -87,5 +87,13 @@
     "exact_bytes_floor": 207,
     "relocations": 50,
     "verified_literal_bytes": 413
+  },
+  "vuc/config/translate_lval_partial_nov25.json": {
+    "function": "_Z9TranslateP11ASTLValExprjiPK4Type",
+    "address": "0x0806c8d0",
+    "original_size": 1351,
+    "exact_bytes_floor": 119,
+    "relocations": 70,
+    "verified_literal_bytes": 3
   }
 }

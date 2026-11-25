@@ -212,7 +212,7 @@ address	size	status	manifest	candidate_source	symbol
 0x0806af20	3749	UNRESOLVED	-	-	_Z9TranslateP7ASTStmt
 0x0806bdd0	290	EXACT	vuc/config/translate_const_gas_configured_exact_nov24.json	vuc/src/TranslateConst.cpp	_Z14TranslateConstRK12MLGameStringRK4Type
 0x0806bf00	2501	UNRESOLVED	-	-	_Z9TranslateP7ASTExprji
-0x0806c8d0	1351	UNRESOLVED	-	-	_Z9TranslateP11ASTLValExprjiPK4Type
+0x0806c8d0	1351	EXPERIMENTAL	vuc/config/translate_lval_partial_nov25.json	vuc/probes/TranslateLValAuthenticatedNov25.cpp	_Z9TranslateP11ASTLValExprjiPK4Type
 0x0806ce20	1170	UNRESOLVED	-	-	_Z9TranslateP7ASTDecl
 0x0806d2c0	2659	UNRESOLVED	-	-	_Z13TranslateFragP7ASTDecl
 0x0806dd30	87	EXACT	vuc/config/translate_frag_probe.json	vuc/src/TranslateFrag.cpp	_Z13TranslateFragRK12MLGameString
