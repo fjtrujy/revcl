@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[Type stream and scanner controls](docs/2026-11-25-type-stream-scanner-controls.md),
 [Value constant parser exact](docs/2026-11-25-value-constval-exact.md),
 [ListFile writer exact](docs/2026-11-25-listfile-writer-exact.md),
 [stream cleanup negative controls](docs/2026-11-25-near-exact-stream-cleanup-controls.md),

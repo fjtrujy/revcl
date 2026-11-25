@@ -58,3 +58,5 @@ After every verified improvement:
    whole-ELF equality.
 
 Near-exact stream cleanup follow-up: see `vuc/docs/2026-11-25-near-exact-stream-cleanup-controls.md` for stopped negative-control experiments; do not repeat the same helper and header-order grids. No score changes.
+
+Type stream and BindInlineAsm follow-up: see `vuc/docs/2026-11-25-type-stream-scanner-controls.md`. No score changes; avoid repeating the constructor and scanner spelling grids.
