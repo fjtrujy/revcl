@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[AST declaration register-renaming frontier](docs/2026-11-25-translate-ast-decl-register-frontier.md),
 [AST declaration translation near-exact](docs/2026-11-25-translate-ast-decl-near-exact.md),
 [AST declaration checker exact](docs/2026-11-25-check-ast-decl-exact.md),
 [AST declaration translation partial](docs/2026-11-25-translate-ast-decl.md),
