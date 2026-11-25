@@ -14,7 +14,7 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 28 | 12,255 |
 | **Total exact** | **242 (81.21%)** | **31,566** |
-| Authenticated partial | 29 | 14,794 / 21,339 |
+| Authenticated partial | 29 | 14,829 / 21,339 |
 | Unresolved | 27 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[assembly output near-exact](docs/2026-11-25-asmoutput-emit-near-exact.md),
 [Binder module exact](docs/2026-11-25-binder-module-exact.md),
 [assembly output partial](docs/2026-11-25-asmoutput-emit-partial.md),
 [file compilation pipeline partial](docs/2026-11-25-parsefile-partial.md),
