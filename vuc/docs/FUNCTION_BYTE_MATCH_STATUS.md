@@ -14,9 +14,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **240** exact functions (80.54% of named symbols), **29,737** verified exact instruction bytes.
 - Exact functions occupy **29,737/163,241** original bytes across all named function extents (**18.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **21** selected experimental functions, **21** eligible original-length partials matching **8,351/11,593** bytes
+- **25** selected experimental functions, **25** eligible original-length partials matching **10,287/14,581** bytes
   within those partial functions only.
-- **37** unresolved symbols, including **6** zero-sized symbols.
+- **33** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -25,11 +25,13 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | --- | --- | ---: | ---: | ---: |
 | 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | 548/552 | 4 |
 | 0x0806fa80 | `script_error(char const*)` | 161 | 155/161 | 6 |
+| 0x08069be0 | `Check(ASTDecl*)` | 1183 | 1174/1183 | 9 |
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
 | 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 481/525 | 44 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 334/382 | 48 |
 | 0x0806f8b0 | `Value::TypeConvertForce(TypeID, Value const&, Value const&, Value&, Value&)` | 257 | 193/257 | 64 |
+| 0x08050f00 | `GenInlineAsm(MLGameString&, std::vector<AsmVariable, std::allocator<AsmVariable>>&, InstructionList&)` | 711 | 642/711 | 69 |
 | 0x0805abc0 | `ListFile::WriteToFile(char const*)` | 1071 | 1001/1071 | 70 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
@@ -43,19 +45,17 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806a9b0 | `Translate(Type const&, unsigned int, int)` | 352 | 64/352 | 288 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 72/410 | 338 |
 | 0x0806e7d0 | `Value::Set(ASTConstValExpr const*)` | 455 | 67/455 | 388 |
+| 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 449/911 | 462 |
+| 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 76/644 | 568 |
 
 ## Unresolved function symbols
 
 | Original address | Function | Original size | Verified bytes |
 | --- | --- | ---: | ---: |
-| 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | — |
-| 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | — |
-| 0x08050f00 | `GenInlineAsm(MLGameString&, std::vector<AsmVariable, std::allocator<AsmVariable>>&, InstructionList&)` | 711 | — |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | — |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | — |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | — |
-| 0x08069be0 | `Check(ASTDecl*)` | 1183 | — |
 | 0x0804fa50 | `Canonize_Rotate(IR::Expr_Data*)` | 1277 | — |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | — |

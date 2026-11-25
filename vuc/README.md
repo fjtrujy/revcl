@@ -14,8 +14,8 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 26 | 10,426 |
 | **Total exact** | **240 (80.54%)** | **29,737** |
-| Authenticated partial | 21 | 8,351 / 11,593 |
-| Unresolved | 37 | Not scored |
+| Authenticated partial | 25 | 10,287 / 14,581 |
+| Unresolved | 33 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
 function statistics, not whole-executable byte matching. VUC still has
