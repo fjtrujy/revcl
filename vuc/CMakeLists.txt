@@ -136,6 +136,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/GenInlineAsmScannerOwner.cpp
   src/FlexLexerNextBufferOwner.cpp
   src/TranslateTypeRecoveredOwner.cpp
+  src/CanonizeTryReduce.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new
