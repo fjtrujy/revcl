@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[Type vector final register controls](docs/2026-11-25-type-vector-final-register-controls.md),
 [Type vector Binder context](docs/2026-11-25-type-vector-binder-context.md),
 [Type stream and scanner controls](docs/2026-11-25-type-stream-scanner-controls.md),
 [Value constant parser exact](docs/2026-11-25-value-constval-exact.md),

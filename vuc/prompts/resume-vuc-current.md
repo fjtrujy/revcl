@@ -62,3 +62,5 @@ Near-exact stream cleanup follow-up: see `vuc/docs/2026-11-25-near-exact-stream-
 Type stream and BindInlineAsm follow-up: see `vuc/docs/2026-11-25-type-stream-scanner-controls.md`. No score changes; avoid repeating the constructor and scanner spelling grids.
 
 Type vector Binder context: see `vuc/docs/2026-11-25-type-vector-binder-context.md`. Both GCC snapshots reproduce 516/525 and exact 79/86-byte iterator-copy siblings.
+
+Type vector final register controls: see `vuc/docs/2026-11-25-type-vector-final-register-controls.md`. Still 516/525. Original import caller before explicit instantiation can eliminate the original exception path; do not accept shorter candidates. Switch to a different existing partial before further register-only sweeps.
