@@ -14,9 +14,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **241** exact functions (80.87% of named symbols), **31,014** verified exact instruction bytes.
 - Exact functions occupy **31,014/163,241** original bytes across all named function extents (**19.0%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **26** selected experimental functions, **26** eligible original-length partials matching **10,945/15,536** bytes
+- **27** selected experimental functions, **27** eligible original-length partials matching **11,152/16,313** bytes
   within those partial functions only.
-- **31** unresolved symbols, including **6** zero-sized symbols.
+- **30** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -49,12 +49,12 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 449/911 | 462 |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 76/644 | 568 |
+| 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 207/777 | 570 |
 
 ## Unresolved function symbols
 
 | Original address | Function | Original size | Verified bytes |
 | --- | --- | ---: | ---: |
-| 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | — |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | — |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | — |

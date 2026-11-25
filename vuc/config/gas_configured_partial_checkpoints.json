@@ -79,5 +79,13 @@
     "exact_bytes_floor": 658,
     "relocations": 50,
     "verified_literal_bytes": 133
+  },
+  "vuc/config/parseargs_inline_copy_partial_nov25.json": {
+    "function": "_Z14ParseArgumentsiPPc",
+    "address": "0x0805b3e0",
+    "original_size": 777,
+    "exact_bytes_floor": 207,
+    "relocations": 50,
+    "verified_literal_bytes": 413
   }
 }
