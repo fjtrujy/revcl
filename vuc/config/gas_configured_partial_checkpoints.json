@@ -71,5 +71,13 @@
     "relocations": 50,
     "verified_literal_bytes": 0,
     "verified_jump_table_bytes": 20
+  },
+  "vuc/config/canonize_reduce_partial_nov25.json": {
+    "function": "_Z15Canonize_ReducePN2IR9Expr_DataE",
+    "address": "0x0804f690",
+    "original_size": 955,
+    "exact_bytes_floor": 658,
+    "relocations": 50,
+    "verified_literal_bytes": 133
   }
 }

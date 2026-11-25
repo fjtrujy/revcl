@@ -53,7 +53,7 @@ address	size	status	manifest	candidate_source	symbol
 0x0804f5d0	51	EXACT	vuc/config/conv_val_float_exact_probe.json	vuc/src/ConvVal.cpp	_Z7ConvValRK12MLGameStringRf
 0x0804f610	60	EXACT	vuc/config/conv_val_int_exact_probe.json	vuc/src/ConvVal.cpp	_Z7ConvValRK12MLGameStringRi
 0x0804f650	60	EXACT	vuc/config/conv_val_uint_exact_probe.json	vuc/src/ConvVal.cpp	_Z7ConvValRK12MLGameStringRj
-0x0804f690	955	UNRESOLVED	-	-	_Z15Canonize_ReducePN2IR9Expr_DataE
+0x0804f690	955	EXPERIMENTAL	vuc/config/canonize_reduce_partial_nov25.json	vuc/probes/CanonizeReduceAuthenticatedNov25.cpp	_Z15Canonize_ReducePN2IR9Expr_DataE
 0x0804fa50	1277	EXACT	vuc/config/canonize_rotate_gas_configured_exact_nov25.json	vuc/src/CanonizeRotate.cpp	_Z15Canonize_RotatePN2IR9Expr_DataE
 0x0804ff50	85	EXACT	vuc/config/canonize2_context_exact_oct13.json	vuc/src/ConvVal.cpp	_Z16Canonize2_ReducePN2IR11Module_DataE
 0x0804ffb0	359	EXPERIMENTAL	vuc/config/canonize_try_reduce_unsigned_partial_oct15p.json	vuc/probes/CanonizeTryReduceNewOct15p.cpp	_Z22Canonize_TryReduceExprIjEbPN2IR9Expr_DataERT_

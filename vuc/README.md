@@ -14,8 +14,8 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 27 | 11,703 |
 | **Total exact** | **241 (80.87%)** | **31,014** |
-| Authenticated partial | 25 | 10,287 / 14,581 |
-| Unresolved | 32 | Not scored |
+| Authenticated partial | 26 | 10,945 / 15,536 |
+| Unresolved | 31 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
 function statistics, not whole-executable byte matching. VUC still has
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[expression reduction partial](docs/2026-11-25-canonize-reduce-partial.md),
 [rotation milestone](docs/2026-11-25-canonize-rotate-exact.md),
 [unresolved frontier](docs/2026-11-25-unresolved-frontier.md),
 [arena cleanup and call binder milestone](docs/2026-11-25-arena-cleanup-call-binder-exact.md),

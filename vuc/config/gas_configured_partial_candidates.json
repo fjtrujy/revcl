@@ -7,5 +7,6 @@
   "vuc/config/translate_call_info_partial_nov25.json",
   "vuc/config/bind_inline_asm_partial_nov25.json",
   "vuc/config/gen_inline_asm_partial_nov25.json",
-  "vuc/config/check_ast_decl_partial_nov25.json"
+  "vuc/config/check_ast_decl_partial_nov25.json",
+  "vuc/config/canonize_reduce_partial_nov25.json"
 ]
