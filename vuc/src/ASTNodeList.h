@@ -11,6 +11,9 @@ template <class T> struct ASTNodeList {
     int length;
     int capacity;
     T *entries;
+
+    T &operator[](int i) { return entries[i]; }
+    int Size() const { return length; }
 };
 
 void Check(ASTDecl *decl);

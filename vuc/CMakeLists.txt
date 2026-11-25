@@ -14,6 +14,7 @@ set(VUC_PORTABLE_SOURCES
   src/AssembleBinOp.cpp
   src/AssembleModule.cpp
   src/BindASTExpr.cpp
+  src/BindASTFunCall.cpp
   src/BindLists.cpp
   src/CanonizeStmt.cpp
   src/ConcatenateBinOp.cpp
@@ -128,6 +129,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/PrintASTDeclOwner.cpp
   src/PrintASTStmtOwner.cpp
   src/PrintASTExprOwner.cpp
+  src/InstructionArenaCleanupOwner.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new

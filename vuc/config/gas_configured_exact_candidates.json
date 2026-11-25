@@ -22,5 +22,7 @@
   "vuc/config/assemble_fragment_gas_configured_exact_nov24.json",
   "vuc/config/print_ast_decl_gas_configured_exact_nov25.json",
   "vuc/config/print_ast_stmt_gas_configured_exact_nov25.json",
-  "vuc/config/print_ast_expr_gas_configured_exact_nov25.json"
+  "vuc/config/print_ast_expr_gas_configured_exact_nov25.json",
+  "vuc/config/instruction_arena_cleanup_gas_configured_exact_nov25.json",
+  "vuc/config/bind_ast_fun_call_gas_configured_exact_nov25.json"
 ]

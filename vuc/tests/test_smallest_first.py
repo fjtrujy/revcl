@@ -60,8 +60,11 @@ class SmallestFirstTests(unittest.TestCase):
         exact, selected = small.module("coverage").combined_manifests()
         rows = small.module("coverage").classify(original, exact, selected)
         result = small.make_queue(rows, {}, {}, max_size=64)
-        self.assertTrue(result["pending"])
-        self.assertEqual(result["pending"][0]["size"], 46)
+        self.assertEqual(result["pending"], [])
+        full = small.make_queue(rows, {}, {})
+        expected = sorted((size, address) for address, size, status, *_ in rows
+                          if size > 0 and status != "EXACT")
+        self.assertEqual([(r["size"], int(r["address"], 16)) for r in full["pending"]], expected)
         self.assertTrue(all(row["size"] <= 64 for row in result["pending"]))
         self.assertTrue(all(row["status"] != "EXACT" for row in result["pending"]))
 

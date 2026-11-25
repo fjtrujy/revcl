@@ -10,8 +10,8 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 24 checkpoint has 238 exact functions (29,387 instruction
-bytes), 22 partials and 38 unresolved symbols of 298 named text functions.
+The November 25 checkpoint has 240 exact functions (29,737 instruction
+bytes), 20 partials and 38 unresolved symbols of 298 named text functions.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
@@ -31,7 +31,7 @@ Do not compile a combined list under one compiler recipe or double-count
 historical partials promoted by the configured compiler.
 
 Prioritize the closest remaining functions from the generated report.
-As of this checkpoint: Instruction arena cleanup 45/46; function-call binder 300/304; module binder 548/552.
+As of this checkpoint: Module binder 548/552; script_error 155/161; scope vector insertion 733/746.
 Avoid replaying exhausted equivalent expressions; try authentic source
 unit context and new function families, and preserve verified partial gains.
 
