@@ -119,5 +119,13 @@
     "exact_bytes_floor": 682,
     "relocations": 44,
     "verified_literal_bytes": 0
+  },
+  "vuc/config/broadcast_move_shared_suffix_partial_nov25.json": {
+    "function": "_Z13BroadcastMoveRKN2IR8RegisterES2_R15InstructionList",
+    "address": "0x08051b30",
+    "original_size": 416,
+    "exact_bytes_floor": 412,
+    "relocations": 27,
+    "verified_literal_bytes": 139
   }
 }

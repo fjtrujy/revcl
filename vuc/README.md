@@ -14,7 +14,7 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 34 | 14,843 |
 | **Total exact** | **248 (83.22%)** | **34,154** |
-| Authenticated partial | 23 | 13,322 / 18,751 |
+| Authenticated partial | 23 | 13,543 / 18,751 |
 | Unresolved | 27 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[broadcast move near-exact](docs/2026-11-25-broadcast-move-closure.md),
 [constant reduction specializations exact](docs/2026-11-25-canonize-try-reduce-exact.md),
 [type translation exact](docs/2026-11-25-translate-type-exact.md),
 [Flex buffer growth exact](docs/2026-11-25-flex-next-buffer-exact.md),
