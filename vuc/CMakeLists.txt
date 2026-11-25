@@ -125,6 +125,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/MLTempStringFormattedC2Owner.cpp
   src/MLTempStringSetExactOwner.cpp
   src/PrintASTLValOwner.cpp
+  src/PrintASTDeclOwner.cpp
 )
 
 # Detect any new or missing VUC sources rather than implicitly compiling new
