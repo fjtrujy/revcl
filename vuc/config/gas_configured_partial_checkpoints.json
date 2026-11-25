@@ -119,5 +119,13 @@
     "exact_bytes_floor": 682,
     "relocations": 44,
     "verified_literal_bytes": 0
+  },
+  "vuc/config/canonize_fold_nested_dispatch_partial_nov25.json": {
+    "function": "_Z17Canonize_FoldExprPN2IR9Expr_DataE",
+    "address": "0x080502c0",
+    "original_size": 410,
+    "exact_bytes_floor": 191,
+    "relocations": 20,
+    "verified_literal_bytes": 31
   }
 }

@@ -14,7 +14,7 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 35 | 15,259 |
 | **Total exact** | **249 (83.56%)** | **34,570** |
-| Authenticated partial | 22 | 13,131 / 18,335 |
+| Authenticated partial | 22 | 13,250 / 18,335 |
 | Unresolved | 27 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[fold-expression nested dispatch](docs/2026-11-25-fold-nested-dispatch.md),
 [broadcast move exact](docs/2026-11-25-broadcast-move-exact.md),
 [broadcast move near-exact](docs/2026-11-25-broadcast-move-closure.md),
 [constant reduction specializations exact](docs/2026-11-25-canonize-try-reduce-exact.md),

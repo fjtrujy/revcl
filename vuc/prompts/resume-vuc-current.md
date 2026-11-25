@@ -21,6 +21,7 @@ AsmOutput_Emit (2160/2168), scope vector insertion (733/746),
 Translate_Translate (649/673), and AsmOutput_PrintInstruction (347/382).
 Type vector insertion now matches 489/525 and TryOpenFile 682/754.
 BroadcastMove is now exact (416/416).
+Canonize_FoldExpr improved to 191/410; remaining live-right operand spill and allocation/return layout differences.
 Use targeted source and genuine neighboring translation-unit ownership.
 The 21 nonzero-sized unresolved functions remain in the work queue,
 but breadth is secondary to exact closure. Six zero-sized symbols
