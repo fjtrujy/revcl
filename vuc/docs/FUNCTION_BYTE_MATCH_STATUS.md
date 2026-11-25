@@ -14,9 +14,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **241** exact functions (80.87% of named symbols), **31,014** verified exact instruction bytes.
 - Exact functions occupy **31,014/163,241** original bytes across all named function extents (**19.0%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **28** selected experimental functions, **28** eligible original-length partials matching **11,271/17,664** bytes
+- **29** selected experimental functions, **29** eligible original-length partials matching **13,218/19,723** bytes
   within those partial functions only.
-- **29** unresolved symbols, including **6** zero-sized symbols.
+- **28** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -37,6 +37,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
 | 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 650/754 | 104 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
+| 0x0806fb30 | `ParseFile()` | 2059 | 1947/2059 | 112 |
 | 0x080611c0 | `yyFlexLexer::yy_get_next_buffer()` | 550 | 430/550 | 120 |
 | 0x08051b30 | `BroadcastMove(IR::Register const&, IR::Register const&, InstructionList&)` | 416 | 191/416 | 225 |
 | 0x0804ffb0 | `bool Canonize_TryReduceExpr<unsigned int>(IR::Expr_Data*, unsigned int&)` | 359 | 116/359 | 243 |
@@ -60,7 +61,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | — |
 | 0x08060810 | `yyFlexLexer::yylex()` | 1698 | — |
-| 0x0806fb30 | `ParseFile()` | 2059 | — |
 | 0x08049e70 | `AsmOutput_Emit(InstructionList&)` | 2168 | — |
 | 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | — |
 | 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type>> const&, MLGameString const&)` | 2510 | — |

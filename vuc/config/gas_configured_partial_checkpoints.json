@@ -95,5 +95,13 @@
     "exact_bytes_floor": 119,
     "relocations": 70,
     "verified_literal_bytes": 3
+  },
+  "vuc/config/parsefile_partial_nov25.json": {
+    "function": "_Z9ParseFilev",
+    "address": "0x0806fb30",
+    "original_size": 2059,
+    "exact_bytes_floor": 1947,
+    "relocations": 145,
+    "verified_literal_bytes": 279
   }
 }

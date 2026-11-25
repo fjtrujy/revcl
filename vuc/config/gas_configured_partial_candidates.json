@@ -10,5 +10,6 @@
   "vuc/config/check_ast_decl_partial_nov25.json",
   "vuc/config/canonize_reduce_partial_nov25.json",
   "vuc/config/parseargs_inline_copy_partial_nov25.json",
-  "vuc/config/translate_lval_partial_nov25.json"
+  "vuc/config/translate_lval_partial_nov25.json",
+  "vuc/config/parsefile_partial_nov25.json"
 ]

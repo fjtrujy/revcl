@@ -11,11 +11,11 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 25 checkpoint has 241 exact functions (31,014 instruction
-bytes), 28 partials and 29 unresolved symbols of 298 named text functions.
+bytes), 29 partials and 28 unresolved symbols of 298 named text functions.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
-Prioritize all 23 remaining nonzero-sized unresolved functions: establish a
+Prioritize all 22 remaining nonzero-sized unresolved functions: establish a
 strictly authenticated original-length partial or exact candidate for each.
 Preserve the current partial floors and do not repeatedly spend entire
 rounds on the final bytes of the same near-exact candidates. Six zero-sized
