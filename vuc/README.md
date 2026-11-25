@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[stream cleanup negative controls](docs/2026-11-25-near-exact-stream-cleanup-controls.md),
 [fold-expression nested dispatch](docs/2026-11-25-fold-nested-dispatch.md),
 [broadcast move exact](docs/2026-11-25-broadcast-move-exact.md),
 [broadcast move near-exact](docs/2026-11-25-broadcast-move-closure.md),

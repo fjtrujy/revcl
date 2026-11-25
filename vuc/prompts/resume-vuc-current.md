@@ -56,3 +56,5 @@ After every verified improvement:
    historical notes as dated evidence.
 5. Commit locally, with exact and partial statistics distinguished from
    whole-ELF equality.
+
+Near-exact stream cleanup follow-up: see `vuc/docs/2026-11-25-near-exact-stream-cleanup-controls.md` for stopped negative-control experiments; do not repeat the same helper and header-order grids. No score changes.
