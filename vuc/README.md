@@ -14,8 +14,8 @@ all **298** original named text symbols:
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 37 | 16,785 |
 | **Total exact** | **251 (84.23%)** | **36,096** |
-| Authenticated partial | 24 | 18,955 / 26,177 |
-| Unresolved | 23 | Not scored |
+| Authenticated partial | 25 | 20,032 / 27,347 |
+| Unresolved | 22 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
 function statistics, not whole-executable byte matching. VUC still has
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[AST declaration translation partial](docs/2026-11-25-translate-ast-decl.md),
 [Declaration fragment translation partial](docs/2026-11-25-translate-frag-decl.md),
 [AST expression translation partial](docs/2026-11-25-translate-ast-expr.md),
 [Actual parameter checker partial](docs/2026-11-25-check-actual-param-list.md),

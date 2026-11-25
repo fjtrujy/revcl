@@ -11,7 +11,7 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 25 checkpoint has 251 exact functions (36,096 instruction
-bytes), 24 partials and 23 unresolved symbols of 298 named text functions.
+bytes), 25 partials and 22 unresolved symbols of 298 named text functions.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
@@ -23,7 +23,7 @@ Type vector insertion now matches 516/525 and TryOpenFile 682/754.
 BroadcastMove is now exact (416/416).
 Canonize_FoldExpr improved to 191/410; remaining live-right operand spill and allocation/return layout differences.
 Use targeted source and genuine neighboring translation-unit ownership.
-The 21 nonzero-sized unresolved functions remain in the work queue,
+The 16 nonzero-sized unresolved functions remain in the work queue,
 but breadth is secondary to exact closure. Six zero-sized symbols
 require independent extent research.
 
@@ -43,7 +43,7 @@ Do not compile a combined list under one compiler recipe or double-count
 historical partials promoted by the configured compiler.
 
 Prioritize the closest remaining functions from the generated report.
-As of this checkpoint: Module binder 548/552; script_error 155/161; scope vector insertion 733/746.
+As of this checkpoint: Module binder is exact; script_error remains 155/161; scope vector insertion remains 733/746.
 Avoid replaying exhausted equivalent expressions; try authentic source
 unit context and new function families, and preserve verified partial gains.
 
@@ -72,3 +72,5 @@ Previously unresolved CheckActualParamList now has a protected 698/2510 checkpoi
 Previously unresolved Translate(ASTExpr*,unsigned,int) now matches 2335/2501 on both historical GCC snapshots (104 relocations, 2 literal bytes, all 11 switch destinations). See `vuc/docs/2026-11-25-translate-ast-expr.md`. Use the recovered unary dispatch, legacy list-copy and callee traversal context for further closure.
 
 Previously unresolved TranslateFrag(ASTDecl*) now matches 2096/2659 on both historical GCC snapshots (98 relocations, 11 literal bytes, all five switch destinations). See `vuc/docs/2026-11-25-translate-frag-decl.md`. Reuse the raw-storage ASTNodeList and append/accessor ownership for the remaining translation bodies.
+
+Previously unresolved Translate(ASTDecl*) now matches 1077/1170 on both historical GCC snapshots (61 relocations, two literal bytes, all five switch destinations). See `vuc/docs/2026-11-25-translate-ast-decl.md`. Reuse the early register-name reference and null-initializer branch prediction; the remaining 93 bytes include Type and string temporary scheduling and null-return cleanup.

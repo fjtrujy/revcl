@@ -154,5 +154,14 @@
     "relocations": 98,
     "verified_literal_bytes": 11,
     "verified_jump_table_bytes": 20
+  },
+  "vuc/config/translate_ast_decl_partial_nov25.json": {
+    "function": "_Z9TranslateP7ASTDecl",
+    "address": "0x0806ce20",
+    "original_size": 1170,
+    "exact_bytes_floor": 1077,
+    "relocations": 61,
+    "verified_literal_bytes": 2,
+    "verified_jump_table_bytes": 20
   }
 }

@@ -14,9 +14,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Named text symbols: **298**.
 - **251** exact functions (84.23% of named symbols), **36,096** verified exact instruction bytes.
 - Exact functions occupy **36,096/163,241** original bytes across all named function extents (**22.1%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **24** selected experimental functions, **24** eligible original-length partials matching **18,955/26,177** bytes
+- **25** selected experimental functions, **25** eligible original-length partials matching **20,032/27,347** bytes
   within those partial functions only.
-- **23** unresolved symbols, including **6** zero-sized symbols.
+- **22** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -34,6 +34,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08060810 | `yyFlexLexer::yylex()` | 1698 | 1617/1698 | 81 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
+| 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | 1077/1170 | 93 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x0806fb30 | `ParseFile()` | 2059 | 1947/2059 | 112 |
 | 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | 2335/2501 | 166 |
@@ -52,7 +53,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes |
 | --- | --- | ---: | ---: |
-| 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | — |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | — |
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | — |
