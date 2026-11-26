@@ -13,7 +13,6 @@
   "vuc/config/type_vector_binder_context_partial_nov25.json",
   "vuc/config/try_open_file_binder_owner_partial_nov25.json",
   "vuc/config/canonize_fold_nested_dispatch_partial_nov25.json",
-  "vuc/config/yylex_recovered_actions_partial_nov25.json",
   "vuc/config/check_actual_param_list_partial_nov25.json",
   "vuc/config/translate_ast_expr_partial_nov25.json",
   "vuc/config/translate_frag_decl_partial_nov25.json",

@@ -48,7 +48,7 @@
       "address": "0x08074e20"
     }
   },
-  "source": "vuc/probes/YyLexRecoveredActionsNov25.cpp",
+  "source": "vuc/probes/YyLexLexemeOwnerNov25.cpp",
   "flags": [
     "-O2",
     "-frename-registers"

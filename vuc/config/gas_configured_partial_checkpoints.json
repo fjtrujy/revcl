@@ -111,15 +111,6 @@
     "relocations": 9,
     "verified_literal_bytes": 0
   },
-  "vuc/config/yylex_recovered_actions_partial_nov25.json": {
-    "function": "_ZN11yyFlexLexer5yylexEv",
-    "address": "0x08060810",
-    "original_size": 1698,
-    "exact_bytes_floor": 1617,
-    "relocations": 55,
-    "verified_literal_bytes": 115,
-    "verified_jump_table_bytes": 260
-  },
   "vuc/config/check_actual_param_list_partial_nov25.json": {
     "function": "_Z20CheckActualParamListRK11ASTNodeListIP7ASTExprERKSt6vectorI4TypeSaIS6_EERK12MLGameString",
     "address": "0x08061a20",

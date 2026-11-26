@@ -12,9 +12,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **252** exact functions (84.56% of named symbols), **37,279** verified exact instruction bytes.
-- Exact functions occupy **37,279/163,241** original bytes across all named function extents (**22.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **24** selected experimental functions, **24** eligible original-length partials matching **18,945/26,164** bytes
+- **253** exact functions (84.90% of named symbols), **38,977** verified exact instruction bytes.
+- Exact functions occupy **38,977/163,241** original bytes across all named function extents (**23.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **23** selected experimental functions, **23** eligible original-length partials matching **17,328/24,466** bytes
   within those partial functions only.
 - **22** unresolved symbols, including **6** zero-sized symbols.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -31,7 +31,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 347/382 | 35 |
 | 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 682/754 | 72 |
-| 0x08060810 | `yyFlexLexer::yylex()` | 1698 | 1617/1698 | 81 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
@@ -202,6 +201,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08060790 | `_GLOBAL__I_script_debug` | 31 | 31/31 |
 | 0x080607b0 | `ASTNode::apa()` | 5 | 5/5 |
 | 0x080607c0 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
+| 0x08060810 | `yyFlexLexer::yylex()` | 1698 | 1698/1698 |
 | 0x08060ec0 | `yyFlexLexer::yyFlexLexer(std::istream*, std::ostream*)` | 138 | 138/138 |
 | 0x08060f50 | `yyFlexLexer::yyFlexLexer(std::istream*, std::ostream*)` | 138 | 138/138 |
 | 0x08060fe0 | `yyFlexLexer::~yyFlexLexer()` | 78 | 78/78 |

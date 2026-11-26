@@ -36,5 +36,6 @@
   "vuc/config/broadcast_move_exact_nov25.json",
   "vuc/config/listfile_write_to_file_exact_nov25.json",
   "vuc/config/value_set_constval_exact_nov25.json",
-  "vuc/config/check_ast_decl_exact_nov25.json"
+  "vuc/config/check_ast_decl_exact_nov25.json",
+  "vuc/config/yylex_exact_nov26.json"
 ]

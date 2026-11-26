@@ -12,9 +12,9 @@ all **298** original named text symbols:
 | State | Functions | Verified instruction bytes |
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
-| Exact (GAS-configured GCC) | 38 | 17,968 |
-| **Total exact** | **252 (84.56%)** | **37,279** |
-| Authenticated partial | 24 | 18,945 / 26,164 |
+| Exact (GAS-configured GCC) | 39 | 19,666 |
+| **Total exact** | **253 (84.90%)** | **38,977** |
+| Authenticated partial | 23 | 17,328 / 24,466 |
 | Unresolved | 22 | Not scored |
 
 The unresolved count includes six zero-sized symbols. These are named
@@ -31,6 +31,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[Flex scanner lexeme ownership frontier](docs/2026-11-26-yylex-lexeme-ownership.md),
 [AST declaration register-renaming frontier](docs/2026-11-25-translate-ast-decl-register-frontier.md),
 [AST declaration translation near-exact](docs/2026-11-25-translate-ast-decl-near-exact.md),
 [AST declaration checker exact](docs/2026-11-25-check-ast-decl-exact.md),
@@ -92,7 +93,7 @@ The native default builds two **separate CMake targets**: `vcl`, the complete
 executable, and `vuc`, an **object library containing 100 compilable source
 units**. VUC is not linked into VCL and is **not yet a runnable compiler**.
 Five other VUC C++ units require GCC 3.3's internal libstdc++ definitions
-and eleven additional source-owner units are retained as historical
+and twenty-one additional source-owner units are retained as historical
 **match-only** sources in `vuc/CMakeLists.txt` (their overlapping definitions
 must not be linked into the native object target).
 No source is discarded, renamed, or silently rewritten to satisfy modern
@@ -102,7 +103,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 252 accepted function-manifest entries across both suites
+`ctest` additionally checks that all 253 accepted function-manifest entries across both suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
@@ -244,8 +245,8 @@ limactl shell revcl-oracle -- python3 \
 ```
 
 The legacy gate checks **214 exact function-symbol records** covering
-19,311 instruction bytes. The configured gate checks another **38** records
-covering 17,968 bytes. The legacy selected manifest also retains historical
+19,311 instruction bytes. The configured gate checks another **39** records
+covering 19,666 bytes. The legacy selected manifest also retains historical
 partial candidates; passing it as an exact suite is expected to fail until
 those particular recipes are exact. Unaccepted reconstruction candidates
 remain in `vuc/probes/`. Final completion requires equality of the entire
