@@ -16,8 +16,8 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **253 (84.90%)** | **38,977** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **259 (86.91%)** | **39,211** |
-| Authenticated partial | 24 | 17,447 / 26,120 |
-| Unresolved | 15 | Not scored |
+| Authenticated partial | 25 | 20,542 / 29,239 |
+| Unresolved | 14 | Not scored |
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
@@ -36,6 +36,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[statement binder and Bison grammar recovery](docs/2026-11-26-bind-stmt-and-parser-grammar.md),
 [Flex scanner lexeme ownership frontier](docs/2026-11-26-yylex-lexeme-ownership.md),
 [AST declaration register-renaming frontier](docs/2026-11-25-translate-ast-decl-register-frontier.md),
 [AST declaration translation near-exact](docs/2026-11-25-translate-ast-decl-near-exact.md),

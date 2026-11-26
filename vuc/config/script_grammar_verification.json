@@ -1,0 +1,85 @@
+{
+  "scope": "parser_grammar_data_not_function_match",
+  "original_sha256": "14c77997057f279ab25a3591c6a379d6e4744f2b1551271d43602948c037d8cf",
+  "grammar_sha256": "f2612e66b1f703355e8dcc657bb5c8f4025d2872c960025cd9e9983d2eb68a65",
+  "generator": "GNU Bison 1.35",
+  "rules": 89,
+  "states": 181,
+  "user_tokens": 56,
+  "named_symbols": 82,
+  "numeric_table_bytes": 4247,
+  "verified_tables": [
+    {
+      "symbol": "yytranslate",
+      "address": "0x8073560",
+      "size": 297,
+      "sha256": "9500d3d8346ba2d16cb0468f5e3feb86ef7c4ab8c35ef6c7f0eeec3653444686"
+    },
+    {
+      "symbol": "yyprhs",
+      "address": "0x80736a0",
+      "size": 180,
+      "sha256": "ef42740533fab99b657ed2ab773a71c118c0d2ad9c333f2b7a9d2292d270e054"
+    },
+    {
+      "symbol": "yyrhs",
+      "address": "0x8073760",
+      "size": 618,
+      "sha256": "0529f494fb600ac46a343d8d8d936103db914ba81e63f96549e1679b786a4c0b"
+    },
+    {
+      "symbol": "yyrline",
+      "address": "0x80739e0",
+      "size": 180,
+      "sha256": "d0358cbdd7b2eb737ba40bc3c40367204fe75f8e73911631d71913c6bfb0b6f3"
+    },
+    {
+      "symbol": "yyr1",
+      "address": "0x8073c00",
+      "size": 180,
+      "sha256": "62e73df7c254cfc214ff1134a4efc61e3d7c643357b3cb799c06655d8cb41002"
+    },
+    {
+      "symbol": "yyr2",
+      "address": "0x8073cc0",
+      "size": 180,
+      "sha256": "639ff257506eda63ce770539e47fc1d1cc7ae2a8b0a94479494bb75fecf207d4"
+    },
+    {
+      "symbol": "yydefact",
+      "address": "0x8073d80",
+      "size": 362,
+      "sha256": "8cace66de25726d8da49b5457eae026dffe0c7036f86e60cafd35a94aaad0b74"
+    },
+    {
+      "symbol": "yydefgoto",
+      "address": "0x8073f00",
+      "size": 46,
+      "sha256": "c765a200abebdf5cbb427fd476f7e76873661acfc64816a6a7ce873ce7988aa1"
+    },
+    {
+      "symbol": "yypact",
+      "address": "0x8073f40",
+      "size": 362,
+      "sha256": "707f2b3a129c505dedc811548287f33c68660c9b622f94a17e9703b078c2da7d"
+    },
+    {
+      "symbol": "yypgoto",
+      "address": "0x80740c0",
+      "size": 46,
+      "sha256": "d06c7784ba5354de62b1cfb462b9ba8e7d05da9a596cef2cf583e3929531c0ef"
+    },
+    {
+      "symbol": "yytable",
+      "address": "0x8074100",
+      "size": 898,
+      "sha256": "723c8f4410101e1c6582b8f07f2ae6028b20b7f72cdde5f4920167675a70c74b"
+    },
+    {
+      "symbol": "yycheck",
+      "address": "0x80744a0",
+      "size": 898,
+      "sha256": "e67ffbce148dec051e6b4fe18d09d6c411dbb79e19f82d9cdc1aa05d710b72f0"
+    }
+  ]
+}
