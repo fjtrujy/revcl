@@ -2,14 +2,13 @@
   "function": "_Z17TranslateCallInfoP10ASTFunCall",
   "address": "0x0806ab10",
   "size": 644,
-  "source": "vuc/probes/TranslateCallInfoNestedNov23.cpp",
+  "source": "vuc/probes/TranslateCallInfoBooleanOwnerNov27.cpp",
   "relocations": {
     "_Znaj": "0x080499ac",
     "memcpy": "0x080498ac"
   },
   "flags": [
     "-O2",
-    "-frename-registers",
-    "-falign-jumps=4"
+    "-frename-registers"
   ]
 }

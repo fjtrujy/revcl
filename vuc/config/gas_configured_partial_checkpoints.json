@@ -27,7 +27,7 @@
     "function": "_Z17TranslateCallInfoP10ASTFunCall",
     "address": "0x0806ab10",
     "original_size": 644,
-    "exact_bytes_floor": 76,
+    "exact_bytes_floor": 144,
     "relocations": 6,
     "verified_literal_bytes": 0
   },

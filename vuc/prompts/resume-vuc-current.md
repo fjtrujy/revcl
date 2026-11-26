@@ -10,10 +10,14 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 26 checkpoint has 256 exact functions (44,425 instruction
+The November 27 checkpoint has 256 exact functions (44,425 instruction
 bytes), six independently verified runtime bodies (234 bytes), 30 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
 262 (44,659 bytes).
+TranslateCallInfo(ASTFunCall*) improved from 76/644 to 144/644 on both
+configured snapshots, with six authenticated relocations. The original
+float4 mask 15 is for non-array types; use the new boolean-format
+list and std::vector<Type> owner. See 2026-11-27-callinfo-boolean-owner.md.
 script_error(const char*) is exact (161/161, 15 relocations, 284 literal
 bytes) with the full compiler pipeline owner on both configured snapshots.
 See 2026-11-26-script-error-full-compiler-owner.md.
