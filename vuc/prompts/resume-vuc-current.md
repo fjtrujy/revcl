@@ -10,17 +10,16 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 26 checkpoint has 253 exact functions (38,977 instruction
-bytes), six independently verified runtime bodies (234 bytes), 33 partials
+The November 26 checkpoint has 254 exact functions (42,096 instruction
+bytes), six independently verified runtime bodies (234 bytes), 32 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-259 (39,211 bytes).
+260 (42,330 bytes).
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
 Prioritize the remaining unresolved application functions for new authenticated
 partials before repeating near-exact register-only controls.
-Do not spend time improving existing partial scores until every remaining
-unresolved symbol has an authenticated original-size candidate.
+When the user requests byte-exact functions, prioritize closure of near-exact partials; otherwise prioritize the unresolved queue.
 The general expression assembler now has a protected 660/7990 checkpoint
 (436 relocations, 410 literal bytes) on both configured GCC snapshots; see
 2026-11-26-assemble-general-partial.md. Do not optimize it until the unresolved
@@ -181,3 +180,11 @@ semantic targets are the rule 88 argument evaluation order and early
 reduction block lengths, plus the unidentified ASTFuncDecl word. See
 `vuc/docs/2026-11-26-parser-reduction-owner.md` for 166 recorded attempts
 (154 successful compiles); do not repeat the same grids.
+
+Exact closure update: Bind(ASTStmt*, SymbolTable&) is now 3119/3119,
+180 relocations, 29 literal bytes and 44 switch-table bytes. The exact
+source uses the recovered nonconst reference-returning operator[] and
+Size() const for diagnostic stack access. The same technique gives
+Bind(ASTDecl*, SymbolTable&) 2544/2726 (36 additional verified bytes).
+See `vuc/docs/2026-11-26-statement-binder-exact.md`. The previous six
+unresolved functions remain; pursue exact partial closure when requested.

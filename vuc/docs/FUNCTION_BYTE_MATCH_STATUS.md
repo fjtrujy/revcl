@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **253** exact functions (84.90% of named symbols), **38,977** verified exact instruction bytes.
+- **254** exact functions (85.23% of named symbols), **42,096** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **259** total byte-exact bodies (86.91% of named symbols), **39,211** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **38,977/163,475** original bytes across all known named function extents (**23.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **33** selected experimental functions, **33** eligible original-length partials matching **30,202/62,577** bytes
+- **260** total byte-exact bodies (87.25% of named symbols), **42,330** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **42,096/163,475** original bytes across all known named function extents (**25.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **32** selected experimental functions, **32** eligible original-length partials matching **27,143/59,458** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -30,7 +30,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08049e70 | `AsmOutput_Emit(InstructionList&)` | 2168 | 2160/2168 | 8 |
 | 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 516/525 | 9 |
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
-| 0x0804ac00 | `Bind(ASTStmt*, SymbolTable&)` | 3119 | 3095/3119 | 24 |
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 347/382 | 35 |
 | 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 682/754 | 72 |
@@ -39,7 +38,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x0806fb30 | `ParseFile()` | 2059 | 1947/2059 | 112 |
 | 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | 2335/2501 | 166 |
-| 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | 2508/2726 | 218 |
+| 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | 2544/2726 | 182 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 191/410 | 219 |
 | 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 644/919 | 275 |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
@@ -107,6 +106,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0804a920 | `_GLOBAL__I__ZN7ASTNode3memE` | 31 | 31/31 |
 | 0x0804a940 | `__static_initialization_and_destruction_0(int, int)` | 393 | 393/393 |
 | 0x0804aad0 | `Bind(ASTFunCall*, SymbolTable&)` | 304 | 304/304 |
+| 0x0804ac00 | `Bind(ASTStmt*, SymbolTable&)` | 3119 | 3119/3119 |
 | 0x0804b830 | `Bind(ASTExpr*, SymbolTable&)` | 959 | 959/959 |
 | 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | 552/552 |
 | 0x0804ebb0 | `__tcf_0` | 16 | 16/16 |

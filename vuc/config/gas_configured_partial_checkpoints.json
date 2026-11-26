@@ -154,20 +154,11 @@
     "relocations": 84,
     "verified_literal_bytes": 122
   },
-  "vuc/config/bind_ast_stmt_scoped_partial_nov26.json": {
-    "function": "_Z4BindP7ASTStmtR11SymbolTable",
-    "address": "0x0804ac00",
-    "original_size": 3119,
-    "exact_bytes_floor": 3095,
-    "relocations": 180,
-    "verified_literal_bytes": 29,
-    "verified_jump_table_bytes": 44
-  },
   "vuc/config/bind_ast_decl_copy_partial_nov26.json": {
     "function": "_Z4BindP7ASTDeclR11SymbolTable",
     "address": "0x0804bf80",
     "original_size": 2726,
-    "exact_bytes_floor": 2508,
+    "exact_bytes_floor": 2544,
     "relocations": 142,
     "verified_literal_bytes": 42,
     "verified_jump_table_bytes": 20

@@ -15,6 +15,7 @@ set(VUC_PORTABLE_SOURCES
   src/AssembleModule.cpp
   src/BindASTExpr.cpp
   src/BindASTFunCall.cpp
+  src/BindASTStmt.cpp
   src/BindLists.cpp
   src/CanonizeStmt.cpp
   src/ConcatenateBinOp.cpp

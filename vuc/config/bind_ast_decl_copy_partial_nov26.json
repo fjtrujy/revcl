@@ -50,7 +50,7 @@
       "currFileName": "0x08077b80"
     }
   },
-  "source": "vuc/probes/BindASTDeclCopyNov26.cpp",
+  "source": "vuc/probes/BindASTDeclAccessNov26.cpp",
   "flags": [
     "-O2",
     "-frename-registers"

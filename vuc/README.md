@@ -12,11 +12,11 @@ all **298** original named text symbols:
 | State | Functions | Verified instruction bytes |
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
-| Exact (GAS-configured GCC) | 39 | 19,666 |
-| **Source-reconstructed exact** | **253 (84.90%)** | **38,977** |
+| Exact (GAS-configured GCC) | 40 | 22,785 |
+| **Source-reconstructed exact** | **254 (85.23%)** | **42,096** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **259 (86.91%)** | **39,211** |
-| Authenticated partial | 33 | 30,202 / 62,577 |
+| **Total exact bodies** | **260 (87.25%)** | **42,330** |
+| Authenticated partial | 32 | 27,143 / 59,458 |
 | Unresolved | 6 | Not scored |
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
@@ -36,6 +36,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[exact statement binder and declaration binder improvement](docs/2026-11-26-statement-binder-exact.md),
 [expression register partial](docs/2026-11-26-assemble-expr-reg-partial.md),
 [general expression assembler partial](docs/2026-11-26-assemble-general-partial.md),
 [lvalue checker partial](docs/2026-11-26-check-ast-lval-partial.md),
@@ -112,7 +113,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 253 accepted function-manifest entries across both suites
+`ctest` additionally checks that all 254 accepted function-manifest entries across both suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
@@ -254,8 +255,8 @@ limactl shell revcl-oracle -- python3 \
 ```
 
 The legacy gate checks **214 exact function-symbol records** covering
-19,311 instruction bytes. The configured gate checks another **39** records
-covering 19,666 bytes. The legacy selected manifest also retains historical
+19,311 instruction bytes. The configured gate checks another **40** records
+covering 22,785 bytes. The legacy selected manifest also retains historical
 partial candidates; passing it as an exact suite is expected to fail until
 those particular recipes are exact. Unaccepted reconstruction candidates
 remain in `vuc/probes/`. Final completion requires equality of the entire
