@@ -18,7 +18,7 @@ diagnostic only; no matching instruction bytes are counted.
 | AssembleAssign | 5110 | 5109 | AssembleAssignChannelOwnerNov26.cpp |
 | AssembleExprReg | 1315 | 1314 | AssembleExprRegConstFallbackNov26.cpp |
 | AddFloat4Members | 4538 | 4536 | AddFloat4MembersDirectCopyNov26.cpp |
-| Translate(ASTStmt*) | 3749 | 3733 | TranslateASTStmtInlineCopyNov26.cpp |
+| Translate(ASTStmt*) | 3749 | 3781 | TranslateASTStmtInlineCopyNov26.cpp |
 | Check(ASTStmt*) | 6119 | 5895 | CheckASTStmtCallOwnerNov26.cpp |
 | AssembleBinOpInt | 7588 | 7343 | AssembleBinOpIntFreshNov26.cpp |
 
@@ -69,7 +69,8 @@ useful than simply reducing the extent gap.
 ### Translate(ASTStmt*) and Check(ASTStmt*)
 
 The statement translator includes all ten AST cases and reproduces a
-3733-byte extent with the byte-list copy inlined. Its first switch
+3781-byte extent for the retained byte-list copy owner (a separate control
+reached 3733 bytes). Its first switch
 destinations are close, but later destinations differ. Explicit line
 references, return intermediates and alternate inlining did not pass
 the strict jump-table gate. For the checker, the call-owner model

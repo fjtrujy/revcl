@@ -16,9 +16,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **259** total byte-exact bodies (86.91% of named symbols), **39,211** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **38,977/163,475** original bytes across all known named function extents (**23.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **29** selected experimental functions, **29** eligible original-length partials matching **26,157/44,413** bytes
+- **30** selected experimental functions, **30** eligible original-length partials matching **26,817/52,403** bytes
   within those partial functions only.
-- **10** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
+- **9** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -54,6 +54,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type>> const&, MLGameString const&)` | 2510 | 698/2510 | 1812 |
 | 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | 567/4583 | 4016 |
 | 0x080687a0 | `Check(ASTLValExpr*)` | 5174 | 203/5174 | 4971 |
+| 0x08052200 | `Assemble(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7990 | 660/7990 | 7330 |
 
 ## Unresolved function symbols
 
@@ -65,7 +66,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08054da0 | `AssembleAssign(IR::Stmt_Data*, InstructionList&)` | 5110 | — |
 | 0x08062470 | `Check(ASTStmt*)` | 6119 | — |
 | 0x08058640 | `AssembleBinOpInt(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7588 | — |
-| 0x08052200 | `Assemble(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7990 | — |
 | 0x08056210 | `AssembleBinOpFloat4(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 9258 | — |
 | 0x0805cd30 | `script_parse()` | 14922 | — |
 | 0x08063c60 | `Check(ASTExpr*)` | 19262 | — |

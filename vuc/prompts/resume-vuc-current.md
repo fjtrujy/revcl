@@ -11,8 +11,8 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 26 checkpoint has 253 exact functions (38,977 instruction
-bytes), six independently verified runtime bodies (234 bytes), 29 partials
-and 10 unresolved symbols of 298 named text functions. Total exact bodies:
+bytes), six independently verified runtime bodies (234 bytes), 30 partials
+and 9 unresolved symbols of 298 named text functions. Total exact bodies:
 259 (39,211 bytes).
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
@@ -21,6 +21,10 @@ Prioritize the remaining unresolved application functions for new authenticated
 partials before repeating near-exact register-only controls.
 Do not spend time improving existing partial scores until every remaining
 unresolved symbol has an authenticated original-size candidate.
+The general expression assembler now has a protected 660/7990 checkpoint
+(436 relocations, 410 literal bytes) on both configured GCC snapshots; see
+2026-11-26-assemble-general-partial.md. Do not optimize it until the unresolved
+queue is empty.
 ExportSymbols now has a protected 567/4583 partial, including its exact
 type-name pointer table. Check(ASTLValExpr*) now has a protected 203/5174
 partial with 308 relocations, 204 literal bytes, and the same checked
@@ -33,7 +37,7 @@ All six zero-st_size runtime functions are verified exact using pinned archived
 CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
-The 10 unresolved application functions remain the priority. The statement
+The 9 unresolved application functions remain the priority. The statement
 assembler now has a protected 119/1654 checkpoint, see
 `vuc/docs/2026-11-26-assemble-stmt-partial.md`.
 

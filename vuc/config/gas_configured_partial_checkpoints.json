@@ -198,5 +198,13 @@
     "relocations": 308,
     "verified_literal_bytes": 204,
     "verified_data_bytes": 28
+  },
+  "vuc/config/assemble_expr_general_copy_owner_partial_nov26.json": {
+    "function": "_Z8AssembleRKN2IR8RegisterEPNS_9Expr_DataER15InstructionList",
+    "address": "0x08052200",
+    "original_size": 7990,
+    "exact_bytes_floor": 660,
+    "relocations": 436,
+    "verified_literal_bytes": 410
   }
 }
