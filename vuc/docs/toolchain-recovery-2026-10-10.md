@@ -1,5 +1,10 @@
 # GCC 3.3.3 January 2004 recovery evidence
 
+> **November 26 update:** The original January Debian compiler frontend,
+> driver and all 186 packaged C++ headers have now been extracted from the
+> archived Knoppix CD. See [the recovery report](2026-11-26-debian-0pre3-recovery.md).
+> The earlier archive-package availability findings below remain historical.
+
 Target VUC ELF .comment compiler labels:
 - `GCC: (GNU) 3.3.3 20031206 (prerelease) (Debian)` (4 copies)
 - `GCC: (GNU) 3.3.3 20040125 (prerelease) (Debian)` (24 copies)

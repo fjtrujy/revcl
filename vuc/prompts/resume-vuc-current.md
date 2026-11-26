@@ -60,6 +60,17 @@ against GAS 2.15:
 - `/tmp/vuc-gcc333-jan25-gas215-configured/g++-jan25-gas215-configured`
 - `/tmp/vuc-gcc333-dec06-gas215-configured/g++-dec06-gas215-configured`
 
+Original Debian January 25 GCC 3.3.3-0pre3 is now recovered, including its
+cc1plus, driver and 186 verified C++ headers. See
+`vuc/docs/2026-11-26-debian-0pre3-recovery.md` and the range extractor
+`vuc/scripts/recover_debian_0pre3.py`. Guest controls are
+`/tmp/vuc-debian-0pre3/g++-0pre3` and
+`/tmp/vuc-debian-0pre3/g++-original-headers`. The original frontend with
+compatibility headers reproduces all 41 configured exact and 26 partial
+checkpoints; no new exact function. Do not silently substitute the archived
+frontend for legacy unmerged literal recipes. The December build is still
+only a reconstructed upstream snapshot.
+
 Retain the older `/tmp/vuc-binutils215/g++-jan25-as215` wrapper for the
 legacy regression suite. Use the README's combined reproduction procedure.
 Do not compile a combined list under one compiler recipe or double-count
