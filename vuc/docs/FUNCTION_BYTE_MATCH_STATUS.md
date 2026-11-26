@@ -13,10 +13,12 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 - Named text symbols: **298**.
 - **253** exact functions (84.90% of named symbols), **38,977** verified exact instruction bytes.
-- Exact functions occupy **38,977/163,241** original bytes across all named function extents (**23.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **23** selected experimental functions, **23** eligible original-length partials matching **17,328/24,466** bytes
+- **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
+- **259** total byte-exact bodies (86.91% of named symbols), **39,211** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **38,977/163,475** original bytes across all known named function extents (**23.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **24** selected experimental functions, **24** eligible original-length partials matching **17,447/26,120** bytes
   within those partial functions only.
-- **22** unresolved symbols, including **6** zero-sized symbols.
+- **15** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -45,6 +47,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 76/644 | 568 |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 207/777 | 570 |
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | 119/1351 | 1232 |
+| 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 119/1654 | 1535 |
 | 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type>> const&, MLGameString const&)` | 2510 | 698/2510 | 1812 |
 
 ## Unresolved function symbols
@@ -52,7 +55,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | Original address | Function | Original size | Verified bytes |
 | --- | --- | ---: | ---: |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
-| 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | — |
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | — |
 | 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | — |
 | 0x0804ac00 | `Bind(ASTStmt*, SymbolTable&)` | 3119 | — |
@@ -67,12 +69,21 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08056210 | `AssembleBinOpFloat4(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 9258 | — |
 | 0x0805cd30 | `script_parse()` | 14922 | — |
 | 0x08063c60 | `Check(ASTExpr*)` | 19262 | — |
-| 0x08049a20 | `_start` | 0 | — |
-| 0x08049a44 | `call_gmon_start` | 0 | — |
-| 0x08049a70 | `__do_global_dtors_aux` | 0 | — |
-| 0x08049ab0 | `frame_dummy` | 0 | — |
-| 0x08072020 | `__i686.get_pc_thunk.bx` | 0 | — |
-| 0x08072030 | `__do_global_ctors_aux` | 0 | — |
+
+## Independently recovered runtime functions
+
+Raw ELF st_size remains zero. Recovered extents end at actual terminal instructions;
+inter-function alignment is excluded. Verification uses pinned Debian CRT objects
+and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-recovery.md).
+
+| Original address | Function | Recovered extent | Verified bytes |
+| --- | --- | ---: | ---: |
+| 0x08049a20 | `_start` | 34 | 34/34 |
+| 0x08049a44 | `call_gmon_start` | 34 | 34/34 |
+| 0x08049a70 | `__do_global_dtors_aux` | 62 | 62/62 |
+| 0x08049ab0 | `frame_dummy` | 52 | 52/52 |
+| 0x08072020 | `__i686.get_pc_thunk.bx` | 4 | 4/4 |
+| 0x08072030 | `__do_global_ctors_aux` | 48 | 48/48 |
 
 ## Accepted byte-exact function symbols
 

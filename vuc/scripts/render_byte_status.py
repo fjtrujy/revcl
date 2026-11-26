@@ -83,7 +83,7 @@ def main():
     _, elf = load_module(VUC / "scripts/decomp.py", "vuc_d_report").load()
     rows = coverage.classify(elf, exact, selected)
     names = demangle([row[5] for row in rows])
-    exact_rows, partial_rows, unresolved_rows = [], [], []
+    exact_rows, runtime_rows, partial_rows, unresolved_rows = [], [], [], []
     for row, name in zip(rows, names):
         addr, size, state, manifest, src, symbol = row
         display = chr(96) + name.replace(chr(96), "'") + chr(96)
@@ -91,6 +91,8 @@ def main():
             if size <= 0:
                 raise ValueError("Zero-sized symbol cannot be exact")
             exact_rows.append((addr, size, size, 0, display))
+        elif state == "RUNTIME_EXACT":
+            runtime_rows.append((addr, size, size, 0, display))
         elif state == "EXPERIMENTAL":
             entry = parts[manifest]
             if (entry["function"] != symbol or
@@ -105,7 +107,7 @@ def main():
         else:
             unresolved_rows.append((addr, size, None, None, display))
     scored = [r for r in partial_rows if r[2] is not None]
-    all_original_named_bytes = sum(r[1] for r in exact_rows + partial_rows + unresolved_rows)
+    all_original_named_bytes = sum(r[1] for r in exact_rows + runtime_rows + partial_rows + unresolved_rows)
     exact_original_named_bytes = sum(r[1] for r in exact_rows)
     if len(exact_rows) != len(exact):
         raise ValueError("Exact manifest totals differ")
@@ -127,15 +129,19 @@ def main():
         f"- Named text symbols: **{len(rows)}**.",
         f"- **{len(exact_rows)}** exact functions ({len(exact_rows) / len(rows):.2%} of named symbols), **{sum(r[1] for r in exact_rows):,}**"
         " verified exact instruction bytes.",
-        f"- Exact functions occupy **{exact_original_named_bytes:,}/{all_original_named_bytes:,}** "
-        f"original bytes across all named function extents (**{exact_original_named_bytes / all_original_named_bytes:.1%}**). "
+        f"- **{len(runtime_rows)}** independently verified runtime functions with zero ELF st_size, "
+        f"**{sum(r[1] for r in runtime_rows):,}** recovered instruction bytes.",
+        f"- **{len(exact_rows) + len(runtime_rows)}** total byte-exact bodies "
+        f"({(len(exact_rows) + len(runtime_rows)) / len(rows):.2%} of named symbols), "
+        f"**{sum(r[1] for r in exact_rows + runtime_rows):,}** instruction bytes including runtime.",
+        f"- Source-reconstructed exact functions occupy **{exact_original_named_bytes:,}/{all_original_named_bytes:,}** "
+        f"original bytes across all known named function extents (**{exact_original_named_bytes / all_original_named_bytes:.1%}**). "
         "This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.",
         f"- **{len(partial_rows)}** selected experimental functions, "
         f"**{len(scored)}** eligible original-length partials matching "
         f"**{sum(r[2] for r in scored):,}/{sum(r[1] for r in scored):,}** bytes",
         "  within those partial functions only.",
-        f"- **{len(unresolved_rows)}** unresolved symbols, including "
-        f"**{sum(r[1] == 0 for r in unresolved_rows)}** zero-sized symbols.",
+        f"- **{len(unresolved_rows)}** unresolved symbols; all six zero-sized ELF symbols have recovered extents.",
         "- Whole executable: **not yet buildable; no overall byte-match score**.",
         "",
         "## Experimental byte matches (sorted by missing instruction bytes)",
@@ -159,6 +165,19 @@ def main():
     for addr, size, _, _, name in sorted(unresolved_rows,
                                          key=lambda r: (r[1] == 0, r[1], r[0])):
         lines.append(f"| {addr:#010x} | {name} | {size} | — |")
+    lines += [
+        "",
+        "## Independently recovered runtime functions",
+        "",
+        "Raw ELF st_size remains zero. Recovered extents end at actual terminal instructions;",
+        "inter-function alignment is excluded. Verification uses pinned Debian CRT objects",
+        "and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-recovery.md).",
+        "",
+        "| Original address | Function | Recovered extent | Verified bytes |",
+        "| --- | --- | ---: | ---: |",
+    ]
+    for addr, size, _, _, name in sorted(runtime_rows):
+        lines.append(f"| {addr:#010x} | {name} | {size} | {size}/{size} |")
     lines += [
         "",
         "## Accepted byte-exact function symbols",

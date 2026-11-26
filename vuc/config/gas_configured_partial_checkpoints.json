@@ -145,5 +145,13 @@
     "relocations": 61,
     "verified_literal_bytes": 2,
     "verified_jump_table_bytes": 20
+  },
+  "vuc/config/assemble_stmt_copy_base_partial_nov26.json": {
+    "function": "_Z8AssemblePN2IR9Stmt_DataER15InstructionList",
+    "address": "0x08054720",
+    "original_size": 1654,
+    "exact_bytes_floor": 119,
+    "relocations": 84,
+    "verified_literal_bytes": 122
   }
 }

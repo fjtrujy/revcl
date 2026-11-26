@@ -13,11 +13,16 @@ all **298** original named text symbols:
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 39 | 19,666 |
-| **Total exact** | **253 (84.90%)** | **38,977** |
-| Authenticated partial | 23 | 17,328 / 24,466 |
-| Unresolved | 22 | Not scored |
+| **Source-reconstructed exact** | **253 (84.90%)** | **38,977** |
+| Independently verified runtime | 6 | 234 |
+| **Total exact bodies** | **259 (86.91%)** | **39,211** |
+| Authenticated partial | 24 | 17,447 / 26,120 |
+| Unresolved | 15 | Not scored |
 
-The unresolved count includes six zero-sized symbols. These are named
+The six runtime symbols have original ELF st_size zero but verified nonzero
+code extents. The status TSV preserves raw metadata in its elf_size column;
+functions.tsv remains the unchanged raw ELF inventory. See
+[runtime recovery](docs/2026-11-26-runtime-recovery.md). These are named
 function statistics, not whole-executable byte matching. VUC still has
 **no complete linked ELF** and must not be merged into `main` before the
 historical executable is independently reproduced byte-for-byte.

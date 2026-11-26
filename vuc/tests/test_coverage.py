@@ -21,8 +21,16 @@ class CoverageTests(unittest.TestCase):
     def test_every_original_function_is_accounted_for(self):
         self.assertEqual(len(self.rows), 298)
         self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 253)
-        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 23)
-        self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 22)
+        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 24)
+        self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 15)
+
+    def test_zero_size_runtime_symbols_have_independent_verified_extents(self):
+        runtime = [r for r in self.rows if r[2] == "RUNTIME_EXACT"]
+        self.assertEqual(len(runtime), 6)
+        self.assertEqual(sum(r[1] for r in runtime), 234)
+        self.assertEqual({r[0] for r in runtime},
+                         {f["address"] for f in self.info["functions"] if f["size"] == 0})
+        self.assertTrue(all(r[1] > 0 for r in runtime))
 
     def test_documented_status_matches_current_inventory(self):
         report = (ROOT / "vuc/docs/FUNCTION_BYTE_MATCH_STATUS.md").read_text()
@@ -51,7 +59,7 @@ class CoverageTests(unittest.TestCase):
             prefix = f"| {address:#010x} | "
             lines = [line for line in report.splitlines() if line.startswith(prefix)]
             self.assertEqual(len(lines), 1, prefix)
-            if state == "EXACT":
+            if state in ("EXACT", "RUNTIME_EXACT"):
                 self.assertTrue(lines[0].endswith(f"| {size}/{size} |"), prefix)
             elif state == "EXPERIMENTAL" and manifest in floors:
                 score = floors[manifest]["exact_bytes_floor"]

@@ -44,7 +44,7 @@ def is_compiler_startup_name(symbol):
             or symbol.startswith("__tcf_")
             or symbol.startswith("__libc_csu_")
             or symbol in ("_start", "call_gmon_start", "frame_dummy",
-                          "__do_global_dtors_aux", "__do_global_ctors_aux")
+                          "__do_global_dtors_aux", "__do_global_ctors_aux", "__i686.get_pc_thunk.bx")
             or symbol == "_Z41__static_initialization_and_destruction_0ii")
 
 
@@ -89,7 +89,7 @@ def build_queue(rows, source_files, top=20):
 
     for row in ordered:
         address, size, state, _, _, _ = row
-        if state == "EXACT":
+        if state in ("EXACT", "RUNTIME_EXACT"):
             finish()
         elif size > 0:
             current.append(row)
@@ -99,6 +99,7 @@ def build_queue(rows, source_files, top=20):
     sizes = [f["size"] for f in open_functions]
     status = {
         "exact_named_function_records": sum(r[2] == "EXACT" for r in ordered),
+        "runtime_exact_named_function_records": sum(r[2] == "RUNTIME_EXACT" for r in ordered),
         "experimental_named_function_records": sum(r[2] == "EXPERIMENTAL" for r in ordered),
         "unresolved_named_function_records": sum(r[2] == "UNRESOLVED" for r in ordered),
         "unresolved_positive_size_functions": len(open_functions),
@@ -130,7 +131,7 @@ def main():
     result = build_queue(rows, local_source_map(CONFIG / "source_units.tsv"), args.top)
     if args.json:
         args.json.write_text(json.dumps(result, indent=2) + "\n")
-    print("Exact: %(exact_named_function_records)d | experimental: "
+    print("Exact source: %(exact_named_function_records)d | runtime exact: %(runtime_exact_named_function_records)d | experimental: "
           "%(experimental_named_function_records)d | unresolved: "
           "%(unresolved_named_function_records)d" % result["summary"])
     print("Nonexact, positive-size named symbols: %(unresolved_positive_size_functions)d "

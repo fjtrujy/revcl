@@ -11,11 +11,14 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 26 checkpoint has 253 exact functions (38,977 instruction
-bytes), 23 partials and 22 unresolved symbols of 298 named text functions.
+bytes), six independently verified runtime bodies (234 bytes), 24 partials
+and 15 unresolved symbols of 298 named text functions. Total exact bodies:
+259 (39,211 bytes).
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
-Prioritize exact closure of selected near-exact partial functions.
+Prioritize the remaining unresolved application functions for new authenticated
+partials before repeating near-exact register-only controls.
 Start with script_error (155/161),
 AsmOutput_Emit (2160/2168), scope vector insertion (733/746),
 Translate_Translate (649/673), and AsmOutput_PrintInstruction (347/382).
@@ -24,9 +27,13 @@ BroadcastMove is now exact (416/416).
 Check(ASTDecl*) is now exact (1183/1183); see `vuc/docs/2026-11-25-check-ast-decl-exact.md`.
 Canonize_FoldExpr improved to 191/410; remaining live-right operand spill and allocation/return layout differences.
 Use targeted source and genuine neighboring translation-unit ownership.
-The 16 nonzero-sized unresolved functions remain in the work queue,
-but breadth is secondary to exact closure. Six zero-sized symbols
-require independent extent research.
+All six zero-st_size runtime functions are verified exact using pinned archived
+CRT objects and the GCC-generated PIC thunk. See
+`vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
+manifest suites; retain raw ELF metadata and never count alignment padding.
+The 15 unresolved application functions remain the priority. The statement
+assembler now has a protected 119/1654 checkpoint, see
+`vuc/docs/2026-11-26-assemble-stmt-partial.md`.
 
 Use genuine historical C++03 source, real class layouts and template/source
 unit ownership. No inline ASM, binary patching, artificial padding,

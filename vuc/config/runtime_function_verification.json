@@ -1,0 +1,55 @@
+{
+  "scope": "original_zero_st_size_runtime_functions",
+  "original_sha256": "14c77997057f279ab25a3591c6a379d6e4744f2b1551271d43602948c037d8cf",
+  "results": [
+    {
+      "symbol": "_start",
+      "size": 34,
+      "exact_bytes": 34,
+      "relocations": 4,
+      "original_padding": 2,
+      "candidate_padding": 2
+    },
+    {
+      "symbol": "call_gmon_start",
+      "size": 34,
+      "exact_bytes": 34,
+      "relocations": 2,
+      "original_padding": 10,
+      "candidate_padding": 0
+    },
+    {
+      "symbol": "__do_global_dtors_aux",
+      "size": 62,
+      "exact_bytes": 62,
+      "relocations": 5,
+      "original_padding": 2,
+      "candidate_padding": 2
+    },
+    {
+      "symbol": "frame_dummy",
+      "size": 52,
+      "exact_bytes": 52,
+      "relocations": 4,
+      "original_padding": 12,
+      "candidate_padding": 0
+    },
+    {
+      "symbol": "__i686.get_pc_thunk.bx",
+      "size": 4,
+      "exact_bytes": 4,
+      "relocations": 0,
+      "original_padding": 12,
+      "candidate_padding": 0
+    },
+    {
+      "symbol": "__do_global_ctors_aux",
+      "size": 48,
+      "exact_bytes": 48,
+      "relocations": 2,
+      "original_padding": 0,
+      "candidate_padding": 0
+    }
+  ],
+  "exact_bytes": 234
+}

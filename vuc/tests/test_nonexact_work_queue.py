@@ -98,7 +98,7 @@ class NonexactWorkQueueTests(unittest.TestCase):
         report = queue.build_queue(rows, queue.local_source_map(
             queue.CONFIG / "source_units.tsv"))
         self.assertEqual(sum(report["summary"][f"{s.lower()}_named_function_records"]
-                             for s in ("EXACT", "EXPERIMENTAL", "UNRESOLVED")),
+                             for s in ("EXACT", "RUNTIME_EXACT", "EXPERIMENTAL", "UNRESOLVED")),
                          len(info["functions"]))
         self.assertEqual(report["summary"]["exact_named_function_records"], len(exact))
         self.assertTrue(report["summary"]["unresolved_positive_size_functions"] > 0)

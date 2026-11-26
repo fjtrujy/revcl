@@ -63,10 +63,10 @@ class SmallestFirstTests(unittest.TestCase):
         self.assertEqual(result["pending"], [])
         full = small.make_queue(rows, {}, {})
         expected = sorted((size, address) for address, size, status, *_ in rows
-                          if size > 0 and status != "EXACT")
+                          if size > 0 and status not in ("EXACT", "RUNTIME_EXACT"))
         self.assertEqual([(r["size"], int(r["address"], 16)) for r in full["pending"]], expected)
         self.assertTrue(all(row["size"] <= 64 for row in result["pending"]))
-        self.assertTrue(all(row["status"] != "EXACT" for row in result["pending"]))
+        self.assertTrue(all(row["status"] not in ("EXACT", "RUNTIME_EXACT") for row in result["pending"]))
 
 
 if __name__ == "__main__":

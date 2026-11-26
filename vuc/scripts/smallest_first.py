@@ -3,8 +3,8 @@
 
 The queue is independently derived from the ZIP-backed ELF and both compiler-specific exact manifests.
 Local source ownership and disk probe counts are triage hints, NOT acceptance.
-Zero-sized symbols have no independently verifiable function extent and are
-listed separately. No byte-matching percentage is inferred from this queue.
+Recovered runtime symbols are already verified and are excluded; any
+remaining zero-sized symbols are listed separately. No byte-matching percentage is inferred from this queue.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -52,11 +52,11 @@ def classify_kind(symbol, accepted):
 
 def make_queue(rows, owners, probes, max_size=None):
     """Sort remaining sized original functions strictly by size then VA."""
-    accepted = {row[5] for row in rows if row[2] == "EXACT"}
+    accepted = {row[5] for row in rows if row[2] in ("EXACT", "RUNTIME_EXACT")}
     pending = []
     unsized = []
     for address, size, status, _, _, symbol in rows:
-        if status == "EXACT":
+        if status in ("EXACT", "RUNTIME_EXACT"):
             continue
         if size == 0:
             unsized.append({"address": "0x%08x" % address, "symbol": symbol,
