@@ -140,3 +140,8 @@ focus on real shared emission results and pattern lifetimes rather than
 repeating those grids.
 
 Translate(ASTStmt*) now has a protected 2997/3749 checkpoint with 168 relocations, 17 referenced literal bytes and all 44 jump-table bytes. The inline factories preserve AST source-position ownership across allocation. See vuc/docs/2026-11-26-statement-translator-factories.md. Prioritize the six remaining unresolved symbols.
+
+Check(ASTStmt*) now also has an original-length 6119-byte candidate with
+eight of ten switch destinations agreeing on both configured GCC snapshots:
+CheckASTStmtDispatchOwnerNov26.cpp. Two targets remain one byte early;
+do not add it to the partial manifest. See the dispatch frontier note.
