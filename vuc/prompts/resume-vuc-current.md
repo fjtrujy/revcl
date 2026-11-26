@@ -24,7 +24,10 @@ unresolved symbol has an authenticated original-size candidate.
 ExportSymbols now has a protected 567/4583 partial, including its exact
 type-name pointer table. Check(ASTLValExpr*) now has a protected 203/5174
 partial with 308 relocations, 204 literal bytes, and the same checked
-28-byte table. See the November 26 unresolved-frontier notes.
+28-byte table. See the November 26 unresolved-frontier notes. Six additional
+unresolved source models are retained without manifest acceptance, including
+AssembleBinOpInt; use their recorded negative controls rather than repeating
+the same source-shape grids.
 Use targeted source and genuine neighboring translation-unit ownership.
 All six zero-st_size runtime functions are verified exact using pinned archived
 CRT objects and the GCC-generated PIC thunk. See

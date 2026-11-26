@@ -20,6 +20,7 @@ diagnostic only; no matching instruction bytes are counted.
 | AddFloat4Members | 4538 | 4536 | AddFloat4MembersDirectCopyNov26.cpp |
 | Translate(ASTStmt*) | 3749 | 3733 | TranslateASTStmtInlineCopyNov26.cpp |
 | Check(ASTStmt*) | 6119 | 5895 | CheckASTStmtCallOwnerNov26.cpp |
+| AssembleBinOpInt | 7588 | 7343 | AssembleBinOpIntFreshNov26.cpp |
 
 The first two lengths use the existing historical flags
 -O2 -frename-registers -falign-jumps=4; the other three use
@@ -78,6 +79,21 @@ destinations are exact or within one byte, but the assignment and
 call diagnostic bodies are shorter than the originals. Continue with
 the real Type streaming and value-copy lifetime, not jump-table
 patching.
+
+### AssembleBinOpInt
+
+A provisional source model now covers the eighteen recovered dispatch paths,
+including immediate and general arithmetic, integer-to-vector multiply and
+divide, equality, relational and logical operators, and bitwise operators.
+The model reproduces 16 allocations, 37 temporary-name creations,
+22 AssembleExprReg calls, nine Assemble calls, 14 label creations and
+13 MLTempString constructions. The diagnostic literal is recovered verbatim
+from 0x08072ac0. The retained sequential allocation version is 7343 bytes;
+the original is 7588. A named-register/nested-allocation control reached
+7597 bytes, but it changes the original allocation order and is not an
+accepted source. The original frame is 0x228; the candidate frame and
+shared Add/AddB/AddL tails still differ. Treat the model as a starting
+point, not a semantic-equivalence or instruction-byte claim.
 
 ### Next work
 
