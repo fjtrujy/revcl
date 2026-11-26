@@ -26,7 +26,7 @@ address	size	status	manifest	candidate_source	symbol	elf_size
 0x0804ac00	3119	EXPERIMENTAL	vuc/config/bind_ast_stmt_scoped_partial_nov26.json	vuc/probes/BindASTStmtScopedNov26.cpp	_Z4BindP7ASTStmtR11SymbolTable	3119
 0x0804b830	959	EXACT	vuc/config/bind_ast_expr_exact_nov24.json	vuc/src/BindASTExpr.cpp	_Z4BindP7ASTExprR11SymbolTable	959
 0x0804bbf0	911	EXPERIMENTAL	vuc/config/bind_ast_lval_partial_nov24.json	vuc/probes/BindASTLValPartialNov24.cpp	_Z4BindP11ASTLValExprR11SymbolTable	911
-0x0804bf80	2726	UNRESOLVED	-	-	_Z4BindP7ASTDeclR11SymbolTable	2726
+0x0804bf80	2726	EXPERIMENTAL	vuc/config/bind_ast_decl_copy_partial_nov26.json	vuc/probes/BindASTDeclCopyNov26.cpp	_Z4BindP7ASTDeclR11SymbolTable	2726
 0x0804ca30	754	EXPERIMENTAL	vuc/config/try_open_file_binder_owner_partial_nov25.json	vuc/probes/TryOpenFileBinderOwnerNov25.cpp	_Z11TryOpenFilePKc	754
 0x0804cd30	2691	UNRESOLVED	-	-	_Z4BindR12MLGameStringR11SymbolTable	2691
 0x0804d7c0	4538	UNRESOLVED	-	-	_Z16AddFloat4MembersR11SymbolTable	4538

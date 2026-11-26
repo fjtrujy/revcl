@@ -18,5 +18,6 @@
   "vuc/config/translate_frag_decl_partial_nov25.json",
   "vuc/config/translate_ast_decl_partial_nov25.json",
   "vuc/config/assemble_stmt_copy_base_partial_nov26.json",
-  "vuc/config/bind_ast_stmt_scoped_partial_nov26.json"
+  "vuc/config/bind_ast_stmt_scoped_partial_nov26.json",
+  "vuc/config/bind_ast_decl_copy_partial_nov26.json"
 ]

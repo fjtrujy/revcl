@@ -11,8 +11,8 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 26 checkpoint has 253 exact functions (38,977 instruction
-bytes), six independently verified runtime bodies (234 bytes), 25 partials
-and 14 unresolved symbols of 298 named text functions. Total exact bodies:
+bytes), six independently verified runtime bodies (234 bytes), 26 partials
+and 13 unresolved symbols of 298 named text functions. Total exact bodies:
 259 (39,211 bytes).
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
@@ -31,7 +31,7 @@ All six zero-st_size runtime functions are verified exact using pinned archived
 CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
-The 14 unresolved application functions remain the priority. The statement
+The 13 unresolved application functions remain the priority. The statement
 assembler now has a protected 119/1654 checkpoint, see
 `vuc/docs/2026-11-26-assemble-stmt-partial.md`.
 
@@ -86,3 +86,5 @@ Translate(ASTDecl*) now matches 1164/1170 on both historical GCC snapshots (61 r
 Diagnostic/host-width follow-up: see `vuc/docs/2026-11-25-diagnostic-host-width-controls.md`. Another 107 diagnostic flag combinations and 143 declaration stack-contract cases produced no gains. A separate ELF32-host build of January GCC 3.3.3 with GAS 2.15 reproduced all 24 active partial checkpoints, with no new exact functions. Do not repeat host-width or these flag/stack-contract controls without new evidence. Move to a structurally different source family.
 
 Bind(ASTStmt*, SymbolTable&) now has a protected 3095/3119 checkpoint on both configured GCC snapshots, with 180 relocations, 29 literal bytes and 44 jump-table bytes. GNU Bison 1.35 regenerates all 4247 numeric parser table bytes and 82 symbol names from the recovered grammar; script_parse remains unresolved until semantic actions and its function body are recovered. See vuc/docs/2026-11-26-bind-stmt-and-parser-grammar.md.
+
+Bind(ASTDecl*, SymbolTable&) now has a protected 2508/2726 checkpoint with 142 relocations, 42 literal bytes and all five jump destinations on both GCC snapshots. An explicit Type copy for the return register symbol reproduces the original extent. Continue with the unresolved functions rather than near-exact controls.

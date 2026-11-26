@@ -16,9 +16,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **259** total byte-exact bodies (86.91% of named symbols), **39,211** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **38,977/163,475** original bytes across all known named function extents (**23.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **25** selected experimental functions, **25** eligible original-length partials matching **20,542/29,239** bytes
+- **26** selected experimental functions, **26** eligible original-length partials matching **23,050/31,965** bytes
   within those partial functions only.
-- **14** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
+- **13** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -39,6 +39,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x0806fb30 | `ParseFile()` | 2059 | 1947/2059 | 112 |
 | 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | 2335/2501 | 166 |
+| 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | 2508/2726 | 218 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 191/410 | 219 |
 | 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 644/919 | 275 |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
@@ -57,7 +58,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | --- | --- | ---: | ---: |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | — |
-| 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | — |
 | 0x0806af20 | `Translate(ASTStmt*)` | 3749 | — |
 | 0x0804d7c0 | `AddFloat4Members(SymbolTable&)` | 4538 | — |
 | 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | — |

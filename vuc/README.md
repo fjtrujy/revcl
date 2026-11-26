@@ -16,8 +16,8 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **253 (84.90%)** | **38,977** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **259 (86.91%)** | **39,211** |
-| Authenticated partial | 25 | 20,542 / 29,239 |
-| Unresolved | 14 | Not scored |
+| Authenticated partial | 26 | 23,050 / 31,965 |
+| Unresolved | 13 | Not scored |
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
