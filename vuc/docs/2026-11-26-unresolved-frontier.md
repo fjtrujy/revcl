@@ -102,3 +102,40 @@ Continue unresolved source families. The large general assembler,
 integer/float4 binary operators, expression checker and parser semantic
 actions have not been authenticated. The parser grammar data has its
 own verified checkpoint, not an accepted script_parse body.
+
+## Follow-up after general assembler authentication
+
+Commit 647dedbf established the general expression assembler partial
+(660/7990 bytes, 436 relocations, 410 literal bytes) in both GCC snapshots.
+The inventory is now 259 exact including runtime, 30 partial, nine
+unresolved. The following additional probes remain **unaccepted**.
+
+| Function | Original extent | Diagnostic extent | Probe |
+| --- | ---: | ---: | --- |
+| Translate(ASTStmt*) | 3749 | 3749 | TranslateASTStmtLineFirstNov26.cpp |
+| AssembleBinOpFloat4 | 9258 | 9301 | AssembleBinOpFloat4OwnerNov26.cpp |
+| AssembleBinOpInt | 7588 | 7449 | AssembleBinOpIntZeroChannelNov26.cpp |
+
+The statement translator uses line-first Jump_Data construction. Its
+eleven relative switch destinations differ by
+[0, 0, 0, -2, -1, -1, -1, 0, -1, -2, -4] bytes from the ELF.
+Equal extent does not suffice: the jump-table gate still rejects it.
+In the Do case the original calculates the line member address before
+allocation, whereas the candidate uses a displaced load after the
+string copy. Further genuine ownership work is necessary.
+
+The float4 probe models the accumulator, ordinary scalar/vector
+arithmetic, reciprocal/division and relational paths; error is a bool.
+It uses separate operand arguments and source-level temporary ownership.
+The integer probe corrects channel selection for multiply, divide,
+equality and logical operands to zero; arithmetic keeps the destination
+channels. These are diagnostic reconstructions, not accepted semantic
+equivalents. The float4 probe uses -O2 -frename-registers
+-falign-jumps=1; the other two use -O2 -frename-registers.
+
+Additional accessor, explicit base-copy, type lifetime, constructor
+ordering, shared translation unit and historical flag controls did not
+authenticate another function. The closest register/assignment extents
+remain 1314/1315 and 5109/5110. No byte score has been credited for any
+of these probes. Continue with actual source semantics and switch
+destinations rather than altering the matching gate.
