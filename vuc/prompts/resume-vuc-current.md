@@ -122,3 +122,9 @@ relocations); this is NOT instruction credit. See
 vuc/docs/2026-11-26-check-expr-semantic-frontier.md. All eight unresolved
 functions have provisional bodies. Prioritize the true diagnostic-tail
 and Type return-lifetime differences, not repeated extent-only sweeps.
+
+Statement checker result ownership follow-up: CheckASTStmtResultOwnerNov26.cpp
+compiles to 6103/6119 on both snapshots; 8/10 switch destinations agree,
+the other two are each one byte early. The block/return capacity stores
+and final scope-exit/exception cleanup are the remaining layout clues.
+See the final section of 2026-11-26-check-expr-semantic-frontier.md.

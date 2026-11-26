@@ -57,3 +57,18 @@ source shapes without new evidence.
 
 The function inventory stays at 259 exact, 31 authenticated partials,
 8 unresolved. All eight now have experimental C++ bodies.
+
+### Statement checker result lifetime follow-up
+
+`probes/CheckASTStmtResultOwnerNov26.cpp` moves the assignment's merged
+Type into an explicit local whose lifetime begins before the left and right
+operand checks. Both configured compiler snapshots emit 6103 bytes, with
+switch differences [0,0,0,0,0,0,-1,0,-1,0] relative to the original.
+Eight of ten destinations are now identical; the two remaining entries
+are each one byte early. In the block case the capacity write uses the
+five-byte accumulator store instead of the original six-byte register
+store. The return case compensates with the opposite encoding choice.
+The last case still shares an epilogue where the original decrements and
+exits directly; its exception cleanup begins 16 bytes early. This candidate
+is deliberately not admitted to the partial manifest. The extent and all
+switch destinations must still pass the existing authentication rules.
