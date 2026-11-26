@@ -214,5 +214,14 @@
     "exact_bytes_floor": 134,
     "relocations": 59,
     "verified_literal_bytes": 101
+  },
+  "vuc/config/assemble_assign_captured_type_partial_nov26.json": {
+    "function": "_Z14AssembleAssignPN2IR9Stmt_DataER15InstructionList",
+    "address": "0x08054da0",
+    "original_size": 5110,
+    "exact_bytes_floor": 254,
+    "relocations": 214,
+    "verified_literal_bytes": 216,
+    "verified_jump_table_bytes": 0
   }
 }
