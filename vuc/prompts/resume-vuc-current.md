@@ -113,3 +113,12 @@ vuc/docs/2026-11-26-script-parser-semantic-frontier.md. No instruction credit
 has been added.
 
 AssembleExprReg now has a protected 134/1315 checkpoint (59 relocations, 101 literal bytes) on both configured GCC snapshots. See vuc/docs/2026-11-26-assemble-expr-reg-partial.md. Prioritize the eight remaining unresolved symbols.
+
+Expression-checker frontier: CheckASTExprFreshNov26.cpp now reconstructs
+the five expression categories and compiles to 19027/19262 bytes on both
+historical compilers. The independent probe_check_expr_semantics.py
+verifies 112 exact operator-table data bytes (including 12 name
+relocations); this is NOT instruction credit. See
+vuc/docs/2026-11-26-check-expr-semantic-frontier.md. All eight unresolved
+functions have provisional bodies. Prioritize the true diagnostic-tail
+and Type return-lifetime differences, not repeated extent-only sweeps.
