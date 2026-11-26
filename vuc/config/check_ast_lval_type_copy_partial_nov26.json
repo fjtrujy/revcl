@@ -1,0 +1,153 @@
+{
+  "function": "_Z5CheckP11ASTLValExpr",
+  "address": "0x080687a0",
+  "size": 5174,
+  "source": "vuc/probes/CheckASTLValTypeCopyNov26.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-falign-jumps=1"
+  ],
+  "relocations": {
+    "matchStack": "0x0808abe4",
+    "_Znaj": "0x80499ac",
+    "_Z5CheckP11ASTLValExpr": "0x80687a0",
+    "error": "0x0808bccc",
+    "currFileName": "0x08077b80",
+    "_ZSt4cout": "0x808a7a0",
+    "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc": "0x80497bc",
+    "_ZNSolsEm": "0x804990c",
+    "_ZN12MLTempStringC1EPKcz": "0x8071bb0",
+    "_ZN12MLTempStringpLERKS_": "0x8071d80",
+    "_ZZlsRSo4TypeE2tn": "0x08077b60",
+    "_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_": "0x804993c",
+    "_ZNSolsEPFRSoS_E": "0x804969c",
+    "_Z5CheckP7ASTExpr": "0x8063c60",
+    "_ZNSolsEl": "0x804967c",
+    "_Unwind_Resume": "0x804998c"
+  },
+  "verified_reference_objects": {
+    ".bss": {
+      "matchStack": "0x0808abe4",
+      "error": "0x0808bccc"
+    },
+    ".data": {
+      "currFileName": "0x08077b80",
+      "_ZZlsRSo4TypeE2tn": "0x08077b60"
+    }
+  },
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 6,
+        "address": "0x807308a"
+      },
+      {
+        "offset": 6,
+        "size": 4,
+        "address": "0x8072316"
+      },
+      {
+        "offset": 10,
+        "size": 5,
+        "address": "0x807231a"
+      },
+      {
+        "offset": 15,
+        "size": 6,
+        "address": "0x807231f"
+      },
+      {
+        "offset": 21,
+        "size": 7,
+        "address": "0x8072325"
+      },
+      {
+        "offset": 28,
+        "size": 9,
+        "address": "0x807225e"
+      },
+      {
+        "offset": 37,
+        "size": 5,
+        "address": "0x807232c"
+      },
+      {
+        "offset": 42,
+        "size": 2,
+        "address": "0x8075c5d"
+      },
+      {
+        "offset": 44,
+        "size": 10,
+        "address": "0x8075c1b"
+      },
+      {
+        "offset": 54,
+        "size": 1,
+        "address": "0x8072286"
+      },
+      {
+        "offset": 55,
+        "size": 2,
+        "address": "0x80766fb"
+      },
+      {
+        "offset": 57,
+        "size": 2,
+        "address": "0x80721d8"
+      },
+      {
+        "offset": 59,
+        "size": 2,
+        "address": "0x80722e8"
+      },
+      {
+        "offset": 61,
+        "size": 2,
+        "address": "0x8072c3a"
+      },
+      {
+        "offset": 63,
+        "size": 2,
+        "address": "0x807303e"
+      },
+      {
+        "offset": 65,
+        "size": 7,
+        "address": "0x8075c25"
+      },
+      {
+        "offset": 72,
+        "size": 2,
+        "address": "0x8072712"
+      },
+      {
+        "offset": 74,
+        "size": 2,
+        "address": "0x80726c9"
+      },
+      {
+        "offset": 76,
+        "size": 21,
+        "address": "0x8075c2c"
+      },
+      {
+        "offset": 97,
+        "size": 2,
+        "address": "0x8075c8c"
+      }
+    ],
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 105,
+        "address": "0x8075e20"
+      }
+    ]
+  },
+  "referenced_data_manifests": [
+    "vuc/config/check_ast_lval_type_names_nov26.json"
+  ]
+}

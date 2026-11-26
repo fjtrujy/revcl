@@ -189,5 +189,14 @@
     "relocations": 257,
     "verified_literal_bytes": 131,
     "verified_data_bytes": 28
+  },
+  "vuc/config/check_ast_lval_type_copy_partial_nov26.json": {
+    "function": "_Z5CheckP11ASTLValExpr",
+    "address": "0x080687a0",
+    "original_size": 5174,
+    "exact_bytes_floor": 203,
+    "relocations": 308,
+    "verified_literal_bytes": 204,
+    "verified_data_bytes": 28
   }
 }
