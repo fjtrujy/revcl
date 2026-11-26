@@ -112,7 +112,7 @@ class CandidateSuiteTests(unittest.TestCase):
     def test_baseline_manifest_has_unique_original_symbol_addresses(self):
         configs = json.loads(suite.DEFAULT_MANIFEST.read_text())
         records = [json.loads(suite.within_repo(p).read_text()) for p in configs]
-        self.assertEqual(len(records), 252)
+        self.assertEqual(len(records), 251)
         # Local function spelling may repeat across original C++ units.
         self.assertEqual(len({(r["function"], r["address"]) for r in records}), len(records))
 
@@ -1198,21 +1198,22 @@ class CandidateSuiteTests(unittest.TestCase):
         self.assertEqual(sum(x["size"] for x in config["relocation_literals"]
                              [".rodata"]), 127)
 
-    def test_new_partial_controls_remain_outside_exact_manifest(self):
-        accepted = set(json.loads(suite.EXACT_MANIFEST.read_text()))
+    def test_script_error_promoted_to_configured_exact_manifest(self):
+        path = "vuc/config/script_error_exact_nov26.json"
+        historical = "vuc/config/script_error_probe.json"
         selected = set(json.loads(suite.DEFAULT_MANIFEST.read_text()))
-        cases = (
-            ("script_error_probe.json", 161, "0x0806fa80"),
-        )
-        for name, size, address in cases:
-            with self.subTest(config=name):
-                path = "vuc/config/" + name
-                self.assertIn(path, selected)
-                self.assertNotIn(path, accepted)
-                config = json.loads(suite.within_repo(path).read_text())
-                self.assertEqual(config["size"], size)
-                self.assertEqual(config["address"], address)
-                self.assertTrue(config["source"].startswith("vuc/probes/"))
+        accepted = set(json.loads(suite.EXACT_MANIFEST.read_text()))
+        configured = set(json.loads(suite.within_repo(
+            "vuc/config/gas_configured_exact_candidates.json").read_text()))
+        self.assertIn(path, configured)
+        self.assertNotIn(historical, selected | accepted | configured)
+        config = json.loads(suite.within_repo(path).read_text())
+        self.assertEqual(config["address"], "0x0806fa80")
+        self.assertEqual(config["size"], 161)
+        self.assertEqual(config["source"], "vuc/src/VucCompilerRecoveredOwner.cpp")
+        self.assertEqual(sum(r["size"] for ranges in
+                             config["relocation_literals"].values()
+                             for r in ranges), 284)
 
     def test_script_error_real_unit_accounts_for_currfile_empty_literal(self):
         """The real compiler unit contributes one authenticated extra NUL."""

@@ -39,5 +39,6 @@
   "vuc/config/check_ast_decl_exact_nov25.json",
   "vuc/config/yylex_exact_nov26.json",
   "vuc/config/bind_ast_stmt_exact_nov26.json",
-  "vuc/config/asmoutput_emit_exact_nov26.json"
+  "vuc/config/asmoutput_emit_exact_nov26.json",
+  "vuc/config/script_error_exact_nov26.json"
 ]

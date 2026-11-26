@@ -124,6 +124,7 @@ set(VUC_GCC33_ONLY_SOURCES
 set(VUC_HISTORICAL_MATCH_SOURCES
   src/AsmOutputPrologueExactOwner.cpp
   src/AsmOutputEmitRecoveredOwner.cpp
+  src/VucCompilerRecoveredOwner.cpp
   src/MLTempStringDefaultC2Owner.cpp
   src/MLTempStringFormattedC2Owner.cpp
   src/MLTempStringSetExactOwner.cpp

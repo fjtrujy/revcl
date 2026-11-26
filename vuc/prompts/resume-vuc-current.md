@@ -10,10 +10,13 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 26 checkpoint has 255 exact functions (44,264 instruction
-bytes), six independently verified runtime bodies (234 bytes), 31 partials
+The November 26 checkpoint has 256 exact functions (44,425 instruction
+bytes), six independently verified runtime bodies (234 bytes), 30 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-261 (44,498 bytes).
+262 (44,659 bytes).
+script_error(const char*) is exact (161/161, 15 relocations, 284 literal
+bytes) with the full compiler pipeline owner on both configured snapshots.
+See 2026-11-26-script-error-full-compiler-owner.md.
 AsmOutput_Emit is exact (2168/2168), with 128 relocations and 412 literal bytes,
 on both GAS-configured snapshots. Retaining the neighboring printer's strstr
 result pointers recovers the last eight bytes. The printer itself retains

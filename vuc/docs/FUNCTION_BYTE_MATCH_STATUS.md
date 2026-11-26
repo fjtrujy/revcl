@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **255** exact functions (85.57% of named symbols), **44,264** verified exact instruction bytes.
+- **256** exact functions (85.91% of named symbols), **44,425** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **261** total byte-exact bodies (87.58% of named symbols), **44,498** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **44,264/163,475** original bytes across all known named function extents (**27.1%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **31** selected experimental functions, **31** eligible original-length partials matching **25,029/57,290** bytes
+- **262** total byte-exact bodies (87.92% of named symbols), **44,659** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **44,425/163,475** original bytes across all known named function extents (**27.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **30** selected experimental functions, **30** eligible original-length partials matching **24,874/57,129** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -26,7 +26,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | 1164/1170 | 6 |
-| 0x0806fa80 | `script_error(char const*)` | 161 | 155/161 | 6 |
 | 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 516/525 | 9 |
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
@@ -306,6 +305,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0806f9d0 | `_GLOBAL__I__ZN5ValueC2Ev` | 31 | 31/31 |
 | 0x0806f9f0 | `__static_initialization_and_destruction_0(int, int)` | 88 | 88/88 |
 | 0x0806fa50 | `script_lex()` | 39 | 39/39 |
+| 0x0806fa80 | `script_error(char const*)` | 161 | 161/161 |
 | 0x08071530 | `main` | 63 | 63/63 |
 | 0x08071570 | `__tcf_0` | 16 | 16/16 |
 | 0x08071580 | `_GLOBAL__I_currFileName` | 31 | 31/31 |

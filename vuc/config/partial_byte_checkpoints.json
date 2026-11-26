@@ -47,14 +47,6 @@
     "relocations": 4,
     "verified_literal_bytes": 152
   },
-  "vuc/config/script_error_probe.json": {
-    "function": "_Z12script_errorPKc",
-    "address": "0x0806fa80",
-    "original_size": 161,
-    "exact_bytes_floor": 155,
-    "relocations": 15,
-    "verified_literal_bytes": 6
-  },
   "vuc/config/scope_vector_insert_partial_oct15i.json": {
     "function": "_ZNSt6vectorI11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS1_ELi513EESaIS6_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS6_S8_EERKS6_",
     "address": "0x0806a550",
