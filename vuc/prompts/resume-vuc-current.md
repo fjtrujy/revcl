@@ -160,3 +160,13 @@ Ownership-control follow-up: see
 negative trials on the member initializer, statement checker and float4
 assembler. The six unresolved symbols remain the priority. No new byte
 credit; avoid repeating the same constructor and case-ownership controls.
+
+Predicate/growth/host-width follow-up:
+`vuc/docs/2026-11-26-unresolved-predicate-growth-controls.md` records 278
+completed negative trials, including real branch-probability, CSE,
+copy-elision and independent 32-bit-host/compiler controls. The 6119-byte
+statement checker still has two one-byte-early dispatch entries. The
+assignment Type address/store ordering and diagnostic-tail register
+allocation are the next evidence-driven areas. The parser's unidentified
+40-byte ASTFuncDecl allocation must not be solved with padding. No new
+byte credit; six unresolved symbols remain.
