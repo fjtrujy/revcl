@@ -16,7 +16,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **255 (85.57%)** | **44,264** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **261 (87.58%)** | **44,498** |
-| Authenticated partial | 31 | 24,995 / 57,290 |
+| Authenticated partial | 31 | 25,029 / 57,290 |
 | Unresolved | 6 | Not scored |
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
@@ -36,6 +36,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[stream-open lvalue binder context](docs/2026-11-26-tryopen-lvalue-owner.md),
 [assembly-output emission exact and lvalue binder improvement](docs/2026-11-26-asmoutput-emit-exact.md),
 [exact statement binder and declaration binder improvement](docs/2026-11-26-statement-binder-exact.md),
 [expression register partial](docs/2026-11-26-assemble-expr-reg-partial.md),

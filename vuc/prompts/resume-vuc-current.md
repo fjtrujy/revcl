@@ -20,6 +20,10 @@ result pointers recovers the last eight bytes. The printer itself retains
 its independently protected 347/382 checkpoint. Bind(ASTLValExpr*, SymbolTable&)
 now matches 461/911 on both legacy snapshots. See
 2026-11-26-asmoutput-emit-exact.md.
+TryOpenFile(const char*) is now 716/754 (44 relocations), verified by
+both configured snapshots in the new lvalue-binder/Type-vector context.
+The remaining 38 bytes are in stream cleanup register and store choices.
+See 2026-11-26-tryopen-lvalue-owner.md.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 

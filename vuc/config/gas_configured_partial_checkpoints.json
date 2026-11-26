@@ -83,7 +83,7 @@
     "function": "_Z11TryOpenFilePKc",
     "address": "0x0804ca30",
     "original_size": 754,
-    "exact_bytes_floor": 682,
+    "exact_bytes_floor": 716,
     "relocations": 44,
     "verified_literal_bytes": 0
   },
