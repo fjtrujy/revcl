@@ -209,3 +209,12 @@ Size() const for diagnostic stack access. The same technique gives
 Bind(ASTDecl*, SymbolTable&) 2544/2726 (36 additional verified bytes).
 See `vuc/docs/2026-11-26-statement-binder-exact.md`. The previous six
 unresolved functions remain; pursue exact partial closure when requested.
+
+Period libc follow-up: the archived libc6-dev 2.3.2.ds1-11 package's 368
+C headers are checksum-verified; recover_debian_0pre3.py now supports
+--libc-headers. All 26 GAS-configured partials reproduced with these
+headers, no regressions. Original g++ driver/specs also retain 1164/1170
+on declaration translation. See
+vuc/docs/2026-11-26-period-libc-and-source-controls.md for 610 recorded
+negative attempts. No new exact functions or partial byte credit. Avoid
+repeating the unchanged ownership and compiler control grids.

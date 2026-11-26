@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the archived January 2004 Debian GCC binaries and C++ headers.
+"""Extract the archived January 2004 Debian GCC binaries and development headers.
 
 Read only relevant byte ranges of the February 9 Knoppix ISO. Nothing is
 mounted or executed. The known executable hashes and package manifest hashes
@@ -34,6 +34,10 @@ FILES = {
     'var/lib/dpkg/info/gcc-3.3.md5sums':
         'c9c99ddb15bfce2f1abe3bc9d48820fd68b3cb86592cd436314ff3991f2717f1',
 }
+
+
+LIBC_MANIFEST = "var/lib/dpkg/info/libc6-dev.md5sums"
+LIBC_MANIFEST_SHA256 = "dfeb87b7acda1dfb792266e18105bbb876afa315a3cf880ae772f61968670d56"
 
 
 def require(condition, message):
@@ -156,19 +160,18 @@ def make_reader(url):
     return ISO(innerread)
 
 
-def extract_headers(iso, out):
-    manifest = out / 'var/lib/dpkg/info/libstdc++5-3.3-dev.md5sums'
+def extract_headers(iso, out, manifest, prefix, expected_count, label):
     files = []
     for line in manifest.read_text().splitlines():
         digest, path = line.split(maxsplit=1)
         path = path.strip()
-        if not path.startswith('usr/include/c++/'):
+        if not path.startswith(prefix):
             continue
         require('..' not in Path(path).parts, 'invalid header path')
         lba, size, flags = iso.locate(path)
         require(size > 0 and not flags & 2, 'invalid header extent: ' + path)
         files.append((lba * SECTOR, size, digest, path))
-    require(len(files) == 186, 'unexpected C++ header count')
+    require(len(files) == expected_count, f'unexpected {label} header count')
     files.sort()
     groups = []
     for entry in files:
@@ -185,17 +188,21 @@ def extract_headers(iso, out):
             dest = out / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(header)
-    print(f'Verified {len(files)} archived C++ headers', flush=True)
+    print(f'Verified {len(files)} archived {label} headers', flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True, type=Path, help='scratch directory for extracted files')
     parser.add_argument('--headers', action='store_true', help='also extract all 186 C++ headers')
+    parser.add_argument('--libc-headers', action='store_true', help='also extract all 368 libc6-dev headers')
     parser.add_argument('--url', default=URL, help='alternate mirror of the pinned ISO')
     args = parser.parse_args()
     iso = make_reader(args.url)
-    for path, digest in FILES.items():
+    files = dict(FILES)
+    if args.libc_headers:
+        files[LIBC_MANIFEST] = LIBC_MANIFEST_SHA256
+    for path, digest in files.items():
         data = iso.file(path)
         require(hashlib.sha256(data).hexdigest() == digest, 'SHA-256 mismatch: ' + path)
         dest = args.out / path
@@ -203,7 +210,12 @@ def main():
         dest.write_bytes(data)
         print(digest, path, flush=True)
     if args.headers:
-        extract_headers(iso, args.out)
+        extract_headers(iso, args.out,
+                        args.out / 'var/lib/dpkg/info/libstdc++5-3.3-dev.md5sums',
+                        'usr/include/c++/', 186, 'C++')
+    if args.libc_headers:
+        extract_headers(iso, args.out, args.out / LIBC_MANIFEST,
+                        'usr/include/', 368, 'libc6-dev')
 
 
 if __name__ == '__main__':
