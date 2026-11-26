@@ -11,8 +11,8 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 26 checkpoint has 253 exact functions (38,977 instruction
-bytes), six independently verified runtime bodies (234 bytes), 32 partials
-and 7 unresolved symbols of 298 named text functions. Total exact bodies:
+bytes), six independently verified runtime bodies (234 bytes), 33 partials
+and 6 unresolved symbols of 298 named text functions. Total exact bodies:
 259 (39,211 bytes).
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
@@ -37,7 +37,7 @@ All six zero-st_size runtime functions are verified exact using pinned archived
 CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
-The 7 unresolved application functions remain the priority. The statement
+The 6 unresolved application functions remain the priority. The statement
 assembler now has a protected 119/1654 checkpoint, see
 `vuc/docs/2026-11-26-assemble-stmt-partial.md`.
 
@@ -138,3 +138,5 @@ an authenticated partial. See
 `vuc/docs/2026-11-26-integer-mnemonic-frontier.md` for negative controls;
 focus on real shared emission results and pattern lifetimes rather than
 repeating those grids.
+
+Translate(ASTStmt*) now has a protected 2997/3749 checkpoint with 168 relocations, 17 referenced literal bytes and all 44 jump-table bytes. The inline factories preserve AST source-position ownership across allocation. See vuc/docs/2026-11-26-statement-translator-factories.md. Prioritize the six remaining unresolved symbols.

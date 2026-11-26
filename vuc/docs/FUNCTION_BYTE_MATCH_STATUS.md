@@ -16,9 +16,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **259** total byte-exact bodies (86.91% of named symbols), **39,211** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **38,977/163,475** original bytes across all known named function extents (**23.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **32** selected experimental functions, **32** eligible original-length partials matching **27,205/58,828** bytes
+- **33** selected experimental functions, **33** eligible original-length partials matching **30,202/62,577** bytes
   within those partial functions only.
-- **7** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
+- **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -49,6 +49,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2096/2659 | 563 |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 76/644 | 568 |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 207/777 | 570 |
+| 0x0806af20 | `Translate(ASTStmt*)` | 3749 | 2997/3749 | 752 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 134/1315 | 1181 |
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | 119/1351 | 1232 |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 119/1654 | 1535 |
@@ -62,7 +63,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes |
 | --- | --- | ---: | ---: |
-| 0x0806af20 | `Translate(ASTStmt*)` | 3749 | — |
 | 0x0804d7c0 | `AddFloat4Members(SymbolTable&)` | 4538 | — |
 | 0x08062470 | `Check(ASTStmt*)` | 6119 | — |
 | 0x08058640 | `AssembleBinOpInt(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7588 | — |

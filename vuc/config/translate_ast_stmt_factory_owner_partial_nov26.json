@@ -1,0 +1,68 @@
+{
+  "function": "_Z9TranslateP7ASTStmt",
+  "address": "0x0806af20",
+  "size": 3749,
+  "source": "vuc/probes/TranslateASTStmtFactoryOwnerNov26.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {
+    "matchStack": "0x0808abe4",
+    "_Znaj": "0x080499ac",
+    "_Z9TranslateP7ASTExprji": "0x0806bf00",
+    "_Z9TranslateP7ASTStmt": "0x0806af20",
+    "_Znwj": "0x080499ec",
+    "_ZTVN2IR7If_DataE": "0x08076078",
+    "_ZN15InstructionList8GenLabelEPKc": "0x080517e0",
+    "_ZTVN2IR7Do_DataE": "0x08076088",
+    "_ZN12MLGameStringC1ERKS_": "0x08071770",
+    "_Z9TranslateP7ASTDecl": "0x0806ce20",
+    "_ZTVN2IR8For_DataE": "0x08076098",
+    "_Z9TranslateP11ASTLValExprjiPK4Type": "0x0806c8d0",
+    "_ZTVN2IR11Assign_DataE": "0x080760a8",
+    "_Z9TranslateR11ASTNodeListIP7ASTStmtE": "0x0806ada0",
+    "_ZNK12MLGameString5c_strEv": "0x08071800",
+    "_ZN12MLTempStringC1EPKcz": "0x08071bb0",
+    "_ZN12MLTempStringplERKS_": "0x08071dc0",
+    "_ZN12MLGameStringC1ERK12MLTempString": "0x080717c0",
+    "_Z9TranslateR11ASTNodeListIP7ASTExprE": "0x0806ae20",
+    "_Z17TranslateCallInfoP10ASTFunCall": "0x0806ab10",
+    "_ZTVN2IR16FunCallStmt_DataE": "0x080760b8",
+    "memcpy": "0x080498ac",
+    "_ZTVN2IR9Jump_DataE": "0x080760c8",
+    "_ZTVN2IR8Seq_DataE": "0x080760d8",
+    "_ZTVN2IR8Asm_DataE": "0x080760e8",
+    "_ZNSt24__default_alloc_templateILb1ELi0EE8allocateEj": "0x0804968c",
+    "_ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIPK11AsmVariableSt6vectorIS2_SaIS2_EEEEPS2_ET0_T_SB_SA_12__false_type": "0x0806e280",
+    "_Unwind_Resume": "0x0804998c",
+    "_ZdlPv": "0x0804973c",
+    "_ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj": "0x0804997c",
+    ".rodata": "0x08075f80"
+  },
+  "relocation_jump_tables": {
+    ".rodata": {
+      "address": "0x08075f80",
+      "entries": 11
+    }
+  },
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 7,
+        "address": "0x08075f64"
+      },
+      {
+        "offset": 7,
+        "size": 8,
+        "address": "0x08075f6b"
+      },
+      {
+        "offset": 15,
+        "size": 2,
+        "address": "0x08075f73"
+      }
+    ]
+  }
+}

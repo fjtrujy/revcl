@@ -223,5 +223,14 @@
     "relocations": 214,
     "verified_literal_bytes": 216,
     "verified_jump_table_bytes": 0
+  },
+  "vuc/config/translate_ast_stmt_factory_owner_partial_nov26.json": {
+    "function": "_Z9TranslateP7ASTStmt",
+    "address": "0x0806af20",
+    "original_size": 3749,
+    "exact_bytes_floor": 2997,
+    "relocations": 168,
+    "verified_literal_bytes": 17,
+    "verified_jump_table_bytes": 44
   }
 }
