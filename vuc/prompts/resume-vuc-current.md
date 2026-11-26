@@ -170,3 +170,14 @@ assignment Type address/store ordering and diagnostic-tail register
 allocation are the next evidence-driven areas. The parser's unidentified
 40-byte ASTFuncDecl allocation must not be solved with padding. No new
 byte credit; six unresolved symbols remain.
+
+Parser reduction ownership follow-up: `script_parse` now emits exactly
+14922 bytes on both historical snapshots, with 16 original delete calls
+and 78 AST allocation calls. The new `ScriptGrammarReductionOwnerNov26.y`
+and `ScriptParserReductionNodesNov26.h` are reproducible via
+`probe_script_parser_semantics.py --reduction-owner`. Only 2/90 switch
+destinations agree, so no protected partial or new byte credit. The next
+semantic targets are the rule 88 argument evaluation order and early
+reduction block lengths, plus the unidentified ASTFuncDecl word. See
+`vuc/docs/2026-11-26-parser-reduction-owner.md` for 166 recorded attempts
+(154 successful compiles); do not repeat the same grids.
