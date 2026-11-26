@@ -180,5 +180,14 @@
     "relocations": 93,
     "verified_literal_bytes": 51,
     "verified_jump_table_bytes": 0
+  },
+  "vuc/config/export_symbols_stream_switch_partial_nov26.json": {
+    "function": "_Z13ExportSymbolsP9ASTModule",
+    "address": "0x08070340",
+    "original_size": 4583,
+    "exact_bytes_floor": 567,
+    "relocations": 257,
+    "verified_literal_bytes": 131,
+    "verified_data_bytes": 28
   }
 }

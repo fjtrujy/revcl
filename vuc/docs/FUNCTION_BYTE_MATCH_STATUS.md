@@ -16,9 +16,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **259** total byte-exact bodies (86.91% of named symbols), **39,211** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **38,977/163,475** original bytes across all known named function extents (**23.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **27** selected experimental functions, **27** eligible original-length partials matching **25,387/34,656** bytes
+- **28** selected experimental functions, **28** eligible original-length partials matching **25,954/39,239** bytes
   within those partial functions only.
-- **12** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
+- **11** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
 ## Experimental byte matches (sorted by missing instruction bytes)
@@ -52,6 +52,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | 119/1351 | 1232 |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 119/1654 | 1535 |
 | 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type>> const&, MLGameString const&)` | 2510 | 698/2510 | 1812 |
+| 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | 567/4583 | 4016 |
 
 ## Unresolved function symbols
 
@@ -60,7 +61,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | — |
 | 0x0806af20 | `Translate(ASTStmt*)` | 3749 | — |
 | 0x0804d7c0 | `AddFloat4Members(SymbolTable&)` | 4538 | — |
-| 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | — |
 | 0x08054da0 | `AssembleAssign(IR::Stmt_Data*, InstructionList&)` | 5110 | — |
 | 0x080687a0 | `Check(ASTLValExpr*)` | 5174 | — |
 | 0x08062470 | `Check(ASTStmt*)` | 6119 | — |

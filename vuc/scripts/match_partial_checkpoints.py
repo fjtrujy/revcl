@@ -27,6 +27,10 @@ spec = importlib.util.spec_from_file_location("vuc_match", ROOT / "vuc/scripts/m
 matcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(matcher)
 
+data_spec = importlib.util.spec_from_file_location("vuc_match_data", ROOT / "vuc/scripts/match_data.py")
+data_matcher = importlib.util.module_from_spec(data_spec)
+data_spec.loader.exec_module(data_matcher)
+
 
 def read_manifest(path):
     items = json.loads(Path(path).read_text())
@@ -93,7 +97,18 @@ def diagnostic(compiler, output, entries, accepted, compare=matcher.run):
                 score = compare(obj, config_file)
                 if score["length"] != config["size"]:
                     raise ValueError("comparator did not return configured original size")
+                data_bytes = 0
+                for data_path in config.get("referenced_data_manifests", []):
+                    data_file = checked_path(data_path)
+                    data_config = json.loads(data_file.read_text())
+                    if data_config["source"] != config["source"] or data_config["flags"] != flags:
+                        raise ValueError("referenced data must use the same compiler recipe")
+                    data_score = data_matcher.run(obj, data_file)
+                    if not data_score["exact"]:
+                        raise ValueError("referenced data object differs: " + data_path)
+                    data_bytes += data_score["size"]
                 row.update(status="EXACT_READY" if score["exact"] else "PARTIAL",
+                           verified_data_bytes=data_bytes,
                            exact_bytes=score["exact_bytes"],
                            relocations=score["relocations"],
                            verified_literal_bytes=score["verified_literal_bytes"],
@@ -115,6 +130,8 @@ def checkpoint_rows(rows):
                 "verified_literal_bytes": r["verified_literal_bytes"],
                 **({"verified_jump_table_bytes": r["verified_jump_table_bytes"]}
                    if r.get("verified_jump_table_bytes") else {}),
+                **({"verified_data_bytes": r["verified_data_bytes"]}
+                   if r.get("verified_data_bytes") else {}),
             }
             for r in rows if r["status"] in ("PARTIAL", "EXACT_READY")}
 
@@ -136,8 +153,9 @@ def check_baseline(rows, baseline):
                                   ("relocations", required["relocations"]),
                                   ("verified_literal_bytes", required["verified_literal_bytes"]),
                                   ("verified_jump_table_bytes",
-                                   required.get("verified_jump_table_bytes", 0))):
-                actual = item.get(key, 0) if key == "verified_jump_table_bytes" else item[key]
+                                   required.get("verified_jump_table_bytes", 0)),
+                                  ("verified_data_bytes", required.get("verified_data_bytes", 0))):
+                actual = item.get(key, 0) if key in ("verified_jump_table_bytes", "verified_data_bytes") else item[key]
                 if actual != expected:
                     failures.append(manifest + ": authenticated " + key + " changed")
             if item["exact_bytes"] < required["exact_bytes_floor"]:

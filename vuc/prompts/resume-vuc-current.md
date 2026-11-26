@@ -11,27 +11,24 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 26 checkpoint has 253 exact functions (38,977 instruction
-bytes), six independently verified runtime bodies (234 bytes), 27 partials
-and 12 unresolved symbols of 298 named text functions. Total exact bodies:
+bytes), six independently verified runtime bodies (234 bytes), 28 partials
+and 11 unresolved symbols of 298 named text functions. Total exact bodies:
 259 (39,211 bytes).
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
 Prioritize the remaining unresolved application functions for new authenticated
 partials before repeating near-exact register-only controls.
-Start with script_error (155/161),
-AsmOutput_Emit (2160/2168), scope vector insertion (733/746),
-Translate_Translate (649/673), and AsmOutput_PrintInstruction (347/382).
-Type vector insertion now matches 516/525 and TryOpenFile 682/754.
-BroadcastMove is now exact (416/416).
-Check(ASTDecl*) is now exact (1183/1183); see `vuc/docs/2026-11-25-check-ast-decl-exact.md`.
-Canonize_FoldExpr improved to 191/410; remaining live-right operand spill and allocation/return layout differences.
+Do not spend time improving existing partial scores until every remaining
+unresolved symbol has an authenticated original-size candidate.
+ExportSymbols now has a protected 567/4583 partial, including its exact
+type-name pointer table. See the November 26 unresolved-frontier notes.
 Use targeted source and genuine neighboring translation-unit ownership.
 All six zero-st_size runtime functions are verified exact using pinned archived
 CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
-The 12 unresolved application functions remain the priority. The statement
+The 11 unresolved application functions remain the priority. The statement
 assembler now has a protected 119/1654 checkpoint, see
 `vuc/docs/2026-11-26-assemble-stmt-partial.md`.
 
@@ -50,8 +47,7 @@ legacy regression suite. Use the README's combined reproduction procedure.
 Do not compile a combined list under one compiler recipe or double-count
 historical partials promoted by the configured compiler.
 
-Prioritize the closest remaining functions from the generated report.
-As of this checkpoint: Module binder is exact; script_error remains 155/161; scope vector insertion remains 733/746.
+Prioritize unresolved entries in the generated report, not the closest existing partials.
 Avoid replaying exhausted equivalent expressions; try authentic source
 unit context and new function families, and preserve verified partial gains.
 

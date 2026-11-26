@@ -51,6 +51,14 @@ class PartialCheckpointTests(unittest.TestCase):
                       partials.check_baseline([dict(row, verified_jump_table_bytes=20)],
                                               baseline)[0])
 
+    def test_referenced_data_coverage_cannot_silently_regress(self):
+        row = dict(self.valid, verified_data_bytes=28)
+        baseline = partials.checkpoint_rows([row])
+        self.assertEqual(baseline[row["manifest"]]["verified_data_bytes"], 28)
+        self.assertEqual(partials.check_baseline([row], baseline), [])
+        self.assertIn("verified_data_bytes changed",
+                      partials.check_baseline([self.valid], baseline)[0])
+
     def test_improvement_requires_authenticated_original_offsets(self):
         baseline = partials.checkpoint_rows([self.valid])
         improved = dict(self.valid, exact_bytes=10, status="EXACT_READY")
