@@ -154,3 +154,9 @@ and 156 C-string diagnostic calls, and verify the previously counted
 No new partial is authenticated. See
 vuc/docs/2026-11-26-expression-checker-checked-value.md for the new
 negative-control families; do not repeat them without fresh evidence.
+
+Ownership-control follow-up: see
+`vuc/docs/2026-11-26-unresolved-ownership-controls.md` for 154 completed
+negative trials on the member initializer, statement checker and float4
+assembler. The six unresolved symbols remain the priority. No new byte
+credit; avoid repeating the same constructor and case-ownership controls.
