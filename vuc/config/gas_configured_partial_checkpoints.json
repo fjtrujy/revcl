@@ -124,10 +124,10 @@
     "function": "_Z13TranslateFragP7ASTDecl",
     "address": "0x0806d2c0",
     "original_size": 2659,
-    "exact_bytes_floor": 2096,
+    "exact_bytes_floor": 2100,
     "relocations": 98,
-    "verified_literal_bytes": 11,
-    "verified_jump_table_bytes": 20
+    "verified_literal_bytes": 42,
+    "verified_jump_table_bytes": 128
   },
   "vuc/config/translate_ast_decl_partial_nov25.json": {
     "function": "_Z9TranslateP7ASTDecl",

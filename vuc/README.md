@@ -16,7 +16,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **256 (85.91%)** | **44,425** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **262 (87.92%)** | **44,659** |
-| Authenticated partial | 30 | 24,874 / 57,129 |
+| Authenticated partial | 30 | 24,878 / 57,129 |
 | Unresolved | 6 | Not scored |
 
 The latest exact closure is [script_error](docs/2026-11-26-script-error-full-compiler-owner.md),

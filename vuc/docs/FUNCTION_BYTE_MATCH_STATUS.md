@@ -16,7 +16,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **262** total byte-exact bodies (87.92% of named symbols), **44,659** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **44,425/163,475** original bytes across all known named function extents (**27.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **30** selected experimental functions, **30** eligible original-length partials matching **24,874/57,129** bytes
+- **30** selected experimental functions, **30** eligible original-length partials matching **24,878/57,129** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -43,7 +43,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | 2337/2691 | 354 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 461/911 | 450 |
-| 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2096/2659 | 563 |
+| 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2100/2659 | 559 |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 76/644 | 568 |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 207/777 | 570 |
 | 0x0806af20 | `Translate(ASTStmt*)` | 3749 | 2997/3749 | 752 |

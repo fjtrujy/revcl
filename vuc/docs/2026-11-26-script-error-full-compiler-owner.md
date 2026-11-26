@@ -58,3 +58,14 @@ or matching-rule changes were used. The whole executable remains unlinked.
   superseded SymbolTable::Enter experiment remains unverified), no regression.
 - Native CMake VUC target and manifest verification passed.
 - Unit tests: 227/227 passed.
+
+## Follow-up fragment checkpoint
+
+The complete strict shared-section rescore found 2100/2659 bytes for
+`TranslateFrag(ASTDecl*)` in variants 28 and 30 of the fragment/module
+owner, four more than the earlier selected 2096/2659. Variant 28 was
+independently rebuilt with both configured GCC snapshots, then preserved as
+`probes/TranslateFullFragmentOwnerNov26.cpp`. The new manifest authenticates
+98 relocations, 42 literal bytes, and all 128 shared jump-table bytes for
+four genuine translator functions. The selected fragment body remains
+partial; the independent acceptance of other bodies is unchanged.
