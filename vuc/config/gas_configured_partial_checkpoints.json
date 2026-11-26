@@ -206,5 +206,13 @@
     "exact_bytes_floor": 660,
     "relocations": 436,
     "verified_literal_bytes": 410
+  },
+  "vuc/config/assemble_expr_reg_suffix_reference_partial_nov26.json": {
+    "function": "_Z15AssembleExprRegRKN2IR8RegisterEPNS_9Expr_DataER15InstructionListi",
+    "address": "0x08051cd0",
+    "original_size": 1315,
+    "exact_bytes_floor": 134,
+    "relocations": 59,
+    "verified_literal_bytes": 101
   }
 }

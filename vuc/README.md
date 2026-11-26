@@ -16,8 +16,8 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **253 (84.90%)** | **38,977** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **259 (86.91%)** | **39,211** |
-| Authenticated partial | 30 | 26,817 / 52,403 |
-| Unresolved | 9 | Not scored |
+| Authenticated partial | 31 | 26,951 / 53,718 |
+| Unresolved | 8 | Not scored |
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
@@ -36,6 +36,7 @@ combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Latest recoveries and negative controls are documented in the
+[expression register partial](docs/2026-11-26-assemble-expr-reg-partial.md),
 [general expression assembler partial](docs/2026-11-26-assemble-general-partial.md),
 [lvalue checker partial](docs/2026-11-26-check-ast-lval-partial.md),
 [statement binder and Bison grammar recovery](docs/2026-11-26-bind-stmt-and-parser-grammar.md),

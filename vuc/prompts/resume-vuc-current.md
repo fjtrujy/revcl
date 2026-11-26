@@ -11,8 +11,8 @@ dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
 The November 26 checkpoint has 253 exact functions (38,977 instruction
-bytes), six independently verified runtime bodies (234 bytes), 30 partials
-and 9 unresolved symbols of 298 named text functions. Total exact bodies:
+bytes), six independently verified runtime bodies (234 bytes), 31 partials
+and 8 unresolved symbols of 298 named text functions. Total exact bodies:
 259 (39,211 bytes).
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
@@ -37,7 +37,7 @@ All six zero-st_size runtime functions are verified exact using pinned archived
 CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
-The 9 unresolved application functions remain the priority. The statement
+The 8 unresolved application functions remain the priority. The statement
 assembler now has a protected 119/1654 checkpoint, see
 `vuc/docs/2026-11-26-assemble-stmt-partial.md`.
 
@@ -111,3 +111,5 @@ compiler. Investigate real ASTFuncDecl layout, list ownership, exception
 cleanup and reduction dispatch, not arbitrary extent padding. See
 vuc/docs/2026-11-26-script-parser-semantic-frontier.md. No instruction credit
 has been added.
+
+AssembleExprReg now has a protected 134/1315 checkpoint (59 relocations, 101 literal bytes) on both configured GCC snapshots. See vuc/docs/2026-11-26-assemble-expr-reg-partial.md. Prioritize the eight remaining unresolved symbols.
