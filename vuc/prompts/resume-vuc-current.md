@@ -101,3 +101,13 @@ Unresolved frontier follow-up: CheckASTStmtMergeOwnerNov26.cpp has original
 has 9255-byte extent with -falign-jumps=8 against 9258. See the final section
 of vuc/docs/2026-11-26-unresolved-frontier.md for semantic corrections and
 exhausted ownership controls. Neither is an authenticated partial.
+
+Script parser semantic frontier: all 89 productions now have provisional
+C++03 semantic actions in ScriptGrammarSemanticNov26.y and its companion
+ScriptParserSemanticNodesNov26.h. Both configured compilers generate 14685
+bytes against 14922. All existing numeric grammar data remain verified.
+Run vuc/scripts/probe_script_parser_semantics.py with each configured
+compiler. Investigate real ASTFuncDecl layout, list ownership, exception
+cleanup and reduction dispatch, not arbitrary extent padding. See
+vuc/docs/2026-11-26-script-parser-semantic-frontier.md. No instruction credit
+has been added.
