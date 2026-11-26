@@ -171,5 +171,14 @@
     "relocations": 142,
     "verified_literal_bytes": 42,
     "verified_jump_table_bytes": 20
+  },
+  "vuc/config/bind_import_fresh_partial_nov26.json": {
+    "function": "_Z4BindR12MLGameStringR11SymbolTable",
+    "address": "0x0804cd30",
+    "original_size": 2691,
+    "exact_bytes_floor": 2337,
+    "relocations": 93,
+    "verified_literal_bytes": 51,
+    "verified_jump_table_bytes": 0
   }
 }
