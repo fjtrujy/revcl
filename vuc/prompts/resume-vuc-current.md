@@ -10,10 +10,16 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 26 checkpoint has 254 exact functions (42,096 instruction
-bytes), six independently verified runtime bodies (234 bytes), 32 partials
+The November 26 checkpoint has 255 exact functions (44,264 instruction
+bytes), six independently verified runtime bodies (234 bytes), 31 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-260 (42,330 bytes).
+261 (44,498 bytes).
+AsmOutput_Emit is exact (2168/2168), with 128 relocations and 412 literal bytes,
+on both GAS-configured snapshots. Retaining the neighboring printer's strstr
+result pointers recovers the last eight bytes. The printer itself retains
+its independently protected 347/382 checkpoint. Bind(ASTLValExpr*, SymbolTable&)
+now matches 461/911 on both legacy snapshots. See
+2026-11-26-asmoutput-emit-exact.md.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 

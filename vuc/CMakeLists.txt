@@ -123,6 +123,7 @@ set(VUC_GCC33_ONLY_SOURCES
 # the authentic single-link translation-unit boundaries are reconstructed.
 set(VUC_HISTORICAL_MATCH_SOURCES
   src/AsmOutputPrologueExactOwner.cpp
+  src/AsmOutputEmitRecoveredOwner.cpp
   src/MLTempStringDefaultC2Owner.cpp
   src/MLTempStringFormattedC2Owner.cpp
   src/MLTempStringSetExactOwner.cpp

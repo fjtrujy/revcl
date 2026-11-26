@@ -71,14 +71,6 @@
     "relocations": 145,
     "verified_literal_bytes": 279
   },
-  "vuc/config/asmoutput_emit_corrected_owner_partial_nov25.json": {
-    "function": "_Z14AsmOutput_EmitR15InstructionList",
-    "address": "0x08049e70",
-    "original_size": 2168,
-    "exact_bytes_floor": 2160,
-    "relocations": 128,
-    "verified_literal_bytes": 412
-  },
   "vuc/config/asmoutput_printer_inline_constant_partial_nov25.json": {
     "function": "_Z26AsmOutput_PrintInstructionP11InstructionRSt14basic_ofstreamIcSt11char_traitsIcEE",
     "address": "0x08049c70",
