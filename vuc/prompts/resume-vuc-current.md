@@ -145,3 +145,12 @@ Check(ASTStmt*) now also has an original-length 6119-byte candidate with
 eight of ten switch destinations agreeing on both configured GCC snapshots:
 CheckASTStmtDispatchOwnerNov26.cpp. Two targets remain one byte early;
 do not add it to the partial manifest. See the dispatch frontier note.
+
+Expression checker checked-value frontier: CheckASTExprCheckedValueNov26.cpp
+returns the checked Type and shares the invalid-expression exit. Both
+configured GCC snapshots emit 19297/19262 bytes, reproduce all 12 endl
+and 156 C-string diagnostic calls, and verify the previously counted
+112 operator-table bytes. Two of eleven switch destinations now agree.
+No new partial is authenticated. See
+vuc/docs/2026-11-26-expression-checker-checked-value.md for the new
+negative-control families; do not repeat them without fresh evidence.
