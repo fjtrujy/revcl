@@ -130,3 +130,11 @@ and final scope-exit/exception cleanup are the remaining layout clues.
 See the final section of 2026-11-26-check-expr-semantic-frontier.md.
 
 AssembleAssign now has a protected 254/5110 checkpoint (214 relocations, 216 literal bytes) on both configured GCC snapshots. See vuc/docs/2026-11-26-assemble-assign-partial.md. Prioritize the seven remaining unresolved symbols.
+
+The integer binary assembler now has a 7587/7588-byte provisional
+candidate, `AssembleBinOpIntMnemonicValueNov26.cpp`, on both configured
+GCC snapshots with `-O2 -frename-registers -falign-jumps=4`. This is not
+an authenticated partial. See
+`vuc/docs/2026-11-26-integer-mnemonic-frontier.md` for negative controls;
+focus on real shared emission results and pattern lifetimes rather than
+repeating those grids.
