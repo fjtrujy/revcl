@@ -139,3 +139,33 @@ authenticate another function. The closest register/assignment extents
 remain 1314/1315 and 5109/5110. No byte score has been credited for any
 of these probes. Continue with actual source semantics and switch
 destinations rather than altering the matching gate.
+
+## Statement merge and float4 semantic ownership
+
+The inventory remains unchanged: 259 exact, 30 authenticated partials,
+nine unresolved. Two more source-level diagnostic probes are retained:
+
+* CheckASTStmtMergeOwnerNov26.cpp: 6119 bytes with -O2 -frename-registers,
+  equal to the original extent. Assignment-type merging is unconditional
+  even after an IsAssignable diagnostic. The shared Type formatter and
+  explicit result construction reproduce the first five switch destinations.
+  The ten destination differences (candidate minus original) are
+  [0,0,0,0,0,11,10,16,15,16]. This fails the protected jump-table check.
+* AssembleBinOpFloat4SemanticOwnerNov26.cpp: 9238 bytes with
+  -O2 -frename-registers, or 9255 with -falign-jumps=8, against 9258.
+  The direct string constructor for acc/q avoids spurious MLGameString
+  copies; the accumulator uses the BinOp_Data copy constructor. Comparison
+  operands retain the original left/right order. Remaining differences
+  include string copy counts (27 versus 28), Add (12 versus 11), AddB
+  (3 versus 2), AddL (5 versus 3), and c_str (43 versus 40).
+  These are useful shared-tail and lifetime clues, not a byte match.
+
+Completed negative controls: 288 register dispatch, 216 suffix-value,
+324 assignment pattern ownership, 72 statement member ownership, and
+96 float4 type-properties variants. The register and assignment probes
+still have extents 1314/1315 and 5109/5110; statement translation still
+fails the same switch destinations. The allocation-before-name member
+constructor controls still do not reproduce the original normalization
+branches. Do not replay these grids without new structural evidence.
+The scratch scripts and results are named nov27; the retained probes
+are dated November 26. None changes an acceptance manifest.

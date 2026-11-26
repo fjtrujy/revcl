@@ -95,3 +95,9 @@ Bind(ASTStmt*, SymbolTable&) now has a protected 3095/3119 checkpoint on both co
 Bind(ASTDecl*, SymbolTable&) now has a protected 2508/2726 checkpoint with 142 relocations, 42 literal bytes and all five jump destinations on both GCC snapshots. An explicit Type copy for the return register symbol reproduces the original extent. Continue with the unresolved functions rather than near-exact controls.
 
 Bind(MLGameString&, SymbolTable&) is now protected at 2337/2691 (93 relocations, 51 literal bytes). See vuc/docs/2026-11-26-import-binder.md. Prioritize still unresolved functions.
+
+Unresolved frontier follow-up: CheckASTStmtMergeOwnerNov26.cpp has original
+6119-byte extent but five unequal jump destinations; AssembleBinOpFloat4SemanticOwnerNov26.cpp
+has 9255-byte extent with -falign-jumps=8 against 9258. See the final section
+of vuc/docs/2026-11-26-unresolved-frontier.md for semantic corrections and
+exhausted ownership controls. Neither is an authenticated partial.
