@@ -1,0 +1,125 @@
+{
+  "function": "_Z4BindP7ASTDeclR11SymbolTable",
+  "address": "0x0804bf80",
+  "size": 2726,
+  "relocations": {
+    "_Z4BindP7ASTStmtR11SymbolTable": "0x0804ac00",
+    "_Z4BindP7ASTExprR11SymbolTable": "0x0804b830",
+    "_Z4BindP7ASTDeclR11SymbolTable": "0x0804bf80",
+    "_Z4BindP11ASTLValExprR11SymbolTable": "0x0804bbf0",
+    "_Z4BindP10ASTFunCallR11SymbolTable": "0x0804aad0",
+    "_Z4BindIP7ASTStmtEvR11ASTNodeListIT_ER11SymbolTable": "0x0804ed90",
+    "_Z13BindInlineAsmP10ASTAsmStmtR11SymbolTable": "0x08050d30",
+    "_ZN11SymbolTable10BeginScopeEv": "0x0806a470",
+    "_ZN11SymbolTable8EndScopeEv": "0x0806a500",
+    "_ZN11SymbolTable5EnterERK12MLGameStringP16SymbolTableEntry": "0x0806a330",
+    "_ZN11SymbolTable4FindERK12MLGameStringb": "0x0806a3f0",
+    "_Znwj": "0x080499ec",
+    "_Znaj": "0x080499ac",
+    "_ZdlPv": "0x0804973c",
+    "_Unwind_Resume": "0x0804998c",
+    "_ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj": "0x0804997c",
+    "_ZNK12MLGameString5c_strEv": "0x08071800",
+    "_ZN12MLGameStringC1ERKS_": "0x08071770",
+    "_ZN12MLGameStringC1EPKcb": "0x08071720",
+    "enclosingFunID": "0x0808ac00",
+    "enclosingLoopID": "0x0808ac04",
+    "error": "0x0808bccc",
+    "currFileName": "0x08077b80",
+    "_ZSt4cout": "0x0808a7a0",
+    "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc": "0x080497bc",
+    "matchStack": "0x0808abe4",
+    "_ZNSolsEm": "0x0804990c",
+    "_ZNSolsEl": "0x0804967c",
+    "_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_": "0x0804993c",
+    "_ZNSolsEPFRSoS_E": "0x0804969c",
+    "_Z4BindIP10ASTVarDeclEvR11ASTNodeListIT_ER11SymbolTable": "0x0804edd0",
+    "_ZN15InstructionList6GenTmpEPKc": "0x08051840",
+    "_ZN13ASTReturnStmt7regNameE": "0x0808abf0"
+  },
+  "verified_reference_objects": {
+    ".bss": {
+      "matchStack": "0x0808abe4",
+      "enclosingFunID": "0x0808ac00",
+      "enclosingLoopID": "0x0808ac04",
+      "error": "0x0808bccc",
+      "_ZN13ASTReturnStmt7regNameE": "0x0808abf0"
+    },
+    ".data": {
+      "currFileName": "0x08077b80"
+    }
+  },
+  "source": "vuc/src/BindASTDeclRecoveredOwner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-ffunction-sections"
+  ],
+  "relocation_jump_tables": {},
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 2,
+        "address": "0x8075c5d"
+      },
+      {
+        "offset": 2,
+        "size": 14,
+        "address": "0x8072278"
+      },
+      {
+        "offset": 16,
+        "size": 1,
+        "address": "0x8072286"
+      },
+      {
+        "offset": 17,
+        "size": 12,
+        "address": "0x8072287"
+      },
+      {
+        "offset": 29,
+        "size": 14,
+        "address": "0x8072293"
+      },
+      {
+        "offset": 43,
+        "size": 27,
+        "address": "0x80722a1"
+      }
+    ],
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 49,
+        "address": "0x8072340"
+      }
+    ]
+  },
+  "relocation_shared_jump_tables": {
+    ".rodata": [
+      {
+        "offset": 0,
+        "entries": 11,
+        "address": "0x08072374",
+        "function": "_Z4BindP7ASTStmtR11SymbolTable",
+        "function_address": "0x0804ac00"
+      },
+      {
+        "offset": 44,
+        "entries": 6,
+        "address": "0x080723a0",
+        "function": "_Z4BindP7ASTExprR11SymbolTable",
+        "function_address": "0x0804b830"
+      },
+      {
+        "offset": 68,
+        "entries": 5,
+        "address": "0x080723b8",
+        "function": "_Z4BindP7ASTDeclR11SymbolTable",
+        "function_address": "0x0804bf80"
+      }
+    ]
+  }
+}

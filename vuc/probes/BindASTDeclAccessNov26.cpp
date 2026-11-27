@@ -108,6 +108,19 @@ struct ASTFunctionDecl : ASTDecl {
 };
 struct InstructionList { static MLGameString GenTmp(const char *); };
 
+static inline __attribute__((always_inline)) SymbolTableEntry *
+FindOrCreate(SymbolTable &symbols, const MLGameString &name)
+{
+    SymbolTableEntry *entry=symbols.Find(name,true);
+    if(entry) {
+        ReportDuplicate(name);
+        return entry;
+    }
+    entry=new SymbolTableEntry(Type(0),name);
+    symbols.Enter(name,entry);
+    return entry;
+}
+
 void Bind(ASTDecl *node,SymbolTable &symbols)
 {
     if (!node) return;
@@ -116,26 +129,17 @@ void Bind(ASTDecl *node,SymbolTable &symbols)
     case 0: {
         ScopedNode scope(node);
         ASTVarDecl *d=static_cast<ASTVarDecl*>(node);
-        SymbolTableEntry *entry=symbols.Find(d->name,true);
-        if (entry) ReportDuplicate(d->name);
-        else {
-            entry=new SymbolTableEntry(Type(0),d->name);
-            symbols.Enter(d->name,entry);
-        }
+        SymbolTableEntry *entry=FindOrCreate(symbols,d->name);
         d->entry=entry;
-        entry->registerName=InstructionList::GenTmp(entry->name.c_str());
+        const MLGameString &id=entry->name;
+        entry->registerName=InstructionList::GenTmp(id.c_str());
         if (d->initializer) Bind(d->initializer,symbols);
         break;
     }
     case 1: {
         ScopedNode scope(node);
         ASTArrayDecl *d=static_cast<ASTArrayDecl*>(node);
-        SymbolTableEntry *entry=symbols.Find(d->name,true);
-        if (entry) ReportDuplicate(d->name);
-        else {
-            entry=new SymbolTableEntry(Type(0),d->name);
-            symbols.Enter(d->name,entry);
-        }
+        SymbolTableEntry *entry=FindOrCreate(symbols,d->name);
         d->entry=entry;
         if (d->initializer) Bind(d->initializer,symbols);
         break;
@@ -143,12 +147,7 @@ void Bind(ASTDecl *node,SymbolTable &symbols)
     case 2: {
         ScopedNode scope(node);
         ASTFuncDecl *d=static_cast<ASTFuncDecl*>(node);
-        SymbolTableEntry *entry=symbols.Find(d->name,true);
-        if (entry) ReportDuplicate(d->name);
-        else {
-            entry=new SymbolTableEntry(Type(0),d->name);
-            symbols.Enter(d->name,entry);
-        }
+        SymbolTableEntry *entry=FindOrCreate(symbols,d->name);
         d->entry=entry;
         symbols.BeginScope();
         Bind(d->parameters,symbols);

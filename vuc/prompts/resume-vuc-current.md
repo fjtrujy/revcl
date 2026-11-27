@@ -10,10 +10,15 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 261 exact functions (52,517 instruction
-bytes), six independently verified runtime bodies (234 bytes), 25 partials
+The November 27 checkpoint has 262 exact functions (55,243 instruction
+bytes), six independently verified runtime bodies (234 bytes), 24 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-267 (52,751 bytes).
+268 (55,477 bytes).
+Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
+119 shared literal bytes and 88 shared jump-table bytes. The recovered
+owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
+provisional Bind(ASTLValExpr*) before the declaration binder, in original
+address order. See 2026-11-27-declaration-binder-exact.md.
 TranslateCallInfo(ASTFunCall*) is now exact (644/644, six relocations)
 on both snapshots in the shared translator owner. The direct-return nested
 RegisterMask helper and default list constructor order length, capacity,
@@ -51,8 +56,9 @@ inline-policy and shared translator ownership grids.
 script_error(const char*) is exact (161/161, 15 relocations, 284 literal
 bytes) with the full compiler pipeline owner on both configured snapshots.
 See 2026-11-26-script-error-full-compiler-owner.md.
-TranslateFrag(ASTDecl*) now has a protected 2526/2659 shared-owner
-checkpoint (register-name reference lifetime; see 2026-11-27-fragment-register-reference.md)
+TranslateFrag(ASTDecl*) now has a protected 2545/2659 shared-owner
+checkpoint (inline parameter-name factory, guarded iteration and register-name reference lifetime;
+see 2026-11-27-fragment-parameter-iteration.md and 2026-11-27-fragment-register-reference.md)
 using the reconstructed statement/expression owner, const-reference
 function-body constructor, and by-value name/Type register helper. See
 2026-11-27-fragment-translator-factory-owner.md. The previous 2100/2659
@@ -156,7 +162,7 @@ Diagnostic/host-width follow-up: see `vuc/docs/2026-11-25-diagnostic-host-width-
 
 Bind(ASTStmt*, SymbolTable&) now has a protected 3095/3119 checkpoint on both configured GCC snapshots, with 180 relocations, 29 literal bytes and 44 jump-table bytes. GNU Bison 1.35 regenerates all 4247 numeric parser table bytes and 82 symbol names from the recovered grammar; script_parse remains unresolved until semantic actions and its function body are recovered. See vuc/docs/2026-11-26-bind-stmt-and-parser-grammar.md.
 
-Bind(ASTDecl*, SymbolTable&) now has a protected 2508/2726 checkpoint with 142 relocations, 42 literal bytes and all five jump destinations on both GCC snapshots. An explicit Type copy for the return register symbol reproduces the original extent. Continue with the unresolved functions rather than near-exact controls.
+Earlier, Bind(ASTDecl*, SymbolTable&) had a protected 2508/2726 checkpoint with 142 relocations, 42 literal bytes and all five jump destinations on both GCC snapshots. An explicit Type copy for the return register symbol reproduces the original extent. Continue with the unresolved functions rather than near-exact controls.
 
 Bind(MLGameString&, SymbolTable&) is now protected at 2337/2691 (93 relocations, 51 literal bytes). See vuc/docs/2026-11-26-import-binder.md. Prioritize still unresolved functions.
 
@@ -250,7 +256,11 @@ Exact closure update: Bind(ASTStmt*, SymbolTable&) is now 3119/3119,
 180 relocations, 29 literal bytes and 44 switch-table bytes. The exact
 source uses the recovered nonconst reference-returning operator[] and
 Size() const for diagnostic stack access. The same technique gives
-Bind(ASTDecl*, SymbolTable&) 2544/2726 (36 additional verified bytes).
+Bind(ASTDecl*, SymbolTable&) 2544/2726 (36 additional verified bytes),
+subsequently improved to 2700/2726 by the shared FindOrCreate helper,
+direct duplicate-path return, and retained const name reference. The full
+neighboring binder owner then closed all remaining 26 bytes.
+See `vuc/docs/2026-11-27-parameter-and-binder-factories.md` for both latest checkpoints.
 See `vuc/docs/2026-11-26-statement-binder-exact.md`. The previous six
 unresolved functions remain; pursue exact partial closure when requested.
 
@@ -262,3 +272,5 @@ on declaration translation. See
 vuc/docs/2026-11-26-period-libc-and-source-controls.md for 610 recorded
 negative attempts. No new exact functions or partial byte credit. Avoid
 repeating the unchanged ownership and compiler control grids.
+
+Declaration translator peephole-context follow-up: see `vuc/docs/2026-11-27-declaration-translator-peephole-context.md`. Full real predecessor context changes the allocation pair but lowers the score to 1133; omission of the provisional lvalue body retains 1164/1170. The remaining three pairs appear coupled through the block-55 diagnostic-stack cleanup renaming choice and the shared GCSE/PRE pseudo 357. Do not replay the same predecessor, stack alias or equivalent Pop spelling grids without new evidence.

@@ -1,4 +1,4 @@
-// Protected fragment translator partial: 2526/2659 original bytes.
+// Protected fragment translator partial: 2545/2659 original bytes.
 // Other emitted functions retain independently selected manifests.
 #include <cstdlib>
 extern "C" double __strtod_internal(const char*,char**,int);
@@ -561,6 +561,22 @@ FragmentRegister(MLGameString name, Type type)
         return MLGameString(MLTempString("\\")+MLTempString(name.c_str()));
     return name;
 }
+static inline __attribute__((always_inline)) ASTNodeList<MLGameString>
+ParameterNames(ASTNodeList<ASTVarDecl*> &decls)
+{
+    ASTNodeList<MLGameString> args;
+    int i=0;
+    if(decls.Size()>0) do {
+        SymbolTableEntry *entry=decls[i]->entry;
+        entry->registerName=InstructionList::GenTmp(entry->name.c_str());
+        args.Add(decls[i]->entry->registerName);
+        SymbolTableEntry *r=decls[i]->entry;
+        MLGameString &name=r->registerName;
+        Type type=r->type;
+        r->registerName=type.isParameter?MLGameString(MLTempString("\\")+MLTempString(name.c_str())):name;
+    } while(++i<decls.Size());
+    return args;
+}
 IR::Fragment_Data *TranslateFrag(ASTDecl *node)
 {
  using namespace IR;
@@ -596,17 +612,7 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
    Type type=r->type;
    r->registerName=type.isParameter?MLGameString(MLTempString("\\")+MLTempString(name.c_str())):name;
   }
-  ASTNodeList<MLGameString> args;
-  ASTNodeList<ASTVarDecl*> &decls=d->function->params;
-  for(int i=0;i<decls.Size();++i){
-   SymbolTableEntry *entry=decls[i]->entry;
-   entry->registerName=InstructionList::GenTmp(entry->name.c_str());
-   args.Add(decls[i]->entry->registerName);
-   SymbolTableEntry *r=decls[i]->entry;
-   MLGameString &name=r->registerName;
-   Type type=r->type;
-   r->registerName=type.isParameter?MLGameString(MLTempString("\\")+MLTempString(name.c_str())):name;
-  }
+  ASTNodeList<MLGameString> args=ParameterNames(d->function->params);
   params+=args;
   MLGameString name(MLTempString("_")+MLTempString(d->function->name.c_str()));
   Stmt_Data *body=Translate(d->body);

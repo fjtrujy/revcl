@@ -91,7 +91,7 @@
     "function": "_Z13TranslateFragP7ASTDecl",
     "address": "0x0806d2c0",
     "original_size": 2659,
-    "exact_bytes_floor": 2526,
+    "exact_bytes_floor": 2545,
     "relocations": 98,
     "verified_literal_bytes": 42,
     "verified_jump_table_bytes": 128
@@ -112,15 +112,6 @@
     "exact_bytes_floor": 119,
     "relocations": 84,
     "verified_literal_bytes": 122
-  },
-  "vuc/config/bind_ast_decl_copy_partial_nov26.json": {
-    "function": "_Z4BindP7ASTDeclR11SymbolTable",
-    "address": "0x0804bf80",
-    "original_size": 2726,
-    "exact_bytes_floor": 2544,
-    "relocations": 142,
-    "verified_literal_bytes": 42,
-    "verified_jump_table_bytes": 20
   },
   "vuc/config/bind_import_fresh_partial_nov26.json": {
     "function": "_Z4BindR12MLGameStringR11SymbolTable",
