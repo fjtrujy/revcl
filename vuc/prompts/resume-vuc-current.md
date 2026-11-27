@@ -3,7 +3,9 @@
 Continue in the existing REVCL checkout, on branch `vuc`. On the Mac the
 workspace is `/Users/fjtrujy/Projects/revcl`. Verify the branch and Git
 status before editing. Do not create another worktree, clean pre-existing
-untracked files, push, or merge into main.
+untracked files, or merge into main. The user permits pushing `vuc` after
+a new or improved verified protected partial or exact function; do not
+push diagnostic-only experiments.
 
 Read the current [README](../README.md), [function byte-match inventory](../docs/FUNCTION_BYTE_MATCH_STATUS.md),
 [function status TSV](../config/function_status.tsv) and the most recent
@@ -20,6 +22,11 @@ configured snapshots. Its 4305-byte candidate differs from the original
 4538-byte extent; this diagnostic prefix earns no inventory credit. See
 2026-11-28-unresolved-prefix-verification.md for the first divergence and
 482-trial ledger.
+The subsequent statement-checker round verified 3121 complete instruction
+bytes at original offsets on both snapshots (longest range 668 bytes),
+with the nonmatching switch dispatch excluded. Two jump destinations
+remain one byte early, so this is diagnostic only. See
+2026-11-28-statement-checker-region-verification.md (331 trials).
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
