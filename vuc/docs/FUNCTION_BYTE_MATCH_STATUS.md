@@ -16,7 +16,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **267** total byte-exact bodies (89.60% of named symbols), **52,751** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **52,517/163,475** original bytes across all known named function extents (**32.1%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **25** selected experimental functions, **25** eligible original-length partials matching **18,558/49,037** bytes
+- **25** selected experimental functions, **25** eligible original-length partials matching **18,731/49,037** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -33,11 +33,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x0806fb30 | `ParseFile()` | 2059 | 1947/2059 | 112 |
+| 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2526/2659 | 133 |
 | 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | 2544/2726 | 182 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 191/410 | 219 |
 | 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 644/919 | 275 |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
-| 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2353/2659 | 306 |
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | 2337/2691 | 354 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 461/911 | 450 |

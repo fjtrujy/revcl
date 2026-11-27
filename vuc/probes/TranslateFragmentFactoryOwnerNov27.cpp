@@ -1,4 +1,4 @@
-// Protected fragment translator partial: 2353/2659 original bytes.
+// Protected fragment translator partial: 2526/2659 original bytes.
 // Other emitted functions retain independently selected manifests.
 #include <cstdlib>
 extern "C" double __strtod_internal(const char*,char**,int);
@@ -591,9 +591,10 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
    SymbolTableEntry *entry=d->function->returnEntry;
    entry->registerName=entry->name;
    params.Add(entry->registerName);
-   Type type=d->function->returnEntry->type;
    SymbolTableEntry *r=d->function->returnEntry;
-   r->registerName=type.isParameter?MLGameString(MLTempString("\\")+MLTempString(r->registerName.c_str())):r->registerName;
+   MLGameString &name=r->registerName;
+   Type type=r->type;
+   r->registerName=type.isParameter?MLGameString(MLTempString("\\")+MLTempString(name.c_str())):name;
   }
   ASTNodeList<MLGameString> args;
   ASTNodeList<ASTVarDecl*> &decls=d->function->params;
@@ -602,8 +603,9 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
    entry->registerName=InstructionList::GenTmp(entry->name.c_str());
    args.Add(decls[i]->entry->registerName);
    SymbolTableEntry *r=decls[i]->entry;
+   MLGameString &name=r->registerName;
    Type type=r->type;
-   r->registerName=type.isParameter?MLGameString(MLTempString("\\")+MLTempString(r->registerName.c_str())):r->registerName;
+   r->registerName=type.isParameter?MLGameString(MLTempString("\\")+MLTempString(name.c_str())):name;
   }
   params+=args;
   MLGameString name(MLTempString("_")+MLTempString(d->function->name.c_str()));

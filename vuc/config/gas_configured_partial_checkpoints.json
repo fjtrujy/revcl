@@ -91,7 +91,7 @@
     "function": "_Z13TranslateFragP7ASTDecl",
     "address": "0x0806d2c0",
     "original_size": 2659,
-    "exact_bytes_floor": 2353,
+    "exact_bytes_floor": 2526,
     "relocations": 98,
     "verified_literal_bytes": 42,
     "verified_jump_table_bytes": 128
