@@ -1,0 +1,29 @@
+{
+  "source": "vuc/src/ParseArgumentsRecoveredOwner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss"
+  ],
+  "literal_manifest": "vuc/config/parseargs_exact_nov27.json",
+  "plain_text_base": "0x0805b390",
+  "members": [
+    {
+      "manifest": "vuc/config/iostream_static_0805b390_probe.json",
+      "minimum_exact_bytes": 66
+    },
+    {
+      "manifest": "vuc/config/parseargs_exact_nov27.json",
+      "minimum_exact_bytes": 777
+    },
+    {
+      "manifest": "vuc/config/iostream_cleanup_0805b6f0_probe.json",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/iostream_global_inputfilename_oct12_probe.json",
+      "minimum_exact_bytes": 31
+    }
+  ]
+}

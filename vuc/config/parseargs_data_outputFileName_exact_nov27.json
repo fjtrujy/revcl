@@ -1,0 +1,14 @@
+{
+  "symbol": "outputFileName",
+  "address": "0x08077960",
+  "size": 256,
+  "section": ".data",
+  "source": "vuc/src/ParseArgumentsRecoveredOwner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss"
+  ],
+  "relocations": {}
+}

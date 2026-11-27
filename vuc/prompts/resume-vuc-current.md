@@ -10,10 +10,10 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 273 exact functions (68,364 instruction
-bytes), six independently verified runtime bodies (234 bytes), 13 partials
+The November 27 checkpoint has 274 exact functions (69,141 instruction
+bytes), six independently verified runtime bodies (234 bytes), 12 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-279 (68,598 bytes).
+280 (69,375 bytes).
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
@@ -385,3 +385,11 @@ diagnostic into two stream expressions and declare the 1024-byte
 register-name buffer in its true variable-import scope after Type parsing.
 All four historical compiler recipes preserve all 19 Binder coexistence
 floors. See docs/2026-11-27-import-binder-exact.md.
+
+ParseArguments closure: ParseArgumentsRecoveredOwner.cpp matches 777/777
+with 50 relocations and 413 literal bytes on both archived frontend
+recipes. Remove the branch hint, compare argc > options + 3, and reload
+argv[options+1] for the implicit output. Full 911-byte text layout
+(including 21 alignment bytes), and all three 256-byte data buffers
+are verified. Rebuilt snapshots still emit a different extent. See
+docs/2026-11-27-parsearguments-exact.md.

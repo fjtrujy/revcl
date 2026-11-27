@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **273** exact functions (91.61% of named symbols), **68,364** verified exact instruction bytes.
+- **274** exact functions (91.95% of named symbols), **69,141** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **279** total byte-exact bodies (93.62% of named symbols), **68,598** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **68,364/163,475** original bytes across all known named function extents (**41.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **13** selected experimental functions, **13** eligible original-length partials matching **4,315/33,190** bytes
+- **280** total byte-exact bodies (93.96% of named symbols), **69,375** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **69,141/163,475** original bytes across all known named function extents (**42.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **12** selected experimental functions, **12** eligible original-length partials matching **4,108/32,413** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -29,7 +29,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 461/911 | 450 |
-| 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 207/777 | 570 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 134/1315 | 1181 |
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | 119/1351 | 1232 |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 119/1654 | 1535 |
@@ -183,6 +182,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0805b040 | `std::vector<std::string, std::allocator<std::string>>::_M_insert_aux(__gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string>>>, std::string const&)` | 668 | 668/668 |
 | 0x0805b2e0 | `__gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string>>> std::__uninitialized_copy_aux<__gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string>>>, __gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string>>>>(__gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string>>>, __gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string>>>, __gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string>>>, __false_type)` | 161 | 161/161 |
 | 0x0805b390 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
+| 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 777/777 |
 | 0x0805b6f0 | `__tcf_0` | 16 | 16/16 |
 | 0x0805b700 | `_GLOBAL__I_inputFileName` | 31 | 31/31 |
 | 0x0805b720 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
