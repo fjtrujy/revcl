@@ -16,7 +16,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **260 (87.25%)** | **51,873** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **266 (89.26%)** | **52,107** |
-| Authenticated partial | 26 | 18,449 / 49,681 |
+| Authenticated partial | 26 | 18,544 / 49,681 |
 | Unresolved | 6 | Not scored |
 
 The latest exact closure is [Translate(ASTExpr*)](docs/2026-11-27-expression-translator-exact.md),

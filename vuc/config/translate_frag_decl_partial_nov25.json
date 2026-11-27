@@ -80,10 +80,11 @@
     ]
   },
   "relocation_jump_tables": {},
-  "source": "vuc/probes/TranslateFullFragmentOwnerNov26.cpp",
+  "source": "vuc/probes/TranslateFragmentFactoryOwnerNov27.cpp",
   "flags": [
     "-O2",
-    "-frename-registers"
+    "-frename-registers",
+    "-ffunction-sections"
   ],
   "relocation_shared_jump_tables": {
     ".rodata": [

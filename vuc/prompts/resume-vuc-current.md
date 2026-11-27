@@ -46,8 +46,12 @@ inline-policy and shared translator ownership grids.
 script_error(const char*) is exact (161/161, 15 relocations, 284 literal
 bytes) with the full compiler pipeline owner on both configured snapshots.
 See 2026-11-26-script-error-full-compiler-owner.md.
-TranslateFrag(ASTDecl*) now has a protected 2100/2659 shared-owner
-checkpoint (98 relocations, 42 literal bytes, 128 shared jump-table bytes).
+TranslateFrag(ASTDecl*) now has a protected 2195/2659 shared-owner
+checkpoint using the reconstructed statement/expression owner, const-reference
+function-body constructor, and by-value name/Type register helper. See
+2026-11-27-fragment-translator-factory-owner.md. The previous 2100/2659
+checkpoint is superseded, preserving 98 relocations, 42 literal bytes and
+128 shared jump-table bytes.
 AsmOutput_Emit is exact (2168/2168), with 128 relocations and 412 literal bytes,
 on both GAS-configured snapshots. Retaining the neighboring printer's strstr
 result pointers recovers the last eight bytes. The printer itself retains
