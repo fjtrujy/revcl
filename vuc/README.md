@@ -12,14 +12,14 @@ all **298** original named text symbols:
 | State | Functions | Verified instruction bytes |
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
-| Exact (GAS-configured GCC) | 46 | 32,562 |
-| **Source-reconstructed exact** | **260 (87.25%)** | **51,873** |
+| Exact (GAS-configured GCC) | 47 | 33,206 |
+| **Source-reconstructed exact** | **261 (87.58%)** | **52,517** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **266 (89.26%)** | **52,107** |
-| Authenticated partial | 26 | 18,544 / 49,681 |
+| **Total exact bodies** | **267 (89.60%)** | **52,751** |
+| Authenticated partial | 25 | 18,400 / 49,037 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is [Translate(ASTExpr*)](docs/2026-11-27-expression-translator-exact.md),
+The latest exact closure is [TranslateCallInfo(ASTFunCall*)](docs/2026-11-27-callinfo-shared-translator.md),
 verified on both configured historical GCC snapshots.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
@@ -118,7 +118,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 260 accepted function-manifest entries across both suites
+`ctest` additionally checks that all 261 accepted function-manifest entries across both suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
@@ -260,8 +260,8 @@ limactl shell revcl-oracle -- python3 \
 ```
 
 The legacy gate checks **214 exact function-symbol records** covering
-19,311 instruction bytes. The configured gate checks another **46** records
-covering 32,562 bytes. The legacy selected manifest also retains historical
+19,311 instruction bytes. The configured gate checks another **47** records
+covering 33,206 bytes. The legacy selected manifest also retains historical
 partial candidates; passing it as an exact suite is expected to fail until
 those particular recipes are exact. Unaccepted reconstruction candidates
 remain in `vuc/probes/`. Final completion requires equality of the entire

@@ -148,6 +148,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/TranslateASTStmtRecoveredOwner.cpp
   src/TranslateModuleRecoveredOwner.cpp
   src/TranslateASTExprRecoveredOwner.cpp
+  src/TranslateCallInfoRecoveredOwner.cpp
   src/YyLexRecoveredOwner.cpp
 )
 

@@ -44,5 +44,6 @@
   "vuc/config/type_vector_checker_exact_nov27.json",
   "vuc/config/translate_ast_stmt_exact_nov27.json",
   "vuc/config/translate_module_exact_nov27.json",
-  "vuc/config/translate_ast_expr_exact_nov27.json"
+  "vuc/config/translate_ast_expr_exact_nov27.json",
+  "vuc/config/translate_call_info_exact_nov27.json"
 ]

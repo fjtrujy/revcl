@@ -10,10 +10,15 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 260 exact functions (51,873 instruction
-bytes), six independently verified runtime bodies (234 bytes), 26 partials
+The November 27 checkpoint has 261 exact functions (52,517 instruction
+bytes), six independently verified runtime bodies (234 bytes), 25 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-266 (52,107 bytes).
+267 (52,751 bytes).
+TranslateCallInfo(ASTFunCall*) is now exact (644/644, six relocations)
+on both snapshots in the shared translator owner. The direct-return nested
+RegisterMask helper and default list constructor order length, capacity,
+entries close the previous 144/644 checkpoint. See
+2026-11-27-callinfo-shared-translator.md.
 Translate(ASTExpr*) is now exact (2501/2501, 104 relocations, 2 literal
 bytes and 44 switch-table bytes) on both GCC snapshots. The actual inline
 TranslateUnary helper returns each operator directly, restoring the normal
