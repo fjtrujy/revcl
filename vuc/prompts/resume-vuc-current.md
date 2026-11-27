@@ -13,7 +13,7 @@ historical snapshots.
 The November 27 checkpoint has 277 exact functions (72,358 instruction
 bytes), six independently verified runtime bodies (234 bytes), 9 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-283 (72,592 bytes). Selected partials match 3,229/29,196 bytes.
+283 (72,592 bytes). Selected partials match 3,268/29,196 bytes.
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
@@ -23,8 +23,10 @@ Bind(ASTLValExpr*, SymbolTable&) is exact (911/911) on both configured
 snapshots using the invalid case -1 sharing the switch default exit.
 See 2026-11-27-lvalue-binder-exact.md.
 Canonize_Reduce is now exact (955/955); see 2026-11-27-expression-reducer-exact.md.
-BindInlineAsm improves from 65/450 to 391/450 using an inline word-binding
-helper and bottom-tested operand loop, on both configured snapshots.
+BindInlineAsm now matches 430/450 on both configured snapshots. The
+shared scanner context, explicit mnemonic-loop test, and direct
+AsmVariable temporary passed to push_back recover all but the lookup
+argument scheduling. See 2026-11-27-inline-scanner-430.md.
 Canonize_FoldExpr improves to 203/410 with explicit invalid switch default.
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
