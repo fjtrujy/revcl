@@ -19,14 +19,16 @@ all **298** original named text symbols:
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 49 | 36,686 |
-| **Source-reconstructed exact** | **263 (88.26%)** | **55,997** |
+| Exact (archived Debian GCC 0pre3) | 1 | 382 |
+| **Source-reconstructed exact** | **264 (88.59%)** | **56,379** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **269 (90.27%)** | **56,231** |
-| Authenticated partial | 23 | 15,558 / 45,557 |
+| **Total exact bodies** | **270 (90.60%)** | **56,613** |
+| Authenticated partial | 22 | 15,211 / 45,175 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is [TryOpenFile(const char*)](docs/2026-11-27-tryopen-exact.md),
-verified on both configured historical GCC snapshots.
+The latest exact closure is [AsmOutput_PrintInstruction](docs/2026-11-27-asmoutput-full-unit-exact.md),
+verified with the genuine archived Debian compiler. The rebuilt compatibility
+compilers retain their earlier independent partial checkpoint.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
@@ -40,14 +42,16 @@ The older compiler recipes remain in `config/exact_candidates.json`
 and `config/partial_byte_checkpoints.json`. The independently recovered
 GCC snapshots with correct GAS 2.15 feature detection use
 `config/gas_configured_exact_candidates.json` and
-`config/gas_configured_partial_checkpoints.json`. Project-wide reports
+`config/gas_configured_partial_checkpoints.json`. The authentic Debian
+frontend uses `config/archived_exact_candidates.json`. Project-wide reports
 combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
 
 Experimental original compilation-unit coexistence gates are described in
 [the November 27 unit reconstruction notes](docs/2026-11-27-compilation-unit-coexistence.md).
-They verify multiple functions in a single object without claiming whole-unit
-or whole-executable identity.
+They verify multiple functions in a single object without claiming complete
+object or whole-executable identity. The AsmOutput gate additionally verifies
+all relative text offsets and inter-function padding.
 
 Latest recoveries and negative controls are documented in the
 [stream-open lvalue binder context](docs/2026-11-26-tryopen-lvalue-owner.md),
@@ -119,7 +123,7 @@ The native default builds two **separate CMake targets**: `vcl`, the complete
 executable, and `vuc`, an **object library containing 101 compilable source
 units**. VUC is not linked into VCL and is **not yet a runnable compiler**.
 Five other VUC C++ units require GCC 3.3's internal libstdc++ definitions
-and 30 additional source-owner units are retained as historical
+and 31 additional source-owner units are retained as historical
 **match-only** sources in `vuc/CMakeLists.txt` (their overlapping definitions
 must not be linked into the native object target).
 No source is discarded, renamed, or silently rewritten to satisfy modern
@@ -129,7 +133,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 263 accepted function-manifest entries across both suites
+`ctest` additionally checks that all 264 accepted function-manifest entries across three suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 

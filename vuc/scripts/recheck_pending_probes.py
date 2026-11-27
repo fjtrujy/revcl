@@ -21,6 +21,7 @@ def scan(compiler, output, config_paths):
     output.mkdir(parents=True, exist_ok=True)
     accepted = set(json.loads((ROOT / "vuc/config/exact_candidates.json").read_text()))
     accepted.update(json.loads((ROOT / "vuc/config/gas_configured_exact_candidates.json").read_text()))
+    accepted.update(json.loads((ROOT / "vuc/config/archived_exact_candidates.json").read_text()))
     accepted_identities = {
         (item["function"], int(item["address"], 0))
         for item in (json.loads((ROOT / path).read_text()) for path in accepted)

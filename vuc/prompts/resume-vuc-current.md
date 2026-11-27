@@ -10,10 +10,10 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 263 exact functions (55,997 instruction
-bytes), six independently verified runtime bodies (234 bytes), 23 partials
+The November 27 checkpoint has 264 exact functions (56,379 instruction
+bytes), six independently verified runtime bodies (234 bytes), 22 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-269 (56,231 bytes).
+270 (56,613 bytes).
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
@@ -311,3 +311,9 @@ or copied machine code. Exact count unchanged; partial inventory is now
 Historical link priority: read `vuc/docs/2026-11-27-vcl-style-whole-elf-reconstruction.md`. VUC must remain unstripped. The period glibc CRT objects have been extracted from the authenticated Knoppix archive into `tmp/knoppix-vuc-runtime` and their DWARF provenance matches the original. Recover the remaining period link inputs, reconcile authentic units, and use the default linker script first. Track unwind/exception tables and other compiler/linker-generated metadata separately from named functions. Final SHA-only gate: `cmake -DREVCL_BINARY=/path/to/rebuilt/vuc -P cmake/VerifyVucSha.cmake`.
 
 Period linker milestone: `vuc/config/period_link_inputs.json` pins 17 actual archived link inputs. `recover_period_link_inputs.py`, `link_period_objects.sh`, and `audit_period_link.py` reproduce an independent ordinary unstripped link, all eight genuine CRT/CSU bodies (398 bytes), all 81 original versioned dynamic-symbol sizes/types, and original CRT DWARF section extents. See `vuc/docs/2026-11-27-period-link-toolchain.md`. The original archived compiler and GNU AS 2.14.90.0.7 pass both existing coexistence gates; the old loader fails a modern guest sysinfo DSO assertion. Do not count the fixture as VUC or link LibcCsu.c along with actual libc_nonshared.a. Next consolidate application units and package a hermetic ordered historical CMake build.
+
+Use the actual archived Debian GCC 3.3.3-0pre3 frontend with
+`-O2 -frename-registers -finline-functions` for full source units.
+AsmOutput now passes all ten bodies and all 55 padding bytes in a contiguous
+3119-byte text extent. See `vuc/docs/2026-11-27-asmoutput-full-unit-exact.md`.
+The new archived exact suite is separate from rebuilt compatibility suites.

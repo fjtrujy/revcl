@@ -124,6 +124,7 @@ set(VUC_GCC33_ONLY_SOURCES
 set(VUC_HISTORICAL_MATCH_SOURCES
   src/AsmOutputPrologueExactOwner.cpp
   src/AsmOutputEmitRecoveredOwner.cpp
+  src/AsmOutputRecoveredUnit.cpp
   src/VucCompilerRecoveredOwner.cpp
   src/MLTempStringDefaultC2Owner.cpp
   src/MLTempStringFormattedC2Owner.cpp
@@ -221,5 +222,23 @@ if(REVCL_VUC_MATCH_COMPILER)
   if(BUILD_TESTING)
     add_test(NAME vuc-exact-candidates COMMAND ${_vuc_match_command})
     set_tests_properties(vuc-exact-candidates PROPERTIES TIMEOUT 300)
+  endif()
+endif()
+
+# The archived Debian frontend is distinct from the rebuilt compatibility
+# snapshots. Keep its exact gate separate rather than claiming both pass.
+set(REVCL_VUC_ARCHIVED_COMPILER "" CACHE FILEPATH
+  "Archived Debian GCC 3.3.3 0pre3 wrapper for exact VUC unit verification")
+if(REVCL_VUC_ARCHIVED_COMPILER)
+  find_program(_vuc_archived_python NAMES python3 REQUIRED)
+  set(_vuc_archived_command "${_vuc_archived_python}"
+      "${PROJECT_SOURCE_DIR}/vuc/scripts/match_candidates.py"
+      --compiler "${REVCL_VUC_ARCHIVED_COMPILER}"
+      --manifest "${CMAKE_CURRENT_SOURCE_DIR}/config/archived_exact_candidates.json"
+      --out "${CMAKE_CURRENT_BINARY_DIR}/archived-exact-results")
+  add_custom_target(vuc-archived-exact-candidates COMMAND ${_vuc_archived_command}
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}" VERBATIM)
+  if(BUILD_TESTING)
+    add_test(NAME vuc-archived-exact-candidates COMMAND ${_vuc_archived_command})
   endif()
 endif()

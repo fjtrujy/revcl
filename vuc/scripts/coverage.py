@@ -2,7 +2,7 @@
 """Inventory every original VUC function as EXACT, RUNTIME_EXACT, EXPERIMENTAL or UNRESOLVED.
 
 This is a symbol-level work queue, not a byte score or evidence of TU
-ownership for global symbols. Both compiler-specific exact manifests grant
+ownership for global symbols. The compiler-specific exact manifests grant
 EXACT status; historical partials for promoted identities are not counted twice.
 """
 import argparse
@@ -31,7 +31,8 @@ def combined_manifests():
     This projection is for project-wide tracking only.
     """
     exact = (json.loads((CONFIG / "exact_candidates.json").read_text()) +
-             json.loads((CONFIG / "gas_configured_exact_candidates.json").read_text()))
+             json.loads((CONFIG / "gas_configured_exact_candidates.json").read_text()) +
+             json.loads((CONFIG / "archived_exact_candidates.json").read_text()))
     accepted = {manifest_identity(path) for path in exact}
     if len(accepted) != len(exact):
         raise ValueError("duplicate exact identity across compiler suites")

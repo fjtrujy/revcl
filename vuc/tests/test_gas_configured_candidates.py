@@ -30,6 +30,30 @@ class GasConfiguredCandidatesTests(unittest.TestCase):
             self.assertTrue(r["source"].startswith("vuc/src/"))
             self.assertTrue((ROOT / r["source"]).is_file())
 
+    def test_archived_exact_suite_preserves_compatibility_checkpoint(self):
+        old, _ = entries("exact_candidates.json")
+        new, _ = entries("gas_configured_exact_candidates.json")
+        archival, records = entries("archived_exact_candidates.json")
+        partials, _ = entries("gas_configured_partial_candidates.json")
+        self.assertFalse(archival & (old | new))
+        self.assertEqual(len(archival), 1)
+        self.assertEqual(records[0]["address"], "0x08049c70")
+        self.assertEqual(records[0]["size"], 382)
+        self.assertIn("-finline-functions", records[0]["flags"])
+        self.assertTrue(archival <= partials)
+        self.assertTrue((ROOT / records[0]["source"]).is_file())
+
+    def test_asmoutput_unit_covers_contiguous_text_extent(self):
+        unit = json.loads((CONFIG / "units/AsmOutput.json").read_text())
+        members = [(json.loads((ROOT / m["manifest"]).read_text()),
+                    m["minimum_exact_bytes"]) for m in unit["members"]]
+        self.assertEqual(len(members), 10)
+        self.assertTrue(all(c["size"] == floor for c, floor in members))
+        self.assertEqual(sum(floor for _, floor in members), 3064)
+        start = int(unit["plain_text_base"], 0)
+        self.assertEqual(min(int(c["address"], 0) for c, _ in members), start)
+        self.assertEqual(max(int(c["address"], 0) + c["size"] for c, _ in members) - start, 3119)
+
     def test_separate_partial_suite_does_not_overlap_any_exact(self):
         old, _ = entries("exact_candidates.json")
         new, _ = entries("gas_configured_exact_candidates.json")

@@ -8,6 +8,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import struct
 import sys
 
 from match_candidates import ROOT, matcher, within_repo
@@ -36,6 +37,12 @@ def member_configs(unit):
             raise ValueError("invalid unit member byte floor")
         config.update(source=unit["source"], flags=unit["flags"],
                       relocation_literals=shared_literals)
+        if "plain_text_base" in unit:
+            # All functions must share the original .text-relative base.
+            # Replace only literal mappings covered by verified shared ranges.
+            config["relocations"] = {key: value for key, value in config["relocations"].items()
+                                     if not key.startswith(".rodata")}
+            config["relocations"][".text"] = unit["plain_text_base"]
         if tables and (config.get("relocation_jump_tables") or
                        config.get("relocation_shared_jump_tables")):
             for section in tables:
@@ -45,6 +52,50 @@ def member_configs(unit):
         yield config, floor
     if not seen:
         raise ValueError("empty unit checkpoint")
+
+
+def verify_plain_text_layout(obj, configs, base):
+    """Check every original body position and every intervening .text byte.
+
+    Call only after all member instruction/relocation comparisons are exact.
+    This is still not an object or linked-ELF equality claim.
+    """
+    from recover_runtime_functions import symbols
+    raw = obj.read_bytes()
+    sections, headers = matcher.elf_sections(raw)
+    text_index, section = sections[".text"]
+    body = matcher.section_bytes(raw, section)
+    actual = sorted((entry[1], entry[2], name) for name, entry in symbols(raw, sections, headers)
+                    if entry[5] == text_index and entry[3] & 15 == 2)
+    expected = sorted((int(c["address"], 0) - base, c["size"], c["function"])
+                      for c, _ in configs)
+    if actual != expected or not expected or expected[0][0] != 0:
+        raise ValueError("unit .text function order/offset inventory differs")
+    if len(body) != expected[-1][0] + expected[-1][1]:
+        raise ValueError("unit .text extent differs")
+    original, info = matcher.decomp.load()
+    text = next(s for s in info["sections"] if s["name"] == ".text")
+    start = text["offset"] + base - text["address"]
+    if start < text["offset"] or start + len(body) > text["offset"] + text["size"]:
+        raise ValueError("unit .text extent outside original")
+    for header in headers:
+        if header[1] not in (4, 9) or header[7] != text_index:
+            continue
+        if header[1] != 9 or header[9] != 8 or header[5] % 8:
+            raise ValueError("unexpected unit text relocation format")
+        for pos in range(header[4], header[4] + header[5], 8):
+            offset, _ = struct.unpack_from("<II", raw, pos)
+            if not any(start <= offset and offset + 4 <= start + size
+                       for start, size, _ in expected):
+                raise ValueError("unit text relocation outside function bodies")
+    gap_bytes = 0
+    for left, right in zip(expected, expected[1:]):
+        lo, hi = left[0] + left[1], right[0]
+        if lo > hi or body[lo:hi] != original[start+lo:start+hi]:
+            raise ValueError("unit inter-function bytes differ")
+        gap_bytes += hi - lo
+    return dict(text_bytes=len(body), inter_function_bytes=gap_bytes,
+                all_function_offsets_exact=True)
 
 
 def run(compiler, unit_path, out):
@@ -79,6 +130,17 @@ def run(compiler, unit_path, out):
     report = dict(scope="single_object_function_coexistence_only", source=unit["source"],
                   flags=unit["flags"], compiler=compiler, whole_binary_score=None,
                   all_checkpoints_pass=all(r["passed"] for r in results), results=results)
+    if "plain_text_base" in unit:
+        if not all(r.get("exact_bytes") == r["original_size"] for r in results):
+            report["all_checkpoints_pass"] = False
+            report["text_layout_error"] = "all function bodies must be exact for layout acceptance"
+        else:
+            try:
+                report["text_layout"] = verify_plain_text_layout(obj, configs, int(unit["plain_text_base"], 0))
+            except ValueError as exc:
+                report["all_checkpoints_pass"] = False
+                report["text_layout_error"] = str(exc)
+        print("Text layout:", report.get("text_layout", report.get("text_layout_error")))
     (out / "unit_checkpoint_report.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
 

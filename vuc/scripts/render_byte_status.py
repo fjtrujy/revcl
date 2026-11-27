@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render all original VUC symbol-function byte scores from verified manifests.
 
-Exact scores come from both compiler-specific manifests after candidate tests.
+Exact scores come from the compiler-specific manifests after candidate tests.
 Partial scores come only from passed compiler-specific partial-checkpoint reports.
 This is not a whole-linked-ELF byte-score or proof of exact final binary.
 """
