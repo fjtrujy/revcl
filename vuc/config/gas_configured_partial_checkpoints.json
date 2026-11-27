@@ -23,13 +23,13 @@
     "relocations": 22,
     "verified_literal_bytes": 0
   },
-  "vuc/config/canonize_reduce_partial_nov25.json": {
+  "vuc/config/canonize_reduce_shared_owner_partial_nov27.json": {
     "function": "_Z15Canonize_ReducePN2IR9Expr_DataE",
     "address": "0x0804f690",
     "original_size": 955,
-    "exact_bytes_floor": 658,
+    "exact_bytes_floor": 693,
     "relocations": 50,
-    "verified_literal_bytes": 133
+    "verified_literal_bytes": 221
   },
   "vuc/config/parseargs_inline_copy_partial_nov25.json": {
     "function": "_Z14ParseArgumentsiPPc",
@@ -63,11 +63,11 @@
     "relocations": 26,
     "verified_literal_bytes": 412
   },
-  "vuc/config/canonize_fold_nested_dispatch_partial_nov25.json": {
+  "vuc/config/canonize_fold_reuse_owner_partial_nov27.json": {
     "function": "_Z17Canonize_FoldExprPN2IR9Expr_DataE",
     "address": "0x080502c0",
     "original_size": 410,
-    "exact_bytes_floor": 191,
+    "exact_bytes_floor": 197,
     "relocations": 20,
     "verified_literal_bytes": 31
   },

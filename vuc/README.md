@@ -23,7 +23,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **274 (91.95%)** | **69,141** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **280 (93.96%)** | **69,375** |
-| Authenticated partial | 12 | 4,108 / 32,413 |
+| Authenticated partial | 12 | 4,149 / 32,413 |
 | Unresolved | 6 | Not scored |
 
 The latest exact closure is [argument parsing](docs/2026-11-27-parsearguments-exact.md): the archived Debian frontend reproduces all 911 bytes of the original ParseArguments.cpp text unit and all 768 initialized buffer bytes. The rebuilt snapshots produce a different function extent. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.

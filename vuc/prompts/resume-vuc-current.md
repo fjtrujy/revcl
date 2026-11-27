@@ -13,7 +13,9 @@ historical snapshots.
 The November 27 checkpoint has 274 exact functions (69,141 instruction
 bytes), six independently verified runtime bodies (234 bytes), 12 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-280 (69,375 bytes).
+280 (69,375 bytes). The latest configured partials now match 4,149/32,413 bytes.
+Canonize_Reduce is 693/955 and Canonize_FoldExpr is 197/410 on both
+configured historical snapshots; see 2026-11-27-canonize-partial-owners.md.
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and

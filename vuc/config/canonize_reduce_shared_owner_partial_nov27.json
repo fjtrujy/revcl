@@ -1,0 +1,159 @@
+{
+  "function": "_Z15Canonize_ReducePN2IR9Expr_DataE",
+  "address": "0x0804f690",
+  "size": 955,
+  "relocations": {
+    "_Z15Canonize_ReducePN2IR9Expr_DataE": "0x0804f690",
+    "_Z17Canonize_FoldExprPN2IR9Expr_DataE": "0x080502c0",
+    "_Z22Canonize_TryReduceExprIiEbPN2IR9Expr_DataERT_": "0x08050120",
+    "_Z22Canonize_TryReduceExprIjEbPN2IR9Expr_DataERT_": "0x0804ffb0",
+    "_Z13IsCommutativePN2IR13Operator_DataE": "0x08050c50",
+    "_ZN12MLGameStringC1ERK12MLTempString": "0x080717c0",
+    "_ZN12MLGameStringC1ERKS_": "0x08071770",
+    "_ZN12MLTempStringC1EPKcz": "0x08071bb0",
+    "_ZNK12MLGameString5c_strEv": "0x08071800",
+    "_ZSt4cout": "0x0808a7a0",
+    "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc": "0x080497bc",
+    "_Znwj": "0x080499ec",
+    "_ZdlPv": "0x0804973c",
+    "_Unwind_Resume": "0x0804998c",
+    "error": "0x0808bccc",
+    "_ZTVN2IR14ConstExpr_DataE": "0x080724b8",
+    "_ZTVN2IR8Reg_DataE": "0x080724e8",
+    "_ZTVN2IR9UnOp_DataE": "0x080724d8"
+  },
+  "verified_reference_objects": {
+    ".rodata": {
+      "_ZTVN2IR14ConstExpr_DataE": "0x080724b8",
+      "_ZTVN2IR8Reg_DataE": "0x080724e8",
+      "_ZTVN2IR9UnOp_DataE": "0x080724d8"
+    },
+    ".bss": {
+      "error": "0x0808bccc"
+    }
+  },
+  "relocation_literals": {
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 64,
+        "address": "0x80723e0"
+      },
+      {
+        "offset": 64,
+        "size": 64,
+        "address": "0x8072420"
+      },
+      {
+        "offset": 128,
+        "size": 31,
+        "address": "0x8072460"
+      }
+    ],
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 8,
+        "address": "0x807247f"
+      },
+      {
+        "offset": 8,
+        "size": 7,
+        "address": "0x8072487"
+      },
+      {
+        "offset": 15,
+        "size": 1,
+        "address": "0x8072286"
+      },
+      {
+        "offset": 16,
+        "size": 3,
+        "address": "0x807248e"
+      },
+      {
+        "offset": 19,
+        "size": 9,
+        "address": "0x8072491"
+      },
+      {
+        "offset": 28,
+        "size": 2,
+        "address": "0x807248f"
+      },
+      {
+        "offset": 30,
+        "size": 2,
+        "address": "0x807249b"
+      },
+      {
+        "offset": 32,
+        "size": 3,
+        "address": "0x807249a"
+      },
+      {
+        "offset": 35,
+        "size": 3,
+        "address": "0x807249d"
+      },
+      {
+        "offset": 38,
+        "size": 3,
+        "address": "0x80724a0"
+      },
+      {
+        "offset": 41,
+        "size": 2,
+        "address": "0x80724a3"
+      },
+      {
+        "offset": 43,
+        "size": 2,
+        "address": "0x80724a5"
+      },
+      {
+        "offset": 45,
+        "size": 3,
+        "address": "0x80724a7"
+      },
+      {
+        "offset": 48,
+        "size": 3,
+        "address": "0x80724aa"
+      },
+      {
+        "offset": 51,
+        "size": 2,
+        "address": "0x80724ad"
+      },
+      {
+        "offset": 53,
+        "size": 2,
+        "address": "0x80724af"
+      },
+      {
+        "offset": 55,
+        "size": 2,
+        "address": "0x80724b1"
+      },
+      {
+        "offset": 57,
+        "size": 2,
+        "address": "0x80724b3"
+      },
+      {
+        "offset": 59,
+        "size": 3,
+        "address": "0x8072971"
+      }
+    ]
+  },
+  "source": "vuc/probes/CanonizeReduceSharedOwnerNov27.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions",
+    "-fuse-cxa-atexit",
+    "-falign-jumps=2"
+  ]
+}

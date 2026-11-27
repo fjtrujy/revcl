@@ -16,7 +16,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **280** total byte-exact bodies (93.96% of named symbols), **69,375** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **69,141/163,475** original bytes across all known named function extents (**42.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **12** selected experimental functions, **12** eligible original-length partials matching **4,108/32,413** bytes
+- **12** selected experimental functions, **12** eligible original-length partials matching **4,149/32,413** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -25,8 +25,8 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 191/410 | 219 |
-| 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
+| 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 197/410 | 213 |
+| 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 693/955 | 262 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 461/911 | 450 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 134/1315 | 1181 |
