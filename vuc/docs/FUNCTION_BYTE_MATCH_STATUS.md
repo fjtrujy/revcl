@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **267** exact functions (89.60% of named symbols), **60,390** verified exact instruction bytes.
+- **268** exact functions (89.93% of named symbols), **60,556** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **273** total byte-exact bodies (91.61% of named symbols), **60,624** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **60,390/163,475** original bytes across all known named function extents (**36.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **19** selected experimental functions, **19** eligible original-length partials matching **11,610/41,164** bytes
+- **274** total byte-exact bodies (91.95% of named symbols), **60,790** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **60,556/163,475** original bytes across all known named function extents (**37.0%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **18** selected experimental functions, **18** eligible original-length partials matching **11,447/40,998** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -25,7 +25,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 163/166 | 3 |
 | 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2655/2659 | 4 |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | 1164/1170 | 6 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
@@ -115,6 +114,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0804f130 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>* std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_allocate_and_copy<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*>(unsigned int, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*)` | 143 | 143/143 |
 | 0x0804f1c0 | `__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>> std::__uninitialized_copy_aux<__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, __gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>>(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, __gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, __gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, __false_type)` | 86 | 86/86 |
 | 0x0804f220 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>* std::__uninitialized_copy_aux<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*>(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, __false_type)` | 120 | 120/120 |
+| 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 166/166 |
 | 0x0804f4d0 | `__static_initialization_and_destruction_0(int, int)` | 193 | 193/193 |
 | 0x0804f5a0 | `IsFoldable(IR::Operator_Data*)` | 41 | 41/41 |
 | 0x0804f5d0 | `ConvVal(MLGameString const&, float&)` | 51 | 51/51 |

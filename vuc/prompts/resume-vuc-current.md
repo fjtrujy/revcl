@@ -10,10 +10,10 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 267 exact functions (60,390 instruction
-bytes), six independently verified runtime bodies (234 bytes), 19 partials
+The November 27 checkpoint has 268 exact functions (60,556 instruction
+bytes), six independently verified runtime bodies (234 bytes), 18 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-273 (60,624 bytes).
+274 (60,790 bytes).
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
@@ -341,3 +341,11 @@ checkpoint remains protected. See
 `vuc/docs/2026-11-27-hash-copy-list-owner.md`. Remaining offsets 94, 99,
 111 reflect a single source-pointer/value register swap. Do not repeat
 the same constructor/argument-order grids without new lifetime evidence.
+
+Hash-copy closure: `vuc/src/HashCopyRecoveredOwner.cpp` now matches all 166
+bytes at 0x0804f420 with four authenticated relocations on both archived
+assembler configurations and both rebuilt GAS-configured snapshots.
+Assigning the value before publishing the new node resolves the final
+three register-encoding mismatches. See `vuc/docs/2026-11-27-hash-copy-exact.md`.
+Retain the earlier independent partial checkpoints. Next closest function
+is TranslateFrag(ASTDecl*) at 2655/2659.

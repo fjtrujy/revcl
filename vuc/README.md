@@ -19,16 +19,15 @@ all **298** original named text symbols:
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 49 | 36,686 |
-| Exact (archived Debian GCC 0pre3) | 4 | 4,393 |
-| **Source-reconstructed exact** | **267 (89.60%)** | **60,390** |
+| Exact (archived Debian GCC 0pre3) | 5 | 4,559 |
+| **Source-reconstructed exact** | **268 (89.93%)** | **60,556** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **273 (91.61%)** | **60,624** |
-| Authenticated partial | 19 | 11,610 / 41,164 |
+| **Total exact bodies** | **274 (91.95%)** | **60,790** |
+| Authenticated partial | 18 | 11,447 / 40,998 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is [scope vector insertion](docs/2026-11-27-symboltable-archived-exact.md),
-verified with the genuine archived Debian compiler. The rebuilt compatibility
-compilers retain their earlier independent partial checkpoint.
+The latest exact closure is [hash-table copy constructor](docs/2026-11-27-hash-copy-exact.md),
+verified with the genuine archived Debian compiler and both rebuilt GAS-configured snapshots. Earlier independent partial checkpoints remain protected.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
@@ -120,7 +119,7 @@ cmake --build --preset macos --target vuc  # just VUC source objects
 ```
 
 The native default builds two **separate CMake targets**: `vcl`, the complete
-executable, and `vuc`, an **object library containing 101 compilable source
+executable, and `vuc`, an **object library containing 102 compilable source
 units**. VUC is not linked into VCL and is **not yet a runnable compiler**.
 Five other VUC C++ units require GCC 3.3's internal libstdc++ definitions
 and 33 additional source-owner units are retained as historical
@@ -133,7 +132,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 267 accepted function-manifest entries across three suites
+`ctest` additionally checks that all 268 accepted function-manifest entries across three suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
