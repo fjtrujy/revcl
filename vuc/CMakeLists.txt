@@ -126,6 +126,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/AsmOutputEmitRecoveredOwner.cpp
   src/AsmOutputRecoveredUnit.cpp
   src/VucCompilerRecoveredOwner.cpp
+  src/VucCompilerRecoveredUnit.cpp
   src/MLTempStringDefaultC2Owner.cpp
   src/MLTempStringFormattedC2Owner.cpp
   src/MLTempStringSetExactOwner.cpp
@@ -240,5 +241,13 @@ if(REVCL_VUC_ARCHIVED_COMPILER)
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}" VERBATIM)
   if(BUILD_TESTING)
     add_test(NAME vuc-archived-exact-candidates COMMAND ${_vuc_archived_command})
+    foreach(_unit IN ITEMS AsmOutput vuc_compiler_archived)
+      add_test(NAME vuc-archived-unit-${_unit}
+        COMMAND "${_vuc_archived_python}"
+          "${PROJECT_SOURCE_DIR}/vuc/scripts/match_unit.py"
+          --compiler "${REVCL_VUC_ARCHIVED_COMPILER}"
+          --unit "${CMAKE_CURRENT_SOURCE_DIR}/config/units/${_unit}.json"
+          --out "${CMAKE_CURRENT_BINARY_DIR}/archived-unit-${_unit}")
+    endforeach()
   endif()
 endif()

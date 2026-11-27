@@ -10,10 +10,10 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 264 exact functions (56,379 instruction
-bytes), six independently verified runtime bodies (234 bytes), 22 partials
+The November 27 checkpoint has 265 exact functions (58,438 instruction
+bytes), six independently verified runtime bodies (234 bytes), 21 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-270 (56,613 bytes).
+271 (58,672 bytes).
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
@@ -317,3 +317,7 @@ Use the actual archived Debian GCC 3.3.3-0pre3 frontend with
 AsmOutput now passes all ten bodies and all 55 padding bytes in a contiguous
 3119-byte text extent. See `vuc/docs/2026-11-27-asmoutput-full-unit-exact.md`.
 The new archived exact suite is separate from rebuilt compatibility suites.
+
+ParseFile is now 2059/2059 using the archival compiler, automatic inlining,
+and the full original-order vuc_compiler application owner including the
+provisional ExportSymbols. See vuc/docs/2026-11-27-parsefile-archived-exact.md.

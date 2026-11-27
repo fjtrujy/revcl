@@ -37,12 +37,13 @@ def member_configs(unit):
             raise ValueError("invalid unit member byte floor")
         config.update(source=unit["source"], flags=unit["flags"],
                       relocation_literals=shared_literals)
-        if "plain_text_base" in unit:
+        text_base = unit.get("plain_text_base", unit.get("text_relocation_base"))
+        if text_base is not None:
             # All functions must share the original .text-relative base.
             # Replace only literal mappings covered by verified shared ranges.
             config["relocations"] = {key: value for key, value in config["relocations"].items()
                                      if not key.startswith(".rodata")}
-            config["relocations"][".text"] = unit["plain_text_base"]
+            config["relocations"][".text"] = text_base
         if tables and (config.get("relocation_jump_tables") or
                        config.get("relocation_shared_jump_tables")):
             for section in tables:
@@ -130,6 +131,19 @@ def run(compiler, unit_path, out):
     report = dict(scope="single_object_function_coexistence_only", source=unit["source"],
                   flags=unit["flags"], compiler=compiler, whole_binary_score=None,
                   all_checkpoints_pass=all(r["passed"] for r in results), results=results)
+    if "text_relocation_base" in unit:
+        from recover_runtime_functions import symbols
+        raw = obj.read_bytes()
+        sections, headers = matcher.elf_sections(raw)
+        index, _ = sections[".text"]
+        actual = {(entry[1], entry[2], name) for name, entry in symbols(raw, sections, headers)
+                  if entry[5] == index and entry[3] & 15 == 2}
+        base = int(unit["text_relocation_base"], 0)
+        expected = {(int(c["address"], 0)-base, c["size"], c["function"])
+                    for c, _ in configs}
+        report["member_text_offsets_exact"] = expected <= actual
+        report["all_checkpoints_pass"] &= report["member_text_offsets_exact"]
+        print("Member text offsets:", "PASS" if report["member_text_offsets_exact"] else "FAIL")
     if "plain_text_base" in unit:
         if not all(r.get("exact_bytes") == r["original_size"] for r in results):
             report["all_checkpoints_pass"] = False

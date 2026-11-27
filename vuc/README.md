@@ -19,14 +19,14 @@ all **298** original named text symbols:
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 49 | 36,686 |
-| Exact (archived Debian GCC 0pre3) | 1 | 382 |
-| **Source-reconstructed exact** | **264 (88.59%)** | **56,379** |
+| Exact (archived Debian GCC 0pre3) | 2 | 2,441 |
+| **Source-reconstructed exact** | **265 (88.93%)** | **58,438** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **270 (90.60%)** | **56,613** |
-| Authenticated partial | 22 | 15,211 / 45,175 |
+| **Total exact bodies** | **271 (90.94%)** | **58,672** |
+| Authenticated partial | 21 | 13,264 / 43,116 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is [AsmOutput_PrintInstruction](docs/2026-11-27-asmoutput-full-unit-exact.md),
+The latest exact closure is [ParseFile()](docs/2026-11-27-parsefile-archived-exact.md),
 verified with the genuine archived Debian compiler. The rebuilt compatibility
 compilers retain their earlier independent partial checkpoint.
 
@@ -123,7 +123,7 @@ The native default builds two **separate CMake targets**: `vcl`, the complete
 executable, and `vuc`, an **object library containing 101 compilable source
 units**. VUC is not linked into VCL and is **not yet a runnable compiler**.
 Five other VUC C++ units require GCC 3.3's internal libstdc++ definitions
-and 31 additional source-owner units are retained as historical
+and 32 additional source-owner units are retained as historical
 **match-only** sources in `vuc/CMakeLists.txt` (their overlapping definitions
 must not be linked into the native object target).
 No source is discarded, renamed, or silently rewritten to satisfy modern
@@ -133,7 +133,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 264 accepted function-manifest entries across three suites
+`ctest` additionally checks that all 265 accepted function-manifest entries across three suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
