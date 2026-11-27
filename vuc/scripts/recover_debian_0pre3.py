@@ -191,16 +191,37 @@ def extract_headers(iso, out, manifest, prefix, expected_count, label):
     print(f'Verified {len(files)} archived {label} headers', flush=True)
 
 
+def extract_runtime_objects(iso, out):
+    """Recover the CRT objects from the installed libc6-dev manifest.
+
+    This is archive provenance, not proof of final executable equality.
+    """
+    manifest = (out / LIBC_MANIFEST).read_text()
+    hashes = {path.strip(): digest for digest, path in
+              (line.split(maxsplit=1) for line in manifest.splitlines())}
+    for name in ('crt1.o', 'crti.o', 'crtn.o'):
+        path = 'usr/lib/' + name
+        data = iso.file(path)
+        require(hashlib.md5(data).hexdigest() == hashes[path],
+                'runtime object MD5 mismatch: ' + path)
+        dest = out / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+        print(hashlib.sha256(data).hexdigest(), path, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True, type=Path, help='scratch directory for extracted files')
     parser.add_argument('--headers', action='store_true', help='also extract all 186 C++ headers')
     parser.add_argument('--libc-headers', action='store_true', help='also extract all 368 libc6-dev headers')
+    parser.add_argument('--runtime-objects', action='store_true',
+                        help='extract and authenticate libc6-dev CRT objects')
     parser.add_argument('--url', default=URL, help='alternate mirror of the pinned ISO')
     args = parser.parse_args()
     iso = make_reader(args.url)
     files = dict(FILES)
-    if args.libc_headers:
+    if args.libc_headers or args.runtime_objects:
         files[LIBC_MANIFEST] = LIBC_MANIFEST_SHA256
     for path, digest in files.items():
         data = iso.file(path)
@@ -216,6 +237,8 @@ def main():
     if args.libc_headers:
         extract_headers(iso, args.out, args.out / LIBC_MANIFEST,
                         'usr/include/', 368, 'libc6-dev')
+    if args.runtime_objects:
+        extract_runtime_objects(iso, args.out)
 
 
 if __name__ == '__main__':

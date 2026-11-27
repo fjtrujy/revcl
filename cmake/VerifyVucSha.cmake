@@ -1,0 +1,16 @@
+# VUC is unstripped. Check an independently built candidate against the pinned
+# digest without requiring the original Sony archive at verification time.
+if(NOT DEFINED REVCL_BINARY OR NOT EXISTS "${REVCL_BINARY}")
+  message(FATAL_ERROR "Missing independently built VUC ELF: ${REVCL_BINARY}")
+endif()
+file(READ "${CMAKE_CURRENT_LIST_DIR}/../vuc/config/target.json" target)
+string(JSON expected GET "${target}" sha256)
+string(LENGTH "${expected}" length)
+if(NOT length EQUAL 64 OR NOT expected MATCHES "^[0-9a-fA-F]+$")
+  message(FATAL_ERROR "Invalid VUC SHA-256 reference")
+endif()
+file(SHA256 "${REVCL_BINARY}" actual)
+if(NOT actual STREQUAL expected)
+  message(FATAL_ERROR "VUC SHA-256 mismatch: expected ${expected}, got ${actual}")
+endif()
+message(STATUS "VUC SHA-256 verified: ${actual}")

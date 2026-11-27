@@ -3,6 +3,10 @@
 This directory isolates the historical VUC reconstruction from VCL's source
 and compiler ABI, while both projects share the top-level CMake build.
 
+## Historical whole-executable build strategy
+
+Follow the [VCL-style whole-ELF reconstruction plan](docs/2026-11-27-vcl-style-whole-elf-reconstruction.md): independently track functions, compiler-generated unwind and initialization structures, data, runtime and linker metadata. VUC must retain its original unstripped ELF layout. `python3 vuc/scripts/elf_components.py --summary` reports disjoint reference byte categories, not a reconstruction score.
+
 ## Current reconstruction status
 
 The authoritative [per-function byte-match inventory](docs/FUNCTION_BYTE_MATCH_STATUS.md)

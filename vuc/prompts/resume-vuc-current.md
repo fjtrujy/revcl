@@ -307,3 +307,5 @@ and stronger partial manifests until coexistence is established. Final
 acceptance is original whole-ELF SHA-256 and byte equality, with no assembly
 or copied machine code. Exact count unchanged; partial inventory is now
 15558/45557 bytes.
+
+Historical link priority: read `vuc/docs/2026-11-27-vcl-style-whole-elf-reconstruction.md`. VUC must remain unstripped. The period glibc CRT objects have been extracted from the authenticated Knoppix archive into `tmp/knoppix-vuc-runtime` and their DWARF provenance matches the original. Recover the remaining period link inputs, reconcile authentic units, and use the default linker script first. Track unwind/exception tables and other compiler/linker-generated metadata separately from named functions. Final SHA-only gate: `cmake -DREVCL_BINARY=/path/to/rebuilt/vuc -P cmake/VerifyVucSha.cmake`.
