@@ -18,6 +18,10 @@ TranslateCallInfo(ASTFunCall*) improved from 76/644 to 144/644 on both
 configured snapshots, with six authenticated relocations. The original
 float4 mask 15 is for non-array types; use the new boolean-format
 list and std::vector<Type> owner. See 2026-11-27-callinfo-boolean-owner.md.
+A subsequent 735-record near-exact control round found no new accepted
+bytes; see 2026-11-27-near-exact-owner-controls.md. ParseFile first differs
+at +0x50f in cleanup; avoid replaying the tested enum, typed guard,
+inline-policy and shared translator ownership grids.
 script_error(const char*) is exact (161/161, 15 relocations, 284 literal
 bytes) with the full compiler pipeline owner on both configured snapshots.
 See 2026-11-26-script-error-full-compiler-owner.md.
