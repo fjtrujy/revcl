@@ -3,5 +3,6 @@
   "vuc/config/parsefile_exact_nov27.json",
   "vuc/config/listfile_generate_exact_nov27.json",
   "vuc/config/scope_vector_insert_archived_exact_nov27.json",
-  "vuc/config/hash_copy_exact_nov27.json"
+  "vuc/config/hash_copy_exact_nov27.json",
+  "vuc/config/translate_frag_exact_nov27.json"
 ]

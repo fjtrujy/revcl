@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **268** exact functions (89.93% of named symbols), **60,556** verified exact instruction bytes.
+- **269** exact functions (90.27% of named symbols), **63,215** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **274** total byte-exact bodies (91.95% of named symbols), **60,790** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **60,556/163,475** original bytes across all known named function extents (**37.0%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **18** selected experimental functions, **18** eligible original-length partials matching **11,447/40,998** bytes
+- **275** total byte-exact bodies (92.28% of named symbols), **63,449** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **63,215/163,475** original bytes across all known named function extents (**38.7%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **17** selected experimental functions, **17** eligible original-length partials matching **8,792/38,339** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -25,7 +25,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2655/2659 | 4 |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | 1164/1170 | 6 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 191/410 | 219 |
@@ -263,6 +262,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0806af20 | `Translate(ASTStmt*)` | 3749 | 3749/3749 |
 | 0x0806bdd0 | `TranslateConst(MLGameString const&, Type const&)` | 290 | 290/290 |
 | 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | 2501/2501 |
+| 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2659/2659 |
 | 0x0806dd30 | `TranslateFrag(MLGameString const&)` | 87 | 87/87 |
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 673/673 |
 | 0x0806e040 | `__tcf_0` | 16 | 16/16 |
