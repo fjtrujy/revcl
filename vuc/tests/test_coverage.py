@@ -20,8 +20,8 @@ class CoverageTests(unittest.TestCase):
 
     def test_every_original_function_is_accounted_for(self):
         self.assertEqual(len(self.rows), 298)
-        self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 257)
-        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 29)
+        self.assertEqual(sum(r[2] == "EXACT" for r in self.rows), 258)
+        self.assertEqual(sum(r[2] == "EXPERIMENTAL" for r in self.rows), 28)
         self.assertEqual(sum(r[2] == "UNRESOLVED" for r in self.rows), 6)
 
     def test_zero_size_runtime_symbols_have_independent_verified_extents(self):

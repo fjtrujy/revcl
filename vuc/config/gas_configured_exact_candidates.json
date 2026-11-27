@@ -41,5 +41,6 @@
   "vuc/config/bind_ast_stmt_exact_nov26.json",
   "vuc/config/asmoutput_emit_exact_nov26.json",
   "vuc/config/script_error_exact_nov26.json",
-  "vuc/config/type_vector_checker_exact_nov27.json"
+  "vuc/config/type_vector_checker_exact_nov27.json",
+  "vuc/config/translate_ast_stmt_exact_nov27.json"
 ]

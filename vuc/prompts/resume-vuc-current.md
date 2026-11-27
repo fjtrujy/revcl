@@ -10,10 +10,14 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 257 exact functions (44,950 instruction
-bytes), six independently verified runtime bodies (234 bytes), 29 partials
+The November 27 checkpoint has 258 exact functions (48,699 instruction
+bytes), six independently verified runtime bodies (234 bytes), 28 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-263 (45,184 bytes).
+264 (48,933 bytes).
+Translate(ASTStmt*) is now exact (3749/3749, 168 relocations, 17 literal
+bytes and 44 switch-table bytes) on both GCC snapshots. The actual source-line
+reference factories and compound return sequence factory recover the missing
+stack slot and allocation scheduling. See 2026-11-27-statement-translator-exact.md.
 Type vector insertion is now exact (525/525, 9 relocations) on both GCC
 snapshots in the real semantic checker context. Cross-scoring neighboring
 functions from archived trial objects also recovered 278 statement translator
@@ -176,7 +180,7 @@ an authenticated partial. See
 focus on real shared emission results and pattern lifetimes rather than
 repeating those grids.
 
-Translate(ASTStmt*) now has a protected 3275/3749 checkpoint with 168 relocations, 17 referenced literal bytes and all 44 jump-table bytes. The shared ASTNodeList/module translator context recovers another 278 bytes, independently verified with both historical compilers. See vuc/docs/2026-11-27-statement-translator-module-owner.md. Prioritize the six remaining unresolved symbols.
+Historical Translate(ASTStmt*) 3275/3749 checkpoint with 168 relocations, 17 referenced literal bytes and all 44 jump-table bytes. Superseded by the exact source-line and return factory reconstruction. The shared ASTNodeList/module translator context recovered another 278 bytes, independently verified with both historical compilers. See vuc/docs/2026-11-27-statement-translator-module-owner.md. Prioritize the six remaining unresolved symbols.
 
 Check(ASTStmt*) now also has an original-length 6119-byte candidate with
 eight of ten switch destinations agreeing on both configured GCC snapshots:

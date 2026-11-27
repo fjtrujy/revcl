@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **257** exact functions (86.24% of named symbols), **44,950** verified exact instruction bytes.
+- **258** exact functions (86.58% of named symbols), **48,699** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **263** total byte-exact bodies (88.26% of named symbols), **45,184** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **44,950/163,475** original bytes across all known named function extents (**27.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **29** selected experimental functions, **29** eligible original-length partials matching **24,708/56,604** bytes
+- **264** total byte-exact bodies (88.59% of named symbols), **48,933** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **48,699/163,475** original bytes across all known named function extents (**29.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **28** selected experimental functions, **28** eligible original-length partials matching **21,433/52,855** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -42,7 +42,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | 2337/2691 | 354 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 461/911 | 450 |
-| 0x0806af20 | `Translate(ASTStmt*)` | 3749 | 3275/3749 | 474 |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 144/644 | 500 |
 | 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2100/2659 | 559 |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 207/777 | 570 |
@@ -264,6 +263,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0806a9b0 | `Translate(Type const&, unsigned int, int)` | 352 | 352/352 |
 | 0x0806ada0 | `Translate(ASTNodeList<ASTStmt*>&)` | 119 | 119/119 |
 | 0x0806ae20 | `Translate(ASTNodeList<ASTExpr*>&)` | 256 | 256/256 |
+| 0x0806af20 | `Translate(ASTStmt*)` | 3749 | 3749/3749 |
 | 0x0806bdd0 | `TranslateConst(MLGameString const&, Type const&)` | 290 | 290/290 |
 | 0x0806dd30 | `TranslateFrag(MLGameString const&)` | 87 | 87/87 |
 | 0x0806e040 | `__tcf_0` | 16 | 16/16 |
