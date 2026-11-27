@@ -146,6 +146,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/CheckASTDeclRecoveredOwner.cpp
   src/TypeVectorCheckerOwner.cpp
   src/TranslateASTStmtRecoveredOwner.cpp
+  src/TranslateModuleRecoveredOwner.cpp
   src/YyLexRecoveredOwner.cpp
 )
 
