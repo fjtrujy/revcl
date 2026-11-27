@@ -83,6 +83,7 @@ set(VUC_PORTABLE_SOURCES
   src/SymbolTableBeginScope.cpp
   src/SymbolTableFind.cpp
   src/SymbolTableUnit.cpp
+  src/SymbolTableRecoveredUnit.cpp
   src/TranslateConst.cpp
   src/TranslateExprList.cpp
   src/TranslateStmtList.cpp
@@ -241,7 +242,7 @@ if(REVCL_VUC_ARCHIVED_COMPILER)
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}" VERBATIM)
   if(BUILD_TESTING)
     add_test(NAME vuc-archived-exact-candidates COMMAND ${_vuc_archived_command})
-    foreach(_unit IN ITEMS AsmOutput ListFile vuc_compiler_archived)
+    foreach(_unit IN ITEMS AsmOutput ListFile SymbolTable vuc_compiler_archived)
       add_test(NAME vuc-archived-unit-${_unit}
         COMMAND "${_vuc_archived_python}"
           "${PROJECT_SOURCE_DIR}/vuc/scripts/match_unit.py"

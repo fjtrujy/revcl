@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **266** exact functions (89.26% of named symbols), **59,644** verified exact instruction bytes.
+- **267** exact functions (89.60% of named symbols), **60,390** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **272** total byte-exact bodies (91.28% of named symbols), **59,878** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **59,644/163,475** original bytes across all known named function extents (**36.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **20** selected experimental functions, **20** eligible original-length partials matching **12,150/41,910** bytes
+- **273** total byte-exact bodies (91.61% of named symbols), **60,624** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **60,390/163,475** original bytes across all known named function extents (**36.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **19** selected experimental functions, **19** eligible original-length partials matching **11,417/41,164** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -26,7 +26,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | 1164/1170 | 6 |
-| 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2545/2659 | 114 |
@@ -253,6 +252,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0806a500 | `SymbolTable::EndScope()` | 27 | 27/27 |
 | 0x0806a520 | `__tcf_0` | 16 | 16/16 |
 | 0x0806a530 | `_GLOBAL__I__ZN11SymbolTable5EnterERK12MLGameStringP16SymbolTableEntry` | 31 | 31/31 |
+| 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 746/746 |
 | 0x0806a840 | `__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>> std::__uninitialized_copy_aux<__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, __gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>>(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, __gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, __gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, __false_type)` | 149 | 149/149 |
 | 0x0806a8e0 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::FindCopy(MLGameString const&)` | 114 | 114/114 |
 | 0x0806a960 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |

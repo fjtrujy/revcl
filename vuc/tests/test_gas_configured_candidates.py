@@ -36,7 +36,7 @@ class GasConfiguredCandidatesTests(unittest.TestCase):
         archival, records = entries("archived_exact_candidates.json")
         partials, _ = entries("gas_configured_partial_candidates.json")
         self.assertFalse(archival & (old | new))
-        self.assertEqual(len(archival), 3)
+        self.assertEqual(len(archival), 4)
         self.assertEqual(records[0]["address"], "0x08049c70")
         self.assertEqual(records[0]["size"], 382)
         self.assertEqual(records[1]["address"], "0x0806fb30")
@@ -48,8 +48,29 @@ class GasConfiguredCandidatesTests(unittest.TestCase):
         self.assertEqual(records[2]["size"], 1206)
         self.assertIn("-finline-functions", records[2]["flags"])
         self.assertTrue((ROOT / records[2]["source"]).is_file())
-        self.assertTrue(archival <= partials)
+        self.assertEqual(records[3]["address"], "0x0806a550")
+        self.assertEqual(records[3]["size"], 746)
+        self.assertIn("-finline-functions", records[3]["flags"])
+        self.assertTrue((ROOT / records[3]["source"]).is_file())
+        legacy = json.loads((CONFIG / "partial_byte_checkpoints.json").read_text())
+        legacy_keys = {(r["function"], int(r["address"], 0), r["original_size"])
+                       for r in legacy.values()}
+        self.assertTrue(archival <= partials | legacy_keys)
         self.assertTrue((ROOT / records[0]["source"]).is_file())
+
+    def test_symboltable_unit_has_complete_code_section_order(self):
+        unit = json.loads((CONFIG / "units/SymbolTable.json").read_text())
+        members = [json.loads((ROOT / m["manifest"]).read_text())
+                   for m in unit["members"]]
+        self.assertEqual(len(members), 10)
+        self.assertEqual(sum(m["size"] for m in members), 1589)
+        groups = unit["code_sections"]
+        self.assertEqual(len(groups), 4)
+        self.assertEqual(groups[0]["name"], ".text")
+        self.assertEqual([g["base"] for g in groups],
+                         ["0x0806a2e0", "0x0806a550", "0x0806a840", "0x0806a8e0"])
+        self.assertEqual([a for g in groups for a in g["members"]],
+                         [m["address"] for m in members])
 
     def test_asmoutput_unit_covers_contiguous_text_extent(self):
         unit = json.loads((CONFIG / "units/AsmOutput.json").read_text())

@@ -10,10 +10,10 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 266 exact functions (59,644 instruction
-bytes), six independently verified runtime bodies (234 bytes), 20 partials
+The November 27 checkpoint has 267 exact functions (60,390 instruction
+bytes), six independently verified runtime bodies (234 bytes), 19 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-272 (59,878 bytes).
+273 (60,624 bytes).
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
@@ -326,3 +326,8 @@ ListFile::Generate is now 1206/1206 with archived GCC automatic inlining
 in the existing ListFileRecoveredOwner.cpp. All ten bodies coexist,
 including the two authentic weak STL helpers. See
 vuc/docs/2026-11-27-listfile-archived-exact.md.
+
+SymbolTable scope vector insertion is now 746/746 with the archived GCC
+common recipe and natural FindCopy template instantiation. The ten original
+SymbolTable bodies coexist with matching emitted code section order. See
+vuc/docs/2026-11-27-symboltable-archived-exact.md.

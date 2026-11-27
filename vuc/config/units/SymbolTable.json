@@ -1,0 +1,87 @@
+{
+  "source": "vuc/src/SymbolTableRecoveredUnit.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions"
+  ],
+  "plain_text_base": "0x0806a2e0",
+  "members": [
+    {
+      "manifest": "vuc/config/iostream_static_0806a2e0_probe.json",
+      "minimum_exact_bytes": 66
+    },
+    {
+      "manifest": "vuc/config/symboltable_enter_gas_configured_exact_nov24.json",
+      "minimum_exact_bytes": 185
+    },
+    {
+      "manifest": "vuc/config/symboltable_find_probe.json",
+      "minimum_exact_bytes": 115
+    },
+    {
+      "manifest": "vuc/config/symbol_begin_scope_probe.json",
+      "minimum_exact_bytes": 140
+    },
+    {
+      "manifest": "vuc/config/symboltable_end_exact_probe.json",
+      "minimum_exact_bytes": 27
+    },
+    {
+      "manifest": "vuc/config/iostream_cleanup_0806a520_probe.json",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/iostream_global_symboltable_oct13_probe.json",
+      "minimum_exact_bytes": 31
+    },
+    {
+      "manifest": "vuc/config/scope_vector_insert_archived_exact_nov27.json",
+      "minimum_exact_bytes": 746
+    },
+    {
+      "manifest": "vuc/config/scope_iterator_copy_gas_configured_exact_nov24.json",
+      "minimum_exact_bytes": 149
+    },
+    {
+      "manifest": "vuc/config/hash_symbol_findcopy_probe.json",
+      "minimum_exact_bytes": 114
+    }
+  ],
+  "code_sections": [
+    {
+      "name": ".text",
+      "base": "0x0806a2e0",
+      "members": [
+        "0x0806a2e0",
+        "0x0806a330",
+        "0x0806a3f0",
+        "0x0806a470",
+        "0x0806a500",
+        "0x0806a520",
+        "0x0806a530"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZNSt6vectorI11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS1_ELi513EESaIS6_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS6_S8_EERKS6_",
+      "base": "0x0806a550",
+      "members": [
+        "0x0806a550"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIP11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS3_ELi513EESt6vectorIS8_SaIS8_EEEESD_ET0_T_SF_SE_12__false_type",
+      "base": "0x0806a840",
+      "members": [
+        "0x0806a840"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS0_ELi513EE8FindCopyERKS0_",
+      "base": "0x0806a8e0",
+      "members": [
+        "0x0806a8e0"
+      ]
+    }
+  ]
+}
