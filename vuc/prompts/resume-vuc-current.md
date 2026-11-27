@@ -14,6 +14,12 @@ The November 28 checkpoint has 277 exact functions (72,358 instruction
 bytes), six independently verified runtime bodies (234 bytes), 9 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
 283 (72,592 bytes). Selected partials match 3,284/29,196 bytes.
+The latest unresolved-frontier round independently verified 284 consecutive
+bytes of AddFloat4Members, including all ten prefix relocations, on both
+configured snapshots. Its 4305-byte candidate differs from the original
+4538-byte extent; this diagnostic prefix earns no inventory credit. See
+2026-11-28-unresolved-prefix-verification.md for the first divergence and
+482-trial ledger.
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
