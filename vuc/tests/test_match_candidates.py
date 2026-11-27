@@ -1319,6 +1319,22 @@ class CandidateSuiteTests(unittest.TestCase):
             self.assertEqual(result["results"][0]["candidate_flags"],
                              ["-O2", "-frename-registers"])
 
+    def test_exact_type_reader_requires_same_object_data_table(self):
+        path = "vuc/config/type_stream_input_exact_nov27.json"
+        result = {"function": "_ZrsRSiR4Type", "exact": True,
+                  "exact_bytes": 369, "length": 369, "verified_literal_bytes": 48}
+        with tempfile.TemporaryDirectory() as out:
+            with patch.object(suite.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+                with patch.object(suite.matcher, "run", return_value=result) as code:
+                    with patch.object(suite.data_matcher, "run", return_value={"exact": True, "size": 28}) as data:
+                        report = suite.run("compiler", out, [path])
+                        self.assertTrue(report["all_candidates_exact"])
+                        self.assertEqual(report["results"][0]["verified_data_bytes"], 28)
+                        self.assertEqual(code.call_args.args[0], data.call_args.args[0])
+                    with patch.object(suite.data_matcher, "run", return_value={"exact": False, "size": 28}):
+                        with self.assertRaisesRegex(ValueError, "referenced data object differs"):
+                            suite.run("compiler", out, [path])
+
     def test_cli_fails_for_any_partial_function(self):
         result = {"all_candidates_exact": False, "acceptance": "FAIL",
                   "fully_exact_functions": 1, "functions_checked": 2,

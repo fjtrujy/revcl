@@ -19,15 +19,15 @@ all **298** original named text symbols:
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 49 | 36,686 |
-| Exact (archived Debian GCC 0pre3) | 7 | 8,388 |
-| **Source-reconstructed exact** | **270 (90.60%)** | **64,385** |
+| Exact (archived Debian GCC 0pre3) | 8 | 8,757 |
+| **Source-reconstructed exact** | **271 (90.94%)** | **64,754** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **276 (92.62%)** | **64,619** |
-| Authenticated partial | 16 | 7,628 / 37,169 |
+| **Total exact bodies** | **277 (92.95%)** | **64,988** |
+| Authenticated partial | 15 | 7,364 / 36,800 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is [declaration translator](docs/2026-11-27-declaration-translator-exact.md),
-verified with the genuine archived Debian compiler and both rebuilt GAS-configured snapshots. Earlier independent partial checkpoints remain protected.
+The latest exact closure is [Type stream input](docs/2026-11-27-type-stream-input-exact.md),
+verified with the genuine archived Debian compiler and both rebuilt GAS-configured snapshots **using period libc headers**. Earlier independent partial checkpoints remain protected. The archived suite now requires period libc headers for the original inline `atoi` implementation.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
@@ -122,7 +122,7 @@ The native default builds two **separate CMake targets**: `vcl`, the complete
 executable, and `vuc`, an **object library containing 102 compilable source
 units**. VUC is not linked into VCL and is **not yet a runnable compiler**.
 Five other VUC C++ units require GCC 3.3's internal libstdc++ definitions
-and 34 additional source-owner units are retained as historical
+and 35 additional source-owner units are retained as historical
 **match-only** sources in `vuc/CMakeLists.txt` (their overlapping definitions
 must not be linked into the native object target).
 No source is discarded, renamed, or silently rewritten to satisfy modern
@@ -132,7 +132,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 270 accepted function-manifest entries across three suites
+`ctest` additionally checks that all 271 accepted function-manifest entries across three suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 

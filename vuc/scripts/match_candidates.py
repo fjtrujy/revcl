@@ -19,6 +19,9 @@ EXACT_MANIFEST = ROOT / "vuc/config/exact_candidates.json"
 spec = importlib.util.spec_from_file_location("vuc_match", ROOT / "vuc/scripts/match_probe.py")
 matcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(matcher)
+data_spec = importlib.util.spec_from_file_location("vuc_match_data", ROOT / "vuc/scripts/match_data.py")
+data_matcher = importlib.util.module_from_spec(data_spec)
+data_spec.loader.exec_module(data_matcher)
 
 
 def within_repo(relative):
@@ -65,6 +68,19 @@ def run(compiler, out, manifests, options=None):
                                    invocation.stderr[-1600:])
             compiled[key] = obj
         result = matcher.run(compiled[key], config_path)
+        # A referenced data object is part of the same compiled recipe, not
+        # an independently compiled substitute for the function's real data.
+        data_bytes = 0
+        for data_relative in config.get("referenced_data_manifests", []):
+            data_path = within_repo(data_relative)
+            data_config = json.loads(data_path.read_text())
+            if data_config["source"] != config["source"] or data_config["flags"] != candidate_flags:
+                raise ValueError("referenced data must use the same compiler recipe")
+            data_score = data_matcher.run(compiled[key], data_path)
+            if not data_score["exact"]:
+                raise ValueError("referenced data object differs: " + data_relative)
+            data_bytes += data_score["size"]
+        result["verified_data_bytes"] = data_bytes
         result["source"] = config["source"]
         result["candidate_flags"] = list(candidate_flags)
         results.append(result)
