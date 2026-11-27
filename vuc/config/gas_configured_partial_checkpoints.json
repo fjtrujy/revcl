@@ -105,13 +105,13 @@
     "relocations": 84,
     "verified_literal_bytes": 122
   },
-  "vuc/config/bind_import_fresh_partial_nov26.json": {
+  "vuc/config/bind_import_shared_unit_partial_nov27.json": {
     "function": "_Z4BindR12MLGameStringR11SymbolTable",
     "address": "0x0804cd30",
     "original_size": 2691,
-    "exact_bytes_floor": 2337,
+    "exact_bytes_floor": 2405,
     "relocations": 93,
-    "verified_literal_bytes": 51,
+    "verified_literal_bytes": 323,
     "verified_jump_table_bytes": 0
   },
   "vuc/config/export_symbols_stream_switch_partial_nov26.json": {

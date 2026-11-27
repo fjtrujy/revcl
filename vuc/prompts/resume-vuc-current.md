@@ -292,3 +292,18 @@ and renamer evidence plus the earlier negative-control ledger. Both exact
 suites pass 49/49 and both configured partial suites pass 19/19. Apply this
 real predecessor-context approach to other stream owners, especially
 ParseFile, rather than replaying cosmetic source grids.
+
+Compilation-unit-first follow-up: `vuc/probes/units/Binder.cpp` now preserves
+13 exact functions in one compiled object and improves import binding from
+2337 to 2405/2691 (93 relocations, 323 literal bytes). Both configured snapshots
+pass the new 19-member `vuc/config/units/Binder.json` coexistence gate; the
+4-member compiler-unit gate also passes. See
+`vuc/docs/2026-11-27-compilation-unit-coexistence.md` and use
+`vuc/scripts/match_unit.py` to guard shared-owner progress. These are
+experimental owners, not link-ready replacements. Prioritize reconciling real
+class definitions, generated templates, startup/shutdown and code order
+under one recipe per original translation unit. Keep all independent exact
+and stronger partial manifests until coexistence is established. Final
+acceptance is original whole-ELF SHA-256 and byte equality, with no assembly
+or copied machine code. Exact count unchanged; partial inventory is now
+15558/45557 bytes.

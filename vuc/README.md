@@ -16,7 +16,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **263 (88.26%)** | **55,997** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **269 (90.27%)** | **56,231** |
-| Authenticated partial | 23 | 15,490 / 45,557 |
+| Authenticated partial | 23 | 15,558 / 45,557 |
 | Unresolved | 6 | Not scored |
 
 The latest exact closure is [TryOpenFile(const char*)](docs/2026-11-27-tryopen-exact.md),
@@ -37,6 +37,11 @@ GCC snapshots with correct GAS 2.15 feature detection use
 `config/gas_configured_partial_checkpoints.json`. Project-wide reports
 combine these suites by original symbol identity, exclude promoted
 partials, and select the strongest protected partial checkpoint.
+
+Experimental original compilation-unit coexistence gates are described in
+[the November 27 unit reconstruction notes](docs/2026-11-27-compilation-unit-coexistence.md).
+They verify multiple functions in a single object without claiming whole-unit
+or whole-executable identity.
 
 Latest recoveries and negative controls are documented in the
 [stream-open lvalue binder context](docs/2026-11-26-tryopen-lvalue-owner.md),
