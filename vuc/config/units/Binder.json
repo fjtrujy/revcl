@@ -1,12 +1,12 @@
 {
-  "source": "vuc/probes/units/Binder.cpp",
+  "source": "vuc/src/BinderRecoveredOwner.cpp",
   "flags": [
     "-O2",
     "-frename-registers",
     "-fuse-cxa-atexit",
     "-ffunction-sections"
   ],
-  "literal_manifest": "vuc/config/bind_import_shared_unit_partial_nov27.json",
+  "literal_manifest": "vuc/config/bind_import_exact_nov27.json",
   "jump_table_manifest": "vuc/config/bind_ast_decl_exact_nov27.json",
   "members": [
     {
@@ -34,8 +34,8 @@
       "minimum_exact_bytes": 754
     },
     {
-      "manifest": "vuc/config/bind_import_shared_unit_partial_nov27.json",
-      "minimum_exact_bytes": 2405
+      "manifest": "vuc/config/bind_import_exact_nov27.json",
+      "minimum_exact_bytes": 2691
     },
     {
       "manifest": "vuc/config/binder_module_gas_configured_exact_nov25.json",

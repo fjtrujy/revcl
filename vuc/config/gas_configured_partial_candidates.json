@@ -12,7 +12,6 @@
   "vuc/config/translate_frag_archive_owner_partial_nov27.json",
   "vuc/config/translate_ast_decl_partial_nov25.json",
   "vuc/config/assemble_stmt_copy_base_partial_nov26.json",
-  "vuc/config/bind_import_shared_unit_partial_nov27.json",
   "vuc/config/export_symbols_stream_switch_partial_nov26.json",
   "vuc/config/check_ast_lval_type_copy_partial_nov26.json",
   "vuc/config/assemble_expr_general_copy_owner_partial_nov26.json",

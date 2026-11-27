@@ -10,10 +10,10 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 272 exact functions (65,673 instruction
-bytes), six independently verified runtime bodies (234 bytes), 14 partials
+The November 27 checkpoint has 273 exact functions (68,364 instruction
+bytes), six independently verified runtime bodies (234 bytes), 13 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-278 (65,907 bytes).
+279 (68,598 bytes).
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
@@ -378,3 +378,10 @@ recipes. Reuse the recovered ASTNodeList Resize/Add contract, capture the
 parameter mask before GenTmp, and retain the genuine iostream context.
 Rebuilt Jan25/Dec06 frontends score 854/919. See
 docs/2026-11-27-function-call-assembler-exact.md.
+
+Import binder closure: BinderRecoveredOwner.cpp matches 2691/2691 with
+94 relocations, 323 shared literal bytes. Separate the missing-module
+diagnostic into two stream expressions and declare the 1024-byte
+register-name buffer in its true variable-import scope after Type parsing.
+All four historical compiler recipes preserve all 19 Binder coexistence
+floors. See docs/2026-11-27-import-binder-exact.md.

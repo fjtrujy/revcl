@@ -18,15 +18,15 @@ all **298** original named text symbols:
 | State | Functions | Verified instruction bytes |
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
-| Exact (GAS-configured GCC) | 49 | 36,686 |
+| Exact (GAS-configured GCC) | 50 | 39,377 |
 | Exact (archived Debian GCC 0pre3) | 9 | 9,676 |
-| **Source-reconstructed exact** | **272 (91.28%)** | **65,673** |
+| **Source-reconstructed exact** | **273 (91.61%)** | **68,364** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **278 (93.29%)** | **65,907** |
-| Authenticated partial | 14 | 6,720 / 35,881 |
+| **Total exact bodies** | **279 (93.62%)** | **68,598** |
+| Authenticated partial | 13 | 4,315 / 33,190 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is [function-call assembly](docs/2026-11-27-function-call-assembler-exact.md), verified with the archived Debian frontend and both assemblers. The rebuilt Jan25/Dec06 frontends remain at 854/919 on this source. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
+The latest exact closure is [import binding](docs/2026-11-27-import-binder-exact.md), verified with both archived and both rebuilt historical toolchains. The shared Binder owner preserves all 19 existing coexistence checkpoints, including 14 exact bodies. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
@@ -121,7 +121,7 @@ The native default builds two **separate CMake targets**: `vcl`, the complete
 executable, and `vuc`, an **object library containing 102 compilable source
 units**. VUC is not linked into VCL and is **not yet a runnable compiler**.
 Five other VUC C++ units require GCC 3.3's internal libstdc++ definitions
-and 36 additional source-owner units are retained as historical
+and 37 additional source-owner units are retained as historical
 **match-only** sources in `vuc/CMakeLists.txt` (their overlapping definitions
 must not be linked into the native object target).
 No source is discarded, renamed, or silently rewritten to satisfy modern
@@ -131,7 +131,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 272 accepted function-manifest entries across three suites
+`ctest` additionally checks that all 273 accepted function-manifest entries across three suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
@@ -273,8 +273,8 @@ limactl shell revcl-oracle -- python3 \
 ```
 
 The legacy gate checks **214 exact function-symbol records** covering
-19,311 instruction bytes. The configured gate checks another **49** records
-covering 36,686 bytes. The legacy selected manifest also retains historical
+19,311 instruction bytes. The configured gate checks another **50** records
+covering 39,377 bytes. The legacy selected manifest also retains historical
 partial candidates; passing it as an exact suite is expected to fail until
 those particular recipes are exact. Unaccepted reconstruction candidates
 remain in `vuc/probes/`. Final completion requires equality of the entire

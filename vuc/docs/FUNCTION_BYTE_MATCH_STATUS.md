@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **272** exact functions (91.28% of named symbols), **65,673** verified exact instruction bytes.
+- **273** exact functions (91.61% of named symbols), **68,364** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **278** total byte-exact bodies (93.29% of named symbols), **65,907** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **65,673/163,475** original bytes across all known named function extents (**40.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **14** selected experimental functions, **14** eligible original-length partials matching **6,720/35,881** bytes
+- **279** total byte-exact bodies (93.62% of named symbols), **68,598** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **68,364/163,475** original bytes across all known named function extents (**41.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **13** selected experimental functions, **13** eligible original-length partials matching **4,315/33,190** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -26,7 +26,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 191/410 | 219 |
-| 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | 2405/2691 | 286 |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 461/911 | 450 |
@@ -94,6 +93,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0804b830 | `Bind(ASTExpr*, SymbolTable&)` | 959 | 959/959 |
 | 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | 2726/2726 |
 | 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 754/754 |
+| 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | 2691/2691 |
 | 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | 552/552 |
 | 0x0804ebb0 | `__tcf_0` | 16 | 16/16 |
 | 0x0804ebc0 | `__tcf_1` | 107 | 107/107 |
