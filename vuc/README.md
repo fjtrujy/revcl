@@ -7,6 +7,8 @@ and compiler ABI, while both projects share the top-level CMake build.
 
 Follow the [VCL-style whole-ELF reconstruction plan](docs/2026-11-27-vcl-style-whole-elf-reconstruction.md): independently track functions, compiler-generated unwind and initialization structures, data, runtime and linker metadata. VUC must retain its original unstripped ELF layout. `python3 vuc/scripts/elf_components.py --summary` reports disjoint reference byte categories, not a reconstruction score.
 
+The [period linker/runtime recovery](docs/2026-11-27-period-link-toolchain.md) pins 17 historical link inputs, verifies all 398 runtime instruction bytes and 81 versioned dynamic symbols, and reproduces the six CRT DWARF section extents in an independent unstripped link fixture. No full VUC executable is linked yet.
+
 ## Current reconstruction status
 
 The authoritative [per-function byte-match inventory](docs/FUNCTION_BYTE_MATCH_STATUS.md)
