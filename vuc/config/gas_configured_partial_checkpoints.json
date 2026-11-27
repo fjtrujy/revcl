@@ -15,21 +15,13 @@
     "relocations": 28,
     "verified_literal_bytes": 11
   },
-  "vuc/config/bind_inline_asm_partial_nov25.json": {
+  "vuc/config/bind_inline_asm_loop_frequency_partial_nov27.json": {
     "function": "_Z13BindInlineAsmP10ASTAsmStmtR11SymbolTable",
     "address": "0x08050d30",
     "original_size": 450,
-    "exact_bytes_floor": 44,
+    "exact_bytes_floor": 65,
     "relocations": 22,
     "verified_literal_bytes": 0
-  },
-  "vuc/config/canonize_reduce_shared_owner_partial_nov27.json": {
-    "function": "_Z15Canonize_ReducePN2IR9Expr_DataE",
-    "address": "0x0804f690",
-    "original_size": 955,
-    "exact_bytes_floor": 693,
-    "relocations": 50,
-    "verified_literal_bytes": 221
   },
   "vuc/config/parseargs_inline_copy_partial_nov25.json": {
     "function": "_Z14ParseArgumentsiPPc",
