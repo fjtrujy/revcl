@@ -274,3 +274,14 @@ negative attempts. No new exact functions or partial byte credit. Avoid
 repeating the unchanged ownership and compiler control grids.
 
 Declaration translator peephole-context follow-up: see `vuc/docs/2026-11-27-declaration-translator-peephole-context.md`. Full real predecessor context changes the allocation pair but lowers the score to 1133; omission of the provisional lvalue body retains 1164/1170. The remaining three pairs appear coupled through the block-55 diagnostic-stack cleanup renaming choice and the shared GCSE/PRE pseudo 357. Do not replay the same predecessor, stack alias or equivalent Pop spelling grids without new evidence.
+
+Unresolved shared-owner follow-up: see
+`vuc/docs/2026-11-27-unresolved-shared-owner-followup.md` for 208 recorded
+trials with no new authenticated byte credit. The statement checker
+block-case capacity store in BB245 changes ECX to EAX rather than EDX,
+shortening the original absolute store by one byte. Real predecessor
+and case-order controls retain the two incorrect switch targets.
+Float4 member normalization loses conditional control during early CSE,
+not post-reload. Integer assembler has redundant copy and emission calls;
+recover the real comparison/equality shared tails. Do not replay the
+same ownership grids without new evidence.
