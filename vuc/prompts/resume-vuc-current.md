@@ -10,16 +10,22 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 276 exact functions (71,007 instruction
-bytes), six independently verified runtime bodies (234 bytes), 10 partials
+The November 27 checkpoint has 277 exact functions (72,358 instruction
+bytes), six independently verified runtime bodies (234 bytes), 9 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-282 (71,241 bytes). Selected partials match 3,016/30,547 bytes.
+283 (72,592 bytes). Selected partials match 3,229/29,196 bytes.
+Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
+on both snapshots, with 72 relocations and 20 shared literal bytes. The
+reference-taking result constructors and by-value inline factories match
+when the lvalue translator is placed between the expression and module
+translators. See 2026-11-27-lvalue-translator-exact.md.
 Bind(ASTLValExpr*, SymbolTable&) is exact (911/911) on both configured
 snapshots using the invalid case -1 sharing the switch default exit.
 See 2026-11-27-lvalue-binder-exact.md.
-Canonize_Reduce is now exact (955/955), and BindInlineAsm improves to 65/450
-on both configured historical snapshots; see 2026-11-27-expression-reducer-exact.md.
-Canonize_FoldExpr remains 197/410.
+Canonize_Reduce is now exact (955/955); see 2026-11-27-expression-reducer-exact.md.
+BindInlineAsm improves from 65/450 to 391/450 using an inline word-binding
+helper and bottom-tested operand loop, on both configured snapshots.
+Canonize_FoldExpr improves to 203/410 with explicit invalid switch default.
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and

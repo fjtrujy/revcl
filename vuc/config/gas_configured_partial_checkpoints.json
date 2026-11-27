@@ -15,11 +15,11 @@
     "relocations": 28,
     "verified_literal_bytes": 11
   },
-  "vuc/config/bind_inline_asm_loop_frequency_partial_nov27.json": {
+  "vuc/config/bind_inline_asm_word_helper_partial_nov27.json": {
     "function": "_Z13BindInlineAsmP10ASTAsmStmtR11SymbolTable",
     "address": "0x08050d30",
     "original_size": 450,
-    "exact_bytes_floor": 65,
+    "exact_bytes_floor": 391,
     "relocations": 22,
     "verified_literal_bytes": 0
   },
@@ -30,14 +30,6 @@
     "exact_bytes_floor": 207,
     "relocations": 50,
     "verified_literal_bytes": 413
-  },
-  "vuc/config/translate_lval_partial_nov25.json": {
-    "function": "_Z9TranslateP11ASTLValExprjiPK4Type",
-    "address": "0x0806c8d0",
-    "original_size": 1351,
-    "exact_bytes_floor": 119,
-    "relocations": 70,
-    "verified_literal_bytes": 3
   },
   "vuc/config/parsefile_partial_nov25.json": {
     "function": "_Z9ParseFilev",
@@ -55,11 +47,11 @@
     "relocations": 26,
     "verified_literal_bytes": 412
   },
-  "vuc/config/canonize_fold_reuse_owner_partial_nov27.json": {
+  "vuc/config/canonize_fold_explicit_default_partial_nov27.json": {
     "function": "_Z17Canonize_FoldExprPN2IR9Expr_DataE",
     "address": "0x080502c0",
     "original_size": 410,
-    "exact_bytes_floor": 197,
+    "exact_bytes_floor": 203,
     "relocations": 20,
     "verified_literal_bytes": 31
   },

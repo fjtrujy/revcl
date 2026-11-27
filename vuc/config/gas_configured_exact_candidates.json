@@ -50,5 +50,6 @@
   "vuc/config/try_open_file_exact_nov27.json",
   "vuc/config/bind_import_exact_nov27.json",
   "vuc/config/canonize_reduce_exact_nov27.json",
-  "vuc/config/bind_ast_lval_exact_nov27.json"
+  "vuc/config/bind_ast_lval_exact_nov27.json",
+  "vuc/config/translate_lval_exact_nov27.json"
 ]

@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **276** exact functions (92.62% of named symbols), **71,007** verified exact instruction bytes.
+- **277** exact functions (92.95% of named symbols), **72,358** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **282** total byte-exact bodies (94.63% of named symbols), **71,241** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **71,007/163,475** original bytes across all known named function extents (**43.4%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **10** selected experimental functions, **10** eligible original-length partials matching **3,016/30,547** bytes
+- **283** total byte-exact bodies (94.97% of named symbols), **72,592** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **72,358/163,475** original bytes across all known named function extents (**44.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **9** selected experimental functions, **9** eligible original-length partials matching **3,229/29,196** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -25,10 +25,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 197/410 | 213 |
-| 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 65/450 | 385 |
+| 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 391/450 | 59 |
+| 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 203/410 | 207 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 134/1315 | 1181 |
-| 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | 119/1351 | 1232 |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 119/1654 | 1535 |
 | 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type> > const&, MLGameString const&)` | 2510 | 698/2510 | 1812 |
 | 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | 567/4583 | 4016 |
@@ -261,6 +260,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0806af20 | `Translate(ASTStmt*)` | 3749 | 3749/3749 |
 | 0x0806bdd0 | `TranslateConst(MLGameString const&, Type const&)` | 290 | 290/290 |
 | 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | 2501/2501 |
+| 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | 1351/1351 |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | 1170/1170 |
 | 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2659/2659 |
 | 0x0806dd30 | `TranslateFrag(MLGameString const&)` | 87 | 87/87 |
