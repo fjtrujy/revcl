@@ -123,6 +123,7 @@ set(VUC_GCC33_ONLY_SOURCES
 # linked together or compiled as part of the portable object target until
 # the authentic single-link translation-unit boundaries are reconstructed.
 set(VUC_HISTORICAL_MATCH_SOURCES
+  src/AssembleFunCallRecoveredOwner.cpp
   src/TypeStreamInputRecoveredOwner.cpp
   src/TranslateFragmentRecoveredOwner.cpp
   src/HashCopyRecoveredOwner.cpp

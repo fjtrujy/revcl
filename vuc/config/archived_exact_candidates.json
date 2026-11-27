@@ -6,5 +6,6 @@
   "vuc/config/hash_copy_exact_nov27.json",
   "vuc/config/translate_frag_exact_nov27.json",
   "vuc/config/translate_ast_decl_exact_nov27.json",
-  "vuc/config/type_stream_input_exact_nov27.json"
+  "vuc/config/type_stream_input_exact_nov27.json",
+  "vuc/config/assemble_fun_call_exact_nov27.json"
 ]

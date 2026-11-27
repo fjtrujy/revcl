@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **271** exact functions (90.94% of named symbols), **64,754** verified exact instruction bytes.
+- **272** exact functions (91.28% of named symbols), **65,673** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **277** total byte-exact bodies (92.95% of named symbols), **64,988** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **64,754/163,475** original bytes across all known named function extents (**39.6%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **15** selected experimental functions, **15** eligible original-length partials matching **7,364/36,800** bytes
+- **278** total byte-exact bodies (93.29% of named symbols), **65,907** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **65,673/163,475** original bytes across all known named function extents (**40.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **14** selected experimental functions, **14** eligible original-length partials matching **6,720/35,881** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -26,7 +26,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 191/410 | 219 |
-| 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 644/919 | 275 |
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | 2405/2691 | 286 |
 | 0x0804f690 | `Canonize_Reduce(IR::Expr_Data*)` | 955 | 658/955 | 297 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
@@ -164,6 +163,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x08051b30 | `BroadcastMove(IR::Register const&, IR::Register const&, InstructionList&)` | 416 | 416/416 |
 | 0x08054140 | `AssembleModule(IR::Module_Data*, InstructionList&)` | 89 | 89/89 |
 | 0x080541a0 | `__tcf_0` | 16 | 16/16 |
+| 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 919/919 |
 | 0x08054550 | `Assemble(IR::Fragment_Data*, InstructionList&)` | 457 | 457/457 |
 | 0x080561a0 | `_GLOBAL__I__Z13BroadcastMoveRKN2IR8RegisterES2_R15InstructionList` | 31 | 31/31 |
 | 0x080561c0 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |

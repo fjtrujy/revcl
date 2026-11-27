@@ -10,10 +10,10 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 271 exact functions (64,754 instruction
-bytes), six independently verified runtime bodies (234 bytes), 15 partials
+The November 27 checkpoint has 272 exact functions (65,673 instruction
+bytes), six independently verified runtime bodies (234 bytes), 14 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-277 (64,988 bytes).
+278 (65,907 bytes).
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
@@ -371,3 +371,10 @@ returning Type& and std::atoi from the period libc headers recover the
 construction and array-parser schedule. The old host-libc archive wrapper
 now fails this new gate (external atoi); use g++-period or g++-period-libc
 with pinned historical headers. See docs/2026-11-27-type-stream-input-exact.md.
+
+Function-call assembly closure: AssembleFunCallRecoveredOwner.cpp matches
+919/919 with 28 relocations and 11 literal bytes on both archived frontend
+recipes. Reuse the recovered ASTNodeList Resize/Add contract, capture the
+parameter mask before GenTmp, and retain the genuine iostream context.
+Rebuilt Jan25/Dec06 frontends score 854/919. See
+docs/2026-11-27-function-call-assembler-exact.md.
