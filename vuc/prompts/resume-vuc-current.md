@@ -10,10 +10,10 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 262 exact functions (55,243 instruction
-bytes), six independently verified runtime bodies (234 bytes), 24 partials
+The November 27 checkpoint has 263 exact functions (55,997 instruction
+bytes), six independently verified runtime bodies (234 bytes), 23 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-268 (55,477 bytes).
+269 (56,231 bytes).
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
@@ -70,10 +70,9 @@ result pointers recovers the last eight bytes. The printer itself retains
 its independently protected 347/382 checkpoint. Bind(ASTLValExpr*, SymbolTable&)
 now matches 461/911 on both legacy snapshots. See
 2026-11-26-asmoutput-emit-exact.md.
-TryOpenFile(const char*) is now 716/754 (44 relocations), verified by
-both configured snapshots in the new lvalue-binder/Type-vector context.
-The remaining 38 bytes are in stream cleanup register and store choices.
-See 2026-11-26-tryopen-lvalue-owner.md.
+TryOpenFile(const char*) is now exact (754/754, 44 relocations) on both
+configured snapshots, immediately following the real recovered declaration
+binder owner. See 2026-11-27-tryopen-exact.md.
 The entire executable is not yet linked or verified. Recompute metrics
 from the current manifests rather than assuming this dated count.
 
@@ -285,3 +284,11 @@ Float4 member normalization loses conditional control during early CSE,
 not post-reload. Integer assembler has redundant copy and emission calls;
 recover the real comparison/equality shared tails. Do not replay the
 same ownership grids without new evidence.
+
+TryOpenFile closure: the full recovered binder owner immediately before the
+unchanged ifstream predicate closes all 38 residual bytes. See
+`vuc/docs/2026-11-27-tryopen-exact.md` for the BB17 peephole scratch-register
+and renamer evidence plus the earlier negative-control ledger. Both exact
+suites pass 49/49 and both configured partial suites pass 19/19. Apply this
+real predecessor-context approach to other stream owners, especially
+ParseFile, rather than replaying cosmetic source grids.

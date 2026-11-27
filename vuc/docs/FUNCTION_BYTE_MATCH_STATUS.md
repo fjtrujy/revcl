@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **262** exact functions (87.92% of named symbols), **55,243** verified exact instruction bytes.
+- **263** exact functions (88.26% of named symbols), **55,997** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **268** total byte-exact bodies (89.93% of named symbols), **55,477** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **55,243/163,475** original bytes across all known named function extents (**33.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **24** selected experimental functions, **24** eligible original-length partials matching **16,206/46,311** bytes
+- **269** total byte-exact bodies (90.27% of named symbols), **56,231** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **55,997/163,475** original bytes across all known named function extents (**34.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **23** selected experimental functions, **23** eligible original-length partials matching **15,490/45,557** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -28,7 +28,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | 1164/1170 | 6 |
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 347/382 | 35 |
-| 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 716/754 | 38 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
@@ -102,6 +101,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0804ac00 | `Bind(ASTStmt*, SymbolTable&)` | 3119 | 3119/3119 |
 | 0x0804b830 | `Bind(ASTExpr*, SymbolTable&)` | 959 | 959/959 |
 | 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | 2726/2726 |
+| 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 754/754 |
 | 0x0804e980 | `Binder_Bind(ASTModule*)` | 552 | 552/552 |
 | 0x0804ebb0 | `__tcf_0` | 16 | 16/16 |
 | 0x0804ebc0 | `__tcf_1` | 107 | 107/107 |
