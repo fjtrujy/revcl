@@ -156,5 +156,13 @@
     "relocations": 214,
     "verified_literal_bytes": 216,
     "verified_jump_table_bytes": 0
+  },
+  "vuc/config/hash_copy_list_owner_partial_nov27.json": {
+    "function": "_ZN11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS0_ELi513EEC1ERKS5_",
+    "address": "0x0804f420",
+    "original_size": 166,
+    "exact_bytes_floor": 163,
+    "relocations": 4,
+    "verified_literal_bytes": 0
   }
 }

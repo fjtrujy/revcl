@@ -331,3 +331,12 @@ SymbolTable scope vector insertion is now 746/746 with the archived GCC
 common recipe and natural FindCopy template instantiation. The ten original
 SymbolTable bodies coexist with matching emitted code section order. See
 vuc/docs/2026-11-27-symboltable-archived-exact.md.
+
+Hash-copy follow-up: `HashCopyListOwnerNov27.cpp` reconstructs genuine
+linked-list ownership and node publication, raising 0x0804f420 from 80
+to 163/166 bytes with all four relocations. The two configured snapshots
+pass 20/20 partial checkpoints (14183/43531 bytes); the older legacy
+checkpoint remains protected. See
+`vuc/docs/2026-11-27-hash-copy-list-owner.md`. Remaining offsets 94, 99,
+111 reflect a single source-pointer/value register swap. Do not repeat
+the same constructor/argument-order grids without new lifetime evidence.
