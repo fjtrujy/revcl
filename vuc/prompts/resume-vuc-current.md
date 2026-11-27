@@ -10,10 +10,14 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 256 exact functions (44,425 instruction
-bytes), six independently verified runtime bodies (234 bytes), 30 partials
+The November 27 checkpoint has 257 exact functions (44,950 instruction
+bytes), six independently verified runtime bodies (234 bytes), 29 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-262 (44,659 bytes).
+263 (45,184 bytes).
+Type vector insertion is now exact (525/525, 9 relocations) on both GCC
+snapshots in the real semantic checker context. Cross-scoring neighboring
+functions from archived trial objects also recovered 278 statement translator
+bytes; see 2026-11-27-statement-translator-module-owner.md.
 TranslateCallInfo(ASTFunCall*) improved from 76/644 to 144/644 on both
 configured snapshots, with six authenticated relocations. The original
 float4 mask 15 is for non-array types; use the new boolean-format
@@ -109,7 +113,7 @@ Type stream and BindInlineAsm follow-up: see `vuc/docs/2026-11-25-type-stream-sc
 
 Type vector Binder context: see `vuc/docs/2026-11-25-type-vector-binder-context.md`. Both GCC snapshots reproduce 516/525 and exact 79/86-byte iterator-copy siblings.
 
-Type vector final register controls: see `vuc/docs/2026-11-25-type-vector-final-register-controls.md`. Still 516/525. Original import caller before explicit instantiation can eliminate the original exception path; do not accept shorter candidates. Switch to a different existing partial before further register-only sweeps.
+Historical Type vector final register controls: see `vuc/docs/2026-11-25-type-vector-final-register-controls.md`. Superseded by the exact checker-owner result. Original import caller before explicit instantiation can eliminate the original exception path; do not accept shorter candidates. Switch to a different existing partial before further register-only sweeps.
 
 yyFlexLexer::yylex is now byte-exact (1698/1698) on both GAS-configured GCC snapshots, with 55 relocations, 115 literal bytes and all 65 switch destinations (260 bytes). The genuine yy_try_NUL_trans definition before yylex and -ffunction-sections recover the final five register bytes; the neighbor remains 161/161 exact. See `vuc/docs/2026-11-26-yylex-lexeme-ownership.md`. Move to another incomplete function.
 
@@ -172,7 +176,7 @@ an authenticated partial. See
 focus on real shared emission results and pattern lifetimes rather than
 repeating those grids.
 
-Translate(ASTStmt*) now has a protected 2997/3749 checkpoint with 168 relocations, 17 referenced literal bytes and all 44 jump-table bytes. The inline factories preserve AST source-position ownership across allocation. See vuc/docs/2026-11-26-statement-translator-factories.md. Prioritize the six remaining unresolved symbols.
+Translate(ASTStmt*) now has a protected 3275/3749 checkpoint with 168 relocations, 17 referenced literal bytes and all 44 jump-table bytes. The shared ASTNodeList/module translator context recovers another 278 bytes, independently verified with both historical compilers. See vuc/docs/2026-11-27-statement-translator-module-owner.md. Prioritize the six remaining unresolved symbols.
 
 Check(ASTStmt*) now also has an original-length 6119-byte candidate with
 eight of ten switch destinations agreeing on both configured GCC snapshots:

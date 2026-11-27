@@ -144,6 +144,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/ListFileRecoveredOwner.cpp
   src/ValueConstValSetRecoveredOwner.cpp
   src/CheckASTDeclRecoveredOwner.cpp
+  src/TypeVectorCheckerOwner.cpp
   src/YyLexRecoveredOwner.cpp
 )
 

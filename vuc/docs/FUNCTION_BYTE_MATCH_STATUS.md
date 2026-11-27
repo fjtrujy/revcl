@@ -12,11 +12,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **256** exact functions (85.91% of named symbols), **44,425** verified exact instruction bytes.
+- **257** exact functions (86.24% of named symbols), **44,950** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **262** total byte-exact bodies (87.92% of named symbols), **44,659** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **44,425/163,475** original bytes across all known named function extents (**27.2%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **30** selected experimental functions, **30** eligible original-length partials matching **24,946/57,129** bytes
+- **263** total byte-exact bodies (88.26% of named symbols), **45,184** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **44,950/163,475** original bytes across all known named function extents (**27.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **29** selected experimental functions, **29** eligible original-length partials matching **24,708/56,604** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -26,7 +26,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
 | 0x0806ce20 | `Translate(ASTDecl*)` | 1170 | 1164/1170 | 6 |
-| 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 516/525 | 9 |
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 347/382 | 35 |
@@ -43,10 +42,10 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0804cd30 | `Bind(MLGameString&, SymbolTable&)` | 2691 | 2337/2691 | 354 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 44/450 | 406 |
 | 0x0804bbf0 | `Bind(ASTLValExpr*, SymbolTable&)` | 911 | 461/911 | 450 |
+| 0x0806af20 | `Translate(ASTStmt*)` | 3749 | 3275/3749 | 474 |
 | 0x0806ab10 | `TranslateCallInfo(ASTFunCall*)` | 644 | 144/644 | 500 |
 | 0x0806d2c0 | `TranslateFrag(ASTDecl*)` | 2659 | 2100/2659 | 559 |
 | 0x0805b3e0 | `ParseArguments(int, char**)` | 777 | 207/777 | 570 |
-| 0x0806af20 | `Translate(ASTStmt*)` | 3749 | 2997/3749 | 752 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 134/1315 | 1181 |
 | 0x0806c8d0 | `Translate(ASTLValExpr*, unsigned int, int, Type const*)` | 1351 | 119/1351 | 1232 |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 119/1654 | 1535 |
@@ -115,6 +114,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0804ed50 | `void Bind<ASTExpr*>(ASTNodeList<ASTExpr*>&, SymbolTable&)` | 57 | 57/57 |
 | 0x0804ed90 | `void Bind<ASTStmt*>(ASTNodeList<ASTStmt*>&, SymbolTable&)` | 57 | 57/57 |
 | 0x0804edd0 | `void Bind<ASTVarDecl*>(ASTNodeList<ASTVarDecl*>&, SymbolTable&)` | 57 | 57/57 |
+| 0x0804ee10 | `std::vector<Type, std::allocator<Type>>::_M_insert_aux(__gnu_cxx::__normal_iterator<Type*, std::vector<Type, std::allocator<Type>>>, Type const&)` | 525 | 525/525 |
 | 0x0804f020 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::clear()` | 64 | 64/64 |
 | 0x0804f060 | `void Bind<MLGameString>(ASTNodeList<MLGameString>&, SymbolTable&)` | 57 | 57/57 |
 | 0x0804f0a0 | `void Bind<ASTDecl*>(ASTNodeList<ASTDecl*>&, SymbolTable&)` | 57 | 57/57 |
