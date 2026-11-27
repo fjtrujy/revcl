@@ -10,10 +10,13 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 275 exact functions (70,096 instruction
-bytes), six independently verified runtime bodies (234 bytes), 11 partials
+The November 27 checkpoint has 276 exact functions (71,007 instruction
+bytes), six independently verified runtime bodies (234 bytes), 10 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-281 (70,330 bytes). Selected partials match 3,477/31,458 bytes.
+282 (71,241 bytes). Selected partials match 3,016/30,547 bytes.
+Bind(ASTLValExpr*, SymbolTable&) is exact (911/911) on both configured
+snapshots using the invalid case -1 sharing the switch default exit.
+See 2026-11-27-lvalue-binder-exact.md.
 Canonize_Reduce is now exact (955/955), and BindInlineAsm improves to 65/450
 on both configured historical snapshots; see 2026-11-27-expression-reducer-exact.md.
 Canonize_FoldExpr remains 197/410.

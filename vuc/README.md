@@ -18,15 +18,15 @@ all **298** original named text symbols:
 | State | Functions | Verified instruction bytes |
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
-| Exact (GAS-configured GCC) | 51 | 40,332 |
+| Exact (GAS-configured GCC) | 52 | 41,243 |
 | Exact (archived Debian GCC 0pre3) | 10 | 10,453 |
-| **Source-reconstructed exact** | **275 (92.28%)** | **70,096** |
+| **Source-reconstructed exact** | **276 (92.62%)** | **71,007** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **281 (94.30%)** | **70,330** |
-| Authenticated partial | 11 | 3,477 / 31,458 |
+| **Total exact bodies** | **282 (94.63%)** | **71,241** |
+| Authenticated partial | 10 | 3,016 / 30,547 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is the [expression reducer](docs/2026-11-27-expression-reducer-exact.md), 955/955 bytes on both GAS-configured snapshots. The prior exact closure is [argument parsing](docs/2026-11-27-parsearguments-exact.md): the archived Debian frontend reproduces all 911 bytes of the original ParseArguments.cpp text unit and all 768 initialized buffer bytes. The rebuilt snapshots produce a different function extent. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
+The latest exact closure is the [lvalue binder](docs/2026-11-27-lvalue-binder-exact.md), 911/911 bytes on both GAS-configured snapshots. The previous exact closure is the [expression reducer](docs/2026-11-27-expression-reducer-exact.md), 955/955 bytes on both GAS-configured snapshots. The prior exact closure is [argument parsing](docs/2026-11-27-parsearguments-exact.md): the archived Debian frontend reproduces all 911 bytes of the original ParseArguments.cpp text unit and all 768 initialized buffer bytes. The rebuilt snapshots produce a different function extent. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
@@ -131,7 +131,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 275 accepted function-manifest entries across three suites
+`ctest` additionally checks that all 276 accepted function-manifest entries across three suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
@@ -273,8 +273,8 @@ limactl shell revcl-oracle -- python3 \
 ```
 
 The legacy gate checks **214 exact function-symbol records** covering
-19,311 instruction bytes. The configured gate checks another **51** records
-covering 40,332 bytes. The legacy selected manifest also retains historical
+19,311 instruction bytes. The configured gate checks another **52** records
+covering 41,243 bytes. The legacy selected manifest also retains historical
 partial candidates; passing it as an exact suite is expected to fail until
 those particular recipes are exact. Unaccepted reconstruction candidates
 remain in `vuc/probes/`. Final completion requires equality of the entire
