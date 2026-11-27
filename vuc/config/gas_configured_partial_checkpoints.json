@@ -47,11 +47,11 @@
     "relocations": 26,
     "verified_literal_bytes": 412
   },
-  "vuc/config/canonize_fold_explicit_default_partial_nov27.json": {
+  "vuc/config/canonize_fold_compound_checks_partial_nov28.json": {
     "function": "_Z17Canonize_FoldExprPN2IR9Expr_DataE",
     "address": "0x080502c0",
     "original_size": 410,
-    "exact_bytes_floor": 203,
+    "exact_bytes_floor": 219,
     "relocations": 20,
     "verified_literal_bytes": 31
   },

@@ -23,10 +23,10 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **277 (92.95%)** | **72,358** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **283 (94.97%)** | **72,592** |
-| Authenticated partial | 9 | 3,268 / 29,196 |
+| Authenticated partial | 9 | 3,284 / 29,196 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is the [lvalue translator](docs/2026-11-27-lvalue-translator-exact.md), 1351/1351 bytes on both GAS-configured snapshots. `BindInlineAsm` improves to 430/450 and `Canonize_FoldExpr` to 203/410. The preceding exact closure is the [lvalue binder](docs/2026-11-27-lvalue-binder-exact.md), 911/911 bytes on both GAS-configured snapshots. The previous exact closure is the [expression reducer](docs/2026-11-27-expression-reducer-exact.md), 955/955 bytes on both GAS-configured snapshots. The prior exact closure is [argument parsing](docs/2026-11-27-parsearguments-exact.md): the archived Debian frontend reproduces all 911 bytes of the original ParseArguments.cpp text unit and all 768 initialized buffer bytes. The rebuilt snapshots produce a different function extent. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
+The latest exact closure is the [lvalue translator](docs/2026-11-27-lvalue-translator-exact.md), 1351/1351 bytes on both GAS-configured snapshots. `BindInlineAsm` improves to 430/450 and `Canonize_FoldExpr` to 219/410. The preceding exact closure is the [lvalue binder](docs/2026-11-27-lvalue-binder-exact.md), 911/911 bytes on both GAS-configured snapshots. The previous exact closure is the [expression reducer](docs/2026-11-27-expression-reducer-exact.md), 955/955 bytes on both GAS-configured snapshots. The prior exact closure is [argument parsing](docs/2026-11-27-parsearguments-exact.md): the archived Debian frontend reproduces all 911 bytes of the original ParseArguments.cpp text unit and all 768 initialized buffer bytes. The rebuilt snapshots produce a different function extent. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;

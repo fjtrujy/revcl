@@ -61,7 +61,7 @@ address	size	status	manifest	candidate_source	symbol	elf_size
 0x08050290	16	EXACT	vuc/config/iostream_cleanup_08050290_probe.json	vuc/src/IostreamInit.cpp	__tcf_0	16
 0x080502a0	16	EXACT	vuc/config/global_env_tcf_1_probe.json	vuc/src/IRPredicatesEnvironments.cpp	__tcf_1	16
 0x080502b0	16	EXACT	vuc/config/global_env_tcf_2_probe.json	vuc/src/IRPredicatesEnvironments.cpp	__tcf_2	16
-0x080502c0	410	EXPERIMENTAL	vuc/config/canonize_fold_explicit_default_partial_nov27.json	vuc/probes/CanonizeFoldExplicitDefaultNov27.cpp	_Z17Canonize_FoldExprPN2IR9Expr_DataE	410
+0x080502c0	410	EXPERIMENTAL	vuc/config/canonize_fold_compound_checks_partial_nov28.json	vuc/probes/CanonizeFoldCompoundChecksNov28.cpp	_Z17Canonize_FoldExprPN2IR9Expr_DataE	410
 0x08050460	224	EXACT	vuc/config/canonize_fragment_gas_configured_exact_nov24.json	vuc/src/CanonizeStmt.cpp	_Z15Canonize_ReducePN2IR13Fragment_DataE	224
 0x08050540	315	EXACT	vuc/config/reduce_binop_unsigned_partial_oct15o.json	vuc/src/ReduceBinOp.cpp	_Z11ReduceBinOpIjEbPN2IR13Operator_DataERKT_S5_RS3_	315
 0x08050680	315	EXACT	vuc/config/reduce_binop_signed_partial_oct15o.json	vuc/src/ReduceBinOp.cpp	_Z11ReduceBinOpIiEbPN2IR13Operator_DataERKT_S5_RS3_	315
