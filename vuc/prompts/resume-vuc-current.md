@@ -10,10 +10,10 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 27 checkpoint has 265 exact functions (58,438 instruction
-bytes), six independently verified runtime bodies (234 bytes), 21 partials
+The November 27 checkpoint has 266 exact functions (59,644 instruction
+bytes), six independently verified runtime bodies (234 bytes), 20 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-271 (58,672 bytes).
+272 (59,878 bytes).
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
@@ -321,3 +321,8 @@ The new archived exact suite is separate from rebuilt compatibility suites.
 ParseFile is now 2059/2059 using the archival compiler, automatic inlining,
 and the full original-order vuc_compiler application owner including the
 provisional ExportSymbols. See vuc/docs/2026-11-27-parsefile-archived-exact.md.
+
+ListFile::Generate is now 1206/1206 with archived GCC automatic inlining
+in the existing ListFileRecoveredOwner.cpp. All ten bodies coexist,
+including the two authentic weak STL helpers. See
+vuc/docs/2026-11-27-listfile-archived-exact.md.

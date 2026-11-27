@@ -1,4 +1,5 @@
 [
   "vuc/config/asmoutput_printer_exact_nov27.json",
-  "vuc/config/parsefile_exact_nov27.json"
+  "vuc/config/parsefile_exact_nov27.json",
+  "vuc/config/listfile_generate_exact_nov27.json"
 ]

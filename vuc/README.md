@@ -19,14 +19,14 @@ all **298** original named text symbols:
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 49 | 36,686 |
-| Exact (archived Debian GCC 0pre3) | 2 | 2,441 |
-| **Source-reconstructed exact** | **265 (88.93%)** | **58,438** |
+| Exact (archived Debian GCC 0pre3) | 3 | 3,647 |
+| **Source-reconstructed exact** | **266 (89.26%)** | **59,644** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **271 (90.94%)** | **58,672** |
-| Authenticated partial | 21 | 13,264 / 43,116 |
+| **Total exact bodies** | **272 (91.28%)** | **59,878** |
+| Authenticated partial | 20 | 12,150 / 41,910 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is [ParseFile()](docs/2026-11-27-parsefile-archived-exact.md),
+The latest exact closure is [ListFile::Generate()](docs/2026-11-27-listfile-archived-exact.md),
 verified with the genuine archived Debian compiler. The rebuilt compatibility
 compilers retain their earlier independent partial checkpoint.
 
@@ -133,7 +133,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 265 accepted function-manifest entries across three suites
+`ctest` additionally checks that all 266 accepted function-manifest entries across three suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 

@@ -55,7 +55,7 @@ def member_configs(unit):
         raise ValueError("empty unit checkpoint")
 
 
-def verify_plain_text_layout(obj, configs, base):
+def verify_plain_text_layout(obj, configs, base, section_name=".text"):
     """Check every original body position and every intervening .text byte.
 
     Call only after all member instruction/relocation comparisons are exact.
@@ -64,7 +64,7 @@ def verify_plain_text_layout(obj, configs, base):
     from recover_runtime_functions import symbols
     raw = obj.read_bytes()
     sections, headers = matcher.elf_sections(raw)
-    text_index, section = sections[".text"]
+    text_index, section = sections[section_name]
     body = matcher.section_bytes(raw, section)
     actual = sorted((entry[1], entry[2], name) for name, entry in symbols(raw, sections, headers)
                     if entry[5] == text_index and entry[3] & 15 == 2)
@@ -97,6 +97,34 @@ def verify_plain_text_layout(obj, configs, base):
         gap_bytes += hi - lo
     return dict(text_bytes=len(body), inter_function_bytes=gap_bytes,
                 all_function_offsets_exact=True)
+
+
+def verify_code_sections(obj, configs, groups):
+    """Verify all emitted executable sections, before final linker placement.
+
+    Cross-section alignment and COMDAT selection remain final-link checks.
+    """
+    sections, headers = matcher.elf_sections(obj.read_bytes())
+    emitted = [name for name, (_, header) in sorted(sections.items(), key=lambda item: item[1][0])
+               if header[2] & 4 and header[5]]
+    if emitted != [group["name"] for group in groups]:
+        raise ValueError("unit executable section inventory/order differs")
+    by_address = {int(c["address"], 0): (c, floor) for c, floor in configs}
+    seen = set()
+    result = []
+    for group in groups:
+        addresses = [int(a, 0) for a in group["members"]]
+        if not addresses or len(set(addresses)) != len(addresses) or seen.intersection(addresses):
+            raise ValueError("duplicate or empty code section membership")
+        if not set(addresses) <= set(by_address):
+            raise ValueError("unknown code section member")
+        seen.update(addresses)
+        stats = verify_plain_text_layout(obj, [by_address[a] for a in addresses],
+                                         int(group["base"], 0), group["name"])
+        result.append(dict(section=group["name"], **stats))
+    if seen != set(by_address):
+        raise ValueError("code sections do not cover every checked function")
+    return result
 
 
 def run(compiler, unit_path, out):
@@ -150,7 +178,14 @@ def run(compiler, unit_path, out):
             report["text_layout_error"] = "all function bodies must be exact for layout acceptance"
         else:
             try:
-                report["text_layout"] = verify_plain_text_layout(obj, configs, int(unit["plain_text_base"], 0))
+                if "code_sections" in unit:
+                    report["code_layout"] = verify_code_sections(obj, configs, unit["code_sections"])
+                    report["text_layout"] = dict(
+                        text_bytes=sum(row["text_bytes"] for row in report["code_layout"]),
+                        inter_function_bytes=sum(row["inter_function_bytes"] for row in report["code_layout"]),
+                        all_function_offsets_exact=True)
+                else:
+                    report["text_layout"] = verify_plain_text_layout(obj, configs, int(unit["plain_text_base"], 0))
             except ValueError as exc:
                 report["all_checkpoints_pass"] = False
                 report["text_layout_error"] = str(exc)
