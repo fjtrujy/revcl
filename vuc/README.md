@@ -19,14 +19,14 @@ all **298** original named text symbols:
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
 | Exact (GAS-configured GCC) | 49 | 36,686 |
-| Exact (archived Debian GCC 0pre3) | 6 | 7,218 |
-| **Source-reconstructed exact** | **269 (90.27%)** | **63,215** |
+| Exact (archived Debian GCC 0pre3) | 7 | 8,388 |
+| **Source-reconstructed exact** | **270 (90.60%)** | **64,385** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **275 (92.28%)** | **63,449** |
-| Authenticated partial | 17 | 8,792 / 38,339 |
+| **Total exact bodies** | **276 (92.62%)** | **64,619** |
+| Authenticated partial | 16 | 7,628 / 37,169 |
 | Unresolved | 6 | Not scored |
 
-The latest exact closure is [fragment translator](docs/2026-11-27-fragment-translator-exact.md),
+The latest exact closure is [declaration translator](docs/2026-11-27-declaration-translator-exact.md),
 verified with the genuine archived Debian compiler and both rebuilt GAS-configured snapshots. Earlier independent partial checkpoints remain protected.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
@@ -132,7 +132,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 269 accepted function-manifest entries across three suites
+`ctest` additionally checks that all 270 accepted function-manifest entries across three suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 

@@ -1,0 +1,44 @@
+{
+  "source": "vuc/src/TranslateFragmentRecoveredOwner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions"
+  ],
+  "literal_manifest": "vuc/config/translate_frag_exact_nov27.json",
+  "jump_table_manifest": "vuc/config/translate_frag_exact_nov27.json",
+  "members": [
+    {
+      "manifest": "vuc/config/translate_type_exact_nov25.json",
+      "minimum_exact_bytes": 352
+    },
+    {
+      "manifest": "vuc/config/translate_const_gas_configured_exact_nov24.json",
+      "minimum_exact_bytes": 290
+    },
+    {
+      "manifest": "vuc/config/translate_ast_decl_exact_nov27.json",
+      "minimum_exact_bytes": 1170
+    },
+    {
+      "manifest": "vuc/config/translate_frag_exact_nov27.json",
+      "minimum_exact_bytes": 2659
+    },
+    {
+      "manifest": "vuc/config/iostream_cleanup_0806e040_probe.json",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/translate_frag_list_var_gas_configured_exact_nov24.json",
+      "minimum_exact_bytes": 240
+    },
+    {
+      "manifest": "vuc/config/translate_frag_list_decl_gas_configured_exact_nov24.json",
+      "minimum_exact_bytes": 240
+    },
+    {
+      "manifest": "vuc/config/uninitialized_asm_const_probe.json",
+      "minimum_exact_bytes": 67
+    }
+  ]
+}

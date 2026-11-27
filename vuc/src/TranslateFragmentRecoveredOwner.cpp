@@ -506,8 +506,7 @@ IR::Stmt_Data *Translate(ASTDecl *node)
         SymbolTableEntry *entry=decl->entry;
         entry->registerName=PrepareRegister(decl,InstructionList::GenTmp(entry->name.c_str()));
         if (__builtin_expect(decl->initializer != 0, 0)) return Translate(decl->initializer);
-        return 0;
-    }
+    } break;
     case 2: {
         ScopedNode scope(node);
         break;
