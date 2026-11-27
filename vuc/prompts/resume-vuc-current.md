@@ -56,14 +56,15 @@ inline-policy and shared translator ownership grids.
 script_error(const char*) is exact (161/161, 15 relocations, 284 literal
 bytes) with the full compiler pipeline owner on both configured snapshots.
 See 2026-11-26-script-error-full-compiler-owner.md.
-TranslateFrag(ASTDecl*) now has a protected 2545/2659 shared-owner
-checkpoint (inline parameter-name factory, guarded iteration and register-name reference lifetime;
-see 2026-11-27-fragment-parameter-iteration.md and 2026-11-27-fragment-register-reference.md)
-using the reconstructed statement/expression owner, const-reference
-function-body constructor, and by-value name/Type register helper. See
-2026-11-27-fragment-translator-factory-owner.md. The previous 2100/2659
-checkpoint is superseded, preserving 98 relocations, 42 literal bytes and
-128 shared jump-table bytes.
+TranslateFrag(ASTDecl*) now has a protected 2655/2659 checkpoint with
+archived Debian GCC automatic inlining and genuine neighboring translator
+ownership, matching both rebuilt GAS-configured snapshots. Parameter-name
+iteration, function-name reference and result lifetime reduce the difference
+to four cleanup-register encoding bytes (+0x194, +0x197, +0xa2a, +0xa2d).
+All 98 relocations, 39 literal bytes and 128 shared jump-table bytes verify.
+The old 2545/2659 probe remains available. Translate(ASTDecl*) retains
+1164/1170 in this context; the lvalue translator is still incomplete.
+See 2026-11-27-fragment-translator-archive-context.md.
 AsmOutput_Emit is exact (2168/2168), with 128 relocations and 412 literal bytes,
 on both GAS-configured snapshots. Retaining the neighboring printer's strstr
 result pointers recovers the last eight bytes. The printer itself retains

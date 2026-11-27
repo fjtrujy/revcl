@@ -214,7 +214,7 @@ address	size	status	manifest	candidate_source	symbol	elf_size
 0x0806bf00	2501	EXACT	vuc/config/translate_ast_expr_exact_nov27.json	vuc/src/TranslateASTExprRecoveredOwner.cpp	_Z9TranslateP7ASTExprji	2501
 0x0806c8d0	1351	EXPERIMENTAL	vuc/config/translate_lval_partial_nov25.json	vuc/probes/TranslateLValAuthenticatedNov25.cpp	_Z9TranslateP11ASTLValExprjiPK4Type	1351
 0x0806ce20	1170	EXPERIMENTAL	vuc/config/translate_ast_decl_partial_nov25.json	vuc/probes/TranslateASTDeclNearExactNov25.cpp	_Z9TranslateP7ASTDecl	1170
-0x0806d2c0	2659	EXPERIMENTAL	vuc/config/translate_frag_decl_partial_nov25.json	vuc/probes/TranslateFragmentFactoryOwnerNov27.cpp	_Z13TranslateFragP7ASTDecl	2659
+0x0806d2c0	2659	EXPERIMENTAL	vuc/config/translate_frag_archive_owner_partial_nov27.json	vuc/probes/TranslateFragmentArchiveOwnerNov27.cpp	_Z13TranslateFragP7ASTDecl	2659
 0x0806dd30	87	EXACT	vuc/config/translate_frag_probe.json	vuc/src/TranslateFrag.cpp	_Z13TranslateFragRK12MLGameString	87
 0x0806dd90	673	EXACT	vuc/config/translate_module_exact_nov27.json	vuc/src/TranslateModuleRecoveredOwner.cpp	_Z19Translate_TranslateP9ASTModule	673
 0x0806e040	16	EXACT	vuc/config/iostream_cleanup_0806e040_probe.json	vuc/src/IostreamInit.cpp	__tcf_0	16

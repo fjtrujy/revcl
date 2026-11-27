@@ -23,7 +23,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **267 (89.60%)** | **60,390** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **273 (91.61%)** | **60,624** |
-| Authenticated partial | 19 | 11,500 / 41,164 |
+| Authenticated partial | 19 | 11,610 / 41,164 |
 | Unresolved | 6 | Not scored |
 
 The latest exact closure is [scope vector insertion](docs/2026-11-27-symboltable-archived-exact.md),
