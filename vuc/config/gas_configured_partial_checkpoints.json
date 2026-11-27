@@ -107,7 +107,7 @@
     "function": "_Z9TranslateP7ASTExprji",
     "address": "0x0806bf00",
     "original_size": 2501,
-    "exact_bytes_floor": 2335,
+    "exact_bytes_floor": 2465,
     "relocations": 104,
     "verified_literal_bytes": 2,
     "verified_jump_table_bytes": 44

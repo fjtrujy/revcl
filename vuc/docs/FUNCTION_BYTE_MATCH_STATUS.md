@@ -16,7 +16,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **264** total byte-exact bodies (88.59% of named symbols), **48,933** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **48,699/163,475** original bytes across all known named function extents (**29.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **28** selected experimental functions, **28** eligible original-length partials matching **21,433/52,855** bytes
+- **28** selected experimental functions, **28** eligible original-length partials matching **21,563/52,855** bytes
   within those partial functions only.
 - **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -29,12 +29,12 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x0806a550 | `std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>::_M_insert_aux(__gnu_cxx::__normal_iterator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>*, std::vector<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>, std::allocator<MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>>>>, MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 746 | 733/746 | 13 |
 | 0x0806dd90 | `Translate_Translate(ASTModule*)` | 673 | 649/673 | 24 |
 | 0x08049c70 | `AsmOutput_PrintInstruction(Instruction*, std::basic_ofstream<char, std::char_traits<char>>&)` | 382 | 347/382 | 35 |
+| 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | 2465/2501 | 36 |
 | 0x0804ca30 | `TryOpenFile(char const*)` | 754 | 716/754 | 38 |
 | 0x0804f420 | `MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513>::MLHashTable(MLHashTable<MLGameString, SymbolTableEntry*, MLHashFun<MLGameString>, 513> const&)` | 166 | 80/166 | 86 |
 | 0x0805a610 | `ListFile::Generate(char const*)` | 1206 | 1114/1206 | 92 |
 | 0x0804f2a0 | `operator>>(std::istream&, Type&)` | 369 | 264/369 | 105 |
 | 0x0806fb30 | `ParseFile()` | 2059 | 1947/2059 | 112 |
-| 0x0806bf00 | `Translate(ASTExpr*, unsigned int, int)` | 2501 | 2335/2501 | 166 |
 | 0x0804bf80 | `Bind(ASTDecl*, SymbolTable&)` | 2726 | 2544/2726 | 182 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 191/410 | 219 |
 | 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 644/919 | 275 |

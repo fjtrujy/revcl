@@ -18,6 +18,10 @@ Translate(ASTStmt*) is now exact (3749/3749, 168 relocations, 17 literal
 bytes and 44 switch-table bytes) on both GCC snapshots. The actual source-line
 reference factories and compound return sequence factory recover the missing
 stack slot and allocation scheduling. See 2026-11-27-statement-translator-exact.md.
+Translate(ASTExpr*) now matches 2465/2501 (formerly 2335). The exact
+statement owner's list copy contract and unary operand ownership recover
+130 bytes; 36 remain only at +0x35b..0x398. See
+2026-11-27-expression-translator-shared-list.md.
 Type vector insertion is now exact (525/525, 9 relocations) on both GCC
 snapshots in the real semantic checker context. Cross-scoring neighboring
 functions from archived trial objects also recovered 278 statement translator
