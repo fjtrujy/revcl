@@ -16,7 +16,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **261 (87.58%)** | **52,517** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **267 (89.60%)** | **52,751** |
-| Authenticated partial | 25 | 18,400 / 49,037 |
+| Authenticated partial | 25 | 18,558 / 49,037 |
 | Unresolved | 6 | Not scored |
 
 The latest exact closure is [TranslateCallInfo(ASTFunCall*)](docs/2026-11-27-callinfo-shared-translator.md),

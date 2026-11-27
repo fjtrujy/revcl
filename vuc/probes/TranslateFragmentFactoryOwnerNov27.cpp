@@ -1,4 +1,4 @@
-// Protected fragment translator partial: 2195/2659 original bytes.
+// Protected fragment translator partial: 2353/2659 original bytes.
 // Other emitted functions retain independently selected manifests.
 #include <cstdlib>
 extern "C" double __strtod_internal(const char*,char**,int);
@@ -571,11 +571,13 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
   ASTVarDecl *d=static_cast<ASTVarDecl*>(node);
   SymbolTableEntry *entry=d->entry;
   entry->registerName=FragmentRegister(InstructionList::GenTmp(entry->name.c_str()),d->type);
-  if(__builtin_expect(!d->initializer,1))return 0;
-  ASTAssignment *init=reinterpret_cast<ASTAssignment*>(d->initializer);
-  const MLGameString &n=d->entry->registerName;
-  const MLGameString &v=init->value->value;
-  return new FragConstant_Data(n,v);
+  if(__builtin_expect(d->initializer!=0,0)) {
+   ASTAssignment *init=reinterpret_cast<ASTAssignment*>(d->initializer);
+   const MLGameString &n=d->entry->registerName;
+   const MLGameString &v=init->value->value;
+   return new FragConstant_Data(n,v);
+  }
+  return 0;
  }
  case 1:{ScopedNode scope(node);return 0;}
  case 2:{ScopedNode scope(node);Translate(static_cast<ASTGroupDecl*>(node)->variables);return 0;}

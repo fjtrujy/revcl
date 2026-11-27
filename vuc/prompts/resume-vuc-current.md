@@ -51,8 +51,9 @@ inline-policy and shared translator ownership grids.
 script_error(const char*) is exact (161/161, 15 relocations, 284 literal
 bytes) with the full compiler pipeline owner on both configured snapshots.
 See 2026-11-26-script-error-full-compiler-owner.md.
-TranslateFrag(ASTDecl*) now has a protected 2195/2659 shared-owner
-checkpoint using the reconstructed statement/expression owner, const-reference
+TranslateFrag(ASTDecl*) now has a protected 2353/2659 shared-owner
+checkpoint (positive initializer branch, see 2026-11-27-fragment-initializer-branch.md)
+using the reconstructed statement/expression owner, const-reference
 function-body constructor, and by-value name/Type register helper. See
 2026-11-27-fragment-translator-factory-owner.md. The previous 2100/2659
 checkpoint is superseded, preserving 98 relocations, 42 literal bytes and
