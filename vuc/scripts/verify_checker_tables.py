@@ -16,6 +16,7 @@ import match_probe as match
 
 ROOT = match.decomp.ROOT
 SOURCE = ROOT / "vuc/probes/CheckASTExprCheckedValueNov26.cpp"
+CLASS_OWNER_SOURCE = ROOT / "vuc/probes/CheckASTExprOperatorClassOwnerNov28.cpp"
 FUNCTION = "_Z5CheckP7ASTExpr"
 ADDRESS = 0x08063c60
 SIZE = 19262
@@ -30,6 +31,20 @@ TABLES = {
                                          0x080653ab, 0x08065a54)),
 }
 
+# Explicit second source owner with the original relative table ordering.
+CLASS_OWNER_TABLES = {
+    name: (address, TABLE_SIZE - offset, refs)
+    for name, (address, offset, refs) in TABLES.items()
+}
+
+
+def source_variant(variant):
+    if variant == "baseline":
+        return SOURCE, TABLES
+    if variant == "class-owner":
+        return CLASS_OWNER_SOURCE, CLASS_OWNER_TABLES
+    raise ValueError("unknown checker source variant")
+
 
 def original_bytes(raw, info, section, address, size):
     sec = next(s for s in info["sections"] if s["name"] == section)
@@ -39,7 +54,8 @@ def original_bytes(raw, info, section, address, size):
     return raw[sec["offset"] + off:sec["offset"] + off + size]
 
 
-def verify(raw, info, candidate):
+def verify(raw, info, candidate, variant="baseline"):
+    source, tables = source_variant(variant)
     match_data.original_symbol(raw, info, FUNCTION, hex(ADDRESS), SIZE, 2)
     sections, headers = match.elf_sections(candidate)
     if match.decomp.ELF_HEADER.unpack_from(candidate)[1] != 1:
@@ -78,11 +94,12 @@ def verify(raw, info, candidate):
                 if off in data_relocs or off % 4:
                     raise ValueError("invalid operator table relocation")
                 data_relocs[off] = (rel & 255, symbol)
-    expected_offsets = set(range(TABLE_SIZE, TABLE_SIZE + 12 * 4, 4))
+    name_offset = tables["operator_names"][1]
+    expected_offsets = set(range(name_offset, name_offset + 12 * 4, 4))
     if set(data_relocs) != expected_offsets:
         raise ValueError("operator pointer table relocation coverage differs")
     results = []
-    for name, (address, offset, original_refs) in TABLES.items():
+    for name, (address, offset, original_refs) in tables.items():
         expected = original_bytes(raw, info, ".rodata", address, TABLE_SIZE)
         # Authenticate the original code references and corresponding candidate
         # reference counts. Neither the dispatch table nor unrelated data is scored.
@@ -126,7 +143,7 @@ def verify(raw, info, candidate):
                         "candidate_reference_offsets": refs[offset]})
     return {"scope": "checker_operator_data_not_function_match",
             "original_sha256": match.decomp.CANONICAL_SHA256,
-            "source_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
+            "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
             "function": FUNCTION, "flags": list(FLAGS), "original_extent": SIZE,
             "candidate_extent": fn[2], "verified_bytes": sum(t["size"] for t in results),
             "tables": results}
@@ -138,16 +155,18 @@ def main():
     group.add_argument("--object", type=Path)
     group.add_argument("--compiler", type=Path, help="compile the tracked C++ probe")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--variant", choices=("baseline", "class-owner"), default="baseline")
     args = ap.parse_args()
     raw, info = match.decomp.load()
+    source, _ = source_variant(args.variant)
     if args.compiler:
         with tempfile.TemporaryDirectory() as td:
             obj = Path(td) / "checker.o"
-            subprocess.run([str(args.compiler), *FLAGS, "-c", str(SOURCE),
+            subprocess.run([str(args.compiler), *FLAGS, "-c", str(source),
                             "-o", str(obj)], check=True)
-            record = verify(raw, info, obj.read_bytes())
+            record = verify(raw, info, obj.read_bytes(), args.variant)
     else:
-        record = verify(raw, info, args.object.read_bytes())
+        record = verify(raw, info, args.object.read_bytes(), args.variant)
     text = json.dumps(record, indent=2) + "\n"
     print(text, end="")
     if args.out:

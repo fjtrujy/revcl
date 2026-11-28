@@ -51,6 +51,14 @@ existing Check(ASTExpr*) candidate (1154 relocations; both dispatch
 instructions excluded). Both Dec06 and Jan25 configured snapshots have been rebuilt in
 persistent guest HOME and reproduce the identical region record. See 2026-11-28-checker-instruction-regions.md.
 No new protected function; all six remain unresolved.
+The next checker source probe, CheckASTExprOperatorClassOwnerNov28.cpp,
+recovers names-first operator table order and improves the independently
+verified complete instruction regions from 465 to 469 bytes. All three
+historical compilers reproduce the same results. Use the explicit
+`--variant class-owner` diagnostic option; see
+2026-11-28-checker-class-owner.md. Both dispatch tables remain unresolved.
+The original class helper frame destination is -0x108 vs -0x118 in the
+new owner; investigate actual shared Type temporary lifetimes.
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
