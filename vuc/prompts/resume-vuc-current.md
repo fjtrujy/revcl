@@ -15,7 +15,7 @@ historical snapshots.
 The November 28 checkpoint has 277 exact functions (72,358 instruction
 bytes), six independently verified runtime bodies (234 bytes), 9 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-283 (72,592 bytes). Selected partials match 3,284/29,196 bytes.
+283 (72,592 bytes). Selected partials match 3,291/29,196 bytes.
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
 configured snapshots. Its 4305-byte candidate differs from the original
@@ -89,8 +89,10 @@ BindInlineAsm now matches 430/450 on both configured snapshots. The
 shared scanner context, explicit mnemonic-loop test, and direct
 AsmVariable temporary passed to push_back recover all but the lookup
 argument scheduling. See 2026-11-27-inline-scanner-430.md.
-Canonize_FoldExpr improves to 219/410 using compound operand checks.
-See 2026-11-28-fold-compound-checks.md; the scanner remains 430/450.
+Canonize_FoldExpr improves to 226/410 using the compound operand checks
+with register renaming disabled on both configured snapshots (224/410
+on the archived period compiler). See 2026-11-28-fold-register-rename-control.md;
+the scanner remains 430/450.
 Bind(ASTDecl*, SymbolTable&) is now exact (2726/2726) with 142 relocations,
 119 shared literal bytes and 88 shared jump-table bytes. The recovered
 owner contains Bind(ASTFunCall*), Bind(ASTStmt*), Bind(ASTExpr*) and
