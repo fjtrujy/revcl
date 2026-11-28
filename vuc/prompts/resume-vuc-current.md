@@ -15,7 +15,7 @@ historical snapshots.
 The November 28 checkpoint has 277 exact functions (72,358 instruction
 bytes), six independently verified runtime bodies (234 bytes), 9 partials
 and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-283 (72,592 bytes). Selected partials match 3,488/29,196 bytes.
+283 (72,592 bytes). Selected partials match 3,532/29,196 bytes.
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
 configured snapshots. Its 4305-byte candidate differs from the original
@@ -229,7 +229,7 @@ Historical Type vector final register controls: see `vuc/docs/2026-11-25-type-ve
 
 yyFlexLexer::yylex is now byte-exact (1698/1698) on both GAS-configured GCC snapshots, with 55 relocations, 115 literal bytes and all 65 switch destinations (260 bytes). The genuine yy_try_NUL_trans definition before yylex and -ffunction-sections recover the final five register bytes; the neighbor remains 161/161 exact. See `vuc/docs/2026-11-26-yylex-lexeme-ownership.md`. Move to another incomplete function.
 
-Previously unresolved CheckActualParamList now has a protected 895/2510 checkpoint on both GCC snapshots, 167 relocations and 144 literal bytes. The new reference-lifetime hypothesis binds the return of `Check` to a const reference, preserving the existing Type copy-constructor model; see `vuc/docs/2026-11-28-parameter-checker-type-reference.md`. The recovered by-value Type stream formatter is also useful for Check(ASTExpr*) and Check(ASTStmt*) diagnostics.
+Previously unresolved CheckActualParamList now has a protected 896/2510 checkpoint on both GCC snapshots, 167 relocations and 144 literal bytes. The new reference-lifetime hypothesis binds the return of `Check` to a const reference, preserving the existing Type copy-constructor model; see `vuc/docs/2026-11-28-parameter-checker-type-reference.md`. The recovered by-value Type stream formatter is also useful for Check(ASTExpr*) and Check(ASTStmt*) diagnostics.
 
 Previously unresolved Translate(ASTExpr*,unsigned,int) now matches 2335/2501 on both historical GCC snapshots (104 relocations, 2 literal bytes, all 11 switch destinations). See `vuc/docs/2026-11-25-translate-ast-expr.md`. Use the recovered unary dispatch, legacy list-copy and callee traversal context for further closure.
 
@@ -261,7 +261,7 @@ cleanup and reduction dispatch, not arbitrary extent padding. See
 vuc/docs/2026-11-26-script-parser-semantic-frontier.md. No instruction credit
 has been added.
 
-AssembleExprReg now has a protected 134/1315 checkpoint (59 relocations, 101 literal bytes) on both configured GCC snapshots. See vuc/docs/2026-11-26-assemble-expr-reg-partial.md. Prioritize the eight remaining unresolved symbols.
+AssembleExprReg now has a protected 177/1315 checkpoint (59 relocations, 101 literal bytes) on both configured GCC snapshots. See vuc/docs/2026-11-26-assemble-expr-reg-partial.md. See also docs/2026-11-29-type-ownership-checkpoints.md; six unresolved symbols remain.
 
 Expression-checker frontier: CheckASTExprFreshNov26.cpp now reconstructs
 the five expression categories and compiles to 19027/19262 bytes on both

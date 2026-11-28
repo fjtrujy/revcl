@@ -6,14 +6,14 @@
   "vuc/config/parsefile_partial_nov25.json",
   "vuc/config/asmoutput_printer_inline_constant_partial_nov25.json",
   "vuc/config/canonize_fold_no_register_rename_partial_nov28.json",
-  "vuc/config/check_actual_param_list_type_reference_partial_nov28.json",
+  "vuc/config/check_actual_param_list_packed_copy_partial_nov29.json",
   "vuc/config/translate_frag_archive_owner_partial_nov27.json",
   "vuc/config/translate_ast_decl_partial_nov25.json",
   "vuc/config/assemble_stmt_copy_base_partial_nov26.json",
   "vuc/config/export_symbols_stream_switch_partial_nov26.json",
   "vuc/config/check_ast_lval_type_copy_partial_nov26.json",
   "vuc/config/assemble_expr_general_copy_owner_partial_nov26.json",
-  "vuc/config/assemble_expr_reg_suffix_reference_partial_nov26.json",
+  "vuc/config/assemble_expr_reg_type_owner_partial_nov29.json",
   "vuc/config/assemble_assign_captured_type_partial_nov26.json",
   "vuc/config/hash_copy_list_owner_partial_nov27.json"
 ]

@@ -55,11 +55,11 @@
     "relocations": 20,
     "verified_literal_bytes": 31
   },
-  "vuc/config/check_actual_param_list_type_reference_partial_nov28.json": {
+  "vuc/config/check_actual_param_list_packed_copy_partial_nov29.json": {
     "function": "_Z20CheckActualParamListRK11ASTNodeListIP7ASTExprERKSt6vectorI4TypeSaIS6_EERK12MLGameString",
     "address": "0x08061a20",
     "original_size": 2510,
-    "exact_bytes_floor": 895,
+    "exact_bytes_floor": 896,
     "relocations": 167,
     "verified_literal_bytes": 144
   },
@@ -115,11 +115,11 @@
     "relocations": 436,
     "verified_literal_bytes": 410
   },
-  "vuc/config/assemble_expr_reg_suffix_reference_partial_nov26.json": {
+  "vuc/config/assemble_expr_reg_type_owner_partial_nov29.json": {
     "function": "_Z15AssembleExprRegRKN2IR8RegisterEPNS_9Expr_DataER15InstructionListi",
     "address": "0x08051cd0",
     "original_size": 1315,
-    "exact_bytes_floor": 134,
+    "exact_bytes_floor": 177,
     "relocations": 59,
     "verified_literal_bytes": 101
   },
