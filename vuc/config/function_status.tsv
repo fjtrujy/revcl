@@ -177,7 +177,7 @@ address	size	status	manifest	candidate_source	symbol	elf_size
 0x080619a0	14	EXACT	vuc/config/flex_destructor_c1_probe.json	vuc/src/FlexLexer.cpp	_ZN9FlexLexerD1Ev	14
 0x080619b0	18	EXACT	vuc/config/flex_destructor_c0_probe.json	vuc/src/FlexLexer.cpp	_ZN9FlexLexerD0Ev	18
 0x080619d0	66	EXACT	vuc/config/iostream_static_080619d0_probe.json	vuc/src/IostreamInit.cpp	_Z41__static_initialization_and_destruction_0ii	66
-0x08061a20	2510	EXPERIMENTAL	vuc/config/check_actual_param_list_partial_nov25.json	vuc/probes/CheckActualParamListAuthenticatedNov25.cpp	_Z20CheckActualParamListRK11ASTNodeListIP7ASTExprERKSt6vectorI4TypeSaIS6_EERK12MLGameString	2510
+0x08061a20	2510	EXPERIMENTAL	vuc/config/check_actual_param_list_type_copy_partial_nov28.json	vuc/probes/CheckActualParamListTypeCopyNov28.cpp	_Z20CheckActualParamListRK11ASTNodeListIP7ASTExprERKSt6vectorI4TypeSaIS6_EERK12MLGameString	2510
 0x080623f0	118	EXACT	vuc/config/check_ast_fun_call_probe.json	vuc/src/CheckASTFunCall.cpp	_Z5CheckP10ASTFunCall	118
 0x08062470	6119	UNRESOLVED	-	-	_Z5CheckP7ASTStmt	6119
 0x08063c60	19262	UNRESOLVED	-	-	_Z5CheckP7ASTExpr	19262
