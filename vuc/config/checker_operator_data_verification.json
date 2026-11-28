@@ -1,0 +1,47 @@
+{
+  "scope": "checker_operator_data_not_function_match",
+  "original_sha256": "14c77997057f279ab25a3591c6a379d6e4744f2b1551271d43602948c037d8cf",
+  "source_sha256": "23d4882af3df5b58e742764bf781574f06e6161314516f08c8c2d37447f756b2",
+  "function": "_Z5CheckP7ASTExpr",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "original_extent": 19262,
+  "candidate_extent": 19297,
+  "verified_bytes": 112,
+  "tables": [
+    {
+      "name": "operator_classes",
+      "address": "0x8075eec",
+      "size": 56,
+      "sha256": "5587f338ee8f3ed5cc23bfbec0b5b1fa3326f46f2a59dccf56d88b2b1f170d37",
+      "resolved_relocations": 0,
+      "original_references": [
+        "0x80641d6"
+      ],
+      "candidate_reference_offsets": [
+        1398
+      ]
+    },
+    {
+      "name": "operator_names",
+      "address": "0x8075eb4",
+      "size": 56,
+      "sha256": "bc5b60092e8e8320ac65e1db8a0b6ed8184daa132e4bd329dde9da12aa0f2543",
+      "resolved_relocations": 12,
+      "original_references": [
+        "0x806425a",
+        "0x8064f8b",
+        "0x80653ab",
+        "0x8065a54"
+      ],
+      "candidate_reference_offsets": [
+        1533,
+        4850,
+        5901,
+        7559
+      ]
+    }
+  ]
+}

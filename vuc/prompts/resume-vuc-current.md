@@ -39,6 +39,12 @@ baseline candidates. A different checker case order matches all ten
 switch offsets at 6121 bytes but scores worse in actual instructions;
 none passes both the original extent and table gates. See
 2026-11-28-unresolved-exception-layout.md. No inventory change.
+The latest round (570 trials) verifies 112/112 bytes of operator arrays
+associated with Check(ASTExpr*) on the archived period compiler, including
+12 name pointer relocations. Use `scripts/verify_checker_tables.py` and
+`config/checker_operator_data_verification.json`; see
+2026-11-28-checker-operator-data.md. This is data-only evidence, not a
+function-body partial. Six unresolved functions remain.
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
