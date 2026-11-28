@@ -45,6 +45,12 @@ associated with Check(ASTExpr*) on the archived period compiler, including
 `config/checker_operator_data_verification.json`; see
 2026-11-28-checker-operator-data.md. This is data-only evidence, not a
 function-body partial. Six unresolved functions remain.
+A subsequent instruction-region verifier distinguishes the known operator
+arrays from strings and authenticates 465 complete matching bytes of the
+existing Check(ASTExpr*) candidate (1154 relocations; both dispatch
+instructions excluded). Both Dec06 and Jan25 configured snapshots have been rebuilt in
+persistent guest HOME and reproduce the identical region record. See 2026-11-28-checker-instruction-regions.md.
+No new protected function; all six remain unresolved.
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
