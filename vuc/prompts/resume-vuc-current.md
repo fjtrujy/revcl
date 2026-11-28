@@ -33,6 +33,12 @@ function (688 records). The oracle guest restart cleared the configured
 snapshots from /tmp; the recovered period driver now lives persistently
 at `$HOME/revcl-toolchain/period/g++-period` inside the guest. See
 2026-11-28-period-toolchain-unresolved-controls.md.
+The next round (833 records) verified a 204-byte Float4 cleanup block
+and all 17 statement-checker LSDA landing offsets in their respective
+baseline candidates. A different checker case order matches all ten
+switch offsets at 6121 bytes but scores worse in actual instructions;
+none passes both the original extent and table gates. See
+2026-11-28-unresolved-exception-layout.md. No inventory change.
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
