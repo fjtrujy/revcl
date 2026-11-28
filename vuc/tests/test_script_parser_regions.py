@@ -15,6 +15,7 @@ class ScriptParserRegionsTests(unittest.TestCase):
         for variant, stem, extent, destinations, matched in (
             ("reduction-owner", "reduction_owner", 14922, 2, 904),
             ("early-owner", "early_owner", 14858, 51, 2493),
+            ("declaration-owner", "declaration_owner", 14922, 59, 3738),
         ):
             with self.subTest(variant=variant):
                 record = json.loads((ROOT / "vuc/config" /

@@ -68,6 +68,14 @@ new record; see 2026-11-28-parser-early-reduction-owner.md and
 verify_script_parser_regions.py. First remaining sequential discrepancy
 is rule 52 multiplication assignment (-10-byte block), then increment/
 decrement and declarations. No protected partial yet.
+Parser declaration owner (ScriptGrammarDeclarationOwnerNov28.y /
+ScriptParserDeclarationOwnerNov28.h) improves independently authenticated
+regions to 3738 bytes, dispatch destinations to 59/90, and restores the
+14922-byte original extent. All three compilers reproduce the same record.
+Use verify_script_parser_regions.py --variant declaration-owner; see
+2026-11-28-parser-declaration-owner.md. Rule 52 still begins the sequential
+displacement (-10 bytes); rule 88 now has the original 990-byte span.
+No protected partial promotion yet.
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
