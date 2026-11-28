@@ -59,6 +59,15 @@ historical compilers reproduce the same results. Use the explicit
 2026-11-28-checker-class-owner.md. Both dispatch tables remain unresolved.
 The original class helper frame destination is -0x108 vs -0x118 in the
 new owner; investigate actual shared Type temporary lifetimes.
+Parser-focused reconstruction recovered a substantially better source
+owner: ScriptGrammarEarlyReductionOwnerNov28.y and
+ScriptParserEarlyReductionNodesNov28.h. 51/90 correct dispatch destinations
+(previously 2), 2493 complete instruction bytes authenticated (previous
+904), extent 14858 vs 14922. All three historical compilers reproduce the
+new record; see 2026-11-28-parser-early-reduction-owner.md and
+verify_script_parser_regions.py. First remaining sequential discrepancy
+is rule 52 multiplication assignment (-10-byte block), then increment/
+decrement and declarations. No protected partial yet.
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
