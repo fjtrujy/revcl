@@ -27,6 +27,12 @@ bytes at original offsets on both snapshots (longest range 668 bytes),
 with the nonmatching switch dispatch excluded. Two jump destinations
 remain one byte early, so this is diagnostic only. See
 2026-11-28-statement-checker-region-verification.md (331 trials).
+The period compiler recovery/control round reproduced the same checker
+result with archived Debian GCC 3.3.3/GAS 2.14.90.0.7, but no new accepted
+function (688 records). The oracle guest restart cleared the configured
+snapshots from /tmp; the recovered period driver now lives persistently
+at `$HOME/revcl-toolchain/period/g++-period` inside the guest. See
+2026-11-28-period-toolchain-unresolved-controls.md.
 Translate(ASTLValExpr*, unsigned, int, const Type*) is exact (1351/1351)
 on both snapshots, with 72 relocations and 20 shared literal bytes. The
 reference-taking result constructors and by-value inline factories match
