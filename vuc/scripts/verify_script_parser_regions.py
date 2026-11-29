@@ -36,6 +36,8 @@ SOURCES = {
                          "ScriptParserTypedListOwnerNov28.h"),
     "statement-list-result": ("ScriptGrammarStatementListResultNov29.y",
                               "ScriptParserTypedListOwnerNov28.h"),
+    "formal-list-result": ("ScriptGrammarFormalListResultNov29.y",
+                           "ScriptParserTypedListOwnerNov28.h"),
 }
 FUNCTION = "_Z12script_parsev"
 ADDRESS = 0x0805cd30

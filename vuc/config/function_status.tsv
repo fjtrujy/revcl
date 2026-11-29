@@ -145,7 +145,7 @@ address	size	status	manifest	candidate_source	symbol	elf_size
 0x0805cc40	80	EXACT	vuc/config/print_list_var_exact_probe.json	vuc/src/PrintASTVarList.cpp	_Z5PrintIP10ASTVarDeclEvR11ASTNodeListIT_ERSoPKc	80
 0x0805cc90	80	EXACT	vuc/config/print_list_decl_exact_probe.json	vuc/src/PrintASTLists.cpp	_Z5PrintIP7ASTDeclEvR11ASTNodeListIT_ERSoPKc	80
 0x0805cce0	66	EXACT	vuc/config/iostream_static_0805cce0_probe.json	vuc/src/IostreamInit.cpp	_Z41__static_initialization_and_destruction_0ii	66
-0x0805cd30	14922	EXPERIMENTAL	vuc/config/experimental_parser_statement_list_result_regions.json	vuc/probes/ScriptGrammarStatementListResultNov29.y	_Z12script_parsev	14922
+0x0805cd30	14922	EXPERIMENTAL	vuc/config/experimental_parser_formal_list_result_regions.json	vuc/probes/ScriptGrammarFormalListResultNov29.y	_Z12script_parsev	14922
 0x08060780	16	EXACT	vuc/config/iostream_cleanup_08060780_probe.json	vuc/src/IostreamInit.cpp	__tcf_0	16
 0x08060790	31	EXACT	vuc/config/script_debug_real_parser_oct13_probe.json	vuc/src/ScriptParserUnit.cpp	_GLOBAL__I_script_debug	31
 0x080607b0	5	EXACT	vuc/config/noop_080607b0_probe.json	vuc/src/EmptyHooks.cpp	_ZN7ASTNode3apaEv	5
