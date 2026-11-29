@@ -3,7 +3,8 @@
 Generated from the canonical VUC ELF symbol inventory, accepted exact
 function manifests, and successful historical GCC 3.3.3
 relocation/literal-verified partial-checkpoint runs for both compiler
-configurations. Promoted identities are counted once; selected partials
+configurations, plus independently verified experimental instruction regions.
+Promoted identities are counted once; selected partials
 use the strongest protected checkpoint.
 
 **Function scores do not measure the entire linked ELF.** No runnable
@@ -16,12 +17,14 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **283** total byte-exact bodies (94.97% of named symbols), **72,592** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **72,358/163,475** original bytes across all known named function extents (**44.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **9** selected experimental functions, **9** eligible original-length partials matching **3,532/29,196** bytes
+- **15** selected experimental functions, **9** eligible original-length partials matching **3,532/29,196** bytes
   within those partial functions only.
-- **6** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
+- **6** size-independent region experiments matching **8,191/61,687** original instruction bytes.
+  Region scores exclude unverified dispatch instructions and do not count as strict partials.
+- **0** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
 
-## Experimental byte matches (sorted by missing instruction bytes)
+## Strict partial checkpoints (sorted by missing instruction bytes)
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
@@ -35,16 +38,25 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x080687a0 | `Check(ASTLValExpr*)` | 5174 | 203/5174 | 4971 |
 | 0x08052200 | `Assemble(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7990 | 660/7990 | 7330 |
 
+## Size-independent experimental instruction regions
+
+Only complete instructions at identical original offsets are counted, after relocation
+authentication. Candidate extent may differ. These scores are not exact acceptance,
+strict partial credit, semantic equivalence, or a whole-ELF score.
+
+| Original address | Function | Original size | Candidate size | Verified region bytes |
+| --- | --- | ---: | ---: | ---: |
+| 0x0804d7c0 | `AddFloat4Members(SymbolTable&)` | 4538 | 4305 | 292/4538 |
+| 0x08062470 | `Check(ASTStmt*)` | 6119 | 6119 | 3126/6119 |
+| 0x08058640 | `AssembleBinOpInt(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7588 | 7585 | 194/7588 |
+| 0x08056210 | `AssembleBinOpFloat4(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 9258 | 9002 | 210/9258 |
+| 0x0805cd30 | `script_parse()` | 14922 | 14810 | 3900/14922 |
+| 0x08063c60 | `Check(ASTExpr*)` | 19262 | 19297 | 469/19262 |
+
 ## Unresolved function symbols
 
 | Original address | Function | Original size | Verified bytes |
 | --- | --- | ---: | ---: |
-| 0x0804d7c0 | `AddFloat4Members(SymbolTable&)` | 4538 | — |
-| 0x08062470 | `Check(ASTStmt*)` | 6119 | — |
-| 0x08058640 | `AssembleBinOpInt(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7588 | — |
-| 0x08056210 | `AssembleBinOpFloat4(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 9258 | — |
-| 0x0805cd30 | `script_parse()` | 14922 | — |
-| 0x08063c60 | `Check(ASTExpr*)` | 19262 | — |
 
 ## Independently recovered runtime functions
 

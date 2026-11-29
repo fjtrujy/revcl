@@ -1,0 +1,148 @@
+{
+  "function": "_Z16AssembleBinOpIntRKN2IR8RegisterEPNS_9Expr_DataER15InstructionList",
+  "address": "0x08058640",
+  "size": 7588,
+  "source": "vuc/probes/AssembleBinOpIntMnemonicValueNov26.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-falign-jumps=1"
+  ],
+  "verifier": "generic",
+  "dependencies": [
+    "vuc/src/MLGameString.h"
+  ],
+  "verification": {
+    "scope": "experimental_instruction_regions",
+    "original_sha256": "14c77997057f279ab25a3591c6a379d6e4744f2b1551271d43602948c037d8cf",
+    "original_extent": 7588,
+    "candidate_extent": 7585,
+    "authenticated_instruction_relocations": 380,
+    "excluded_dispatch_relocations": [],
+    "matched_instruction_bytes": 194,
+    "regions": [
+      [
+        0,
+        3
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        81,
+        83
+      ],
+      [
+        179,
+        182
+      ],
+      [
+        188,
+        191
+      ],
+      [
+        524,
+        527
+      ],
+      [
+        2748,
+        2752
+      ],
+      [
+        3600,
+        3603
+      ],
+      [
+        5010,
+        5014
+      ],
+      [
+        5940,
+        5943
+      ],
+      [
+        5949,
+        5953
+      ],
+      [
+        6352,
+        6355
+      ],
+      [
+        7123,
+        7126
+      ],
+      [
+        7131,
+        7134
+      ],
+      [
+        7243,
+        7251
+      ],
+      [
+        7253,
+        7265
+      ],
+      [
+        7282,
+        7289
+      ],
+      [
+        7295,
+        7302
+      ],
+      [
+        7308,
+        7315
+      ],
+      [
+        7321,
+        7324
+      ],
+      [
+        7330,
+        7356
+      ],
+      [
+        7367,
+        7409
+      ],
+      [
+        7414,
+        7417
+      ],
+      [
+        7421,
+        7424
+      ],
+      [
+        7445,
+        7457
+      ],
+      [
+        7493,
+        7498
+      ],
+      [
+        7504,
+        7515
+      ],
+      [
+        7560,
+        7564
+      ]
+    ],
+    "function": "_Z16AssembleBinOpIntRKN2IR8RegisterEPNS_9Expr_DataER15InstructionList",
+    "source_sha256": "4386e659a49eca43220d51fcdc29a224d4c5c38493e808070977da8a5bbd8c8c",
+    "flags": [
+      "-O2",
+      "-frename-registers",
+      "-falign-jumps=1"
+    ],
+    "dependency_sha256": {
+      "vuc/src/MLGameString.h": "54022c1ad1a4d8dbc83f44d9f92addc19e039dc319a217b2ff5e8f2e7b7268d7"
+    }
+  }
+}

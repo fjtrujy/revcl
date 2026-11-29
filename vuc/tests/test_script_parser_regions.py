@@ -16,6 +16,7 @@ class ScriptParserRegionsTests(unittest.TestCase):
             ("reduction-owner", "reduction_owner", 14922, 2, 904),
             ("early-owner", "early_owner", 14858, 51, 2493),
             ("declaration-owner", "declaration_owner", 14922, 59, 3738),
+            ("typed-list-owner", "typed_list_owner", 14810, 50, 3900),
         ):
             with self.subTest(variant=variant):
                 record = json.loads((ROOT / "vuc/config" /

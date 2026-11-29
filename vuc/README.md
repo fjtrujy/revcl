@@ -24,11 +24,12 @@ all **298** original named text symbols:
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **283 (94.97%)** | **72,592** |
 | Authenticated partial | 9 | 3,532 / 29,196 |
-| Unresolved | 6 | Not scored |
+| Experimental instruction regions | 6 | 8,191 / 61,687 |
+| Unresolved | 0 | — |
 
 The latest exact closure is the [lvalue translator](docs/2026-11-27-lvalue-translator-exact.md), 1351/1351 bytes on both GAS-configured snapshots. `BindInlineAsm` improves to 430/450 and `Canonize_FoldExpr` to 226/410; `CheckActualParamList` now reproduces 896/2510 and `AssembleExprReg` 177/1315 ([Type ownership checkpoints](docs/2026-11-29-type-ownership-checkpoints.md)). The preceding exact closure is the [lvalue binder](docs/2026-11-27-lvalue-binder-exact.md), 911/911 bytes on both GAS-configured snapshots. The previous exact closure is the [expression reducer](docs/2026-11-27-expression-reducer-exact.md), 955/955 bytes on both GAS-configured snapshots. The prior exact closure is [argument parsing](docs/2026-11-27-parsearguments-exact.md): the archived Debian frontend reproduces all 911 bytes of the original ParseArguments.cpp text unit and all 768 initialized buffer bytes. The rebuilt snapshots produce a different function extent. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
 
-The [expression checker operator data checkpoint](docs/2026-11-28-checker-operator-data.md) independently verifies 112/112 compiler-emitted data bytes with 12 authenticated pointer relocations. The function itself remains unresolved; these bytes are not counted in the instruction inventory.
+The [expression checker operator data checkpoint](docs/2026-11-28-checker-operator-data.md) independently verifies 112/112 compiler-emitted data bytes with 12 authenticated pointer relocations. The function now has a size-independent experimental instruction-region checkpoint; the separate data bytes are not counted in the instruction inventory.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
@@ -37,6 +38,14 @@ functions.tsv remains the unchanged raw ELF inventory. See
 function statistics, not whole-executable byte matching. VUC still has
 **no complete linked ELF** and must not be merged into `main` before the
 historical executable is independently reproduced byte-for-byte.
+
+All fifteen non-exact functions are experimental. The nine authenticated
+partials retain their original-size, relocation, literal and jump-table
+gates. The six [region experiments](docs/2026-11-29-size-independent-experiments.md)
+allow a different candidate extent and count only complete instructions at
+the original offsets, excluding instructions with unresolved dispatch
+references. They do not contribute to strict partial or exact totals.
+The original extent and final ELF SHA requirements are unchanged.
 
 The older compiler recipes remain in `config/exact_candidates.json`
 and `config/partial_byte_checkpoints.json`. The independently recovered
@@ -304,6 +313,9 @@ python3 vuc/scripts/match_partial_checkpoints.py --compiler "$legacy" --out /tmp
 python3 vuc/scripts/match_partial_checkpoints.py --compiler "$gas" \
   --manifest vuc/config/gas_configured_partial_candidates.json \
   --baseline vuc/config/gas_configured_partial_checkpoints.json --out /tmp/vuc-gas-partial
+
+python3 vuc/scripts/verify_experimental_regions.py --compiler "$gas" --check --out /tmp/vuc-gas-regions
+python3 vuc/scripts/verify_experimental_regions.py --compiler "$dec" --check --out /tmp/vuc-dec-regions
 
 python3 vuc/scripts/coverage.py --write
 python3 vuc/scripts/render_byte_status.py \

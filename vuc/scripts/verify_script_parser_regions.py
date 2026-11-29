@@ -32,6 +32,8 @@ SOURCES = {
                     "ScriptParserEarlyReductionNodesNov28.h"),
     "declaration-owner": ("ScriptGrammarDeclarationOwnerNov28.y",
                           "ScriptParserDeclarationOwnerNov28.h"),
+    "typed-list-owner": ("ScriptGrammarTypedListOwnerNov28.y",
+                         "ScriptParserTypedListOwnerNov28.h"),
 }
 FUNCTION = "_Z12script_parsev"
 ADDRESS = 0x0805cd30

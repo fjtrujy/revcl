@@ -2,11 +2,13 @@
 """Inventory every original VUC function as EXACT, RUNTIME_EXACT, EXPERIMENTAL or UNRESOLVED.
 
 This is a symbol-level work queue, not a byte score or evidence of TU
-ownership for global symbols. The compiler-specific exact manifests grant
+ownership for global symbols. Size-independent region checkpoints are experimental only.
+The compiler-specific exact manifests grant
 EXACT status; historical partials for promoted identities are not counted twice.
 """
 import argparse
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 
@@ -21,6 +23,51 @@ OUTPUT = CONFIG / "function_status.tsv"
 def manifest_identity(path):
     config = json.loads((ROOT / path).read_text())
     return config["function"], int(config["address"], 0), config["size"]
+
+
+def region_checkpoint(path):
+    """Validate a size-independent experimental record, never exact credit."""
+    config = json.loads((ROOT / path).read_text())
+    record = config["verification"]
+    source = config["source"]
+    if not source.startswith("vuc/probes/"):
+        raise ValueError("region experiment must live in vuc/probes/")
+    if (record["scope"] != "experimental_instruction_regions" or
+            record["original_sha256"] != decomp.CANONICAL_SHA256 or
+            record["function"] != config["function"] or
+            record["original_extent"] != config["size"] or
+            record["flags"] != config["flags"] or
+            record["source_sha256"] != hashlib.sha256((ROOT / source).read_bytes()).hexdigest()):
+        raise ValueError("stale region checkpoint: " + path)
+    dependencies = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
+                    for p in config.get("dependencies", [])}
+    if dependencies != record["dependency_sha256"]:
+        raise ValueError("stale region dependencies: " + path)
+    size = min(record["candidate_extent"], record["original_extent"])
+    previous, count = -1, 0
+    excluded = record["excluded_dispatch_relocations"]
+    if size <= 0 or any(not 0 <= off < record["candidate_extent"] for off in excluded):
+        raise ValueError("invalid experimental extent or relocation")
+    for start, end in record["regions"]:
+        if not previous < start < end <= size or any(start <= off < end for off in excluded):
+            raise ValueError("invalid or excluded instruction region")
+        count += end - start
+        previous = end
+    if not 0 < count == record["matched_instruction_bytes"]:
+        raise ValueError("invalid region score")
+    return record
+
+
+def region_manifests():
+    paths = json.loads((CONFIG / "region_experimental_candidates.json").read_text())
+    identities = set()
+    for path in paths:
+        region_checkpoint(path)
+        key = manifest_identity(path)
+        if key in identities:
+            raise ValueError("duplicate region checkpoint identity: " + path)
+        identities.add(key)
+    return paths
 
 
 def combined_manifests():
@@ -53,6 +100,12 @@ def combined_manifests():
             continue
         if identity not in best or floors.get(path, -1) > floors.get(best[identity], -1):
             best[identity] = path
+    # Strict partials take precedence, even if a different region candidate
+    # has a higher diagnostic score. Exact identities are always excluded.
+    for path in region_manifests():
+        identity = manifest_identity(path)
+        if identity not in accepted:
+            best.setdefault(identity, path)
     return exact, list(best.values())
 
 

@@ -12,10 +12,19 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 28 checkpoint has 277 exact functions (72,358 instruction
-bytes), six independently verified runtime bodies (234 bytes), 9 partials
-and 6 unresolved symbols of 298 named text functions. Total exact bodies:
-283 (72,592 bytes). Selected partials match 3,532/29,196 bytes.
+The November 29 inventory has 277 exact source functions (72,358 instruction
+bytes), six independently verified runtime bodies (234 bytes), and 15
+experimental functions of 298 named text symbols. Total exact bodies:
+283 (72,592 bytes). Nine strict partials match 3,532/29,196 bytes; six
+size-independent instruction-region experiments match 8,191/61,687 bytes.
+Zero functions remain unclassified. The original size restriction is removed
+only for the region-experimental category, not strict partials or exact
+acceptance. Reproduce both historical compilers with
+`vuc/scripts/verify_experimental_regions.py --compiler <wrapper> --check --out <dir>`.
+See `vuc/docs/2026-11-29-size-independent-experiments.md` and
+`vuc/config/region_experimental_candidates.json`. All 15 experimental
+functions remain unfinished; historical notes below predate this policy.
+
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
 configured snapshots. Its 4305-byte candidate differs from the original
