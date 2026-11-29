@@ -16,7 +16,7 @@ The November 29 inventory has 277 exact source functions (72,358 instruction
 bytes), six independently verified runtime bodies (234 bytes), and 15
 experimental functions of 298 named text symbols. Total exact bodies:
 283 (72,592 bytes). Nine strict partials match 3,532/29,196 bytes; six
-size-independent instruction-region experiments match 9,868/61,687 bytes.
+size-independent instruction-region experiments match 9,902/61,687 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
 acceptance. Reproduce both historical compilers with
