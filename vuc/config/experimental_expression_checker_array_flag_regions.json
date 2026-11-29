@@ -1,0 +1,240 @@
+{
+  "function": "_Z5CheckP7ASTExpr",
+  "address": "0x08063c60",
+  "size": 19262,
+  "source": "vuc/probes/CheckASTExprArrayFlagOwnerNov29.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "verifier": "checker",
+  "dependencies": [
+    "vuc/src/MLGameString.h"
+  ],
+  "variant": "array-flag-owner",
+  "verification": {
+    "scope": "experimental_instruction_regions",
+    "original_sha256": "14c77997057f279ab25a3591c6a379d6e4744f2b1551271d43602948c037d8cf",
+    "source_sha256": "9792d22aa2b661bcc7fa7d7f005ae60565fba0c28c1b3cc3c6c98f8b04dcbd82",
+    "function": "_Z5CheckP7ASTExpr",
+    "flags": [
+      "-O2",
+      "-frename-registers"
+    ],
+    "original_extent": 19262,
+    "candidate_extent": 19409,
+    "authenticated_instruction_relocations": 1154,
+    "excluded_dispatch_relocations": [
+      48,
+      9776
+    ],
+    "matched_instruction_bytes": 630,
+    "regions": [
+      [
+        0,
+        3
+      ],
+      [
+        9,
+        23
+      ],
+      [
+        29,
+        39
+      ],
+      [
+        52,
+        61
+      ],
+      [
+        67,
+        72
+      ],
+      [
+        78,
+        124
+      ],
+      [
+        130,
+        171
+      ],
+      [
+        177,
+        183
+      ],
+      [
+        204,
+        211
+      ],
+      [
+        221,
+        226
+      ],
+      [
+        229,
+        232
+      ],
+      [
+        242,
+        247
+      ],
+      [
+        250,
+        256
+      ],
+      [
+        262,
+        268
+      ],
+      [
+        274,
+        280
+      ],
+      [
+        286,
+        288
+      ],
+      [
+        294,
+        301
+      ],
+      [
+        307,
+        314
+      ],
+      [
+        318,
+        330
+      ],
+      [
+        339,
+        382
+      ],
+      [
+        388,
+        417
+      ],
+      [
+        423,
+        426
+      ],
+      [
+        435,
+        437
+      ],
+      [
+        440,
+        446
+      ],
+      [
+        448,
+        451
+      ],
+      [
+        477,
+        518
+      ],
+      [
+        524,
+        536
+      ],
+      [
+        542,
+        551
+      ],
+      [
+        557,
+        581
+      ],
+      [
+        587,
+        596
+      ],
+      [
+        602,
+        626
+      ],
+      [
+        632,
+        641
+      ],
+      [
+        647,
+        671
+      ],
+      [
+        677,
+        686
+      ],
+      [
+        692,
+        712
+      ],
+      [
+        718,
+        722
+      ],
+      [
+        728,
+        737
+      ],
+      [
+        743,
+        754
+      ],
+      [
+        760,
+        816
+      ],
+      [
+        822,
+        863
+      ],
+      [
+        6665,
+        6670
+      ],
+      [
+        12878,
+        12882
+      ],
+      [
+        15060,
+        15065
+      ],
+      [
+        15210,
+        15213
+      ],
+      [
+        15649,
+        15654
+      ],
+      [
+        15697,
+        15700
+      ],
+      [
+        16072,
+        16077
+      ],
+      [
+        16120,
+        16123
+      ],
+      [
+        16944,
+        16948
+      ],
+      [
+        18161,
+        18166
+      ]
+    ],
+    "verified_operator_data_bytes": 112,
+    "verified_type_name_data_bytes": 28,
+    "dependency_sha256": {
+      "vuc/src/MLGameString.h": "54022c1ad1a4d8dbc83f44d9f92addc19e039dc319a217b2ff5e8f2e7b7268d7"
+    }
+  }
+}
