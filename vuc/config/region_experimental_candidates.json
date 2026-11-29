@@ -3,5 +3,5 @@
   "vuc/config/experimental_integer_assembler_regions.json",
   "vuc/config/experimental_float4_assembler_captured_operands_regions.json",
   "vuc/config/experimental_parser_formal_list_result_regions.json",
-  "vuc/config/experimental_expression_checker_checked_merge_reference_regions.json"
+  "vuc/config/experimental_expression_checker_formatter_return_regions.json"
 ]
