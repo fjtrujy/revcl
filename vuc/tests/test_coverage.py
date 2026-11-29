@@ -72,7 +72,7 @@ class CoverageTests(unittest.TestCase):
     def test_size_independent_region_experiments(self):
         regions = [coverage.region_checkpoint(p) for p in coverage.region_manifests()]
         self.assertEqual(len(regions), 5)
-        self.assertEqual(sum(r["matched_instruction_bytes"] for r in regions), 7593)
+        self.assertEqual(sum(r["matched_instruction_bytes"] for r in regions), 7600)
         self.assertEqual(sum(r["original_extent"] for r in regions), 55568)
         self.assertTrue(any(r["candidate_extent"] < r["original_extent"] for r in regions))
         self.assertTrue(any(r["candidate_extent"] > r["original_extent"] for r in regions))
