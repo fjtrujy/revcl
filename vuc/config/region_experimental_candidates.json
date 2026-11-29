@@ -1,7 +1,7 @@
 [
   "vuc/config/experimental_float4_members_mixed_swizzle_regions.json",
   "vuc/config/experimental_integer_assembler_regions.json",
-  "vuc/config/experimental_float4_assembler_suffix_reference_regions.json",
+  "vuc/config/experimental_float4_assembler_ordinary_operands_regions.json",
   "vuc/config/experimental_parser_formal_list_result_regions.json",
   "vuc/config/experimental_expression_checker_formatter_return_regions.json"
 ]
