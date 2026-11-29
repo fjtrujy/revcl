@@ -199,7 +199,7 @@ def main():
     group.add_argument("--object", type=Path)
     group.add_argument("--compiler", type=Path)
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--variant", choices=("baseline", "class-owner", "array-flag-owner", "checked-merge-owner", "checked-merge-reference", "formatter-return", "type-set-kind", "type-result-reference", "type-check-reference"), default="baseline")
+    parser.add_argument("--variant", choices=("baseline", "class-owner", "array-flag-owner", "checked-merge-owner", "checked-merge-reference", "formatter-return", "type-set-kind", "type-result-reference", "type-check-reference", "shared-type-merge"), default="baseline")
     args = parser.parse_args()
     raw, info = m.decomp.load()
     source, _ = checker.source_variant(args.variant)
