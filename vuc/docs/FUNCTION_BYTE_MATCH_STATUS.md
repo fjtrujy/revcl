@@ -17,9 +17,9 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **283** total byte-exact bodies (94.97% of named symbols), **72,592** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **72,358/163,475** original bytes across all known named function extents (**44.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **15** selected experimental functions, **9** eligible original-length partials matching **3,532/29,196** bytes
+- **15** selected experimental functions, **10** eligible original-length partials matching **9,637/35,315** bytes
   within those partial functions only.
-- **6** size-independent region experiments matching **12,902/61,687** original instruction bytes.
+- **5** size-independent region experiments matching **6,814/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
 - **0** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -28,6 +28,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
+| 0x08062470 | `Check(ASTStmt*)` | 6119 | 6105/6119 | 14 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 430/450 | 20 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 226/410 | 184 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 177/1315 | 1138 |
@@ -47,7 +48,6 @@ strict partial credit, semantic equivalence, or a whole-ELF score.
 | Original address | Function | Original size | Candidate size | Verified region bytes |
 | --- | --- | ---: | ---: | ---: |
 | 0x0804d7c0 | `AddFloat4Members(SymbolTable&)` | 4538 | 4369 | 329/4538 |
-| 0x08062470 | `Check(ASTStmt*)` | 6119 | 6119 | 6088/6119 |
 | 0x08058640 | `AssembleBinOpInt(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7588 | 7585 | 194/7588 |
 | 0x08056210 | `AssembleBinOpFloat4(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 9258 | 9276 | 244/9258 |
 | 0x0805cd30 | `script_parse()` | 14922 | 14922 | 5259/14922 |

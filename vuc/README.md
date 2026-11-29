@@ -23,8 +23,8 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **277 (92.95%)** | **72,358** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **283 (94.97%)** | **72,592** |
-| Authenticated partial | 9 | 3,532 / 29,196 |
-| Experimental instruction regions | 6 | 12,902 / 61,687 |
+| Authenticated partial | 10 | 9,637 / 35,315 |
+| Experimental instruction regions | 5 | 6,814 / 55,568 |
 | Unresolved | 0 | — |
 
 The latest exact closure is the [lvalue translator](docs/2026-11-27-lvalue-translator-exact.md), 1351/1351 bytes on both GAS-configured snapshots. `BindInlineAsm` improves to 430/450 and `Canonize_FoldExpr` to 226/410; `CheckActualParamList` now reproduces 896/2510 and `AssembleExprReg` 177/1315 ([Type ownership checkpoints](docs/2026-11-29-type-ownership-checkpoints.md)). The preceding exact closure is the [lvalue binder](docs/2026-11-27-lvalue-binder-exact.md), 911/911 bytes on both GAS-configured snapshots. The previous exact closure is the [expression reducer](docs/2026-11-27-expression-reducer-exact.md), 955/955 bytes on both GAS-configured snapshots. The prior exact closure is [argument parsing](docs/2026-11-27-parsearguments-exact.md): the archived Debian frontend reproduces all 911 bytes of the original ParseArguments.cpp text unit and all 768 initialized buffer bytes. The rebuilt snapshots produce a different function extent. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
@@ -39,9 +39,9 @@ function statistics, not whole-executable byte matching. VUC still has
 **no complete linked ELF** and must not be merged into `main` before the
 historical executable is independently reproduced byte-for-byte.
 
-All fifteen non-exact functions are experimental. The nine authenticated
+All fifteen non-exact functions are experimental. The ten authenticated
 partials retain their original-size, relocation, literal and jump-table
-gates. The six [region experiments](docs/2026-11-29-size-independent-experiments.md)
+gates. The five [region experiments](docs/2026-11-29-size-independent-experiments.md)
 allow a different candidate extent and count only complete instructions at
 the original offsets, excluding instructions with unresolved dispatch
 references. They do not contribute to strict partial or exact totals.
