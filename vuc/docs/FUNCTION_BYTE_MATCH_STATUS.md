@@ -19,7 +19,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - Source-reconstructed exact functions occupy **72,358/163,475** original bytes across all known named function extents (**44.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
 - **15** selected experimental functions, **9** eligible original-length partials matching **3,532/29,196** bytes
   within those partial functions only.
-- **6** size-independent region experiments matching **9,859/61,687** original instruction bytes.
+- **6** size-independent region experiments matching **9,868/61,687** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
 - **0** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
 - Whole executable: **not yet buildable; no overall byte-match score**.
@@ -46,7 +46,7 @@ strict partial credit, semantic equivalence, or a whole-ELF score.
 
 | Original address | Function | Original size | Candidate size | Verified region bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x0804d7c0 | `AddFloat4Members(SymbolTable&)` | 4538 | 4305 | 292/4538 |
+| 0x0804d7c0 | `AddFloat4Members(SymbolTable&)` | 4538 | 4385 | 301/4538 |
 | 0x08062470 | `Check(ASTStmt*)` | 6119 | 6119 | 3126/6119 |
 | 0x08058640 | `AssembleBinOpInt(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7588 | 7585 | 194/7588 |
 | 0x08056210 | `AssembleBinOpFloat4(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 9258 | 9002 | 210/9258 |
