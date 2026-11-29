@@ -21,6 +21,9 @@ ARRAY_FLAG_SOURCE = ROOT / "vuc/probes/CheckASTExprArrayFlagOwnerNov29.cpp"
 CHECKED_MERGE_SOURCE = ROOT / "vuc/probes/CheckASTExprCheckedMergeOwnerNov29.cpp"
 CHECKED_MERGE_REFERENCE_SOURCE = ROOT / "vuc/probes/CheckASTExprCheckedMergeReferenceNov29.cpp"
 FORMATTER_RETURN_SOURCE = ROOT / "vuc/probes/CheckASTExprFormatterReturnNov29.cpp"
+TYPE_SET_KIND_SOURCE = ROOT / "vuc/probes/CheckASTExprTypeSetKindNov29.cpp"
+TYPE_RESULT_REFERENCE_SOURCE = ROOT / "vuc/probes/CheckASTExprTypeResultReferenceNov29.cpp"
+TYPE_CHECK_REFERENCE_SOURCE = ROOT / "vuc/probes/CheckASTExprTypeCheckReferenceNov29.cpp"
 FUNCTION = "_Z5CheckP7ASTExpr"
 ADDRESS = 0x08063c60
 SIZE = 19262
@@ -55,6 +58,12 @@ def source_variant(variant):
         return CHECKED_MERGE_REFERENCE_SOURCE, CLASS_OWNER_TABLES
     if variant == "formatter-return":
         return FORMATTER_RETURN_SOURCE, CLASS_OWNER_TABLES
+    if variant == "type-set-kind":
+        return TYPE_SET_KIND_SOURCE, CLASS_OWNER_TABLES
+    if variant == "type-result-reference":
+        return TYPE_RESULT_REFERENCE_SOURCE, CLASS_OWNER_TABLES
+    if variant == "type-check-reference":
+        return TYPE_CHECK_REFERENCE_SOURCE, CLASS_OWNER_TABLES
     raise ValueError("unknown checker source variant")
 
 
@@ -167,7 +176,7 @@ def main():
     group.add_argument("--object", type=Path)
     group.add_argument("--compiler", type=Path, help="compile the tracked C++ probe")
     ap.add_argument("--out", type=Path)
-    ap.add_argument("--variant", choices=("baseline", "class-owner", "array-flag-owner", "checked-merge-owner", "checked-merge-reference", "formatter-return"), default="baseline")
+    ap.add_argument("--variant", choices=("baseline", "class-owner", "array-flag-owner", "checked-merge-owner", "checked-merge-reference", "formatter-return", "type-set-kind", "type-result-reference", "type-check-reference"), default="baseline")
     args = ap.parse_args()
     raw, info = match.decomp.load()
     source, _ = source_variant(args.variant)
