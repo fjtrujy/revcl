@@ -1,0 +1,204 @@
+{
+  "function": "_Z19AssembleBinOpFloat4RKN2IR8RegisterEPNS_9Expr_DataER15InstructionList",
+  "address": "0x08056210",
+  "size": 9258,
+  "source": "vuc/probes/AssembleBinOpFloat4CapturedOperandsNov29.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-falign-jumps=16"
+  ],
+  "verifier": "generic",
+  "dependencies": [
+    "vuc/src/MLGameString.h"
+  ],
+  "verification": {
+    "scope": "experimental_instruction_regions",
+    "original_sha256": "14c77997057f279ab25a3591c6a379d6e4744f2b1551271d43602948c037d8cf",
+    "original_extent": 9258,
+    "candidate_extent": 9300,
+    "authenticated_instruction_relocations": 444,
+    "excluded_dispatch_relocations": [],
+    "matched_instruction_bytes": 247,
+    "regions": [
+      [
+        0,
+        3
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        125,
+        128
+      ],
+      [
+        130,
+        137
+      ],
+      [
+        143,
+        146
+      ],
+      [
+        148,
+        155
+      ],
+      [
+        161,
+        164
+      ],
+      [
+        170,
+        177
+      ],
+      [
+        183,
+        186
+      ],
+      [
+        192,
+        208
+      ],
+      [
+        214,
+        221
+      ],
+      [
+        227,
+        230
+      ],
+      [
+        236,
+        243
+      ],
+      [
+        249,
+        252
+      ],
+      [
+        258,
+        265
+      ],
+      [
+        271,
+        274
+      ],
+      [
+        280,
+        287
+      ],
+      [
+        293,
+        296
+      ],
+      [
+        302,
+        309
+      ],
+      [
+        315,
+        318
+      ],
+      [
+        324,
+        333
+      ],
+      [
+        339,
+        342
+      ],
+      [
+        348,
+        351
+      ],
+      [
+        357,
+        360
+      ],
+      [
+        366,
+        369
+      ],
+      [
+        375,
+        378
+      ],
+      [
+        402,
+        407
+      ],
+      [
+        413,
+        420
+      ],
+      [
+        432,
+        457
+      ],
+      [
+        463,
+        482
+      ],
+      [
+        1323,
+        1329
+      ],
+      [
+        1374,
+        1380
+      ],
+      [
+        1395,
+        1398
+      ],
+      [
+        1420,
+        1428
+      ],
+      [
+        1441,
+        1446
+      ],
+      [
+        2705,
+        2708
+      ],
+      [
+        4136,
+        4138
+      ],
+      [
+        4153,
+        4161
+      ],
+      [
+        4665,
+        4670
+      ],
+      [
+        4988,
+        4992
+      ],
+      [
+        4999,
+        5008
+      ],
+      [
+        6397,
+        6400
+      ]
+    ],
+    "function": "_Z19AssembleBinOpFloat4RKN2IR8RegisterEPNS_9Expr_DataER15InstructionList",
+    "source_sha256": "d504559d93c2d8a44cbab4f3231dd4b55484aa50df23acc42b25098d33621763",
+    "flags": [
+      "-O2",
+      "-frename-registers",
+      "-falign-jumps=16"
+    ],
+    "dependency_sha256": {
+      "vuc/src/MLGameString.h": "54022c1ad1a4d8dbc83f44d9f92addc19e039dc319a217b2ff5e8f2e7b7268d7"
+    }
+  }
+}
