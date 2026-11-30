@@ -1112,3 +1112,5 @@ bytes for `yy_create_buffer`. The exact ledger advances to **202 EXACT /
 24 EXPERIMENTAL / 72 UNRESOLVED** of 298 original named functions, with
 **15,146** exact instruction bytes. The whole linked ELF is still not
 byte-identical. See `vuc/docs/2026-10-15-flex-create-original-prefix-exact.md`.
+
+The [ExportSymbols Type/list ownership follow-up](docs/2026-11-30-export-symbols-type-list-owner.md) corrects the missing invalid-extension error update and verifies a 4609-byte diagnostic with 3474 mapped non-padding bytes on all three historical compilers. Its 28-byte Type table remains exact; the selected 567/4583 strict checkpoint is unchanged.
