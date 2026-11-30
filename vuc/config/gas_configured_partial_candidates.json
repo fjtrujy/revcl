@@ -4,7 +4,7 @@
   "vuc/config/parseargs_inline_copy_partial_nov25.json",
   "vuc/config/parsefile_partial_nov25.json",
   "vuc/config/asmoutput_printer_inline_constant_partial_nov25.json",
-  "vuc/config/canonize_fold_no_register_rename_partial_nov28.json",
+  "vuc/config/canonize_fold_pointer_owner_partial_nov30.json",
   "vuc/config/check_actual_param_list_packed_copy_partial_nov29.json",
   "vuc/config/translate_frag_archive_owner_partial_nov27.json",
   "vuc/config/translate_ast_decl_partial_nov25.json",

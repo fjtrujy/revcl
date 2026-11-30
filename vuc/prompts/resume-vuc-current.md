@@ -15,7 +15,7 @@ historical snapshots.
 The November 30 inventory has 279 exact source functions (78,927 instruction
 bytes), six independently verified runtime bodies (234 bytes), and 13
 experimental functions of 298 named text symbols. Total exact bodies:
-285 (79,161 bytes). Eight strict partials match 3,106/28,746 bytes; five
+285 (79,161 bytes). Eight strict partials match 3,107/28,746 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
@@ -38,7 +38,8 @@ November 30 inline binder closure: `BindInlineAsm` at 0x08050d30 is now
 whole-object clearing resolved the remaining twenty instruction bytes. Both
 original initialized buffers (2048 bytes total) match from that same object.
 See `docs/2026-11-30-inline-binder-exact.md` and `tmp/vuc-agent71/`.
-The next nearest strict partial is `Canonize_FoldExpr` at 226/410.
+The nearest strict partial is `Canonize_FoldExpr` at 227/410; see
+`docs/2026-11-30-canonize-fold-owner-search.md`.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
