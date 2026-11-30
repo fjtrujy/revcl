@@ -12,17 +12,17 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 30 inventory has 279 exact source functions (78,927 instruction
-bytes), six independently verified runtime bodies (234 bytes), and 13
+The November 30 inventory has 280 exact source functions (79,337 instruction
+bytes), six independently verified runtime bodies (234 bytes), and 12
 experimental functions of 298 named text symbols. Total exact bodies:
-285 (79,161 bytes). Eight strict partials match 3,107/28,746 bytes; five
+286 (79,571 bytes). Seven strict partials match 2,880/28,336 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
 acceptance. Reproduce both historical compilers with
 `vuc/scripts/verify_experimental_regions.py --compiler <wrapper> --check --out <dir>`.
 See `vuc/docs/2026-11-29-size-independent-experiments.md` and
-`vuc/config/region_experimental_candidates.json`. All 13 experimental
+`vuc/config/region_experimental_candidates.json`. All 12 experimental
 functions remain unfinished; historical notes below predate this policy.
 
 November 30 exact closure: `Check(ASTStmt*)` is 6119/6119 on both configured
@@ -38,14 +38,12 @@ November 30 inline binder closure: `BindInlineAsm` at 0x08050d30 is now
 whole-object clearing resolved the remaining twenty instruction bytes. Both
 original initialized buffers (2048 bytes total) match from that same object.
 See `docs/2026-11-30-inline-binder-exact.md` and `tmp/vuc-agent71/`.
-The nearest strict partial is `Canonize_FoldExpr` at 227/410; see
-`docs/2026-11-30-canonize-fold-owner-search.md`.
-The later 420-byte diagnostic `CanonizeFoldDispatchOwnerNov30.cpp` has the
-complete 327-byte literal/binary/cleanup tail at offset +10, with all 80
-instructions verified by encoding or control-transfer destination. This
-is not accepted original-offset coverage. Next remove the ten dispatch
-bytes and recover EAX error setup without losing the tail. See
-`docs/2026-11-30-canonize-fold-dispatch-owner.md` and `tmp/vuc-agent73/`.
+November 30 fold closure: `Canonize_FoldExpr` at 0x080502c0 is 410/410
+on both GAS-configured snapshots. A genuine unlikely child-kind validation
+guard with an early error exit recovers the original dispatch and allocation;
+all three real ConvVal predecessors and all five LSDA records also match.
+See `docs/2026-11-30-canonize-fold-exact.md` and `tmp/vuc-agent74/`.
+Next nearest strict partial is `AssembleExprReg` at 177/1315.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both

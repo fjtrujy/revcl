@@ -125,6 +125,7 @@ set(VUC_GCC33_ONLY_SOURCES
 set(VUC_HISTORICAL_MATCH_SOURCES
   src/BindASTLValRecoveredOwner.cpp
   src/CanonizeReduceRecoveredOwner.cpp
+  src/CanonizeFoldRecoveredOwner.cpp
   src/ParseArgumentsRecoveredOwner.cpp
   src/BinderRecoveredOwner.cpp
   src/AssembleFunCallRecoveredOwner.cpp

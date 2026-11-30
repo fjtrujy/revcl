@@ -13,11 +13,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **279** exact functions (93.62% of named symbols), **78,927** verified exact instruction bytes.
+- **280** exact functions (93.96% of named symbols), **79,337** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **285** total byte-exact bodies (95.64% of named symbols), **79,161** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **78,927/163,475** original bytes across all known named function extents (**48.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **13** selected experimental functions, **8** eligible original-length partials matching **3,107/28,746** bytes
+- **286** total byte-exact bodies (95.97% of named symbols), **79,571** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **79,337/163,475** original bytes across all known named function extents (**48.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **12** selected experimental functions, **7** eligible original-length partials matching **2,880/28,336** bytes
   within those partial functions only.
 - **5** size-independent region experiments matching **8,875/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
@@ -28,7 +28,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 227/410 | 183 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 177/1315 | 1138 |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 123/1654 | 1531 |
 | 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type> > const&, MLGameString const&)` | 2510 | 896/2510 | 1614 |
@@ -132,6 +131,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x08050290 | `__tcf_0` | 16 | 16/16 |
 | 0x080502a0 | `__tcf_1` | 16 | 16/16 |
 | 0x080502b0 | `__tcf_2` | 16 | 16/16 |
+| 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 410/410 |
 | 0x08050460 | `Canonize_Reduce(IR::Fragment_Data*)` | 224 | 224/224 |
 | 0x08050540 | `bool ReduceBinOp<unsigned int>(IR::Operator_Data*, unsigned int const&, unsigned int const&, unsigned int&)` | 315 | 315/315 |
 | 0x08050680 | `bool ReduceBinOp<int>(IR::Operator_Data*, int const&, int const&, int&)` | 315 | 315/315 |

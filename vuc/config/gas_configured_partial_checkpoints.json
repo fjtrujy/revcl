@@ -39,14 +39,6 @@
     "relocations": 26,
     "verified_literal_bytes": 412
   },
-  "vuc/config/canonize_fold_pointer_owner_partial_nov30.json": {
-    "function": "_Z17Canonize_FoldExprPN2IR9Expr_DataE",
-    "address": "0x080502c0",
-    "original_size": 410,
-    "exact_bytes_floor": 227,
-    "relocations": 20,
-    "verified_literal_bytes": 31
-  },
   "vuc/config/check_actual_param_list_packed_copy_partial_nov29.json": {
     "function": "_Z20CheckActualParamListRK11ASTNodeListIP7ASTExprERKSt6vectorI4TypeSaIS6_EERK12MLGameString",
     "address": "0x08061a20",
