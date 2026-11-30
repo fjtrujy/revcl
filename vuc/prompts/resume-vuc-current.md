@@ -15,7 +15,7 @@ historical snapshots.
 The November 30 inventory has 281 exact source functions (80,652 instruction
 bytes), six independently verified runtime bodies (234 bytes), and 11
 experimental functions of 298 named text symbols. Total exact bodies:
-287 (80,886 bytes). Six strict partials match 2,703/27,021 bytes; five
+287 (80,886 bytes). Six strict partials match 2,745/27,021 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
@@ -43,7 +43,7 @@ on both GAS-configured snapshots. A genuine unlikely child-kind validation
 guard with an early error exit recovers the original dispatch and allocation;
 all three real ConvVal predecessors and all five LSDA records also match.
 See `docs/2026-11-30-canonize-fold-exact.md` and `tmp/vuc-agent74/`.
-November 30 assembler closure: `AssembleExprReg` at 0x08051cd0 is 1315/1315 on both configured GCC snapshots. The real general Assemble predecessor, shared copy tail and genuine branch-likelihood contracts recover all instructions and alignment. See docs/2026-11-30-assemble-expr-reg-exact.md and tmp/vuc-agent77/. The nearest strict partial is now Assemble(IR::Stmt_Data*, InstructionList&) at 123/1654.
+November 30 assembler closure: `AssembleExprReg` at 0x08051cd0 is 1315/1315 on both configured GCC snapshots. The real general Assemble predecessor, shared copy tail and genuine branch-likelihood contracts recover all instructions and alignment. See docs/2026-11-30-assemble-expr-reg-exact.md and tmp/vuc-agent77/. The nearest strict partial is now Assemble(IR::Stmt_Data*, InstructionList&) at 165/1654. A separate 1580-byte direct-temporary diagnostic reproduces 755 mapped non-padding bytes on both snapshots; target the shared temporary slots, constant allocation order, and 0xac stack frame next. See docs/2026-11-30-assemble-stmt-direct-temporary.md.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
@@ -205,7 +205,7 @@ CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
 The 6 unresolved application functions remain the priority. The statement
-assembler now has a protected 123/1654 checkpoint, see
+assembler now has a protected 165/1654 checkpoint, see
 `vuc/docs/2026-11-26-assemble-stmt-partial.md`.
 
 Use genuine historical C++03 source, real class layouts and template/source

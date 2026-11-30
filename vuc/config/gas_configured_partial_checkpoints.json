@@ -65,11 +65,11 @@
     "verified_literal_bytes": 2,
     "verified_jump_table_bytes": 20
   },
-  "vuc/config/assemble_stmt_copy_base_alignment_partial_nov30.json": {
+  "vuc/config/assemble_stmt_copy_base_schedule_partial_nov30.json": {
     "function": "_Z8AssemblePN2IR9Stmt_DataER15InstructionList",
     "address": "0x08054720",
     "original_size": 1654,
-    "exact_bytes_floor": 123,
+    "exact_bytes_floor": 165,
     "relocations": 84,
     "verified_literal_bytes": 122
   },
