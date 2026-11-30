@@ -15,7 +15,7 @@ historical snapshots.
 The November 30 inventory has 280 exact source functions (79,337 instruction
 bytes), six independently verified runtime bodies (234 bytes), and 12
 experimental functions of 298 named text symbols. Total exact bodies:
-286 (79,571 bytes). Seven strict partials match 2,880/28,336 bytes; five
+286 (79,571 bytes). Seven strict partials match 2,974/28,336 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
@@ -43,7 +43,7 @@ on both GAS-configured snapshots. A genuine unlikely child-kind validation
 guard with an early error exit recovers the original dispatch and allocation;
 all three real ConvVal predecessors and all five LSDA records also match.
 See `docs/2026-11-30-canonize-fold-exact.md` and `tmp/vuc-agent74/`.
-Next nearest strict partial is `AssembleExprReg` at 177/1315.
+Nearest strict partial is `AssembleExprReg` at 271/1315 (61 relocations, 101 literal bytes). Its scalar owner and shared return improve the score by 94; see docs/2026-11-30-assemble-expr-reg-scalar-owner.md.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
@@ -290,7 +290,7 @@ cleanup and reduction dispatch, not arbitrary extent padding. See
 vuc/docs/2026-11-26-script-parser-semantic-frontier.md. No instruction credit
 has been added.
 
-AssembleExprReg now has a protected 177/1315 checkpoint (59 relocations, 101 literal bytes) on both configured GCC snapshots. See vuc/docs/2026-11-26-assemble-expr-reg-partial.md. See also docs/2026-11-29-type-ownership-checkpoints.md; six unresolved symbols remain.
+AssembleExprReg now has a protected 271/1315 checkpoint (61 relocations, 101 literal bytes) on both configured GCC snapshots. See vuc/docs/2026-11-30-assemble-expr-reg-scalar-owner.md. Preserve the earlier 177-byte recipe; 904 mapped instruction bytes are diagnostic only. Next target the register/memory vector join and the two distinct Add call sites.
 
 Expression-checker frontier: CheckASTExprFreshNov26.cpp now reconstructs
 the five expression categories and compiles to 19027/19262 bytes on both

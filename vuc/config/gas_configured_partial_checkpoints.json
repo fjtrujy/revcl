@@ -99,12 +99,12 @@
     "relocations": 436,
     "verified_literal_bytes": 410
   },
-  "vuc/config/assemble_expr_reg_type_owner_partial_nov29.json": {
+  "vuc/config/assemble_expr_reg_scalar_owner_partial_nov30.json": {
     "function": "_Z15AssembleExprRegRKN2IR8RegisterEPNS_9Expr_DataER15InstructionListi",
     "address": "0x08051cd0",
     "original_size": 1315,
-    "exact_bytes_floor": 177,
-    "relocations": 59,
+    "exact_bytes_floor": 271,
+    "relocations": 61,
     "verified_literal_bytes": 101
   },
   "vuc/config/assemble_assign_captured_type_partial_nov26.json": {
