@@ -43,7 +43,7 @@ on both GAS-configured snapshots. A genuine unlikely child-kind validation
 guard with an early error exit recovers the original dispatch and allocation;
 all three real ConvVal predecessors and all five LSDA records also match.
 See `docs/2026-11-30-canonize-fold-exact.md` and `tmp/vuc-agent74/`.
-November 30 assembler closure: `AssembleExprReg` at 0x08051cd0 is 1315/1315 on both configured GCC snapshots. The real general Assemble predecessor, shared copy tail and genuine branch-likelihood contracts recover all instructions and alignment. See docs/2026-11-30-assemble-expr-reg-exact.md and tmp/vuc-agent77/. The nearest strict partial is now Assemble(IR::Stmt_Data*, InstructionList&) at 165/1654. The preferred 1657-byte shared-slot diagnostic reproduces 1160 mapped non-padding bytes, the original 0xac frame, both original alignment regions and all 64 original call sites. Constant-if arm is fully mapped at +3 shifted offset; redundant compiler-generated LEA at +0x493 accounts for three excess bytes. Recover genuine runtime-if object address reuse, then register allocation. See docs/2026-11-30-assemble-stmt-shared-slots.md and tmp/vuc-agent80/.
+November 30 assembler closure: `AssembleExprReg` at 0x08051cd0 is 1315/1315 on both configured GCC snapshots. The real general Assemble predecessor, shared copy tail and genuine branch-likelihood contracts recover all instructions and alignment. See docs/2026-11-30-assemble-expr-reg-exact.md and tmp/vuc-agent77/. The nearest strict partial is now Assemble(IR::Stmt_Data*, InstructionList&) at 1448/1654. The genuine preceding Fragment assembler and named runtime-if/do register lifetimes restore original extent on both snapshots. First 899 bytes exact; remaining 206 differences concentrated in Do and runtime If. See docs/2026-11-30-assemble-stmt-fragment-context.md and tmp/vuc-agent81/.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
@@ -205,8 +205,8 @@ CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
 The 6 unresolved application functions remain the priority. The statement
-assembler now has a protected 165/1654 checkpoint, see
-`vuc/docs/2026-11-26-assemble-stmt-partial.md`.
+assembler now has a protected 1448/1654 checkpoint, see
+`vuc/docs/2026-11-30-assemble-stmt-fragment-context.md`.
 
 Use genuine historical C++03 source, real class layouts and template/source
 unit ownership. No inline ASM, binary patching, artificial padding,
