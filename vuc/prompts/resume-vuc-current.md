@@ -15,7 +15,7 @@ historical snapshots.
 The November 29 inventory has 277 exact source functions (72,358 instruction
 bytes), six independently verified runtime bodies (234 bytes), and 15
 experimental functions of 298 named text symbols. Total exact bodies:
-283 (72,592 bytes). Ten strict partials match 9,637/35,315 bytes; five
+283 (72,592 bytes). Ten strict partials match 9,641/35,315 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
@@ -185,7 +185,7 @@ CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
 The 6 unresolved application functions remain the priority. The statement
-assembler now has a protected 119/1654 checkpoint, see
+assembler now has a protected 123/1654 checkpoint, see
 `vuc/docs/2026-11-26-assemble-stmt-partial.md`.
 
 Use genuine historical C++03 source, real class layouts and template/source

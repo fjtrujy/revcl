@@ -17,7 +17,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **283** total byte-exact bodies (94.97% of named symbols), **72,592** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **72,358/163,475** original bytes across all known named function extents (**44.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **15** selected experimental functions, **10** eligible original-length partials matching **9,637/35,315** bytes
+- **15** selected experimental functions, **10** eligible original-length partials matching **9,641/35,315** bytes
   within those partial functions only.
 - **5** size-independent region experiments matching **8,875/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
@@ -32,7 +32,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 430/450 | 20 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 226/410 | 184 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 177/1315 | 1138 |
-| 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 119/1654 | 1535 |
+| 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 123/1654 | 1531 |
 | 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type> > const&, MLGameString const&)` | 2510 | 896/2510 | 1614 |
 | 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | 567/4583 | 4016 |
 | 0x08054da0 | `AssembleAssign(IR::Stmt_Data*, InstructionList&)` | 5110 | 254/5110 | 4856 |

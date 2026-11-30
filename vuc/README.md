@@ -23,7 +23,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **277 (92.95%)** | **72,358** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **283 (94.97%)** | **72,592** |
-| Authenticated partial | 10 | 9,637 / 35,315 |
+| Authenticated partial | 10 | 9,641 / 35,315 |
 | Experimental instruction regions | 5 | 8,875 / 55,568 |
 | Unresolved | 0 | — |
 
