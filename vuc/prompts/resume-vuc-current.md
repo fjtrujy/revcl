@@ -12,17 +12,17 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 30 inventory has 281 exact source functions (80,652 instruction
-bytes), six independently verified runtime bodies (234 bytes), and 11
+The November 30 inventory has 282 exact source functions (82,306 instruction
+bytes), six independently verified runtime bodies (234 bytes), and 10
 experimental functions of 298 named text symbols. Total exact bodies:
-287 (80,886 bytes). Six strict partials match 2,745/27,021 bytes; five
+288 (82,540 bytes). Five strict partials match 2,580/25,367 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
 acceptance. Reproduce both historical compilers with
 `vuc/scripts/verify_experimental_regions.py --compiler <wrapper> --check --out <dir>`.
 See `vuc/docs/2026-11-29-size-independent-experiments.md` and
-`vuc/config/region_experimental_candidates.json`. All 11 experimental
+`vuc/config/region_experimental_candidates.json`. All 10 experimental
 functions remain unfinished; historical notes below predate this policy.
 
 November 30 exact closure: `Check(ASTStmt*)` is 6119/6119 on both configured
@@ -43,7 +43,7 @@ on both GAS-configured snapshots. A genuine unlikely child-kind validation
 guard with an early error exit recovers the original dispatch and allocation;
 all three real ConvVal predecessors and all five LSDA records also match.
 See `docs/2026-11-30-canonize-fold-exact.md` and `tmp/vuc-agent74/`.
-November 30 assembler closure: `AssembleExprReg` at 0x08051cd0 is 1315/1315 on both configured GCC snapshots. The real general Assemble predecessor, shared copy tail and genuine branch-likelihood contracts recover all instructions and alignment. See docs/2026-11-30-assemble-expr-reg-exact.md and tmp/vuc-agent77/. The nearest strict partial is now Assemble(IR::Stmt_Data*, InstructionList&) at 1448/1654. The genuine preceding Fragment assembler and named runtime-if/do register lifetimes restore original extent on both snapshots. First 899 bytes exact; remaining 206 differences concentrated in Do and runtime If. The new 1655-byte condition-owner diagnostic restores both -0x28 target and -0x48 result slots, 1566/1635 mapped non-padding bytes, zero rejected transfers, 444 non-padding instructions and all 64 calls on all three historical compilers. The Do GenTmp reload and runtime If condition scheduling remain the next targets; do not remove the extra compiler-generated NOP manually. See docs/2026-11-30-assemble-stmt-condition-owners.md and tmp/vuc-agent82/. An independent 1654-byte Do-slot alternative ties the strict score at 1448, restores the correct Do target/result slots and extent, and maps 1406 non-padding bytes. Retain the stronger 1655-byte diagnostic too. See docs/2026-11-30-assemble-stmt-do-slot-extent.md and tmp/vuc-agent83/.
+November 30 assembler closure: `AssembleExprReg` at 0x08051cd0 is 1315/1315 on both configured GCC snapshots. The real general Assemble predecessor, shared copy tail and genuine branch-likelihood contracts recover all instructions and alignment. See docs/2026-11-30-assemble-expr-reg-exact.md and tmp/vuc-agent77/. Statement assembler closure: Assemble(IR::Stmt_Data*, InstructionList&) now reproduces 1654/1654 on all three historical compiler variants. Exact runtime If scope/early return and genuine Do expression pointer reference return owner recover argument scheduling and both stack slots. Retain prior partial/diagnostic recipes as research history. See docs/2026-11-30-assemble-stmt-exact.md and tmp/vuc-agent84/. Next nearest strict partial is CheckActualParamList at 896/2510.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
@@ -204,9 +204,8 @@ All six zero-st_size runtime functions are verified exact using pinned archived
 CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
-The 6 unresolved application functions remain the priority. The statement
-assembler now has a protected 1448/1654 checkpoint, see
-`vuc/docs/2026-11-30-assemble-stmt-fragment-context.md`.
+The five remaining strict partials and five regional experiments are the priority. The statement assembler is now exact; see
+`vuc/docs/2026-11-30-assemble-stmt-exact.md`.
 
 Use genuine historical C++03 source, real class layouts and template/source
 unit ownership. No inline ASM, binary patching, artificial padding,

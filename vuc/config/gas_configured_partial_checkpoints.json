@@ -65,14 +65,6 @@
     "verified_literal_bytes": 2,
     "verified_jump_table_bytes": 20
   },
-  "vuc/config/assemble_stmt_fragment_context_partial_nov30.json": {
-    "function": "_Z8AssemblePN2IR9Stmt_DataER15InstructionList",
-    "address": "0x08054720",
-    "original_size": 1654,
-    "exact_bytes_floor": 1448,
-    "relocations": 83,
-    "verified_literal_bytes": 173
-  },
   "vuc/config/export_symbols_stream_switch_partial_nov26.json": {
     "function": "_Z13ExportSymbolsP9ASTModule",
     "address": "0x08070340",
