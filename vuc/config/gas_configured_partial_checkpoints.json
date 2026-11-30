@@ -15,14 +15,6 @@
     "relocations": 28,
     "verified_literal_bytes": 11
   },
-  "vuc/config/bind_inline_asm_shared_temporary_partial_nov27.json": {
-    "function": "_Z13BindInlineAsmP10ASTAsmStmtR11SymbolTable",
-    "address": "0x08050d30",
-    "original_size": 450,
-    "exact_bytes_floor": 430,
-    "relocations": 22,
-    "verified_literal_bytes": 3
-  },
   "vuc/config/parseargs_inline_copy_partial_nov25.json": {
     "function": "_Z14ParseArgumentsiPPc",
     "address": "0x0805b3e0",

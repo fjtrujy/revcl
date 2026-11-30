@@ -18,16 +18,16 @@ all **298** original named text symbols:
 | State | Functions | Verified instruction bytes |
 | --- | ---: | ---: |
 | Exact (legacy GCC configuration) | 214 | 19,311 |
-| Exact (GAS-configured GCC) | 54 | 48,713 |
+| Exact (GAS-configured GCC) | 55 | 49,163 |
 | Exact (archived Debian GCC 0pre3) | 10 | 10,453 |
-| **Source-reconstructed exact** | **278 (93.29%)** | **78,477** |
+| **Source-reconstructed exact** | **279 (93.62%)** | **78,927** |
 | Independently verified runtime | 6 | 234 |
-| **Total exact bodies** | **284 (95.30%)** | **78,711** |
-| Authenticated partial | 9 | 3,536 / 29,196 |
+| **Total exact bodies** | **285 (95.64%)** | **79,161** |
+| Authenticated partial | 8 | 3,106 / 28,746 |
 | Experimental instruction regions | 5 | 8,875 / 55,568 |
 | Unresolved | 0 | — |
 
-The latest exact closure is [the statement checker](docs/2026-11-30-statement-checker-exact.md), 6119/6119 bytes on both GAS-configured snapshots. The preceding exact closure is the [lvalue translator](docs/2026-11-27-lvalue-translator-exact.md), 1351/1351 bytes on both GAS-configured snapshots. `BindInlineAsm` improves to 430/450 and `Canonize_FoldExpr` to 226/410; `CheckActualParamList` now reproduces 896/2510 and `AssembleExprReg` 177/1315 ([Type ownership checkpoints](docs/2026-11-29-type-ownership-checkpoints.md)). An earlier exact closure is the [lvalue binder](docs/2026-11-27-lvalue-binder-exact.md), 911/911 bytes on both GAS-configured snapshots. The previous exact closure is the [expression reducer](docs/2026-11-27-expression-reducer-exact.md), 955/955 bytes on both GAS-configured snapshots. The prior exact closure is [argument parsing](docs/2026-11-27-parsearguments-exact.md): the archived Debian frontend reproduces all 911 bytes of the original ParseArguments.cpp text unit and all 768 initialized buffer bytes. The rebuilt snapshots produce a different function extent. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
+The latest exact closure is [the inline assembly binder](docs/2026-11-30-inline-binder-exact.md), 450/450 bytes with both GAS-configured snapshots and the archived compiler. The preceding exact closure is [the statement checker](docs/2026-11-30-statement-checker-exact.md), 6119/6119 bytes on both GAS-configured snapshots. An earlier exact closure is the [lvalue translator](docs/2026-11-27-lvalue-translator-exact.md), 1351/1351 bytes on both GAS-configured snapshots. `Canonize_FoldExpr` improves to 226/410; `CheckActualParamList` now reproduces 896/2510 and `AssembleExprReg` 177/1315 ([Type ownership checkpoints](docs/2026-11-29-type-ownership-checkpoints.md)). An earlier exact closure is the [lvalue binder](docs/2026-11-27-lvalue-binder-exact.md), 911/911 bytes on both GAS-configured snapshots. The previous exact closure is the [expression reducer](docs/2026-11-27-expression-reducer-exact.md), 955/955 bytes on both GAS-configured snapshots. The prior exact closure is [argument parsing](docs/2026-11-27-parsearguments-exact.md): the archived Debian frontend reproduces all 911 bytes of the original ParseArguments.cpp text unit and all 768 initialized buffer bytes. The rebuilt snapshots produce a different function extent. The archived suite requires period libc headers for the original inline `atoi` implementation in the Type reader. Earlier independent partial checkpoints remain protected.
 
 The [expression checker operator data checkpoint](docs/2026-11-28-checker-operator-data.md) independently verifies 112/112 compiler-emitted data bytes with 12 authenticated pointer relocations. The function now has a size-independent experimental instruction-region checkpoint; the separate data bytes are not counted in the instruction inventory.
 
@@ -39,7 +39,7 @@ function statistics, not whole-executable byte matching. VUC still has
 **no complete linked ELF** and must not be merged into `main` before the
 historical executable is independently reproduced byte-for-byte.
 
-All fourteen non-exact functions are experimental. The nine authenticated
+All thirteen non-exact functions are experimental. The eight authenticated
 partials retain their original-size, relocation, literal and jump-table
 gates. The five [region experiments](docs/2026-11-29-size-independent-experiments.md)
 allow a different candidate extent and count only complete instructions at
@@ -142,7 +142,7 @@ historical GCC candidate compilation retains the original source path.
 The native build checks object-level compilation, **not** exact
 historical code generation or whole-executable equivalence.
 
-`ctest` additionally checks that all 278 accepted function-manifest entries across three suites
+`ctest` additionally checks that all 279 accepted function-manifest entries across three suites
 still reference tracked VUC sources; this test runs without the original
 VUC executable, historical GCC, or Python. Existing VCL tests are unchanged.
 
@@ -284,8 +284,8 @@ limactl shell revcl-oracle -- python3 \
 ```
 
 The legacy gate checks **214 exact function-symbol records** covering
-19,311 instruction bytes. The configured gate checks another **54** records
-covering 48,713 bytes. The legacy selected manifest also retains historical
+19,311 instruction bytes. The configured gate checks another **55** records
+covering 49,163 bytes. The legacy selected manifest also retains historical
 partial candidates; passing it as an exact suite is expected to fail until
 those particular recipes are exact. Unaccepted reconstruction candidates
 remain in `vuc/probes/`. Final completion requires equality of the entire

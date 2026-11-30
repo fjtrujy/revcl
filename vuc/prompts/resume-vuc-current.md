@@ -12,17 +12,17 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 30 inventory has 278 exact source functions (78,477 instruction
-bytes), six independently verified runtime bodies (234 bytes), and 14
+The November 30 inventory has 279 exact source functions (78,927 instruction
+bytes), six independently verified runtime bodies (234 bytes), and 13
 experimental functions of 298 named text symbols. Total exact bodies:
-284 (78,711 bytes). Nine strict partials match 3,536/29,196 bytes; five
+285 (79,161 bytes). Eight strict partials match 3,106/28,746 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
 acceptance. Reproduce both historical compilers with
 `vuc/scripts/verify_experimental_regions.py --compiler <wrapper> --check --out <dir>`.
 See `vuc/docs/2026-11-29-size-independent-experiments.md` and
-`vuc/config/region_experimental_candidates.json`. All 14 experimental
+`vuc/config/region_experimental_candidates.json`. All 13 experimental
 functions remain unfinished; historical notes below predate this policy.
 
 November 30 exact closure: `Check(ASTStmt*)` is 6119/6119 on both configured
@@ -31,6 +31,14 @@ assignments in `Type::Merge` resolved the last fourteen bytes. See
 `docs/2026-11-30-statement-checker-exact.md` and the local 320-trial ledger
 in `tmp/vuc-agent70/`. Reuse these genuine Type contracts in future checker
 experiments without weakening verification.
+
+November 30 inline binder closure: `BindInlineAsm` at 0x08050d30 is now
+450/450 on both configured snapshots and the archived compiler. A genuine
+1024-byte scanner buffer wrapper with character-pointer conversion and
+whole-object clearing resolved the remaining twenty instruction bytes. Both
+original initialized buffers (2048 bytes total) match from that same object.
+See `docs/2026-11-30-inline-binder-exact.md` and `tmp/vuc-agent71/`.
+The next nearest strict partial is `Canonize_FoldExpr` at 226/410.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both

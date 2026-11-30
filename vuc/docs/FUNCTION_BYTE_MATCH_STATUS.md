@@ -13,11 +13,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **278** exact functions (93.29% of named symbols), **78,477** verified exact instruction bytes.
+- **279** exact functions (93.62% of named symbols), **78,927** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **284** total byte-exact bodies (95.30% of named symbols), **78,711** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **78,477/163,475** original bytes across all known named function extents (**48.0%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **14** selected experimental functions, **9** eligible original-length partials matching **3,536/29,196** bytes
+- **285** total byte-exact bodies (95.64% of named symbols), **79,161** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **78,927/163,475** original bytes across all known named function extents (**48.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **13** selected experimental functions, **8** eligible original-length partials matching **3,106/28,746** bytes
   within those partial functions only.
 - **5** size-independent region experiments matching **8,875/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
@@ -28,7 +28,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 430/450 | 20 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 226/410 | 184 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 177/1315 | 1138 |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 123/1654 | 1531 |
@@ -146,6 +145,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x08050c50 | `IsCommutative(IR::Operator_Data*)` | 66 | 66/66 |
 | 0x08050ca0 | `MLHashTable<MLGameString, MLGameString, MLHashFun<MLGameString>, 513>::clear()` | 64 | 64/64 |
 | 0x08050ce0 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
+| 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 450/450 |
 | 0x08050f00 | `GenInlineAsm(MLGameString&, std::vector<AsmVariable, std::allocator<AsmVariable> >&, InstructionList&)` | 711 | 711/711 |
 | 0x080511d0 | `__tcf_0` | 16 | 16/16 |
 | 0x080511e0 | `GetNextWord(char const*)` | 135 | 135/135 |

@@ -148,6 +148,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/BinderModuleFloat4Owner.cpp
   src/ValueTypeConvertForceOwner.cpp
   src/GenInlineAsmScannerOwner.cpp
+  src/BindInlineAsmRecoveredOwner.cpp
   src/FlexLexerNextBufferOwner.cpp
   src/TranslateTypeRecoveredOwner.cpp
   src/CanonizeTryReduce.cpp
