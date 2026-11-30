@@ -198,6 +198,26 @@ class GasConfiguredCandidatesTests(unittest.TestCase):
         self.assertEqual(min(int(c["address"], 0) for c, _ in members), start)
         self.assertEqual(max(int(c["address"], 0) + c["size"] for c, _ in members) - start, 3119)
 
+    def test_export_symbols_partial_restores_original_extent_and_data(self):
+        _, records = entries("gas_configured_partial_candidates.json")
+        record = next(r for r in records if r["address"] == "0x08070340")
+        self.assertEqual(record["size"], 4583)
+        self.assertEqual(record["flags"], ["-O2", "-frename-registers"])
+        source = (ROOT / record["source"]).read_text()
+        self.assertIn("{ ScopedNode scope(f);", source)
+        self.assertIn("return WriteInt(", source)
+        self.assertIn("__attribute__((always_inline)) const char *ChannelSuffix", source)
+        table, = record["referenced_data_manifests"]
+        data = json.loads((ROOT / table).read_text())
+        self.assertEqual(data["source"], record["source"])
+        self.assertEqual(data["flags"], record["flags"])
+        self.assertEqual(data["size"], 28)
+        self.assertEqual(len(data["relocations"]), 7)
+        checkpoints = json.loads((CONFIG / "gas_configured_partial_checkpoints.json").read_text())
+        selected = "vuc/config/export_symbols_scope_cleanup_partial_nov30.json"
+        self.assertGreaterEqual(checkpoints[selected]["exact_bytes_floor"], 4400)
+        self.assertNotIn("vuc/config/export_symbols_stream_switch_partial_nov26.json", checkpoints)
+
     def test_separate_partial_suite_does_not_overlap_any_exact(self):
         old, _ = entries("exact_candidates.json")
         new, _ = entries("gas_configured_exact_candidates.json")

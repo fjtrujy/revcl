@@ -23,7 +23,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **283 (94.97%)** | **84,816** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **289 (96.98%)** | **85,050** |
-| Authenticated partial | 4 | 1,684 / 22,857 |
+| Authenticated partial | 4 | 5,517 / 22,857 |
 | Experimental instruction regions | 5 | 8,875 / 55,568 |
 | Unresolved | 0 | — |
 
@@ -1118,3 +1118,5 @@ The [ExportSymbols Type/list ownership follow-up](docs/2026-11-30-export-symbols
 The [ExportSymbols declaration-lifetime follow-up](docs/2026-11-30-export-symbols-declaration-lifetimes.md) preserves two independently reproduced diagnostics: 4641 bytes with 3517 mapped bytes, and 4557 bytes with the original frame, retained variable pointer, 297/300 prefix bytes and 55-byte shifted dispatch match. The strict checkpoint remains 567/4583.
 
 The [ExportSymbols combined lifetime follow-up](docs/2026-11-30-export-symbols-combined-lifetime.md) recovers both original embedded-list addresses and the function declaration's EBX lifetime. The 4621-byte diagnostic maps 4056/4574 non-padding bytes on all three historical compilers; the independent 4573-byte receiver diagnostic preserves 1175/1222 initial original-offset bytes. Neither changes the strict 567/4583 checkpoint.
+
+The [ExportSymbols scope-cleanup follow-up](docs/2026-11-30-export-symbols-scope-cleanup.md) replaces the 567-byte protected partial with **4400/4583** strict bytes, using the original 4583-byte extent and default historical `-O2 -frename-registers` flags. All three compiler configurations reproduce all 109 original LSDA bytes and the 28-byte Type table. Only 183 function bytes remain; the whole executable is still not byte-exact.
