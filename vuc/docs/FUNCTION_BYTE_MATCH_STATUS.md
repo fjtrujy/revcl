@@ -13,11 +13,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **283** exact functions (94.97% of named symbols), **84,816** verified exact instruction bytes.
+- **284** exact functions (95.30% of named symbols), **89,399** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **289** total byte-exact bodies (96.98% of named symbols), **85,050** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **84,816/163,475** original bytes across all known named function extents (**51.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **9** selected experimental functions, **4** eligible original-length partials matching **5,517/22,857** bytes
+- **290** total byte-exact bodies (97.32% of named symbols), **89,633** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **89,399/163,475** original bytes across all known named function extents (**54.7%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **8** selected experimental functions, **3** eligible original-length partials matching **1,117/18,274** bytes
   within those partial functions only.
 - **5** size-independent region experiments matching **8,875/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
@@ -28,7 +28,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | 4400/4583 | 183 |
 | 0x08054da0 | `AssembleAssign(IR::Stmt_Data*, InstructionList&)` | 5110 | 254/5110 | 4856 |
 | 0x080687a0 | `Check(ASTLValExpr*)` | 5174 | 203/5174 | 4971 |
 | 0x08052200 | `Assemble(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7990 | 660/7990 | 7330 |
@@ -318,6 +317,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x0806fa50 | `script_lex()` | 39 | 39/39 |
 | 0x0806fa80 | `script_error(char const*)` | 161 | 161/161 |
 | 0x0806fb30 | `ParseFile()` | 2059 | 2059/2059 |
+| 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | 4583/4583 |
 | 0x08071530 | `main` | 63 | 63/63 |
 | 0x08071570 | `__tcf_0` | 16 | 16/16 |
 | 0x08071580 | `global constructors keyed to currFileName` | 31 | 31/31 |

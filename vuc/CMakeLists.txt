@@ -140,6 +140,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/AsmOutputRecoveredUnit.cpp
   src/VucCompilerRecoveredOwner.cpp
   src/VucCompilerRecoveredUnit.cpp
+  src/VucCompilerExportSymbolsRecoveredOwner.cpp
   src/MLTempStringDefaultC2Owner.cpp
   src/MLTempStringFormattedC2Owner.cpp
   src/MLTempStringSetExactOwner.cpp

@@ -57,15 +57,6 @@
     "verified_literal_bytes": 2,
     "verified_jump_table_bytes": 20
   },
-  "vuc/config/export_symbols_scope_cleanup_partial_nov30.json": {
-    "function": "_Z13ExportSymbolsP9ASTModule",
-    "address": "0x08070340",
-    "original_size": 4583,
-    "exact_bytes_floor": 4400,
-    "relocations": 257,
-    "verified_literal_bytes": 131,
-    "verified_data_bytes": 28
-  },
   "vuc/config/check_ast_lval_type_copy_partial_nov26.json": {
     "function": "_Z5CheckP11ASTLValExpr",
     "address": "0x080687a0",
