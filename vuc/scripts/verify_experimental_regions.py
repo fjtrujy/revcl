@@ -155,7 +155,7 @@ def build(config, compiler):
     if verifier == "checker":
         import verify_checker_tables as checker
         expected, _ = checker.source_variant(config["variant"])
-        require(source == expected and config["flags"] == list(checker.FLAGS) and
+        require(source == expected and config["flags"] == list(checker.variant_flags(config["variant"])) and
                 (config["function"], int(config["address"], 0), config["size"]) ==
                 (checker.FUNCTION, checker.ADDRESS, checker.SIZE),
                 "checker recipe differs")

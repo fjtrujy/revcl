@@ -181,7 +181,7 @@ def verify(raw, info, candidate_path, original_path, variant="baseline"):
         "original_sha256": m.decomp.CANONICAL_SHA256,
         "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "function": FUNCTION,
-        "flags": list(checker.FLAGS),
+        "flags": list(checker.variant_flags(variant)),
         "original_extent": SIZE,
         "candidate_extent": len(code),
         "authenticated_instruction_relocations": len(seen) // 4 - len(excluded),
@@ -199,7 +199,7 @@ def main():
     group.add_argument("--object", type=Path)
     group.add_argument("--compiler", type=Path)
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--variant", choices=("baseline", "class-owner", "array-flag-owner", "checked-merge-owner", "checked-merge-reference", "formatter-return", "type-set-kind", "type-result-reference", "type-check-reference", "shared-type-merge", "merge-return"), default="baseline")
+    parser.add_argument("--variant", choices=("baseline", "class-owner", "array-flag-owner", "checked-merge-owner", "checked-merge-reference", "formatter-return", "type-set-kind", "type-result-reference", "type-check-reference", "shared-type-merge", "merge-return", "merge-return-loop-aligned"), default="baseline")
     args = parser.parse_args()
     raw, info = m.decomp.load()
     source, _ = checker.source_variant(args.variant)
@@ -209,7 +209,7 @@ def main():
         obj = args.object
         if args.compiler:
             obj = Path(directory) / "checker.o"
-            subprocess.run([str(args.compiler), *checker.FLAGS, "-c", str(source),
+            subprocess.run([str(args.compiler), *checker.variant_flags(args.variant), "-c", str(source),
                             "-o", str(obj)], check=True)
         record = verify(raw, info, obj, original, args.variant)
     result = json.dumps(record, indent=2) + "\n"

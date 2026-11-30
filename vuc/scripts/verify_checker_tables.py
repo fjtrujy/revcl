@@ -47,6 +47,12 @@ CLASS_OWNER_TABLES = {
 }
 
 
+def variant_flags(variant):
+    if variant == "merge-return-loop-aligned":
+        return FLAGS + ("-falign-loops=8",)
+    return FLAGS
+
+
 def source_variant(variant):
     if variant == "baseline":
         return SOURCE, TABLES
@@ -68,7 +74,7 @@ def source_variant(variant):
         return TYPE_CHECK_REFERENCE_SOURCE, CLASS_OWNER_TABLES
     if variant == "shared-type-merge":
         return SHARED_TYPE_MERGE_SOURCE, CLASS_OWNER_TABLES
-    if variant == "merge-return":
+    if variant in ("merge-return", "merge-return-loop-aligned"):
         return MERGE_RETURN_SOURCE, CLASS_OWNER_TABLES
     raise ValueError("unknown checker source variant")
 
@@ -171,7 +177,7 @@ def verify(raw, info, candidate, variant="baseline"):
     return {"scope": "checker_operator_data_not_function_match",
             "original_sha256": match.decomp.CANONICAL_SHA256,
             "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
-            "function": FUNCTION, "flags": list(FLAGS), "original_extent": SIZE,
+            "function": FUNCTION, "flags": list(variant_flags(variant)), "original_extent": SIZE,
             "candidate_extent": fn[2], "verified_bytes": sum(t["size"] for t in results),
             "tables": results}
 
@@ -182,14 +188,14 @@ def main():
     group.add_argument("--object", type=Path)
     group.add_argument("--compiler", type=Path, help="compile the tracked C++ probe")
     ap.add_argument("--out", type=Path)
-    ap.add_argument("--variant", choices=("baseline", "class-owner", "array-flag-owner", "checked-merge-owner", "checked-merge-reference", "formatter-return", "type-set-kind", "type-result-reference", "type-check-reference", "shared-type-merge", "merge-return"), default="baseline")
+    ap.add_argument("--variant", choices=("baseline", "class-owner", "array-flag-owner", "checked-merge-owner", "checked-merge-reference", "formatter-return", "type-set-kind", "type-result-reference", "type-check-reference", "shared-type-merge", "merge-return", "merge-return-loop-aligned"), default="baseline")
     args = ap.parse_args()
     raw, info = match.decomp.load()
     source, _ = source_variant(args.variant)
     if args.compiler:
         with tempfile.TemporaryDirectory() as td:
             obj = Path(td) / "checker.o"
-            subprocess.run([str(args.compiler), *FLAGS, "-c", str(source),
+            subprocess.run([str(args.compiler), *variant_flags(args.variant), "-c", str(source),
                             "-o", str(obj)], check=True)
             record = verify(raw, info, obj.read_bytes(), args.variant)
     else:
