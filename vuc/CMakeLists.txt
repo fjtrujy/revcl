@@ -128,6 +128,7 @@ set(VUC_HISTORICAL_MATCH_SOURCES
   src/CanonizeFoldRecoveredOwner.cpp
   src/AssembleExprRegRecoveredOwner.cpp
   src/AssembleStmtRecoveredOwner.cpp
+  src/CheckActualParamListRecoveredOwner.cpp
   src/ParseArgumentsRecoveredOwner.cpp
   src/BinderRecoveredOwner.cpp
   src/AssembleFunCallRecoveredOwner.cpp

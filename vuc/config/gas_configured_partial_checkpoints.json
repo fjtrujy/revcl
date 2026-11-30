@@ -39,14 +39,6 @@
     "relocations": 26,
     "verified_literal_bytes": 412
   },
-  "vuc/config/check_actual_param_list_packed_copy_partial_nov29.json": {
-    "function": "_Z20CheckActualParamListRK11ASTNodeListIP7ASTExprERKSt6vectorI4TypeSaIS6_EERK12MLGameString",
-    "address": "0x08061a20",
-    "original_size": 2510,
-    "exact_bytes_floor": 896,
-    "relocations": 167,
-    "verified_literal_bytes": 144
-  },
   "vuc/config/translate_frag_archive_owner_partial_nov27.json": {
     "function": "_Z13TranslateFragP7ASTDecl",
     "address": "0x0806d2c0",

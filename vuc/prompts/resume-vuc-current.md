@@ -12,17 +12,17 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 30 inventory has 282 exact source functions (82,306 instruction
-bytes), six independently verified runtime bodies (234 bytes), and 10
+The November 30 inventory has 283 exact source functions (84,816 instruction
+bytes), six independently verified runtime bodies (234 bytes), and 9
 experimental functions of 298 named text symbols. Total exact bodies:
-288 (82,540 bytes). Five strict partials match 2,580/25,367 bytes; five
+289 (85,050 bytes). Four strict partials match 1,684/22,857 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
 acceptance. Reproduce both historical compilers with
 `vuc/scripts/verify_experimental_regions.py --compiler <wrapper> --check --out <dir>`.
 See `vuc/docs/2026-11-29-size-independent-experiments.md` and
-`vuc/config/region_experimental_candidates.json`. All 10 experimental
+`vuc/config/region_experimental_candidates.json`. All 9 experimental
 functions remain unfinished; historical notes below predate this policy.
 
 November 30 exact closure: `Check(ASTStmt*)` is 6119/6119 on both configured
@@ -43,7 +43,7 @@ on both GAS-configured snapshots. A genuine unlikely child-kind validation
 guard with an early error exit recovers the original dispatch and allocation;
 all three real ConvVal predecessors and all five LSDA records also match.
 See `docs/2026-11-30-canonize-fold-exact.md` and `tmp/vuc-agent74/`.
-November 30 assembler closure: `AssembleExprReg` at 0x08051cd0 is 1315/1315 on both configured GCC snapshots. The real general Assemble predecessor, shared copy tail and genuine branch-likelihood contracts recover all instructions and alignment. See docs/2026-11-30-assemble-expr-reg-exact.md and tmp/vuc-agent77/. Statement assembler closure: Assemble(IR::Stmt_Data*, InstructionList&) now reproduces 1654/1654 on all three historical compiler variants. Exact runtime If scope/early return and genuine Do expression pointer reference return owner recover argument scheduling and both stack slots. Retain prior partial/diagnostic recipes as research history. See docs/2026-11-30-assemble-stmt-exact.md and tmp/vuc-agent84/. Next nearest strict partial is CheckActualParamList at 896/2510.
+November 30 assembler closure: `AssembleExprReg` at 0x08051cd0 is 1315/1315 on both configured GCC snapshots. The real general Assemble predecessor, shared copy tail and genuine branch-likelihood contracts recover all instructions and alignment. See docs/2026-11-30-assemble-expr-reg-exact.md and tmp/vuc-agent77/. Statement assembler closure: Assemble(IR::Stmt_Data*, InstructionList&) now reproduces 1654/1654 on all three historical compiler variants. Exact runtime If scope/early return and genuine Do expression pointer reference return owner recover argument scheduling and both stack slots. Retain prior partial/diagnostic recipes as research history. See docs/2026-11-30-assemble-stmt-exact.md and tmp/vuc-agent84/. CheckActualParamList is now exact (2510/2510 on all three compiler variants): genuine CheckEqual return-value lifetime, implicit Type copy and formatter return contract. See docs/2026-11-30-check-actual-param-list-exact.md and tmp/vuc-agent85/. Next nearest strict partial is ExportSymbols at 567/4583.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
@@ -204,7 +204,7 @@ All six zero-st_size runtime functions are verified exact using pinned archived
 CRT objects and the GCC-generated PIC thunk. See
 `vuc/docs/2026-11-26-runtime-recovery.md`. Keep them separate from the source
 manifest suites; retain raw ELF metadata and never count alignment padding.
-The five remaining strict partials and five regional experiments are the priority. The statement assembler is now exact; see
+The four remaining strict partials and five regional experiments are the priority. The statement assembler is now exact; see
 `vuc/docs/2026-11-30-assemble-stmt-exact.md`.
 
 Use genuine historical C++03 source, real class layouts and template/source

@@ -13,11 +13,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **282** exact functions (94.63% of named symbols), **82,306** verified exact instruction bytes.
+- **283** exact functions (94.97% of named symbols), **84,816** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **288** total byte-exact bodies (96.64% of named symbols), **82,540** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **82,306/163,475** original bytes across all known named function extents (**50.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **10** selected experimental functions, **5** eligible original-length partials matching **2,580/25,367** bytes
+- **289** total byte-exact bodies (96.98% of named symbols), **85,050** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **84,816/163,475** original bytes across all known named function extents (**51.9%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **9** selected experimental functions, **4** eligible original-length partials matching **1,684/22,857** bytes
   within those partial functions only.
 - **5** size-independent region experiments matching **8,875/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
@@ -28,7 +28,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type> > const&, MLGameString const&)` | 2510 | 896/2510 | 1614 |
 | 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | 567/4583 | 4016 |
 | 0x08054da0 | `AssembleAssign(IR::Stmt_Data*, InstructionList&)` | 5110 | 254/5110 | 4856 |
 | 0x080687a0 | `Check(ASTLValExpr*)` | 5174 | 203/5174 | 4971 |
@@ -240,6 +239,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x080619a0 | `FlexLexer::~FlexLexer()` | 14 | 14/14 |
 | 0x080619b0 | `FlexLexer::~FlexLexer()` | 18 | 18/18 |
 | 0x080619d0 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
+| 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type> > const&, MLGameString const&)` | 2510 | 2510/2510 |
 | 0x080623f0 | `Check(ASTFunCall*)` | 118 | 118/118 |
 | 0x08062470 | `Check(ASTStmt*)` | 6119 | 6119/6119 |
 | 0x08069be0 | `Check(ASTDecl*)` | 1183 | 1183/1183 |
