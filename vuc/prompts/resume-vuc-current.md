@@ -12,18 +12,25 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 29 inventory has 277 exact source functions (72,358 instruction
-bytes), six independently verified runtime bodies (234 bytes), and 15
+The November 30 inventory has 278 exact source functions (78,477 instruction
+bytes), six independently verified runtime bodies (234 bytes), and 14
 experimental functions of 298 named text symbols. Total exact bodies:
-283 (72,592 bytes). Ten strict partials match 9,641/35,315 bytes; five
+284 (78,711 bytes). Nine strict partials match 3,536/29,196 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
 acceptance. Reproduce both historical compilers with
 `vuc/scripts/verify_experimental_regions.py --compiler <wrapper> --check --out <dir>`.
 See `vuc/docs/2026-11-29-size-independent-experiments.md` and
-`vuc/config/region_experimental_candidates.json`. All 15 experimental
+`vuc/config/region_experimental_candidates.json`. All 14 experimental
 functions remain unfinished; historical notes below predate this policy.
+
+November 30 exact closure: `Check(ASTStmt*)` is 6119/6119 on both configured
+GCC snapshots. `Type::IsAssignable` purity plus explicit conditional
+assignments in `Type::Merge` resolved the last fourteen bytes. See
+`docs/2026-11-30-statement-checker-exact.md` and the local 320-trial ledger
+in `tmp/vuc-agent70/`. Reuse these genuine Type contracts in future checker
+experiments without weakening verification.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both

@@ -13,11 +13,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **277** exact functions (92.95% of named symbols), **72,358** verified exact instruction bytes.
+- **278** exact functions (93.29% of named symbols), **78,477** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **283** total byte-exact bodies (94.97% of named symbols), **72,592** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **72,358/163,475** original bytes across all known named function extents (**44.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **15** selected experimental functions, **10** eligible original-length partials matching **9,641/35,315** bytes
+- **284** total byte-exact bodies (95.30% of named symbols), **78,711** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **78,477/163,475** original bytes across all known named function extents (**48.0%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **14** selected experimental functions, **9** eligible original-length partials matching **3,536/29,196** bytes
   within those partial functions only.
 - **5** size-independent region experiments matching **8,875/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
@@ -28,7 +28,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x08062470 | `Check(ASTStmt*)` | 6119 | 6105/6119 | 14 |
 | 0x08050d30 | `BindInlineAsm(ASTAsmStmt*, SymbolTable&)` | 450 | 430/450 | 20 |
 | 0x080502c0 | `Canonize_FoldExpr(IR::Expr_Data*)` | 410 | 226/410 | 184 |
 | 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 177/1315 | 1138 |
@@ -242,6 +241,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x080619b0 | `FlexLexer::~FlexLexer()` | 18 | 18/18 |
 | 0x080619d0 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
 | 0x080623f0 | `Check(ASTFunCall*)` | 118 | 118/118 |
+| 0x08062470 | `Check(ASTStmt*)` | 6119 | 6119/6119 |
 | 0x08069be0 | `Check(ASTDecl*)` | 1183 | 1183/1183 |
 | 0x0806a080 | `Semant_Check(ASTModule*)` | 40 | 40/40 |
 | 0x0806a0b0 | `__tcf_0` | 16 | 16/16 |
