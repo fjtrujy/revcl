@@ -54,5 +54,6 @@
   "vuc/config/translate_lval_exact_nov27.json",
   "vuc/config/check_ast_stmt_exact_nov30.json",
   "vuc/config/bind_inline_asm_exact_nov30.json",
-  "vuc/config/canonize_fold_exact_nov30.json"
+  "vuc/config/canonize_fold_exact_nov30.json",
+  "vuc/config/assemble_expr_reg_exact_nov30.json"
 ]

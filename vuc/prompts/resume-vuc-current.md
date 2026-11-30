@@ -12,17 +12,17 @@ Read the current [README](../README.md), [function byte-match inventory](../docs
 dated research notes. These are authoritative; older handoffs are
 historical snapshots.
 
-The November 30 inventory has 280 exact source functions (79,337 instruction
-bytes), six independently verified runtime bodies (234 bytes), and 12
+The November 30 inventory has 281 exact source functions (80,652 instruction
+bytes), six independently verified runtime bodies (234 bytes), and 11
 experimental functions of 298 named text symbols. Total exact bodies:
-286 (79,571 bytes). Seven strict partials match 3,045/28,336 bytes; five
+287 (80,886 bytes). Six strict partials match 2,703/27,021 bytes; five
 size-independent instruction-region experiments match 8,875/55,568 bytes.
 Zero functions remain unclassified. The original size restriction is removed
 only for the region-experimental category, not strict partials or exact
 acceptance. Reproduce both historical compilers with
 `vuc/scripts/verify_experimental_regions.py --compiler <wrapper> --check --out <dir>`.
 See `vuc/docs/2026-11-29-size-independent-experiments.md` and
-`vuc/config/region_experimental_candidates.json`. All 12 experimental
+`vuc/config/region_experimental_candidates.json`. All 11 experimental
 functions remain unfinished; historical notes below predate this policy.
 
 November 30 exact closure: `Check(ASTStmt*)` is 6119/6119 on both configured
@@ -43,7 +43,7 @@ on both GAS-configured snapshots. A genuine unlikely child-kind validation
 guard with an early error exit recovers the original dispatch and allocation;
 all three real ConvVal predecessors and all five LSDA records also match.
 See `docs/2026-11-30-canonize-fold-exact.md` and `tmp/vuc-agent74/`.
-Nearest strict partial is `AssembleExprReg` at 342/1315 (62 relocations, 538 unit literal bytes). The 1314-byte diagnostic has 1070 mapped instruction bytes and recovers the shared vector-width branch. See docs/2026-11-30-assemble-expr-reg-shared-vector.md.
+November 30 assembler closure: `AssembleExprReg` at 0x08051cd0 is 1315/1315 on both configured GCC snapshots. The real general Assemble predecessor, shared copy tail and genuine branch-likelihood contracts recover all instructions and alignment. See docs/2026-11-30-assemble-expr-reg-exact.md and tmp/vuc-agent77/. The nearest strict partial is now Assemble(IR::Stmt_Data*, InstructionList&) at 123/1654.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
@@ -290,7 +290,7 @@ cleanup and reduction dispatch, not arbitrary extent padding. See
 vuc/docs/2026-11-26-script-parser-semantic-frontier.md. No instruction credit
 has been added.
 
-AssembleExprReg now has a protected 342/1315 checkpoint (62 relocations, 538 unit literal bytes) on both configured GCC snapshots. See vuc/docs/2026-11-30-assemble-expr-reg-shared-vector.md. The 1314-byte standalone diagnostic reproduces 1070 mapped instruction bytes, the original four Assemble/two Add/one BroadcastMove sites and shared vector-width branch. Retain the old 271/1315 recipe; target shared copy tail and block alignment next.
+AssembleExprReg is now byte-exact (1315/1315, 61 relocations, 500 unit literal bytes). Preserve the earlier partial/diagnostic recipes as research history; the combined recovered owner is match-only, and the general Assemble neighbor retains its own partial recipe. See vuc/docs/2026-11-30-assemble-expr-reg-exact.md.
 
 Expression-checker frontier: CheckASTExprFreshNov26.cpp now reconstructs
 the five expression categories and compiles to 19027/19262 bytes on both

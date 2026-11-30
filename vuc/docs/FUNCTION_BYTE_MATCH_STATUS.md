@@ -13,11 +13,11 @@ or complete byte-exact VUC executable has been reconstructed yet.
 ## Totals
 
 - Named text symbols: **298**.
-- **280** exact functions (93.96% of named symbols), **79,337** verified exact instruction bytes.
+- **281** exact functions (94.30% of named symbols), **80,652** verified exact instruction bytes.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
-- **286** total byte-exact bodies (95.97% of named symbols), **79,571** instruction bytes including runtime.
-- Source-reconstructed exact functions occupy **79,337/163,475** original bytes across all known named function extents (**48.5%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **12** selected experimental functions, **7** eligible original-length partials matching **3,045/28,336** bytes
+- **287** total byte-exact bodies (96.31% of named symbols), **80,886** instruction bytes including runtime.
+- Source-reconstructed exact functions occupy **80,652/163,475** original bytes across all known named function extents (**49.3%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
+- **11** selected experimental functions, **6** eligible original-length partials matching **2,703/27,021** bytes
   within those partial functions only.
 - **5** size-independent region experiments matching **8,875/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
@@ -28,7 +28,6 @@ or complete byte-exact VUC executable has been reconstructed yet.
 
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
-| 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 342/1315 | 973 |
 | 0x08054720 | `Assemble(IR::Stmt_Data*, InstructionList&)` | 1654 | 123/1654 | 1531 |
 | 0x08061a20 | `CheckActualParamList(ASTNodeList<ASTExpr*> const&, std::vector<Type, std::allocator<Type> > const&, MLGameString const&)` | 2510 | 896/2510 | 1614 |
 | 0x08070340 | `ExportSymbols(ASTModule*)` | 4583 | 567/4583 | 4016 |
@@ -170,6 +169,7 @@ and the compiler-generated PIC thunk. See [runtime recovery](2026-11-26-runtime-
 | 0x080519d0 | `std::vector<Instruction*, std::allocator<Instruction*> >::_M_insert_aux(__gnu_cxx::__normal_iterator<Instruction**, std::vector<Instruction*, std::allocator<Instruction*> > >, Instruction* const&)` | 265 | 265/265 |
 | 0x08051ae0 | `__static_initialization_and_destruction_0(int, int)` | 66 | 66/66 |
 | 0x08051b30 | `BroadcastMove(IR::Register const&, IR::Register const&, InstructionList&)` | 416 | 416/416 |
+| 0x08051cd0 | `AssembleExprReg(IR::Register const&, IR::Expr_Data*, InstructionList&, int)` | 1315 | 1315/1315 |
 | 0x08054140 | `AssembleModule(IR::Module_Data*, InstructionList&)` | 89 | 89/89 |
 | 0x080541a0 | `__tcf_0` | 16 | 16/16 |
 | 0x080541b0 | `AssembleFunCall(IR::FunCallInfo const&, IR::Register const&, MLGameString const&, ASTNodeList<IR::Expr_Data*>&, InstructionList&)` | 919 | 919/919 |
