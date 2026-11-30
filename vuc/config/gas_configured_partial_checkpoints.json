@@ -74,11 +74,11 @@
     "relocations": 436,
     "verified_literal_bytes": 410
   },
-  "vuc/config/assemble_assign_field_lifetime_partial_nov30.json": {
+  "vuc/config/assemble_assign_return_slots_partial_nov30.json": {
     "function": "_Z14AssembleAssignPN2IR9Stmt_DataER15InstructionList",
     "address": "0x08054da0",
     "original_size": 5110,
-    "exact_bytes_floor": 921,
+    "exact_bytes_floor": 1171,
     "relocations": 214,
     "verified_literal_bytes": 216,
     "verified_jump_table_bytes": 0

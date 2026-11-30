@@ -23,7 +23,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **284 (95.30%)** | **89,399** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **290 (97.32%)** | **89,633** |
-| Authenticated partial | 3 | 1,784 / 18,274 |
+| Authenticated partial | 3 | 2,034 / 18,274 |
 | Experimental instruction regions | 5 | 8,875 / 55,568 |
 | Unresolved | 0 | — |
 
@@ -32,6 +32,8 @@ The latest exact closure is [`ExportSymbols`](docs/2026-11-30-export-symbols-exa
 The [expression checker operator data checkpoint](docs/2026-11-28-checker-operator-data.md) independently verifies 112/112 compiler-emitted data bytes with 12 authenticated pointer relocations. The function now has a size-independent experimental instruction-region checkpoint; the separate data bytes are not counted in the instruction inventory.
 
 The [assignment operand lifetime follow-up](docs/2026-11-30-assemble-assign-field-lifetimes.md) raises `AssembleAssign` to 921/5110 strict bytes, restores the original stack frame and shared exception pad, and preserves a separate genuine compilation-unit diagnostic.
+
+The [assignment return-slot follow-up](docs/2026-11-30-assemble-assign-return-slots.md) raises the protected floor to 1171/5110, reproduces all 35 audited call-slot arguments and 28/34 LSDA bytes, and retains an original-frame 1113-byte alternative.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
