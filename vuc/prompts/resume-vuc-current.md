@@ -40,6 +40,12 @@ original initialized buffers (2048 bytes total) match from that same object.
 See `docs/2026-11-30-inline-binder-exact.md` and `tmp/vuc-agent71/`.
 The nearest strict partial is `Canonize_FoldExpr` at 227/410; see
 `docs/2026-11-30-canonize-fold-owner-search.md`.
+The later 420-byte diagnostic `CanonizeFoldDispatchOwnerNov30.cpp` has the
+complete 327-byte literal/binary/cleanup tail at offset +10, with all 80
+instructions verified by encoding or control-transfer destination. This
+is not accepted original-offset coverage. Next remove the ten dispatch
+bytes and recover EAX error setup without losing the tail. See
+`docs/2026-11-30-canonize-fold-dispatch-owner.md` and `tmp/vuc-agent73/`.
 
 The latest unresolved-frontier round independently verified 284 consecutive
 bytes of AddFloat4Members, including all ten prefix relocations, on both
