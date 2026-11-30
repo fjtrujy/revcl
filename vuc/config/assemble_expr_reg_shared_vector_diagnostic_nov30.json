@@ -1,0 +1,80 @@
+{
+  "function": "_Z15AssembleExprRegRKN2IR8RegisterEPNS_9Expr_DataER15InstructionListi",
+  "address": "0x08051cd0",
+  "size": 1315,
+  "source": "vuc/probes/AssembleExprRegSharedVectorNov30.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {
+    "_Z13BroadcastMoveRKN2IR8RegisterES2_R15InstructionList": "0x8051b30",
+    "_Z15AssembleExprRegRKN2IR8RegisterEPNS_9Expr_DataER15InstructionListi": "0x8051cd0",
+    "_Z8AssembleRKN2IR8RegisterEPNS_9Expr_DataER15InstructionList": "0x8052200",
+    "_ZN12MLGameStringC1EPKcb": "0x8071720",
+    "_ZN12MLGameStringC1ERKS_": "0x8071770",
+    "_ZN12MLTempStringC1EPKcz": "0x8071bb0",
+    "_ZN12MLTempStringpLERKS_": "0x8071d80",
+    "_ZN15InstructionList3AddEPKcz": "0x8051570",
+    "_ZNK12MLGameString5c_strEv": "0x8071800"
+  },
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 14,
+        "address": "0x80726a5"
+      },
+      {
+        "offset": 14,
+        "size": 1,
+        "address": "0x8072286"
+      },
+      {
+        "offset": 15,
+        "size": 24,
+        "address": "0x80726b3"
+      },
+      {
+        "offset": 39,
+        "size": 2,
+        "address": "0x80766fb"
+      },
+      {
+        "offset": 41,
+        "size": 2,
+        "address": "0x80721d8"
+      },
+      {
+        "offset": 43,
+        "size": 2,
+        "address": "0x80722e8"
+      },
+      {
+        "offset": 45,
+        "size": 2,
+        "address": "0x8072c3a"
+      },
+      {
+        "offset": 47,
+        "size": 2,
+        "address": "0x807303e"
+      },
+      {
+        "offset": 49,
+        "size": 13,
+        "address": "0x80726cb"
+      },
+      {
+        "offset": 62,
+        "size": 20,
+        "address": "0x80726d8"
+      },
+      {
+        "offset": 82,
+        "size": 19,
+        "address": "0x80726ec"
+      }
+    ]
+  }
+}
