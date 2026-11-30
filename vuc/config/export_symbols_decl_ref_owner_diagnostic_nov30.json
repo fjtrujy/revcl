@@ -1,0 +1,154 @@
+{
+  "function": "_Z13ExportSymbolsP9ASTModule",
+  "address": "0x08070340",
+  "size": 4583,
+  "source": "vuc/probes/ExportSymbolsDeclRefOwnerNov30.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {
+    "currFileName": "0x08077b80",
+    "strcpy": "0x8049a0c",
+    "strrchr": "0x80498dc",
+    "_ZNSt8ios_baseC2Ev": "0x804975c",
+    "_ZTTSt14basic_ofstreamIcSt11char_traitsIcEE": "0x808a868",
+    "_ZTVSt9basic_iosIcSt11char_traitsIcEE": "0x808a830",
+    "_ZNSt9basic_iosIcSt11char_traitsIcEE4initEPSt15basic_streambufIcS1_E": "0x80499cc",
+    "_ZTVSt14basic_ofstreamIcSt11char_traitsIcEE": "0x808aa18",
+    "_ZNSt13basic_filebufIcSt11char_traitsIcEEC1Ev": "0x804965c",
+    "_ZNSt13basic_filebufIcSt11char_traitsIcEE4openEPKcSt13_Ios_Openmode": "0x80497cc",
+    "_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate": "0x804971c",
+    "_ZNKSt12__basic_fileIcE7is_openEv": "0x80496dc",
+    "matchStack": "0x0808abe4",
+    "_Znaj": "0x80499ac",
+    "_ZNK12MLGameString5c_strEv": "0x8071800",
+    "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc": "0x80497bc",
+    "_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_": "0x804993c",
+    "_ZNSolsEPFRSoS_E": "0x804969c",
+    "_ZN12MLTempStringC1EPKcz": "0x8071bb0",
+    "_ZN12MLTempStringpLERKS_": "0x8071d80",
+    "_ZZlsRSo4TypeE2tn": "0x08077b60",
+    "_ZNSolsEm": "0x804990c",
+    "_ZTVSt13basic_filebufIcSt11char_traitsIcEE": "0x808aa70",
+    "_ZNSt13basic_filebufIcSt11char_traitsIcEE5closeEv": "0x804980c",
+    "_ZNSt12__basic_fileIcED1Ev": "0x80497ac",
+    "_ZTVSt15basic_streambufIcSt11char_traitsIcEE": "0x808a878",
+    "_ZNSt6localeD1Ev": "0x80497fc",
+    "_ZNSt8ios_baseD2Ev": "0x804966c",
+    "_ZNSolsEl": "0x804967c",
+    "_ZSt4cout": "0x808a7a0",
+    "_Unwind_Resume": "0x804998c",
+    "_ZNSt15basic_streambufIcSt11char_traitsIcEED2Ev": "0x80497ec",
+    "__cxa_call_unexpected": "0x804970c",
+    "error": "0x0808bccc"
+  },
+  "verified_reference_objects": {
+    ".bss": {
+      "matchStack": "0x0808abe4"
+    },
+    ".data": {
+      "currFileName": "0x08077b80",
+      "_ZZlsRSo4TypeE2tn": "0x08077b60"
+    }
+  },
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 6,
+        "address": "0x807308a"
+      },
+      {
+        "offset": 6,
+        "size": 4,
+        "address": "0x8072316"
+      },
+      {
+        "offset": 10,
+        "size": 5,
+        "address": "0x807231a"
+      },
+      {
+        "offset": 15,
+        "size": 6,
+        "address": "0x807231f"
+      },
+      {
+        "offset": 21,
+        "size": 7,
+        "address": "0x8072325"
+      },
+      {
+        "offset": 28,
+        "size": 9,
+        "address": "0x807225e"
+      },
+      {
+        "offset": 37,
+        "size": 5,
+        "address": "0x807232c"
+      },
+      {
+        "offset": 42,
+        "size": 2,
+        "address": "0x8073122"
+      },
+      {
+        "offset": 44,
+        "size": 1,
+        "address": "0x8072286"
+      },
+      {
+        "offset": 45,
+        "size": 2,
+        "address": "0x80766fb"
+      },
+      {
+        "offset": 47,
+        "size": 2,
+        "address": "0x80721d8"
+      },
+      {
+        "offset": 49,
+        "size": 2,
+        "address": "0x80722e8"
+      },
+      {
+        "offset": 51,
+        "size": 2,
+        "address": "0x8072c3a"
+      },
+      {
+        "offset": 53,
+        "size": 2,
+        "address": "0x807303e"
+      },
+      {
+        "offset": 55,
+        "size": 7,
+        "address": "0x8075c25"
+      },
+      {
+        "offset": 62,
+        "size": 2,
+        "address": "0x8072712"
+      },
+      {
+        "offset": 64,
+        "size": 2,
+        "address": "0x80726c9"
+      }
+    ],
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 65,
+        "address": "0x8076800"
+      }
+    ]
+  },
+  "referenced_data_manifests": [
+    "vuc/config/export_symbols_decl_ref_owner_type_names_nov30.json"
+  ]
+}

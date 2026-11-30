@@ -1114,3 +1114,5 @@ bytes for `yy_create_buffer`. The exact ledger advances to **202 EXACT /
 byte-identical. See `vuc/docs/2026-10-15-flex-create-original-prefix-exact.md`.
 
 The [ExportSymbols Type/list ownership follow-up](docs/2026-11-30-export-symbols-type-list-owner.md) corrects the missing invalid-extension error update and verifies a 4609-byte diagnostic with 3474 mapped non-padding bytes on all three historical compilers. Its 28-byte Type table remains exact; the selected 567/4583 strict checkpoint is unchanged.
+
+The [ExportSymbols declaration-lifetime follow-up](docs/2026-11-30-export-symbols-declaration-lifetimes.md) preserves two independently reproduced diagnostics: 4641 bytes with 3517 mapped bytes, and 4557 bytes with the original frame, retained variable pointer, 297/300 prefix bytes and 55-byte shifted dispatch match. The strict checkpoint remains 567/4583.
