@@ -8,6 +8,6 @@
   "vuc/config/translate_ast_decl_partial_nov25.json",
   "vuc/config/check_ast_lval_type_copy_partial_nov26.json",
   "vuc/config/assemble_expr_general_copy_owner_partial_nov26.json",
-  "vuc/config/assemble_assign_vector_lifetime_partial_nov30.json",
+  "vuc/config/assemble_assign_unit_lifetime_partial_nov30.json",
   "vuc/config/hash_copy_list_owner_partial_nov27.json"
 ]
