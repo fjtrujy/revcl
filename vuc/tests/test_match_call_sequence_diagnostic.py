@@ -282,6 +282,45 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "float emission continuation"):
                     verify(mutate=mutation)
 
+    def test_displaced_instruction_region_normalizes_only_direct_calls(self):
+        def build(shift, mutate=None):
+            # External branch at +12 targets the established continuation.
+            # Internal conditional branch targets an actual instruction.
+            start = 10 + shift
+            target = 0x1234
+            call = b"\xe8" + (target - 0x1000 - start - 8).to_bytes(4, "little", signed=True)
+            insns = [(start - 4, b"\x90", "nop"),
+                     (start, bytes.fromhex("890424"), "mov"),
+                     (start + 3, call, "call"),
+                     (start + 8, bytes.fromhex("7402"), "je"),
+                     (start + 10, bytes.fromhex("89c3"), "mov"),
+                     (start + 12, bytes.fromhex("ebec"), "jmp"),
+                     (start + 14, b"\x90", "nop")]
+            # Use a valid external destination at start-4.
+            insns[-2] = (start + 12, bytes.fromhex("ebee"), "jmp")
+            if mutate is not None:
+                index, replacement = mutate
+                o, _, m = insns[index]
+                insns[index] = (o, bytes.fromhex(replacement), m)
+            return insns, (start, start + 14), (start - 4,)
+
+        a, ab, ae = build(0)
+        b, bb, be = build(3)
+        result = diagnostic.verify_displaced_instruction_region(a, b, 0x1000, ab, bb, ae, be)
+        self.assertTrue(result["exact_after_call_relocation"])
+        self.assertEqual(result["size"], 14)
+        self.assertEqual(result["direct_calls"], 1)
+        self.assertEqual(result["external_branch_count"], 1)
+        for mutation in ((1, "891424"), (2, "e800000000"),
+                         (3, "7401"), (4, "89c6"), (5, "eb00")):
+            b, bb, be = build(3, mutation)
+            with self.subTest(mutation=mutation):
+                with self.assertRaisesRegex(ValueError, "displaced instruction region"):
+                    diagnostic.verify_displaced_instruction_region(a, b, 0x1000, ab, bb, ae, be)
+        b, bb, be = build(3)
+        with self.assertRaisesRegex(ValueError, "unverified external"):
+            diagnostic.verify_displaced_instruction_region(a, b, 0x1000, ab, bb, ae, ())
+
     def test_retained_contracts_are_not_selected_for_strict_credit(self):
         config = ROOT / "vuc/config"
         selected = json.loads((config / "gas_configured_partial_candidates.json").read_text())
@@ -297,7 +336,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                                         ("shared_recursive_near", 8014, 1889),
                                         ("shared_float_emission", 7996, 794),
                                         ("shared_float_unit_near", 7992, 1434),
-                                        ("shared_float_unit_extent", 7990, 951)):
+                                        ("shared_float_unit_extent", 7990, 951),
+                                        ("shared_float_mask_lifetime", 7994, 795)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]

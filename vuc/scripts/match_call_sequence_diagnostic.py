@@ -379,6 +379,86 @@ def verify_float_emission_continuation(original, candidate, original_calls, cand
                 shared_setup_exact=True)
 
 
+
+def verify_displaced_instruction_region(original_instructions, candidate_instructions,
+                                        address, original_range, candidate_range,
+                                        original_exits=(), candidate_exits=()):
+    """Compare complete instruction boundaries, with only direct call relocation.
+
+    Branch encodings, immediates, memory operands and register selections must
+    be identical. Direct calls may have different relative displacements, but
+    must resolve to the same canonical address. External branch exits must
+    be explicitly established by the surrounding continuation audit.
+    """
+    def require(ok, detail):
+        if not ok:
+            raise ValueError("displaced instruction region " + detail)
+
+    def decode(instructions, bounds, exits):
+        start, end = bounds
+        pos = {o: i for i, (o, _, _) in enumerate(instructions)}
+        require(start in pos and end in pos and start < end, "invalid boundaries")
+        region = instructions[pos[start]:pos[end]]
+        normalized = bytearray()
+        calls, external = [], []
+        for o, b, mnemonic in region:
+            if b[0] == 0xe8:
+                require(len(b) == 5 and mnemonic == "call", "invalid call")
+                dest = address + o + 5 + int.from_bytes(b[1:], "little", signed=True)
+                calls.append((o - start, dest))
+                normalized.extend(b[:1] + dest.to_bytes(4, "little"))
+            else:
+                normalized.extend(b)
+                n = (1 if b[0] in (0xe9, 0xeb) or 0x70 <= b[0] <= 0x7f else
+                     2 if len(b) > 1 and b[0] == 0x0f and 0x80 <= b[1] <= 0x8f else 0)
+                if n:
+                    dest = o + len(b) + int.from_bytes(b[n:], "little", signed=True)
+                    require(dest in pos, "branch destination is not an instruction boundary")
+                    if not start <= dest < end:
+                        require(dest in exits, "unverified external branch exit")
+                        external.append((o - start, list(exits).index(dest)))
+        return ([(o - start, len(b)) for o, b, _ in region],
+                bytes(normalized), calls, external)
+
+    a, ab, ac, ae = decode(original_instructions, original_range, original_exits)
+    b, bb, bc, be = decode(candidate_instructions, candidate_range, candidate_exits)
+    require(a == b, "instruction boundaries changed")
+    require(ac == bc, "direct call targets changed")
+    require(ae == be, "external branch destinations changed")
+    require(ab == bb, "non-call instruction bytes changed")
+    return dict(original_start=original_range[0], candidate_start=candidate_range[0],
+                size=len(ab), instruction_count=len(a), direct_calls=len(ac),
+                non_call_bytes=len(ab) - 5 * len(ac), external_branch_count=len(ae),
+                normalized_sha256=hashlib.sha256(ab).hexdigest(),
+                exact_after_call_relocation=True)
+
+
+def verify_typed_negation_regions(original_instructions, candidate_instructions,
+                                   original_calls, candidate_calls, address,
+                                   spills, continuation, emission):
+    """Authenticate displaced integer and Float4 negation instruction regions."""
+    a, b = continuation["original"], continuation["candidate"]
+    integer = verify_displaced_instruction_region(
+        original_instructions, candidate_instructions, address,
+        (spills["original_call_offsets"][0] - 12, a["negation_jump_offset"] + 5),
+        (spills["candidate_call_offsets"][0] - 12, b["negation_jump_offset"] + 5),
+        (a["shared_setup_offset"],), (b["shared_setup_offset"],))
+    fa, fb = emission["original"], emission["candidate"]
+    vector = verify_displaced_instruction_region(
+        original_instructions, candidate_instructions, address,
+        (original_calls[221][0], original_calls[249][0]),
+        (candidate_calls[221][0], candidate_calls[249][0]),
+        (fa["shared_setup_offset"], fa["shared_call_offset"]),
+        (fb["shared_setup_offset"], fb["shared_call_offset"]))
+    if integer["size"] != 227 or vector["size"] != 767:
+        raise ValueError("typed negation region extent changed")
+    for key in ("scalar_vf00_prefix", "float4_prefix"):
+        if fa[key]["prefix_bytes"] != fb[key]["prefix_bytes"]:
+            raise ValueError("typed negation region predecessor prefix changed")
+    return dict(integer=integer, float4=vector,
+                scalar_vf00_prefix_exact=True, float4_vf00_prefix_exact=True)
+
+
 def run(object_path, config_path):
     config = json.loads(Path(config_path).read_text())
     expected = config["call_sequence_diagnostic"]
@@ -469,6 +549,16 @@ def run(object_path, config_path):
         if emission != expected["float_emission_continuation"]:
             raise ValueError("float emission continuation checkpoint changed")
         result["float_emission_continuation"] = emission
+    if "typed_negation_regions" in expected:
+        if "float_emission_continuation" not in result:
+            raise ValueError("typed negation regions require float emission contract")
+        regions = verify_typed_negation_regions(
+            decoded_instructions(original, address, original_text),
+            decoded_instructions(candidate, address, candidate_text),
+            calls_original, calls_candidate, address, spills, continuation, emission)
+        if regions != expected["typed_negation_regions"]:
+            raise ValueError("typed negation region checkpoint changed")
+        result["typed_negation_regions"] = regions
     return dict(result, original_extent=size, original_lsda_rows=original_rows,
                 ordered_calls_equal=True, strict_partial_credit=False,
                 equal_call_offsets=sum(a == b for a, b in zip(calls_original, calls_candidate)))

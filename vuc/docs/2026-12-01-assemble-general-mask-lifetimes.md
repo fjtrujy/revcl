@@ -1,0 +1,44 @@
+# General expression assembler: typed negation mask lifetimes
+
+This investigation continues from the [dual-continuation diagnostics](2026-12-01-assemble-general-float-continuation.md). The independently verified original-placement and original-extent checkpoints remain unchanged.
+
+## Typed negation milestone
+
+`AssembleExprGeneralSharedFloatMaskLifetimeDec01.cpp` uses the ordinary direct Float4 `vf00` emission, retaining the deferred channel read and scalar value-capture helper. The scalar generated-zero condition is classified as likely. This is a source reconstruction hypothesis, not proof of the original annotation. The altered register allocation restores the exact scalar and Float4 `vf00` operand prefixes (ESI and EBX respectively), and all four emission edges reach their original corresponding continuation. The two exact 17- and 23-byte shared instruction sequences are retained.
+
+The complete integer negation region and Float4 emission region now match after adjusting only the direct-call relocation displacements. All other instructions, including relative branch encodings, match at corresponding offsets:
+
+| Region | Original start | Candidate start | Size | Calls | Exact non-call bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Integer negation | 6083 | 6086 | 227 | 7 | 192 |
+| Float4 negation (recursive call through final suffix branch) | 7195 | 7199 | 767 | 28 | 627 |
+
+The normalized instruction-region verifier authenticates every instruction boundary and direct call target, and permits external branches only to the independently verified shared continuations. It rejects modified immediate, register, memory or relative branch instructions. This is separate structural evidence; it does not change the strict comparator or award original-offset credit.
+
+The Float4 channel test is the original memory byte-test, with the full mask loaded after both string extraction calls. The entire suffix construction keeps the original single mask snapshot and per-component tests. The final Float4 c_str-to-suffix-constructor interval is the original 78 bytes. The scalar `vf00` prefix has recovered the original ESI value store, but the scalar mask itself is still captured earlier than in the original.
+
+| Property | Original | UnitNear | MaskLifetime |
+| --- | ---: | ---: | ---: |
+| Extent | 7990 | 7992 | 7994 |
+| Equal-offset bytes | 7990 | 1434 | 795 |
+| Frame | 588 | 588 | 588 |
+| Ordered calls | 252 | 252 | 252 |
+| Recursive setup | 4102 | 4102 | 4105 |
+| Float setup | 6539 | 6539 | 6543 |
+| Protected constructor | 6241 | 6240 | 6244 |
+| Cleanup pad | 7972 | 7974 | 7976 |
+| LSDA matching bytes | 21 | 16 | 16 |
+
+All three historical wrappers reproduce relocated SHA-256 `89c8d123e79cb6c2d3dff3078711f92555ed1467024b8f1362f93142a0011fed`, 440 verified relocations and 885 authenticated literal bytes. The LSDA rows are `[[76,6140,0,0],[6244,5,7976,0],[6265,1729,0,0]]`. The 3-byte displacement before the now-exact integer region induces one compiler alignment byte after it, so correcting the earlier placement is a promising route to both the original extent and exception table. The selected strict floor remains 1918/7990.
+
+Example verification using the historical compiler wrapper:
+
+```sh
+"$COMPILER" -O2 -frename-registers -falign-jumps=2 -I vuc/src \
+  -c vuc/probes/AssembleExprGeneralSharedFloatMaskLifetimeDec01.cpp -o /tmp/mask-lifetime.o
+python3 vuc/scripts/match_call_sequence_diagnostic.py \
+  --object /tmp/mask-lifetime.o \
+  --config vuc/config/assemble_expr_general_shared_float_mask_lifetime_diagnostic_dec01.json
+```
+
+For scratch experiments, removing the later unrelated owner functions and unused stream/vector declarations while retaining BroadcastMove and AssembleExprReg in their existing source order reproduces the relocated function SHA of the two prior unit checkpoints and the deferred-mask variant. This reduces compile cost. Every retained checkpoint is rebuilt in the full unit with all three wrappers.
