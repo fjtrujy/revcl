@@ -26,6 +26,45 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid direct-call"):
             diagnostic.direct_calls(code, 0x1000, text.replace("call 0x100f", "jmp 0x100f"))
 
+    def test_negation_spill_contract_requires_complete_original_instructions(self):
+        relocations = {"_Znwj": "0x2000", "_ZN12MLGameStringC1EPKcb": "0x3000",
+                       "_ZN12MLGameStringC1ERKS_": "0x4000"}
+        destinations = [0x2000, 0x2000, 0x3000, 0x2000, 0x2000, 0x4000, 0x2000]
+        intervals = [["89c3"], ["895808", "89853cfeffff"], [], ["898538feffff"], [],
+                     ["8b9538feffff", "89560c", "c7042414000000"], []]
+
+        def build(prefix=0, changed=None):
+            code = bytearray(b"\x90" * prefix)
+            calls, instructions = [], [(i, b"\x90", "nop") for i in range(prefix)]
+            for i, destination in enumerate(destinations):
+                offset = len(code)
+                call = b"\xe8" + (destination - 0x1000 - offset - 5).to_bytes(4, "little", signed=True)
+                calls.append((offset, destination))
+                instructions.append((offset, call, "call"))
+                code.extend(call)
+                for j, encoding in enumerate(intervals[i]):
+                    if changed and changed[:2] == (i, j):
+                        encoding = changed[2]
+                    insn = bytes.fromhex(encoding)
+                    instructions.append((len(code), insn, "mov"))
+                    code.extend(insn)
+            return bytes(code), calls, instructions
+
+        a, ac, ai = build()
+        b, bc, bi = build(prefix=3)
+        result = diagnostic.verify_negation_spills(a, b, ac, bc, ai, bi, relocations)
+        self.assertEqual(result["second_int_slot"], -0x1c8)
+        self.assertEqual(result["post_copy_size"], 16)
+        self.assertEqual(result["candidate_call_offsets"], [o + 3 for o, _ in ac])
+        for changed in ((0, 0, "89c6"), (1, 0, "895008"), (1, 1, "898538feffff"),
+                        (3, 0, "898534feffff"), (5, 0, "8b8d38feffff")):
+            with self.subTest(changed=changed):
+                b, bc, bi = build(changed=changed)
+                with self.assertRaisesRegex(ValueError, "integer negation .* changed"):
+                    diagnostic.verify_negation_spills(a, b, ac, bc, ai, bi, relocations)
+        with self.assertRaisesRegex(ValueError, "not unique"):
+            diagnostic.verify_negation_spills(a, a, ac, ac + ac, ai, ai, relocations)
+
     def test_retained_contracts_are_not_selected_for_strict_credit(self):
         config = ROOT / "vuc/config"
         selected = json.loads((config / "gas_configured_partial_candidates.json").read_text())
@@ -33,7 +72,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
         for suffix, extent, overlap in (("independent_call_sequence", 7990, 699),
                                         ("independent_emission_layout", 7986, 1527),
                                         ("checked_constant_receiver", 7976, 389),
-                                        ("named_memory_lsda", 7974, 616)):
+                                        ("named_memory_lsda", 7974, 616),
+                                        ("negation_spill_owner", 7984, 412)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]

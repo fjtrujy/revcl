@@ -74,3 +74,5 @@ python3 vuc/scripts/match_call_sequence_diagnostic.py \
 ```
 
 The retained four diagnostic contracts pass this audit on all three historical wrappers (twelve checks). Equal direct-call offsets are 13, 45, 3 and 12, respectively; the destination sequence is identical in all four. This remains a linear machine-code audit, not a proof of runtime semantics.
+
+Follow-up: [integer-negation spill ownership](2026-12-01-assemble-general-negation-spill.md) restores the original first Int register, both spill slots and complete post-copy interval in a separate all-call diagnostic.

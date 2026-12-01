@@ -16,9 +16,9 @@ import match_probe as matcher
 import match_structure as structure
 
 
-def direct_calls(code, address, text):
-    """Return ordered (offset, destination) pairs from complete disassembly."""
-    calls = []
+def decoded_instructions(code, address, text):
+    """Validate complete disassembly and retain instruction boundaries."""
+    instructions = []
     consumed = 0
     for line in text.splitlines():
         parts = line.split("\t")
@@ -29,14 +29,65 @@ def direct_calls(code, address, text):
         if offset != consumed or not insn or code[offset:offset + len(insn)] != insn:
             raise ValueError("call diagnostic disassembly mismatch")
         consumed += len(insn)
+        instructions.append((offset, insn, parts[2].split()[0]))
+    if consumed != len(code):
+        raise ValueError("incomplete call diagnostic disassembly")
+    return instructions
+
+
+def direct_calls(code, address, text):
+    """Return ordered (offset, destination) pairs from complete disassembly."""
+    calls = []
+    for offset, insn, mnemonic in decoded_instructions(code, address, text):
         if insn[0] == 0xe8:
-            if len(insn) != 5 or parts[2].split()[0] != "call":
+            if len(insn) != 5 or mnemonic != "call":
                 raise ValueError("invalid direct-call instruction")
             destination = address + offset + 5 + int.from_bytes(insn[1:], "little", signed=True)
             calls.append((offset, destination))
-    if consumed != len(code):
-        raise ValueError("incomplete call diagnostic disassembly")
     return calls
+
+
+def verify_negation_spills(original, candidate, original_calls, candidate_calls,
+                           original_instructions, candidate_instructions, relocations):
+    """Audit the three allocation owners, independently of function extent.
+
+    The uniquely occurring seven-call sequence identifies integer negation.
+    Require complete original instructions at their corresponding allocation
+    intervals, including the complete post-copy interval. No credit is granted.
+    """
+    allocate = int(relocations["_Znwj"], 0)
+    literal = int(relocations["_ZN12MLGameStringC1EPKcb"], 0)
+    copy = int(relocations["_ZN12MLGameStringC1ERKS_"], 0)
+    pattern = [allocate, allocate, literal, allocate, allocate, copy, allocate]
+
+    def locate(calls):
+        destinations = [d for _, d in calls]
+        matches = [i for i in range(len(calls) - 6) if destinations[i:i + 7] == pattern]
+        if len(matches) != 1:
+            raise ValueError("integer negation call sequence is not unique")
+        return [o for o, _ in calls[matches[0]:matches[0] + 7]]
+
+    a, b = locate(original_calls), locate(candidate_calls)
+    storage = ((0, "89c3"),          # mov ebx,eax: first Int
+               (1, "895808"),        # mov [eax+8],ebx: Sub owns first Int
+               (1, "89853cfeffff"),  # mov [ebp-0x1c4],eax: Sub
+               (3, "898538feffff"))  # mov [ebp-0x1c8],eax: second Int
+    for interval, encoding in storage:
+        instruction = bytes.fromhex(encoding)
+        for offsets, instructions in ((a, original_instructions), (b, candidate_instructions)):
+            matches = [o for o, insn, _ in instructions
+                       if offsets[interval] + 5 <= o < offsets[interval + 1]
+                       and insn == instruction]
+            if len(matches) != 1:
+                raise ValueError("integer negation allocation storage changed: " + encoding)
+    post = original[a[5] + 5:a[6]]
+    if post != bytes.fromhex("8b9538feffff89560cc7042414000000"):
+        raise ValueError("original integer negation post-copy interval changed")
+    if candidate[b[5] + 5:b[6]] != post:
+        raise ValueError("integer negation post-copy interval changed")
+    return dict(original_call_offsets=a, candidate_call_offsets=b,
+                first_int_register="ebx", sub_slot=-0x1c4, second_int_slot=-0x1c8,
+                post_copy_bytes=post.hex(), post_copy_size=len(post))
 
 
 def run(object_path, config_path):
@@ -76,8 +127,10 @@ def run(object_path, config_path):
     prologue = bytes.fromhex("5589e557565381ec")
     if original[:8] != prologue or candidate[:12] != original[:12]:
         raise ValueError("call diagnostic stack frame changed")
-    calls_original = direct_calls(original, address, structure.disassemble(original, address))
-    calls_candidate = direct_calls(candidate, address, structure.disassemble(candidate, address))
+    original_text = structure.disassemble(original, address)
+    candidate_text = structure.disassemble(candidate, address)
+    calls_original = direct_calls(original, address, original_text)
+    calls_candidate = direct_calls(candidate, address, candidate_text)
     if [d for _, d in calls_candidate] != [d for _, d in calls_original]:
         raise ValueError("ordered direct call sequence changed")
     table = next(s for s in target["sections"] if s["name"] == ".gcc_except_table")
@@ -100,6 +153,14 @@ def run(object_path, config_path):
     for key, value in result.items():
         if expected[key] != value:
             raise ValueError("call diagnostic checkpoint changed: " + key)
+    if "negation_spills" in expected:
+        spills = verify_negation_spills(
+            original, candidate, calls_original, calls_candidate,
+            decoded_instructions(original, address, original_text),
+            decoded_instructions(candidate, address, candidate_text), relocations)
+        if spills != expected["negation_spills"]:
+            raise ValueError("integer negation spill checkpoint changed")
+        result["negation_spills"] = spills
     return dict(result, original_extent=size, original_lsda_rows=original_rows,
                 ordered_calls_equal=True, strict_partial_credit=False,
                 equal_call_offsets=sum(a == b for a, b in zip(calls_original, calls_candidate)))

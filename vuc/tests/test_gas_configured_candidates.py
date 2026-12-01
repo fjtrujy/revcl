@@ -237,13 +237,13 @@ class GasConfiguredCandidatesTests(unittest.TestCase):
     def test_general_assembler_diagnostic_does_not_receive_partial_credit(self):
         selected = json.loads((CONFIG / "gas_configured_partial_candidates.json").read_text())
         floors = json.loads((CONFIG / "gas_configured_partial_checkpoints.json").read_text())
-        manifest = "vuc/config/assemble_expr_general_named_memory_temporary_partial_dec01.json"
+        manifest = "vuc/config/assemble_expr_general_likely_return_partial_dec01.json"
         self.assertIn(manifest, selected)
-        for suffix in ("memory_ownership", "grouped_ownership", "negation_extent", "shared_recursive", "independent_memory", "independent_call_sequence", "independent_emission_layout", "checked_constant_receiver", "named_memory_lsda"):
+        for suffix in ("memory_ownership", "grouped_ownership", "negation_extent", "shared_recursive", "independent_memory", "independent_call_sequence", "independent_emission_layout", "checked_constant_receiver", "named_memory_lsda", "negation_spill_owner"):
             diagnostic = f"vuc/config/assemble_expr_general_{suffix}_diagnostic_dec01.json"
             self.assertNotIn(diagnostic, selected)
             self.assertNotIn(diagnostic, floors)
-        self.assertEqual(floors[manifest]["exact_bytes_floor"], 1883)
+        self.assertEqual(floors[manifest]["exact_bytes_floor"], 1918)
         self.assertEqual(floors[manifest]["relocations"], 441)
         self.assertEqual(floors[manifest]["verified_literal_bytes"], 410)
 
