@@ -127,6 +127,115 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "recursive continuation"):
                     verify(corrupt=mutation)
 
+    def test_float_emission_continuation_checks_both_suffix_predecessors(self):
+        def build(alternative=False):
+            blob, instructions, calls, labels, fixups = bytearray(), [], [], {}, []
+            def emit(encoded):
+                b = bytes.fromhex(encoded)
+                instructions.append((len(blob), b, "fixture"))
+                blob.extend(b)
+            def label(name):
+                labels[name] = len(blob)
+            def jump(opcode, dest, length=4):
+                fixups.append((len(instructions), dest, length))
+                emit(opcode + "00" * length)
+            def call(index):
+                self.assertEqual(len(calls), index)
+                dest = {199: 0x1000, 200: 0x2000, 209: 0x3000,
+                        239: 0x1000, 248: 0x3000}.get(index, 0x4000)
+                calls.append((len(blob), dest))
+                emit("e8" + (dest - len(blob) - 5).to_bytes(4, "little", signed=True).hex())
+            for i in range(199):
+                call(i)
+            call(199)
+            emit("898548feffff")
+            emit("83ff0f")
+            jump("74", "scalar_empty", 1)
+            emit("85ff")
+            jump("75", "scalar_suffix", 1)
+            label("scalar_empty")
+            emit("b886220708")
+            label("scalar_args")
+            for x in ("8b8d4cfeffff", "8b9550feffff", "894c2410",
+                      "8b8d48feffff", "89542414"):
+                emit(x)
+            label("shared")
+            for x in ("89442408", "bac62b0708", "8b4514", "894c240c",
+                      "89542404", "890424"):
+                emit(x)
+            call(200)
+            jump("e9", "after_scalar")
+            label("scalar_suffix")
+            for i in range(201, 210):
+                call(i)
+            emit("8b856cffffff")
+            jump("e9", "scalar_args")
+            label("after_scalar")
+            for i in range(210, 240):
+                call(i)
+            emit("898554feffff")
+            emit("83fe0f")
+            jump("74", "float_empty", 1)
+            emit("85f6")
+            jump("75", "float_suffix", 1)
+            label("float_empty")
+            emit("b886220708")
+            label("float_args")
+            prefix = (("8b8d58feffff", "be5d280708", "89742410", "894c2414", "8b8d54feffff")
+                      if alternative else ("b95d280708", "8b9d58feffff",
+                      "894c2410", "8b8d54feffff", "895c2414"))
+            for x in prefix:
+                emit(x)
+            label("float_jump")
+            jump("e9", "shared")
+            label("float_suffix")
+            for i in range(240, 249):
+                call(i)
+            emit("8b4580")
+            label("suffix_return")
+            jump("e9", "float_args")
+            for i in range(249, 252):
+                call(i)
+            for i, dest, n in fixups:
+                offset, old, mnemonic = instructions[i]
+                replacement = old[:-n] + (labels[dest] - offset - len(old)).to_bytes(n, "little", signed=True)
+                blob[offset:offset+len(old)] = replacement
+                instructions[i] = (offset, replacement, mnemonic)
+            return bytes(blob), instructions, calls, labels
+
+        original, oi, oc, _ = build()
+        relocations = {"_ZN15InstructionList3AddEPKcz": "0x2000",
+                       "_ZNK12MLGameString5c_strEv": "0x1000",
+                       "_ZN12MLTempStringpLERKS_": "0x3000"}
+        def verify(alternative=False, mutate=None):
+            b, bi, bc, labels = build(alternative)
+            if mutate:
+                key, relative, replacement = mutate
+                offset = labels[key] + relative
+                i = next(i for i, x in enumerate(bi) if x[0] == offset)
+                old = bi[i][1]
+                new = bytes.fromhex(replacement)
+                self.assertEqual(len(old), len(new))
+                bi[i] = (offset, new, "fixture")
+                b = b[:offset] + new + b[offset+len(old):]
+            return diagnostic.verify_float_emission_continuation(
+                original, b, oc, bc, oi, bi, relocations)
+        self.assertTrue(verify()["shared_setup_exact"])
+        result = verify(True)
+        self.assertEqual(result["shared_setup_equal_bytes"], 23)
+        self.assertNotEqual(result["candidate"]["float4_prefix"]["prefix_bytes"],
+                            result["original"]["float4_prefix"]["prefix_bytes"])
+        for mutation in (("float_empty", 0, "b887220708"),
+                         ("float_args", 0, "b95e280708"),
+                         ("float_args", 11, "894c2414"),
+                         ("float_jump", 0, "e900000000"),
+                         ("suffix_return", 0, "e900000000"),
+                         ("shared", 0, "8944240c"),
+                         ("scalar_args", 0, "8b8d50feffff")):
+            with self.subTest(mutation=mutation):
+                with self.assertRaisesRegex(ValueError, "float emission continuation"):
+                    verify(mutate=mutation)
+
     def test_retained_contracts_are_not_selected_for_strict_credit(self):
         config = ROOT / "vuc/config"
         selected = json.loads((config / "gas_configured_partial_candidates.json").read_text())
@@ -139,7 +248,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                                         ("negation_spill_extent", 7990, 988),
                                         ("shared_recursive_extent", 7990, 1043),
                                         ("shared_recursive_likely", 7990, 1079),
-                                        ("shared_recursive_near", 8014, 1889)):
+                                        ("shared_recursive_near", 8014, 1889),
+                                        ("shared_float_emission", 7996, 794)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]

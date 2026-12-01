@@ -211,6 +211,167 @@ def verify_recursive_continuation(original, candidate, original_instructions,
                 shared_setup_exact=(equal == 17))
 
 
+
+def verify_float_emission_continuation(original, candidate, original_calls, candidate_calls,
+                                       original_instructions, candidate_instructions, relocations):
+    """Audit the common Float4/scalar subtraction emission.
+
+    This narrow contract checks both argument-producing paths, the empty
+    and nonempty suffix edges, and the same exact outgoing-argument tail.
+    The original ordered call sequence is a prerequisite. This is diagnostic
+    evidence, not proof of semantic equivalence or strict byte identity.
+    """
+    add = int(relocations["_ZN15InstructionList3AddEPKcz"], 0)
+    cstr = int(relocations["_ZNK12MLGameString5c_strEv"], 0)
+    append = int(relocations["_ZN12MLTempStringpLERKS_"], 0)
+    setup = bytes.fromhex("89442408bac62b07088b4514894c240c89542404890424")
+
+    def require(ok, detail):
+        if not ok:
+            raise ValueError("float emission continuation " + detail)
+
+    def audit(blob, calls, instructions):
+        require(len(calls) == 252, "ordered call extent changed")
+        for index, dest in ((199, cstr), (200, add), (209, append),
+                            (239, cstr), (248, append)):
+            require(calls[index][1] == dest, "call anchor changed")
+        pos = {o: i for i, (o, _, _) in enumerate(instructions)}
+
+        def branch(o, b):
+            if len(b) == 5 and b[0] == 0xe9:
+                return o + 5 + int.from_bytes(b[1:], "little", signed=True)
+            if len(b) == 2 and b[0] in (0x74, 0x75, 0xeb):
+                return o + 2 + int.from_bytes(b[1:], "little", signed=True)
+            raise ValueError("float emission continuation unsupported branch")
+
+        def interval(start, end):
+            require(start in pos and end in pos and start <= end,
+                    "invalid instruction interval")
+            return instructions[pos[start]:pos[end]]
+
+        def interpret(seq, values, registers, stores):
+            # The verified prefix is only MOV instructions. Track values
+            # originating in the actual frame slots or original literals.
+            for _, b, _ in seq:
+                if len(b) == 5 and 0xb8 <= b[0] <= 0xbf:
+                    literal = int.from_bytes(b[1:], "little")
+                    require(literal in values, "unexpected immediate")
+                    registers[b[0] - 0xb8] = values[literal]
+                elif len(b) == 6 and b[0] == 0x8b and (b[1] & 0xc7) == 0x85:
+                    slot = int.from_bytes(b[2:], "little", signed=True)
+                    require(slot in values, "unexpected frame slot")
+                    registers[(b[1] >> 3) & 7] = values[slot]
+                elif len(b) == 3 and b[0] == 0x8b and (b[1] & 0xc7) == 0x45:
+                    require(b[2] in values, "unexpected incoming frame argument")
+                    registers[(b[1] >> 3) & 7] = values[b[2]]
+                elif len(b) == 4 and b[0] == 0x89 and (b[1] & 0xc7) == 0x44 and b[2] == 0x24:
+                    reg, slot = (b[1] >> 3) & 7, b[3]
+                    require(reg in registers and slot not in stores,
+                            "unowned or duplicate outgoing argument")
+                    stores[slot] = registers[reg]
+                elif len(b) == 3 and b[0] == 0x89 and (b[1] & 0xc7) == 0x04 and b[2] == 0x24:
+                    reg = (b[1] >> 3) & 7
+                    require(reg in registers and 0 not in stores,
+                            "unowned or duplicate list argument")
+                    stores[0] = registers[reg]
+                else:
+                    require(False, "unexpected argument instruction")
+
+        call = calls[200][0]
+        shared = call - len(setup)
+        require(blob[shared:call] == setup, "shared setup bytes changed")
+        tail = interval(shared, call)
+        require(len(tail) == 6, "shared setup boundaries changed")
+        prefixes = []
+        # The scalar path has two dynamic operand texts in frame slots;
+        # Float4's no-zero-register branch supplies the vf00 literal.
+        for anchor, end, frame_dest, frame_value, frame_zero, suffix_call, suffix_slot in (
+            (199, shared, -0x1b8, -0x1b0, -0x1b4, 209, -0x94),
+            (239, calls[240][0], -0x1ac, -0x1a8, None, 248, -0x80),
+        ):
+            region = interval(calls[anchor][0] + 5, end)
+            require(region[0][1] == b"\x89\x85" + frame_dest.to_bytes(4, "little", signed=True),
+                    "destination text storage changed")
+            empty = bytes.fromhex("b886220708")
+            found = [i for i, (_, b, _) in enumerate(region) if b == empty]
+            require(len(found) == 1, "empty suffix entry changed")
+            k = found[0]
+            require(k >= 4, "missing suffix guard")
+            cmp, je, test, jne = region[k-4:k]
+            require(len(cmp[1]) == 3, "suffix comparison extent changed")
+            reg = cmp[1][1] & 7
+            require(cmp[1] == bytes((0x83, 0xf8 | reg, 15)) and
+                    test[1] == bytes((0x85, 0xc0 | (reg << 3) | reg)),
+                    "suffix guard changed")
+            require(je[1][0] == 0x74 and jne[1][0] == 0x75 and
+                    branch(je[0], je[1]) == region[k][0],
+                    "empty suffix branch changed")
+            nonempty = branch(jne[0], jne[1])
+            require(nonempty in pos and nonempty < calls[suffix_call][0],
+                    "nonempty suffix entry changed")
+            # The actual suffix result rejoins after the empty literal load.
+            suffix_result = calls[suffix_call][0] + 5
+            seq = instructions[pos[suffix_result]:pos[suffix_result]+2]
+            expected_load = (b"\x8b\x45" + suffix_slot.to_bytes(1, "little", signed=True)
+                             if suffix_slot >= -128 else
+                             b"\x8b\x85" + suffix_slot.to_bytes(4, "little", signed=True))
+            require(seq[0][1] == expected_load and seq[1][1][0] == 0xe9 and
+                    branch(seq[1][0], seq[1][1]) == region[k][0] + 5,
+                    "nonempty suffix return changed")
+            if anchor == 239:
+                jumps = [i for i in range(k, len(region)) if region[i][1][0] == 0xe9]
+                require(len(jumps) == 1, "Float4 jump is not unique")
+                j = jumps[0]
+                require(branch(region[j][0], region[j][1]) == shared,
+                        "Float4 jump does not reach scalar continuation")
+                prefix = region[k:j]
+                jump = region[j][0]
+                require(nonempty == jump + 5, "Float4 suffix path does not follow jump")
+            else:
+                prefix = region[k:]
+                jump = None
+                after_call = instructions[pos[call]+1]
+                require(after_call[1][0] == 0xe9 and
+                        nonempty == after_call[0] + len(after_call[1]),
+                        "scalar suffix path does not follow emission return")
+            values = {0x08072286: "empty", 0x0807285d: "vf00",
+                      frame_dest: "destination", frame_value: "value",
+                      0x08072bc6: "format", 20: "list"}
+            if frame_zero is not None:
+                values[frame_zero] = "zero"
+            expected_zero = "zero" if frame_zero is not None else "vf00"
+            for suffix in ("empty", "suffix"):
+                regs, outgoing = {}, {}
+                if suffix == "empty":
+                    interpret(prefix, values, regs, outgoing)
+                else:
+                    regs[0] = "suffix"
+                    interpret(prefix[1:], values, regs, outgoing)
+                require(regs.get(0) == suffix and regs.get(1) == "destination" and
+                        outgoing == {16: expected_zero, 20: "value"},
+                        "predecessor argument ownership changed")
+                interpret(tail, values, regs, outgoing)
+                require(outgoing == {0: "list", 4: "format", 8: suffix,
+                                     12: "destination", 16: expected_zero, 20: "value"},
+                        "shared outgoing arguments changed")
+            prefixes.append(dict(empty_suffix_offset=region[k][0],
+                                 nonempty_suffix_offset=nonempty,
+                                 suffix_return_offset=seq[1][0],
+                                 jump_offset=jump,
+                                 prefix_bytes=b"".join(x[1] for x in prefix).hex()))
+        return dict(shared_setup_offset=shared, shared_call_offset=call,
+                    shared_setup_size=len(setup), shared_setup_bytes=setup.hex(),
+                    scalar_prefix=prefixes[0], float4_prefix=prefixes[1],
+                    float4_call_interval=calls[240][0] - calls[239][0])
+
+    require([d for _, d in original_calls] == [d for _, d in candidate_calls],
+            "ordered call sequence changed")
+    a = audit(original, original_calls, original_instructions)
+    b = audit(candidate, candidate_calls, candidate_instructions)
+    return dict(original=a, candidate=b, shared_setup_equal_bytes=len(setup),
+                shared_setup_exact=True)
+
+
 def run(object_path, config_path):
     config = json.loads(Path(config_path).read_text())
     expected = config["call_sequence_diagnostic"]
@@ -291,6 +452,16 @@ def run(object_path, config_path):
         if continuation != expected["recursive_continuation"]:
             raise ValueError("recursive continuation checkpoint changed")
         result["recursive_continuation"] = continuation
+    if "float_emission_continuation" in expected:
+        if "recursive_continuation" not in result:
+            raise ValueError("float emission continuation requires recursive contract")
+        emission = verify_float_emission_continuation(
+            original, candidate, calls_original, calls_candidate,
+            decoded_instructions(original, address, original_text),
+            decoded_instructions(candidate, address, candidate_text), relocations)
+        if emission != expected["float_emission_continuation"]:
+            raise ValueError("float emission continuation checkpoint changed")
+        result["float_emission_continuation"] = emission
     return dict(result, original_extent=size, original_lsda_rows=original_rows,
                 ordered_calls_equal=True, strict_partial_credit=False,
                 equal_call_offsets=sum(a == b for a, b in zip(calls_original, calls_candidate)))
