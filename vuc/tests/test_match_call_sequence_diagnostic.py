@@ -249,7 +249,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                                         ("shared_recursive_extent", 7990, 1043),
                                         ("shared_recursive_likely", 7990, 1079),
                                         ("shared_recursive_near", 8014, 1889),
-                                        ("shared_float_emission", 7996, 794)):
+                                        ("shared_float_emission", 7996, 794),
+                                        ("shared_float_unit_near", 7992, 1434)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]

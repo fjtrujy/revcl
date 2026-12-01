@@ -47,3 +47,11 @@ python3 vuc/scripts/match_call_sequence_diagnostic.py \
 ```
 
 The helper and channel value capture are reconstruction hypotheses, not an authenticated original source API. The remaining target is original placement, mask lifetime and complete exception metadata while preserving both shared continuations.
+
+## Compilation-unit context checkpoint
+
+`AssembleExprGeneralSharedFloatUnitNearDec01.cpp` places the recovered expression body and float helper alongside the genuine neighbouring assembler implementations. The experiment uses external `AssembleFunCall` linkage, the captured register constructor signatures and constant-expression constructor body ownership. It does not replace the independently accepted neighbouring functions.
+
+All three historical wrappers reproduce SHA-256 `117dd528f0d77089a78c6ac5af649f90c548abb33bbde53599b8a28189f773c6`, 440 verified relocations and 885 authenticated literal bytes across the compilation unit. The function is 7992 bytes, with 1434 equal-offset bytes, all 252 direct calls and the original frame and spill ownership. Both shared setups are now at their original offsets: recursive 4102 and floating-point 6539 (`0x08053b8b`), with calls at 4119 and 6562 respectively. The protected constructor and subsequent allocation are one byte early (6240 and 6261), the cleanup pad is two bytes late (7974), and the LSDA rows are `[[76,6136,0,0],[6240,5,7974,0],[6261,1731,0,0]]`. Sixteen of the 21 LSDA bytes match.
+
+This remains a diagnostic: neither the neighbouring bodies nor this expression body earn additional strict byte credit from the combined compilation unit. The selected strict floor remains 1918/7990.
