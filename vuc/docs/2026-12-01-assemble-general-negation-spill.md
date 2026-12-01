@@ -76,3 +76,5 @@ python3 vuc/scripts/match_call_sequence_diagnostic.py \
 The same command with `NegationSpillExtent` and `assemble_expr_general_negation_spill_extent_diagnostic_dec01.json` verifies the original-length checkpoint.
 
 The optional `negation_spills` contract identifies the unique seven-call sequence, validates instruction boundaries against complete disassembly, checks the first Int register and the two independent spill stores, and compares the entire original post-copy interval. Its checks are diagnostic only. The strict acceptance path is unchanged. Remaining work: restore relative instruction placement, the original recursive argument continuation and protected exception table while preserving independent memory returns and the recovered allocation ownership.
+
+Follow-up: [shared recursive continuation](2026-12-01-assemble-general-recursive-continuation.md) reproduces the exact shared argument setup without losing the recovered spill ownership or original extent.

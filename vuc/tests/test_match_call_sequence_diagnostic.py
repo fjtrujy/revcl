@@ -65,6 +65,68 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not unique"):
             diagnostic.verify_negation_spills(a, a, ac, ac + ac, ai, ai, relocations)
 
+    def test_recursive_continuation_verifies_both_predecessors_and_argument_flow(self):
+        def build(alternative=False, corrupt=None):
+            code = bytearray()
+            instructions = []
+            def emit(encoded):
+                b = bytes.fromhex(encoded)
+                instructions.append((len(code), b, "fixture"))
+                code.extend(b)
+            def branch(opcode, dest):
+                emit(opcode + (dest - len(code) - len(bytes.fromhex(opcode)) - 4)
+                     .to_bytes(4, "little", signed=True).hex())
+            emit("83f801")
+            branch("0f84", 9)
+            for x in ("8b4514", "8944240c", "8b470c", "89442408"):
+                emit(x)
+            setup = (("8b7d08", "8b450c", "893c24", "89442404") if alternative
+                     else ("8b4d0c", "8b7d08", "894c2404", "893c24"))
+            for x in setup:
+                emit(x)
+            branch("e8", 0)
+            alloc = len(code)
+            branch("e8", 0x1000)
+            for x in ("89700c", "8b9d3cfeffff", "8b4f0c", "c7400405000000",
+                      "8b7d14", "c70008300000", "895808", "894810", "897c240c"):
+                emit(x)
+            branch("e9", 19)
+            if corrupt:
+                index, replacement = corrupt
+                offset, old, mnemonic = instructions[index]
+                new = bytes.fromhex(replacement)
+                self.assertEqual(len(old), len(new))
+                instructions[index] = (offset, new, mnemonic)
+                code[offset:offset+len(new)] = new
+            return bytes(code), instructions, [alloc]
+
+        original, oi, oc = build()
+        def verify(alternative=False, corrupt=None):
+            b, bi, bc = build(alternative, corrupt)
+            return diagnostic.verify_recursive_continuation(
+                original, b, oi, bi, {"original_call_offsets": oc,
+                                      "candidate_call_offsets": bc},
+                0, {"_ZTVN2IR10BinOp_DataE": "0x3000"})
+
+        self.assertTrue(verify()["shared_setup_exact"])
+        changed = verify(True)
+        self.assertFalse(changed["shared_setup_exact"])
+        self.assertEqual(changed["shared_setup_equal_bytes"], 8)
+        self.assertEqual(changed["candidate"]["shared_setup_size"], 17)
+        self.assertEqual(changed["candidate"]["negation_tail_size"], 43)
+        for mutation in ((1, "0f8401000000"),   # wrong unary-plus entry
+                         (3, "8954240c"),       # wrong outgoing list register
+                         (4, "8b460c"),         # wrong unary-plus receiver
+                         (5, "8944240c"),       # overwrite list, not expression
+                         (8, "89442404"),       # target not from its frame slot
+                         (10, "e800000000"),    # wrong recursive destination
+                         (14, "8b4e0c"),       # wrong negation rhs receiver
+                         (20, "8974240c"),      # wrong negation list store
+                         (21, "e900000000")):   # wrong negation jump target
+            with self.subTest(mutation=mutation):
+                with self.assertRaisesRegex(ValueError, "recursive continuation"):
+                    verify(corrupt=mutation)
+
     def test_retained_contracts_are_not_selected_for_strict_credit(self):
         config = ROOT / "vuc/config"
         selected = json.loads((config / "gas_configured_partial_candidates.json").read_text())
@@ -74,7 +136,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                                         ("checked_constant_receiver", 7976, 389),
                                         ("named_memory_lsda", 7974, 616),
                                         ("negation_spill_owner", 7984, 412),
-                                        ("negation_spill_extent", 7990, 988)):
+                                        ("negation_spill_extent", 7990, 988),
+                                        ("shared_recursive_extent", 7990, 1043)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]

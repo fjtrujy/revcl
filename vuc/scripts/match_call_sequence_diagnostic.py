@@ -90,6 +90,127 @@ def verify_negation_spills(original, candidate, original_calls, candidate_calls,
                 post_copy_bytes=post.hex(), post_copy_size=len(post))
 
 
+
+def verify_recursive_continuation(original, candidate, original_instructions,
+                                  candidate_instructions, spills, address, relocations):
+    """Audit the shared unary-plus/negation continuation at instruction boundaries.
+
+    Only the observed i386 MOV/JMP/CALL shape is supported. Register allocation
+    may differ; verify actual argument data flow, not an arbitrary byte substring.
+    This structural diagnostic does not establish semantic or strict byte identity.
+    """
+    vtable = (int(relocations["_ZTVN2IR10BinOp_DataE"], 0) + 8).to_bytes(4, "little")
+
+    def audit(code, instructions, calls):
+        def require(condition, detail):
+            if not condition:
+                raise ValueError("recursive continuation " + detail)
+
+        positions = {o: i for i, (o, _, _) in enumerate(instructions)}
+
+        def target(offset, insn, opcode):
+            require(insn.startswith(opcode) and len(insn) == len(opcode) + 4,
+                    "invalid relative branch")
+            return offset + len(insn) + int.from_bytes(insn[len(opcode):], "little", signed=True)
+
+        def frame_load(insn, displacement):
+            require(len(insn) == 3 and insn[0] == 0x8b and
+                    (insn[1] & 0xc7) == 0x45 and insn[2] == displacement,
+                    "frame load changed")
+            reg = (insn[1] >> 3) & 7
+            require(reg not in (4, 5), "invalid argument register")
+            return reg
+
+        def stack_store(insn, reg, displacement):
+            encoding = (bytes((0x89, (reg << 3) | 4, 0x24)) if displacement == 0
+                        else bytes((0x89, (reg << 3) | 0x44, 0x24, displacement)))
+            require(insn == encoding, "outgoing argument store changed")
+
+        start = calls[-1] + 5
+        require(start in positions, "allocation return is not an instruction boundary")
+        seq = instructions[positions[start]:positions[start] + 10]
+        require(len(seq) == 10, "missing negation tail")
+        ins = [x[1] for x in seq]
+        require(ins[0] == bytes.fromhex("89700c"), "left operand store changed")
+        require(len(ins[1]) == 6 and ins[1][0] == 0x8b and
+                (ins[1][1] & 0xc7) == 0x85 and ins[1][2:] == bytes.fromhex("3cfeffff"),
+                "Sub spill load changed")
+        sub = (ins[1][1] >> 3) & 7
+        require(len(ins[2]) == 3 and ins[2][0] == 0x8b and
+                (ins[2][1] & 0xc7) == 0x47 and ins[2][2] == 0x0c,
+                "right operand load changed")
+        rhs = (ins[2][1] >> 3) & 7
+        require(sub != rhs and sub not in (0, 4, 5, 7) and rhs not in (0, 4, 5, 7),
+                "operand register conflict")
+        require(ins[3] == bytes.fromhex("c7400405000000") and
+                ins[4] == bytes.fromhex("8b7d14") and
+                ins[5] == b"\xc7\x00" + vtable and
+                ins[6] == bytes((0x89, 0x40 | (sub << 3), 8)) and
+                ins[7] == bytes((0x89, 0x40 | (rhs << 3), 16)),
+                "BinOp initialization changed")
+        stack_store(ins[8], 7, 12)
+        shared = target(seq[9][0], ins[9], b"\xe9")
+        require(seq[9][0] + len(ins[9]) - start == 43, "negation tail extent changed")
+        require(shared in positions, "negation jump misses an instruction boundary")
+
+        # The alternate predecessor is the unary-plus (operator kind 1) path.
+        k = positions[shared]
+        require(k >= 3, "missing unary-plus prefix")
+        prefix = instructions[k-3:k]
+        p = [x[1] for x in prefix]
+        stack_store(p[1], frame_load(p[0], 20), 12)
+        require(p[2] == bytes.fromhex("8b470c"), "unary-plus child load changed")
+        plus = prefix[0][0]
+        require(shared - plus == 10, "unary-plus prefix extent changed")
+        branches = [o for i, (o, b, _) in enumerate(instructions)
+                    if i and b.startswith(b"\x0f\x84") and len(b) == 6 and
+                    target(o, b, b"\x0f\x84") == plus and
+                    instructions[i-1][1] == bytes.fromhex("83f801")]
+        require(len(branches) == 1, "unary-plus branch is not unique")
+
+        tail = instructions[k:k+6]
+        require(len(tail) == 6, "missing recursive call")
+        a = [x[1] for x in tail]
+        stack_store(a[0], 0, 8)
+        # Both stack arguments are loaded from their incoming frame slots
+        # and stored using the same registers before the shared direct call.
+        loads = {}
+        stores = set()
+        for b in a[1:5]:
+            if b[0] == 0x8b:
+                require(b[-1] in (8, 12), "unexpected frame argument")
+                reg = frame_load(b, b[-1])
+                require(reg not in loads and b[-1] not in loads.values(),
+                        "duplicate frame argument")
+                loads[reg] = b[-1]
+            else:
+                require(b[0] == 0x89 and len(b) in (3, 4), "unexpected setup instruction")
+                reg = (b[1] >> 3) & 7
+                require(reg in loads and loads[reg] not in stores, "argument store before load")
+                stack_store(b, reg, loads[reg] - 8)
+                stores.add(loads[reg])
+        require(stores == {8, 12}, "incomplete recursive arguments")
+        call = tail[5][0]
+        require(call - shared == 17, "shared setup extent changed")
+        require(target(call, a[5], b"\xe8") == 0, "shared call is not self-recursive")
+        return dict(negation_tail_offset=start, negation_tail_size=43,
+                    negation_jump_offset=seq[9][0], unary_plus_branch_offset=branches[0],
+                    unary_plus_prefix_offset=plus, shared_setup_offset=shared,
+                    recursive_call_offset=call, shared_setup_size=17,
+                    shared_setup_bytes=code[shared:call].hex(),
+                    negation_tail_bytes=code[start:seq[9][0]+5].hex())
+
+    a = audit(original, original_instructions, spills["original_call_offsets"])
+    b = audit(candidate, candidate_instructions, spills["candidate_call_offsets"])
+    require_original = "894424088b4d0c8b7d08894c2404893c24"
+    if a["shared_setup_bytes"] != require_original:
+        raise ValueError("original recursive continuation setup changed")
+    equal = sum(x == y for x, y in zip(bytes.fromhex(a["shared_setup_bytes"]),
+                                      bytes.fromhex(b["shared_setup_bytes"])))
+    return dict(original=a, candidate=b, shared_setup_equal_bytes=equal,
+                shared_setup_exact=(equal == 17))
+
+
 def run(object_path, config_path):
     config = json.loads(Path(config_path).read_text())
     expected = config["call_sequence_diagnostic"]
@@ -161,6 +282,15 @@ def run(object_path, config_path):
         if spills != expected["negation_spills"]:
             raise ValueError("integer negation spill checkpoint changed")
         result["negation_spills"] = spills
+    if "recursive_continuation" in expected:
+        if "negation_spills" not in result:
+            raise ValueError("recursive continuation requires negation spill contract")
+        continuation = verify_recursive_continuation(
+            original, candidate, decoded_instructions(original, address, original_text),
+            decoded_instructions(candidate, address, candidate_text), spills, address, relocations)
+        if continuation != expected["recursive_continuation"]:
+            raise ValueError("recursive continuation checkpoint changed")
+        result["recursive_continuation"] = continuation
     return dict(result, original_extent=size, original_lsda_rows=original_rows,
                 ordered_calls_equal=True, strict_partial_credit=False,
                 equal_call_offsets=sum(a == b for a, b in zip(calls_original, calls_candidate)))
