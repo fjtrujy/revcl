@@ -74,13 +74,13 @@
     "relocations": 436,
     "verified_literal_bytes": 410
   },
-  "vuc/config/assemble_assign_exact_exception_frame_partial_dec01.json": {
+  "vuc/config/assemble_assign_memory_unit_partial_dec01.json": {
     "function": "_Z14AssembleAssignPN2IR9Stmt_DataER15InstructionList",
     "address": "0x08054da0",
     "original_size": 5110,
-    "exact_bytes_floor": 2377,
+    "exact_bytes_floor": 2442,
     "relocations": 214,
-    "verified_literal_bytes": 216,
+    "verified_literal_bytes": 885,
     "verified_jump_table_bytes": 0
   },
   "vuc/config/hash_copy_list_owner_partial_nov27.json": {
