@@ -216,7 +216,7 @@ def verify_float_emission_continuation(original, candidate, original_calls, cand
                                        original_instructions, candidate_instructions, relocations):
     """Audit the common Float4/scalar subtraction emission.
 
-    This narrow contract checks both argument-producing paths, the empty
+    This narrow contract checks all four argument-producing paths, the empty
     and nonempty suffix edges, and the same exact outgoing-argument tail.
     The original ordered call sequence is a prerequisite. This is diagnostic
     evidence, not proof of semantic equivalence or strict byte identity.

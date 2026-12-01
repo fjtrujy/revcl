@@ -127,7 +127,7 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "recursive continuation"):
                     verify(corrupt=mutation)
 
-    def test_float_emission_continuation_checks_both_suffix_predecessors(self):
+    def test_float_emission_continuation_checks_all_suffix_predecessors(self):
         def build(alternative=False):
             blob, instructions, calls, labels, fixups = bytearray(), [], [], {}, []
             def emit(encoded):
