@@ -44,3 +44,19 @@ All 252 direct calls, the original 588-byte frame, 21-byte LSDA, 227-byte
 integer and 767-byte Float4 regions, both shared continuation setups, and 54
 of 57 floating-point call offsets remain intact. This is a local source
 ownership hypothesis, not proof of the complete original compilation unit.
+
+## Checked register receiver ownership
+
+A genuine checked register match exposes the name and type fields separately.
+Capturing the component string before converting the formatted register name
+increases the ordinary-flags match to 3800/7990 alone, or **3811/7990** when
+combined with the scalar first-bit hypothesis. The full-unit source
+`AssembleExprGeneralSharedFloatCheckedRegisterDec01.cpp` independently reproduces
+relocated SHA-256 `bfef9cdb8862e86b3cc0f185caf770d5db9e69cde8a6091fb0d7a79a0f1b589b`
+with all three historical wrappers. The original function extent, frame, 252
+ordered direct calls, exact integer and Float4 regions, both shared continuation
+setups and complete LSDA are preserved.
+
+The original ELF's four DWARF compilation units describe start.S, init.c,
+crti.S and crtn.S from the startup/runtime, not IR2Asm. Their producer records
+do not establish the application's compilation flags.

@@ -17,7 +17,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **6** independently verified runtime functions with zero ELF st_size, **234** recovered instruction bytes.
 - **291** total byte-exact bodies (97.65% of named symbols), **94,743** instruction bytes including runtime.
 - Source-reconstructed exact functions occupy **94,509/163,475** original bytes across all known named function extents (**57.8%**). This is a *strict accepted-function extent ratio*, NOT whole-ELF byte matching.
-- **7** selected experimental functions, **2** eligible original-length partials matching **3,918/13,164** bytes
+- **7** selected experimental functions, **2** eligible original-length partials matching **4,014/13,164** bytes
   within those partial functions only.
 - **5** size-independent region experiments matching **8,875/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
@@ -29,7 +29,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 | Original address | Function | Original size | Verified bytes | Missing bytes |
 | --- | --- | ---: | ---: | ---: |
 | 0x080687a0 | `Check(ASTLValExpr*)` | 5174 | 203/5174 | 4971 |
-| 0x08052200 | `Assemble(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7990 | 3715/7990 | 4275 |
+| 0x08052200 | `Assemble(IR::Register const&, IR::Expr_Data*, InstructionList&)` | 7990 | 3811/7990 | 4179 |
 
 ## Size-independent experimental instruction regions
 
