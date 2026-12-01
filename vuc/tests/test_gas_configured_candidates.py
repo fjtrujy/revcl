@@ -239,7 +239,7 @@ class GasConfiguredCandidatesTests(unittest.TestCase):
         floors = json.loads((CONFIG / "gas_configured_partial_checkpoints.json").read_text())
         manifest = "vuc/config/assemble_expr_general_likely_return_partial_dec01.json"
         self.assertIn(manifest, selected)
-        for suffix in ("memory_ownership", "grouped_ownership", "negation_extent", "shared_recursive", "independent_memory", "independent_call_sequence", "independent_emission_layout", "checked_constant_receiver", "named_memory_lsda", "negation_spill_owner", "negation_spill_extent", "shared_recursive_extent", "shared_recursive_likely", "shared_recursive_near", "shared_float_emission", "shared_float_unit_near"):
+        for suffix in ("memory_ownership", "grouped_ownership", "negation_extent", "shared_recursive", "independent_memory", "independent_call_sequence", "independent_emission_layout", "checked_constant_receiver", "named_memory_lsda", "negation_spill_owner", "negation_spill_extent", "shared_recursive_extent", "shared_recursive_likely", "shared_recursive_near", "shared_float_emission", "shared_float_unit_near", "shared_float_unit_extent"):
             diagnostic = f"vuc/config/assemble_expr_general_{suffix}_diagnostic_dec01.json"
             self.assertNotIn(diagnostic, selected)
             self.assertNotIn(diagnostic, floors)
