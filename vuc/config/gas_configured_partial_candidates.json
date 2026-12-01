@@ -7,6 +7,6 @@
   "vuc/config/translate_frag_archive_owner_partial_nov27.json",
   "vuc/config/translate_ast_decl_partial_nov25.json",
   "vuc/config/check_ast_lval_type_copy_partial_nov26.json",
-  "vuc/config/assemble_expr_general_captured_ownership_partial_dec01.json",
+  "vuc/config/assemble_expr_general_shared_emission_partial_dec01.json",
   "vuc/config/hash_copy_list_owner_partial_nov27.json"
 ]
