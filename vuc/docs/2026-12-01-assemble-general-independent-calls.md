@@ -41,3 +41,19 @@ Exception-table rows:
 - CheckedConstantReceiver: `[[76,6140,0,0],[6241,5,7958,0],[6256,1720,0,0]]`.
 
 The matching call sequence and extent do not establish full instruction equality or exception behavior. Further reconstruction should preserve the recovered independent memory-return ownership while recovering original argument scheduling, local spill ownership and shared continuation boundaries.
+
+## Reproducing the structural diagnostics
+
+The separate `match_call_sequence_diagnostic.py` verifier authenticates the original symbol, referenced objects, literal ranges and compiler relocations, then checks the complete disassembled direct-call destination sequence, stack frame, extent, relocated digest and candidate LSDA rows against the retained diagnostic contract. It never grants strict partial credit or changes the strict comparator. For example, from the repository root using the historical compiler:
+
+```sh
+"$HOME/revcl-toolchain/jan25-configured/g++-jan25-gas215-configured" \
+  -O2 -frename-registers -falign-jumps=2 \
+  -c vuc/probes/AssembleExprGeneralIndependentCallSequenceDec01.cpp \
+  -o /tmp/assemble-general-independent.o
+python3 vuc/scripts/match_call_sequence_diagnostic.py \
+  --object /tmp/assemble-general-independent.o \
+  --config vuc/config/assemble_expr_general_independent_call_sequence_diagnostic_dec01.json
+```
+
+The retained three diagnostic contracts pass this audit on all three historical wrappers (nine checks). Equal direct-call offsets are 13, 45 and 3, respectively; the destination sequence is identical in all three. This remains a linear machine-code audit, not a proof of runtime semantics.

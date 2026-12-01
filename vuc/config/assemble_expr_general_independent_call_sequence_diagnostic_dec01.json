@@ -224,5 +224,36 @@
       "_ZTVN2IR8Reg_DataE": "0x80724e8",
       "_ZTVN2IR10BinOp_DataE": "0x80724c8"
     }
+  },
+  "call_sequence_diagnostic": {
+    "original_lsda_address": "0x08089c2b",
+    "candidate_extent": 7990,
+    "equal_offset_bytes": 699,
+    "frame": 588,
+    "direct_calls": 252,
+    "lsda_rows": [
+      [
+        76,
+        6154,
+        0,
+        0
+      ],
+      [
+        6255,
+        5,
+        7972,
+        0
+      ],
+      [
+        6270,
+        1720,
+        0,
+        0
+      ]
+    ],
+    "lsda_equal_bytes": 16,
+    "relocations": 440,
+    "verified_literal_bytes": 410,
+    "relocated_sha256": "96b7dabbefb82ecee286af472eaf66b9d3496fa7b96df039e1a4db2644b30af6"
   }
 }
