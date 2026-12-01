@@ -337,7 +337,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                                         ("shared_float_emission", 7996, 794),
                                         ("shared_float_unit_near", 7992, 1434),
                                         ("shared_float_unit_extent", 7990, 951),
-                                        ("shared_float_mask_lifetime", 7994, 795)):
+                                        ("shared_float_mask_lifetime", 7994, 795),
+                                        ("shared_float_placed", 7990, 1970)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]

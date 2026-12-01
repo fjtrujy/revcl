@@ -42,3 +42,11 @@ python3 vuc/scripts/match_call_sequence_diagnostic.py \
 ```
 
 For scratch experiments, removing the later unrelated owner functions and unused stream/vector declarations while retaining BroadcastMove and AssembleExprReg in their existing source order reproduces the relocated function SHA of the two prior unit checkpoints and the deferred-mask variant. This reduces compile cost. Every retained checkpoint is rebuilt in the full unit with all three wrappers.
+
+## Original-length checkpoint
+
+`AssembleExprGeneralSharedFloatPlacedDec01.cpp` restores the original 7990-byte extent and cleanup pad at 7972. Its complete 767-byte Float4 negation region at offsets 7195..7962 now matches at identical original offsets, including direct-call and branch displacements. Both shared setup sequences, all four floating-point predecessor edges, both `vf00` prefixes, all 252 ordered direct calls and the integer allocation ownership are preserved. The integer body excluding its final five-byte jump is 222 bytes, exact after direct-call relocation normalization. The final jump reaches the verified shared recursive setup at 4108 instead of 4102; the earlier `SharedFloatMaskLifetime` diagnostic remains the independent complete 227-byte region checkpoint.
+
+The protected constructor is now one byte early (6240 vs 6241), as is its following allocation (6261 vs 6262). The LSDA rows are `[[76,6136,0,0],[6240,5,7972,0],[6261,1729,0,0]]`, with 17/21 identical bytes. The two remaining typed-negation placement differences are the recursive setup (+6) and protected constructor (-1), not an excess function extent. The source hypothesis uses a distinct logical-not return, an unlikely binary dispatch, an unlikely integer-negation predicate, direct `mtir` text operands and a live unindexed memory-type reference. The likelihood hints remain hypotheses, not proof of the original source.
+
+The three historical wrappers independently reproduce SHA-256 `9498d7c2556e4d3f2b123506c76cf93da2fe1c2e38506ed445d9a02761bfee1a`, 440 verified relocations and 885 authenticated literal bytes. The strict original-length checkpoint rises from 1918 to 1970/7990; no region-only bytes are added to that score. The separate `shared_float_placed_diagnostic` manifest enforces the placed Float4 region and relocated 222-byte integer body without relaxing the earlier full-region contract.

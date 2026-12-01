@@ -459,6 +459,35 @@ def verify_typed_negation_regions(original_instructions, candidate_instructions,
                 scalar_vf00_prefix_exact=True, float4_vf00_prefix_exact=True)
 
 
+def verify_placed_typed_negation(original, candidate, oi, ci, oc, cc, address,
+                                 spills, continuation, emission):
+    """Require the entire Float4 region at its original offset, plus integer body.
+
+    The integer's final jump is independently checked by the recursive
+    continuation contract; its displacement is not credited here.
+    """
+    a, b = continuation["original"], continuation["candidate"]
+    integer = verify_displaced_instruction_region(
+        oi, ci, address,
+        (spills["original_call_offsets"][0] - 12, a["negation_jump_offset"]),
+        (spills["candidate_call_offsets"][0] - 12, b["negation_jump_offset"]))
+    fa, fb = emission["original"], emission["candidate"]
+    vector = verify_displaced_instruction_region(
+        oi, ci, address, (oc[221][0], oc[249][0]), (cc[221][0], cc[249][0]),
+        (fa["shared_setup_offset"], fa["shared_call_offset"]),
+        (fb["shared_setup_offset"], fb["shared_call_offset"]))
+    if (integer["size"] != 222 or vector["size"] != 767 or
+            vector["original_start"] != vector["candidate_start"] or
+            original[oc[221][0]:oc[249][0]] != candidate[cc[221][0]:cc[249][0]]):
+        raise ValueError("placed typed negation region changed")
+    for key in ("scalar_vf00_prefix", "float4_prefix"):
+        if fa[key]["prefix_bytes"] != fb[key]["prefix_bytes"]:
+            raise ValueError("placed typed negation predecessor prefix changed")
+    return dict(integer_body=integer, float4=vector,
+                float4_original_offset_exact=True,
+                scalar_vf00_prefix_exact=True, float4_vf00_prefix_exact=True)
+
+
 def run(object_path, config_path):
     config = json.loads(Path(config_path).read_text())
     expected = config["call_sequence_diagnostic"]
@@ -559,6 +588,16 @@ def run(object_path, config_path):
         if regions != expected["typed_negation_regions"]:
             raise ValueError("typed negation region checkpoint changed")
         result["typed_negation_regions"] = regions
+    if "placed_typed_negation" in expected:
+        if "float_emission_continuation" not in result:
+            raise ValueError("placed typed negation requires float emission contract")
+        placed = verify_placed_typed_negation(
+            original, candidate, decoded_instructions(original, address, original_text),
+            decoded_instructions(candidate, address, candidate_text),
+            calls_original, calls_candidate, address, spills, continuation, emission)
+        if placed != expected["placed_typed_negation"]:
+            raise ValueError("placed typed negation checkpoint changed")
+        result["placed_typed_negation"] = placed
     return dict(result, original_extent=size, original_lsda_rows=original_rows,
                 ordered_calls_equal=True, strict_partial_credit=False,
                 equal_call_offsets=sum(a == b for a, b in zip(calls_original, calls_candidate)))
