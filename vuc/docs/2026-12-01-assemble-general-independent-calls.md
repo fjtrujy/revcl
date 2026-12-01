@@ -47,6 +47,18 @@ Exception-table rows:
 
 The matching call sequence and extent do not establish full instruction equality or exception behavior. Further reconstruction should preserve the recovered independent memory-return ownership while recovering original argument scheduling, local spill ownership and shared continuation boundaries.
 
+## Independent conversion sites
+
+The three direct calls to the `MLGameString` constructor from `MLTempString` at `0x080717c0` survive as distinct machine-code sites in each all-call diagnostic. Offsets below are relative to the general assembler symbol, not source-line locations.
+
+| Conversion | Original | IndependentCallSequence | IndependentEmissionLayout | NamedMemoryLSDA |
+| --- | ---: | ---: | ---: | ---: |
+| Unindexed memory | `+0x233` | `+0x243` | `+0x243` | `+0x237` |
+| Indexed memory | `+0x6d8` | `+0x6ee` | `+0x6ee` | `+0x6e8` |
+| Scalar register | `+0x9ba` | `+0x9cc` | `+0x9cc` | `+0x9c6` |
+
+Their independent existence and complete ordered call sequence are verified; their instruction offsets and local register allocation are not yet identical. The unindexed factory lifetime in NamedMemoryLSDA also restores the original first LSDA row. The next local target is the integer-negation protected copy continuation: the original loads the second integer type from `[ebp-0x1c8]`, whereas the current diagnostic retains it in EBX and stores it directly. The resulting following allocation is at `+0x1870` rather than `+0x1876`. Recover the genuine ownership that creates the independent spill, not an artificial six-byte adjustment.
+
 ## Reproducing the structural diagnostics
 
 The separate `match_call_sequence_diagnostic.py` verifier authenticates the original symbol, referenced objects, literal ranges and compiler relocations, then checks the complete disassembled direct-call destination sequence, stack frame, extent, relocated digest and candidate LSDA rows against the retained diagnostic contract. It never grants strict partial credit or changes the strict comparator. For example, from the repository root using the historical compiler:
