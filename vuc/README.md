@@ -23,7 +23,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **284 (95.30%)** | **89,399** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **290 (97.32%)** | **89,633** |
-| Authenticated partial | 3 | 2,089 / 18,274 |
+| Authenticated partial | 3 | 3,240 / 18,274 |
 | Experimental instruction regions | 5 | 8,875 / 55,568 |
 | Unresolved | 0 | — |
 
@@ -38,6 +38,8 @@ The [assignment return-slot follow-up](docs/2026-11-30-assemble-assign-return-sl
 The [assignment vector lifetime follow-up](docs/2026-11-30-assemble-assign-vector-lifetime.md) merges the original frame and improved strict floor (1202/5110), retaining 35/35 audited slots and reducing vector protected-call displacement to 15 bytes.
 
 The [assignment scalar/vector ownership follow-up](docs/2026-11-30-assemble-assign-unit-lifetime.md) raises the protected floor to 1226/5110 in genuine neighboring-unit context and preserves a 5107-byte diagnostic with a six-byte vector call displacement.
+
+The [assignment exact exception-frame follow-up](docs/2026-12-01-assemble-assign-exact-exception-frame.md) raises the protected strict floor to 2377/5110, reproduces the original 0x198 frame and all 34 LSDA bytes, and retains the exact scalar instruction interval and all 35 audited slots. The earlier original-frame 1226-byte unit recipe remains intact.
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;
