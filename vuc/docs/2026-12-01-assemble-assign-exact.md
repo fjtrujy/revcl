@@ -83,5 +83,7 @@ compiler variants independently verified the final owner; the host tests
 passed 262/262 and native tests passed 14/14.
 
 The January 25 and December 6 configured exact suites each passed all 61
-candidates, matching 64745/64745 bytes. The January 25 remaining-partial
-suite passed all 10 checkpoints, 9104/22502 strict bytes with no regressions.
+candidates, matching 64745/64745 bytes. Both remaining-partial
+suites passed all 10 checkpoints, 9104/22502 strict bytes with no regressions.
+The later [general assembler follow-up](2026-12-01-assemble-general-operand-followup.md)
+raised that partial floor independently.
