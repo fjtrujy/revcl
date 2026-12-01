@@ -30,3 +30,17 @@ An independent Jan25 flag audit rebuilt the established exact neighboring source
 The retained DefaultFlags diagnostic applies `-O2 -frename-registers` to the 3704-byte source unchanged: its function has 3605 strict bytes, exact extent, both placed negation regions and all 21 exception bytes. All three historical compilers reproduce SHA-256 `2c95f503912116b4822496a6a712925e22e951d0d920715472b8d0d473f1d9a9`. Its compiler-generated alignment before the shared cleanup shifts early code by five bytes until later alignment compensates; offsets from call 86 at 2908 onward are unchanged.
 
 The selected CanonicalFlags source removes the earlier likelihood hint from the actual final function-call/fallback predicate, allowing the ordinary compiler flags to produce **the identical relocated SHA-256 and 3704/7990 score as ExactReturn**. The original loop-alignment override is no longer needed. This is a genuine source-level correction, not binary padding. All three wrappers independently reproduce the result. The ordinary flags are compatible with established exact neighboring functions; recovering their exact source and layout in a single common translation unit remains separate unfinished work.
+
+## Scalar first-bit ownership
+
+In the generated-zero scalar suffix formatter, own the actual first channel bit
+before constructing the temporary string and retain the individual component
+text operands. The resulting source is
+`AssembleExprGeneralSharedFloatScalarFirstBitDec01.cpp`. This improves the
+strict match from 3704 to **3715/7990** with ordinary `-O2 -frename-registers`.
+Jan25, Dec06 and period wrappers independently produce relocated SHA-256
+`a1c99a03fb1de152fa08d38a21350abff90d3dc6be22a693e48990687f6e2fab`.
+All 252 direct calls, the original 588-byte frame, 21-byte LSDA, 227-byte
+integer and 767-byte Float4 regions, both shared continuation setups, and 54
+of 57 floating-point call offsets remain intact. This is a local source
+ownership hypothesis, not proof of the complete original compilation unit.

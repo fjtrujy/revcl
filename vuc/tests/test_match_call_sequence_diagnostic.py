@@ -347,7 +347,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                                         ("shared_float_exact_exception", 7990, 2955),
                                         ("shared_float_exact_return", 7990, 3704),
                                         ("shared_float_default_flags", 7990, 3605),
-                                        ("shared_float_canonical_flags", 7990, 3704)):
+                                        ("shared_float_canonical_flags", 7990, 3704),
+                                        ("shared_float_scalar_first_bit", 7990, 3715)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]
