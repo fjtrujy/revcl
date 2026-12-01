@@ -103,10 +103,10 @@ public:
     void AddLineComment(int);
 };
 void GenInlineAsm(MLGameString &,std::vector<AsmVariable> &,InstructionList &);
-void AssembleAssign(IR::Stmt_Data *,InstructionList &);
+static void AssembleAssign(IR::Stmt_Data *,InstructionList &);
 IR::Register Assemble(const IR::Register &,IR::Expr_Data *,InstructionList &);
 IR::Register AssembleExprReg(const IR::Register &,IR::Expr_Data *,InstructionList &,int);
-IR::Register AssembleFunCall(const IR::FunCallInfo &,const IR::Register &,const MLGameString &,ASTNodeList<IR::Expr_Data *> &,InstructionList &);
+static IR::Register AssembleFunCall(const IR::FunCallInfo &,const IR::Register &,const MLGameString &,ASTNodeList<IR::Expr_Data *> &,InstructionList &);
 
 IR::Register BroadcastMove(const IR::Register &,const IR::Register &,InstructionList &);
 IR::Register AssembleBinOp(const IR::Register &,IR::Expr_Data *,InstructionList &);
@@ -128,7 +128,7 @@ struct MacroFragment_Data : Fragment_Data {
 };
 }
 
-void Assemble(IR::Stmt_Data *,InstructionList &);
+static void Assemble(IR::Stmt_Data *,InstructionList &);
 static inline __attribute__((always_inline)) const char *Suffix(unsigned channels) {
     const char *r;
     if(channels==15 || channels==0) r="";
@@ -422,7 +422,7 @@ struct Module_Data {
     ASTNodeList<Fragment_Data *> fragments;
 };
 }
-void Assemble(IR::Fragment_Data *frag, InstructionList &instructions);
+static void Assemble(IR::Fragment_Data *frag, InstructionList &instructions);
 void AssembleModule(IR::Module_Data *module, InstructionList &instructions)
 {
     if (module->error) return;
@@ -433,7 +433,7 @@ void AssembleModule(IR::Module_Data *module, InstructionList &instructions)
     }
 }
 
-IR::Register AssembleFunCall(const IR::FunCallInfo &info,const IR::Register &target,
+static IR::Register AssembleFunCall(const IR::FunCallInfo &info,const IR::Register &target,
     const MLGameString &function,ASTNodeList<IR::Expr_Data *> &arguments,
     InstructionList &instructions)
 {
@@ -460,7 +460,7 @@ IR::Register AssembleFunCall(const IR::FunCallInfo &info,const IR::Register &tar
     instructions.Add(call.text);
     return target;
 }
-void Assemble(IR::Fragment_Data *fragment, InstructionList &instructions)
+static void Assemble(IR::Fragment_Data *fragment, InstructionList &instructions)
 {
     if (fragment->kind == 2) {
     {
@@ -519,7 +519,7 @@ static inline __attribute__((always_inline)) IR::Register AssembleDoCondition(
     Register result=Assemble(target,expr,out);
     return result;
 }
-void Assemble(IR::Stmt_Data *stmt,InstructionList &out)
+static void Assemble(IR::Stmt_Data *stmt,InstructionList &out)
 {
     using namespace IR;
     if (stmt->kind==7) {
@@ -636,7 +636,7 @@ static inline bool IsFloatCast(Expr_Data *e) {
 }
 static inline __attribute__((always_inline)) Register ScalarValue(const MLGameString &n, Expr_Data *const &e,InstructionList &out) { const Register &target=Register(n,0); Register result=Assemble(target,e,out); return result; }
 static inline __attribute__((always_inline)) void AssembleRegisterTarget(const MLGameString &n,Type_Data *const &type,Expr_Data *const &e,InstructionList &out) { const Register &target=Register(n,Channels(type)); AssembleExprReg(target,e,out,15); }
-void AssembleAssign(IR::Stmt_Data *stmt,InstructionList &out) {
+static void AssembleAssign(IR::Stmt_Data *stmt,InstructionList &out) {
     if(stmt->kind==4 && static_cast<Assign_Data *>(stmt)->left->kind==3) {
         Assign_Data *s=static_cast<Assign_Data *>(stmt);
         Reg_Data *l=static_cast<Reg_Data *>(s->left);
