@@ -57,6 +57,10 @@ A scratch trace-only build of the historical January 25 GCC `global.c` logged th
 
 Predicting both unary dispatch guards rare merged two required calls elsewhere. Predicting only the first guard rare preserved all 252 ordered calls while restoring the first integer in EBX and the exact second-type slot. The subsequent direct recursive return and typed constructor contract also recover the original EDX reload. These are compiler-behavior findings, not proof that the original source used the same explicit likelihood hint.
 
+## Near-position experiment (not selected)
+
+A complementary unretained trial (`agent107-slot-extent-refine/9.cpp` in the scratch oracle) uses an explicit indexed/unindexed `if`/`else` and computes `unsigned channels=MemoryChannels(*matchedType)` before constructing the named temporary for the unindexed general memory path. It leaves the unary-plus return in the original `recursiveExpr` form from `NegationSpillOwner`. All three untouched historical wrappers independently reproduce the 8002-byte function, 588-byte frame, 252 ordered direct calls, all three audited integer allocation owners, and original 16-byte post-copy interval. Its protected call and following allocation are at offsets 6240 and 6261 (one byte early); cleanup pad is at 7984 (12 bytes late). The LSDA rows are `[[76,6136,0,0],[6240,5,7984,0],[6261,1741,0,0]]` and relocated SHA-256 is `f7225bf2be85e35e0897ad461f359ee397f8410379e6a5e1265a12f9b1b5b31d`. This provides a concrete direction for recovering earlier memory-expression ownership but is not eligible for strict credit. Do not repair either displacement with artificial padding.
+
 ## Reproduction
 
 ```sh
