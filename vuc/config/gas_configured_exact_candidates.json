@@ -58,5 +58,6 @@
   "vuc/config/assemble_expr_reg_exact_nov30.json",
   "vuc/config/assemble_stmt_exact_nov30.json",
   "vuc/config/check_actual_param_list_exact_nov30.json",
-  "vuc/config/export_symbols_exact_nov30.json"
+  "vuc/config/export_symbols_exact_nov30.json",
+  "vuc/config/assemble_assign_exact_dec01.json"
 ]

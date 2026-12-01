@@ -21,14 +21,30 @@ class GasConfiguredCandidatesTests(unittest.TestCase):
         old, _ = entries("exact_candidates.json")
         new, records = entries("gas_configured_exact_candidates.json")
         self.assertFalse(old & new)
-        self.assertEqual(len(new), 60)
-        self.assertEqual(sum(r["size"] for r in records), 59635)
+        self.assertEqual(len(new), 61)
+        self.assertEqual(sum(r["size"] for r in records), 64745)
         self.assertEqual({r["address"] for r in records},
                          {"0x0806a330", "0x0806a840", "0x0805b040", "0x0806bdd0",
-                          "0x0806e0a0", "0x0806e190", "0x0806e5b0", "0x080511e0", "0x0805b770", "0x08050460", "0x0806e9b0", "0x0806ec50", "0x0806f6f0", "0x0804ec50", "0x080507c0", "0x0805a3f0", "0x0806f340", "0x0805c4f0", "0x0806ae20", "0x0806ada0", "0x08054550", "0x0805c7f0", "0x0805b7e0", "0x0805c0a0", "0x08051980", "0x0804aad0", "0x0804fa50", "0x0804e980", "0x0806f8b0", "0x08050f00", "0x080611c0", "0x0806a9b0", "0x0804ffb0", "0x08050120", "0x08051b30", "0x0805abc0", "0x0806e7d0", "0x08069be0", "0x08060810", "0x0804ac00", "0x08049e70", "0x0806fa80", "0x0804ee10", "0x0806af20", "0x0806dd90", "0x0806bf00", "0x0806ab10", "0x0804bf80", "0x0804ca30", "0x0804cd30", "0x0804f690", "0x0804bbf0", "0x0806c8d0", "0x08062470", "0x08050d30", "0x080502c0", "0x08051cd0", "0x08054720", "0x08061a20", "0x08070340"})
+                          "0x0806e0a0", "0x0806e190", "0x0806e5b0", "0x080511e0", "0x0805b770", "0x08050460", "0x0806e9b0", "0x0806ec50", "0x0806f6f0", "0x0804ec50", "0x080507c0", "0x0805a3f0", "0x0806f340", "0x0805c4f0", "0x0806ae20", "0x0806ada0", "0x08054550", "0x0805c7f0", "0x0805b7e0", "0x0805c0a0", "0x08051980", "0x0804aad0", "0x0804fa50", "0x0804e980", "0x0806f8b0", "0x08050f00", "0x080611c0", "0x0806a9b0", "0x0804ffb0", "0x08050120", "0x08051b30", "0x0805abc0", "0x0806e7d0", "0x08069be0", "0x08060810", "0x0804ac00", "0x08049e70", "0x0806fa80", "0x0804ee10", "0x0806af20", "0x0806dd90", "0x0806bf00", "0x0806ab10", "0x0804bf80", "0x0804ca30", "0x0804cd30", "0x0804f690", "0x0804bbf0", "0x0806c8d0", "0x08062470", "0x08050d30", "0x080502c0", "0x08051cd0", "0x08054720", "0x08061a20", "0x08070340", "0x08054da0"})
         for r in records:
             self.assertTrue(r["source"].startswith("vuc/src/"))
             self.assertTrue((ROOT / r["source"]).is_file())
+
+    def test_assignment_exact_preserves_operand_contract_and_structure(self):
+        _, records = entries("gas_configured_exact_candidates.json")
+        record = next(r for r in records if r["address"] == "0x08054da0")
+        self.assertEqual(record["size"], 5110)
+        self.assertEqual(record["flags"], ["-O2", "-frename-registers"])
+        self.assertEqual(sum(r["size"] for rows in record["relocation_literals"].values()
+                             for r in rows), 885)
+        self.assertEqual(record["protected_structure"], json.loads((CONFIG /
+            "assemble_assign_operand_pattern_partial_dec01.json").read_text())["protected_structure"])
+        source = (ROOT / record["source"]).read_text()
+        self.assertIn("static void AssembleAssign(", source)
+        self.assertIn("MatchInteger(", source)
+        self.assertIn("const unsigned &", source)
+        self.assertNotIn("vuc/config/assemble_assign_operand_pattern_partial_dec01.json",
+                         json.loads((CONFIG / "gas_configured_partial_candidates.json").read_text()))
 
     def test_parameter_checker_exact_recipe_keeps_type_return_owner(self):
         _, records = entries("gas_configured_exact_candidates.json")
