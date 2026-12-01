@@ -137,7 +137,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                                         ("named_memory_lsda", 7974, 616),
                                         ("negation_spill_owner", 7984, 412),
                                         ("negation_spill_extent", 7990, 988),
-                                        ("shared_recursive_extent", 7990, 1043)):
+                                        ("shared_recursive_extent", 7990, 1043),
+                                        ("shared_recursive_likely", 7990, 1079)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]
