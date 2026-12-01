@@ -1,0 +1,65 @@
+{
+  "function": "_Z14AssembleAssignPN2IR9Stmt_DataER15InstructionList",
+  "address": "0x08054da0",
+  "size": 5110,
+  "source": "vuc/probes/units/IR2Asm.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-fuse-cxa-atexit",
+    "-ffunction-sections"
+  ],
+  "relocations": {
+    "_Unwind_Resume": "0x804998c",
+    "_Z13BroadcastMoveRKN2IR8RegisterES2_R15InstructionList": "0x8051b30",
+    "_Z15AssembleExprRegRKN2IR8RegisterEPNS_9Expr_DataER15InstructionListi": "0x8051cd0",
+    "_Z8AssembleRKN2IR8RegisterEPNS_9Expr_DataER15InstructionList": "0x8052200",
+    "_ZN12MLGameStringC1ERKS_": "0x8071770",
+    "_ZN12MLTempStringC1EPKcz": "0x8071bb0",
+    "_ZN12MLTempStringpLERKS_": "0x8071d80",
+    "_ZN15InstructionList3AddEPKcz": "0x8051570",
+    "_ZN15InstructionList6GenTmpEPKc": "0x8051840",
+    "_ZNK12MLGameString5c_strEv": "0x8071800",
+    "_ZTVN2IR10Float_DataE": "0x80729e8",
+    "_ZTVN2IR11Float4_DataE": "0x80729f8",
+    "_ZTVN2IR14ConstExpr_DataE": "0x80724b8",
+    "_ZTVN2IR8Reg_DataE": "0x80724e8",
+    "_ZdlPv": "0x804973c",
+    "_Znwj": "0x80499ec"
+  },
+  "verified_reference_objects": {
+    ".rodata": {
+      "_ZTVN2IR10Float_DataE": "0x80729e8",
+      "_ZTVN2IR8Reg_DataE": "0x80724e8",
+      "_ZTVN2IR11Float4_DataE": "0x80729f8",
+      "_ZTVN2IR14ConstExpr_DataE": "0x80724b8"
+    }
+  },
+  "protected_structure": {
+    "stack_frame": 408,
+    "lsda_address": "0x08089c40",
+    "lsda_size": 34,
+    "exact_ranges": [
+      {
+        "offset": 307,
+        "size": 566
+      }
+    ],
+    "slot_calls": {
+      "0x08052200": [
+        0,
+        4
+      ],
+      "0x08051cd0": [
+        0,
+        4
+      ],
+      "0x08051b30": [
+        0,
+        4,
+        8
+      ]
+    },
+    "slot_count": 35
+  }
+}

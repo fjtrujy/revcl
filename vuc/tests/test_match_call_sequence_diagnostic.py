@@ -360,6 +360,18 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
             self.assertEqual(contract["direct_calls"], 252)
             self.assertNotIn(str(path.relative_to(ROOT)), selected)
             self.assertNotIn(str(path.relative_to(ROOT)), floors)
+        path = config / "assemble_expr_general_ir2asm_unit_diagnostic_dec02.json"
+        record = json.loads(path.read_text())
+        contract = record["call_sequence_diagnostic"]
+        self.assertEqual(record["size"], 7990)
+        self.assertEqual(contract["candidate_extent"], 7990)
+        self.assertEqual(contract["equal_offset_bytes"], 3841)
+        self.assertEqual(contract["frame"], 588)
+        self.assertEqual(contract["direct_calls"], 252)
+        self.assertEqual(contract["lsda_equal_bytes"], 21)
+        self.assertNotIn(str(path.relative_to(ROOT)), selected)
+        self.assertNotIn(str(path.relative_to(ROOT)), floors)
+
 
 
 if __name__ == "__main__":
