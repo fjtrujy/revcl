@@ -73,7 +73,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                                         ("independent_emission_layout", 7986, 1527),
                                         ("checked_constant_receiver", 7976, 389),
                                         ("named_memory_lsda", 7974, 616),
-                                        ("negation_spill_owner", 7984, 412)):
+                                        ("negation_spill_owner", 7984, 412),
+                                        ("negation_spill_extent", 7990, 988)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]
