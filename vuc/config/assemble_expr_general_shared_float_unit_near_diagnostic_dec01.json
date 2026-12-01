@@ -490,6 +490,20 @@
           "jump_offset": 7703,
           "prefix_bytes": "b886220708b95d2807088b9d58feffff894c24108b8d54feffff895c2414"
         },
+        "scalar_vf00_prefix": {
+          "empty_suffix_offset": 6869,
+          "nonempty_suffix_offset": 6904,
+          "suffix_return_offset": 7147,
+          "jump_offset": 6899,
+          "prefix_bytes": "b886220708b95d2807088bb544feffff894c24108b8d40feffff89742414"
+        },
+        "float4_generated_zero_prefix": {
+          "empty_suffix_offset": 7350,
+          "nonempty_suffix_offset": 7409,
+          "suffix_return_offset": 7622,
+          "jump_offset": 7404,
+          "prefix_bytes": "b886220708894424088bb564feffffb8c62b0708894424048b9d60feffff8b955cfeffff897424148b4d14895c24108954240c890c24"
+        },
         "float4_call_interval": 78
       },
       "candidate": {
@@ -510,6 +524,20 @@
           "suffix_return_offset": 7935,
           "jump_offset": 7705,
           "prefix_bytes": "b8862207088b8d58feffffbe5d28070889742410894c24148b8d54feffff"
+        },
+        "scalar_vf00_prefix": {
+          "empty_suffix_offset": 6869,
+          "nonempty_suffix_offset": 6904,
+          "suffix_return_offset": 7147,
+          "jump_offset": 6899,
+          "prefix_bytes": "b886220708b95d2807088b9d44feffff894c24108b8d40feffff895c2414"
+        },
+        "float4_generated_zero_prefix": {
+          "empty_suffix_offset": 7355,
+          "nonempty_suffix_offset": 7414,
+          "suffix_return_offset": 7627,
+          "jump_offset": 7409,
+          "prefix_bytes": "b886220708894424088bb564feffffb8c62b0708894424048b9d60feffff8b955cfeffff897424148b4d14895c24108954240c890c24"
         },
         "float4_call_interval": 75
       },

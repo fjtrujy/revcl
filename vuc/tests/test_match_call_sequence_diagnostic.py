@@ -142,7 +142,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
             def call(index):
                 self.assertEqual(len(calls), index)
                 dest = {199: 0x1000, 200: 0x2000, 209: 0x3000,
-                        239: 0x1000, 248: 0x3000}.get(index, 0x4000)
+                        211: 0x1000, 220: 0x3000, 228: 0x1000,
+                        237: 0x3000, 239: 0x1000, 248: 0x3000}.get(index, 0x4000)
                 calls.append((len(blob), dest))
                 emit("e8" + (dest - len(blob) - 5).to_bytes(4, "little", signed=True).hex())
             for i in range(199):
@@ -163,6 +164,7 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
             for x in ("89442408", "bac62b0708", "8b4514", "894c240c",
                       "89542404", "890424"):
                 emit(x)
+            label("shared_call")
             call(200)
             jump("e9", "after_scalar")
             label("scalar_suffix")
@@ -171,7 +173,47 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
             emit("8b856cffffff")
             jump("e9", "scalar_args")
             label("after_scalar")
-            for i in range(210, 240):
+            for i in range(210, 212):
+                call(i)
+            emit("898540feffff")
+            emit("83ff0f")
+            jump("74", "scalar_vf00_empty", 1)
+            emit("85ff")
+            jump("75", "scalar_vf00_suffix", 1)
+            label("scalar_vf00_empty")
+            emit("b886220708")
+            label("scalar_vf00_args")
+            for x in ("b95d280708", "8bb544feffff", "894c2410", "8b8d40feffff", "89742414"):
+                emit(x)
+            label("scalar_vf00_jump")
+            jump("e9", "shared")
+            label("scalar_vf00_suffix")
+            for i in range(212, 221):
+                call(i)
+            emit("8b8558ffffff")
+            jump("e9", "scalar_vf00_args")
+            for i in range(221, 229):
+                call(i)
+            emit("89855cfeffff")
+            emit("83fe0f")
+            jump("74", "float_generated_empty", 1)
+            emit("85f6")
+            jump("75", "float_generated_suffix", 1)
+            label("float_generated_empty")
+            emit("b886220708")
+            label("float_generated_args")
+            for x in ("89442408", "8bb564feffff", "b8c62b0708", "89442404",
+                      "8b9d60feffff", "8b955cfeffff", "89742414", "8b4d14",
+                      "895c2410", "8954240c", "890c24"):
+                emit(x)
+            label("float_generated_jump")
+            jump("e9", "shared_call")
+            label("float_generated_suffix")
+            for i in range(229, 238):
+                call(i)
+            emit("8b4594")
+            jump("e9", "float_generated_args")
+            for i in range(238, 240):
                 call(i)
             emit("898554feffff")
             emit("83fe0f")
@@ -229,6 +271,10 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                          ("float_args", 0, "b95e280708"),
                          ("float_args", 11, "894c2414"),
                          ("float_jump", 0, "e900000000"),
+                         ("scalar_vf00_jump", 0, "e900000000"),
+                         ("scalar_vf00_args", 5, "8bb540feffff"),
+                         ("float_generated_jump", 0, "e900000000"),
+                         ("float_generated_args", 0, "8944240c"),
                          ("suffix_return", 0, "e900000000"),
                          ("shared", 0, "8944240c"),
                          ("scalar_args", 0, "8b8d50feffff")):

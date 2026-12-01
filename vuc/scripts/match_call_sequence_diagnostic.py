@@ -233,7 +233,8 @@ def verify_float_emission_continuation(original, candidate, original_calls, cand
     def audit(blob, calls, instructions):
         require(len(calls) == 252, "ordered call extent changed")
         for index, dest in ((199, cstr), (200, add), (209, append),
-                            (239, cstr), (248, append)):
+                            (211, cstr), (220, append), (228, cstr),
+                            (237, append), (239, cstr), (248, append)):
             require(calls[index][1] == dest, "call anchor changed")
         pos = {o: i for i, (o, _, _) in enumerate(instructions)}
 
@@ -283,11 +284,15 @@ def verify_float_emission_continuation(original, candidate, original_calls, cand
         tail = interval(shared, call)
         require(len(tail) == 6, "shared setup boundaries changed")
         prefixes = []
-        # The scalar path has two dynamic operand texts in frame slots;
-        # Float4's no-zero-register branch supplies the vf00 literal.
-        for anchor, end, frame_dest, frame_value, frame_zero, suffix_call, suffix_slot in (
-            (199, shared, -0x1b8, -0x1b0, -0x1b4, 209, -0x94),
-            (239, calls[240][0], -0x1ac, -0x1a8, None, 248, -0x80),
+        # Scalar with a generated zero register falls through to the
+        # shared tail. Both vf00 paths jump directly to that tail. Float4
+        # with a generated zero register prepares the complete argument
+        # vector and jumps directly to the shared Add call instead.
+        for anchor, end, frame_dest, frame_value, frame_zero, suffix_call, suffix_slot, entry in (
+            (199, shared, -0x1b8, -0x1b0, -0x1b4, 209, -0x94, None),
+            (239, calls[240][0], -0x1ac, -0x1a8, None, 248, -0x80, shared),
+            (211, calls[212][0], -0x1c0, -0x1bc, None, 220, -0xa8, shared),
+            (228, calls[229][0], -0x1a4, -0x19c, -0x1a0, 237, -0x6c, call),
         ):
             region = interval(calls[anchor][0] + 5, end)
             require(region[0][1] == b"\x89\x85" + frame_dest.to_bytes(4, "little", signed=True),
@@ -318,15 +323,15 @@ def verify_float_emission_continuation(original, candidate, original_calls, cand
             require(seq[0][1] == expected_load and seq[1][1][0] == 0xe9 and
                     branch(seq[1][0], seq[1][1]) == region[k][0] + 5,
                     "nonempty suffix return changed")
-            if anchor == 239:
+            if entry is not None:
                 jumps = [i for i in range(k, len(region)) if region[i][1][0] == 0xe9]
-                require(len(jumps) == 1, "Float4 jump is not unique")
+                require(len(jumps) == 1, "predecessor jump is not unique")
                 j = jumps[0]
-                require(branch(region[j][0], region[j][1]) == shared,
-                        "Float4 jump does not reach scalar continuation")
+                require(branch(region[j][0], region[j][1]) == entry,
+                        "predecessor jump does not reach shared emission")
                 prefix = region[k:j]
                 jump = region[j][0]
-                require(nonempty == jump + 5, "Float4 suffix path does not follow jump")
+                require(nonempty == jump + 5, "suffix path does not follow jump")
             else:
                 prefix = region[k:]
                 jump = None
@@ -347,10 +352,11 @@ def verify_float_emission_continuation(original, candidate, original_calls, cand
                 else:
                     regs[0] = "suffix"
                     interpret(prefix[1:], values, regs, outgoing)
-                require(regs.get(0) == suffix and regs.get(1) == "destination" and
-                        outgoing == {16: expected_zero, 20: "value"},
-                        "predecessor argument ownership changed")
-                interpret(tail, values, regs, outgoing)
+                if entry != call:
+                    require(regs.get(0) == suffix and regs.get(1) == "destination" and
+                            outgoing == {16: expected_zero, 20: "value"},
+                            "predecessor argument ownership changed")
+                    interpret(tail, values, regs, outgoing)
                 require(outgoing == {0: "list", 4: "format", 8: suffix,
                                      12: "destination", 16: expected_zero, 20: "value"},
                         "shared outgoing arguments changed")
@@ -362,6 +368,7 @@ def verify_float_emission_continuation(original, candidate, original_calls, cand
         return dict(shared_setup_offset=shared, shared_call_offset=call,
                     shared_setup_size=len(setup), shared_setup_bytes=setup.hex(),
                     scalar_prefix=prefixes[0], float4_prefix=prefixes[1],
+                    scalar_vf00_prefix=prefixes[2], float4_generated_zero_prefix=prefixes[3],
                     float4_call_interval=calls[240][0] - calls[239][0])
 
     require([d for _, d in original_calls] == [d for _, d in candidate_calls],
