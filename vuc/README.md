@@ -23,7 +23,7 @@ all **298** original named text symbols:
 | **Source-reconstructed exact** | **284 (95.30%)** | **89,399** |
 | Independently verified runtime | 6 | 234 |
 | **Total exact bodies** | **290 (97.32%)** | **89,633** |
-| Authenticated partial | 3 | 3,305 / 18,274 |
+| Authenticated partial | 3 | 3,321 / 18,274 |
 | Experimental instruction regions | 5 | 8,875 / 55,568 |
 | Unresolved | 0 | — |
 
@@ -42,6 +42,9 @@ The [assignment scalar/vector ownership follow-up](docs/2026-11-30-assemble-assi
 The [assignment exact exception-frame follow-up](docs/2026-12-01-assemble-assign-exact-exception-frame.md) raises the protected strict floor to 2377/5110, reproduces the original 0x198 frame and all 34 LSDA bytes, and retains the exact scalar instruction interval and all 35 audited slots. The earlier original-frame 1226-byte unit recipe remains intact.
 
 The [assignment memory operand follow-up](docs/2026-12-01-assemble-assign-memory-unit.md) raises the protected strict floor to 2442/5110 in genuine neighboring-unit context, with the original 0x198 frame, 34/34 exception bytes, 35/35 audited slots, and the complete 566-byte exact scalar/first-range union preserved. The 2377-byte baseline and a simpler 2418-byte standalone diagnostic remain intact.
+
+The [operand-pattern follow-up](docs/2026-12-01-assemble-assign-operand-pattern.md) raises the protected floor to 2458/5110 and enforces the frame, LSDA, audited call slots and 566-byte exact interval in the partial verifier. A separate 2722-byte scheduling diagnostic remains unselected because six protected displacement bytes differ.
+
 
 The six runtime symbols have original ELF st_size zero but verified nonzero
 code extents. The status TSV preserves raw metadata in its elf_size column;

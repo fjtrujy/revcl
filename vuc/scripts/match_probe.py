@@ -656,6 +656,20 @@ def run(object_path, config_path=CONFIG):
                                                     config.get("compiler_generated_unit"),
                                                     None if got is None else int(got, 0))
     result = compare(candidate, original)
+    if "protected_structure" in config:
+        structure_spec = importlib.util.spec_from_file_location(
+            "vuc_match_structure", ROOT / "vuc/scripts/match_structure.py")
+        structure = importlib.util.module_from_spec(structure_spec)
+        structure_spec.loader.exec_module(structure)
+        # Importing this module by file location is supported by the other
+        # comparison tools, so pass the ELF helpers explicitly.
+        class ELFHelpers:
+            elf_sections = staticmethod(elf_sections)
+            section_bytes = staticmethod(section_bytes)
+        ELFHelpers.decomp = decomp
+        result["verified_structure"] = structure.verify(
+            object_bytes, config["function"], original, candidate,
+            original_address, data, target, config["protected_structure"], ELFHelpers)
     result["relocations"] = reloc_count
     result["verified_literal_bytes"] = literal_count
     result["verified_jump_table_bytes"] = jump_count

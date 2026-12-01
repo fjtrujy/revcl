@@ -114,6 +114,8 @@ def diagnostic(compiler, output, entries, accepted, compare=matcher.run):
                            verified_literal_bytes=score["verified_literal_bytes"],
                            verified_jump_table_bytes=score.get("verified_jump_table_bytes", 0),
                            different_offsets=score["different_offsets"])
+                if "verified_structure" in score:
+                    row["verified_structure"] = score["verified_structure"]
             except (OSError, ValueError, KeyError) as exc:
                 row.update(status="UNVERIFIED", error=str(exc))
         results.append(row)
@@ -132,6 +134,8 @@ def checkpoint_rows(rows):
                    if r.get("verified_jump_table_bytes") else {}),
                 **({"verified_data_bytes": r["verified_data_bytes"]}
                    if r.get("verified_data_bytes") else {}),
+                **({"verified_structure": r["verified_structure"]}
+                   if "verified_structure" in r else {}),
             }
             for r in rows if r["status"] in ("PARTIAL", "EXACT_READY")}
 
@@ -158,6 +162,9 @@ def check_baseline(rows, baseline):
                 actual = item.get(key, 0) if key in ("verified_jump_table_bytes", "verified_data_bytes") else item[key]
                 if actual != expected:
                     failures.append(manifest + ": authenticated " + key + " changed")
+            if ("verified_structure" in required
+                    and item.get("verified_structure") != required["verified_structure"]):
+                failures.append(manifest + ": protected structure changed")
             if item["exact_bytes"] < required["exact_bytes_floor"]:
                 failures.append(manifest + ": " + str(item["exact_bytes"]) + " fell below " +
                                 str(required["exact_bytes_floor"]) + " original-offset bytes")

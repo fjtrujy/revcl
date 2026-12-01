@@ -59,6 +59,16 @@ class PartialCheckpointTests(unittest.TestCase):
         self.assertIn("verified_data_bytes changed",
                       partials.check_baseline([self.valid], baseline)[0])
 
+    def test_protected_structure_cannot_silently_disappear_or_change(self):
+        row = dict(self.valid, verified_structure={"stack_frame": 408, "lsda_bytes": 34})
+        baseline = partials.checkpoint_rows([row])
+        self.assertEqual(partials.check_baseline([row], baseline), [])
+        self.assertIn("protected structure changed",
+                      partials.check_baseline([self.valid], baseline)[0])
+        self.assertIn("protected structure changed",
+                      partials.check_baseline([dict(row, verified_structure={
+                          "stack_frame": 392, "lsda_bytes": 34})], baseline)[0])
+
     def test_improvement_requires_authenticated_original_offsets(self):
         baseline = partials.checkpoint_rows([self.valid])
         improved = dict(self.valid, exact_bytes=10, status="EXACT_READY")

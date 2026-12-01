@@ -74,14 +74,22 @@
     "relocations": 436,
     "verified_literal_bytes": 410
   },
-  "vuc/config/assemble_assign_memory_unit_partial_dec01.json": {
+  "vuc/config/assemble_assign_operand_pattern_partial_dec01.json": {
     "function": "_Z14AssembleAssignPN2IR9Stmt_DataER15InstructionList",
     "address": "0x08054da0",
     "original_size": 5110,
-    "exact_bytes_floor": 2442,
+    "exact_bytes_floor": 2458,
     "relocations": 214,
     "verified_literal_bytes": 885,
-    "verified_jump_table_bytes": 0
+    "verified_jump_table_bytes": 0,
+    "verified_structure": {
+      "stack_frame": 408,
+      "lsda_bytes": 34,
+      "exception_ranges": 5,
+      "exact_range_bytes": 566,
+      "audited_slots": 35,
+      "audited_calls": 17
+    }
   },
   "vuc/config/hash_copy_list_owner_partial_nov27.json": {
     "function": "_ZN11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS0_ELi513EEC1ERKS5_",
