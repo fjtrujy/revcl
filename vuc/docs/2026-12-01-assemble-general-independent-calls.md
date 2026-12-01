@@ -14,8 +14,9 @@ All four new sources reproduce their authenticated relocated bytes with the Janu
 | IndependentCallSequence | 7990 | 699 | 588 | 252 | 0 | 16 | 7972 |
 | IndependentEmissionLayout | 7986 | 1527 (diagnostic) | 588 | 252 | 0 | 15 | 7968 |
 | CheckedConstantReceiver | 7976 | 389 (diagnostic) | 588 | 252 | 0 | 17 | 7958 |
+| NamedMemoryLSDA | 7974 | 616 (diagnostic) | 588 | 252 | 0 | 18 | 7956 |
 
-Only `AssembleExprGeneralNamedMemoryTemporaryDec01.cpp` replaces the selected strict partial checkpoint. The three diagnostics remain excluded from the selected suite; they are stronger in particular structural properties but not in strict byte count. The two shorter variants receive no strict partial credit. NamedMemoryTemporary gains ten bytes from naming the indexed base-register source string and preserving the channel argument as a const reference in the `MLGameString` Register constructor. Its remaining extra copy is unchanged.
+Only `AssembleExprGeneralNamedMemoryTemporaryDec01.cpp` replaces the selected strict partial checkpoint. The four diagnostics remain excluded from the selected suite; they are stronger in particular structural properties but not in strict byte count. The three shorter variants receive no strict partial credit. NamedMemoryTemporary gains ten bytes from naming the indexed base-register source string and preserving the channel argument as a const reference in the `MLGameString` Register constructor. Its remaining extra copy is unchanged.
 
 Authenticated relocated function SHA-256 digests:
 
@@ -25,12 +26,15 @@ Authenticated relocated function SHA-256 digests:
 | IndependentCallSequence | `96b7dabbefb82ecee286af472eaf66b9d3496fa7b96df039e1a4db2644b30af6` | 440 | 410 |
 | IndependentEmissionLayout | `d03067b13daa42df8e6a2daf0fcd220d90748e36e9fd86a023e1e3e69d6f92e7` | 440 | 410 |
 | CheckedConstantReceiver | `2ccf450183864d3fd88ea720b5ce2ebc5810169015f0378ad404a92424611dde` | 440 | 410 |
+| NamedMemoryLSDA | `8ab373ce36abdcade1bc9c1ac87c4493b3d8d054cd8e2d25f1957797770c9a32` | 440 | 410 |
 
 ## Evidence and remaining work
 
 Direct construction of the independently scoped memory results eliminates the extra intermediate `MLGameString` copy. Preparing the three-operand integer-load and `mtir` emission arguments independently and letting GCC merge the actual call preserves all 252 ordered calls while restoring the exact original extent. The explicit shared four-operand continuation remains in this diagnostic. Direct emission in both groups brings many late call offsets into agreement but changes the total extent to 7986. Specifically, the original vector-negation branch prepares its final value argument (`mov [esp+0x14],ebx`) before jumping into the shared `sub` emission continuation, whereas this variant shares that outgoing argument store. The following call positions are four bytes earlier. That is a genuine ownership and tail-merging difference, not a missing padding byte sequence.
 
 The checked-constant diagnostic captures the indexed integer-cast constant receiver before cloning, as indicated by the original checked receiver surviving allocation. It places the protected copy constructor at the original offset of 6241. It does not restore the post-construction lifetime or cleanup-pad location. In the original integer negation the first `Int` node survives in EBX; the `Sub` and second `Int` survive in independent spill slots. The protected register name copy is followed by a reload of the second `Int` pointer before the next allocation. That reload and related ownership remain to be recovered.
+
+NamedMemoryLSDA preserves the named unindexed input register returned by an inline factory, the live unary child reference and the separately assigned binary-node fields. It restores the first LSDA row exactly and the protected constructor start/length, but not the landing-pad offset or the post-copy allocation offset. This is complementary evidence, not a byte-exact negation region or a strict improvement. The remaining six-byte post-copy discrepancy is the missing spill reload of the second integer type.
 
 Exception-table rows:
 
@@ -39,6 +43,7 @@ Exception-table rows:
 - IndependentCallSequence: `[[76,6154,0,0],[6255,5,7972,0],[6270,1720,0,0]]`.
 - IndependentEmissionLayout: `[[76,6150,0,0],[6251,5,7968,0],[6266,1720,0,0]]`.
 - CheckedConstantReceiver: `[[76,6140,0,0],[6241,5,7958,0],[6256,1720,0,0]]`.
+- NamedMemoryLSDA: `[[76,6137,0,0],[6241,5,7956,0],[6256,1718,0,0]]`.
 
 The matching call sequence and extent do not establish full instruction equality or exception behavior. Further reconstruction should preserve the recovered independent memory-return ownership while recovering original argument scheduling, local spill ownership and shared continuation boundaries.
 
@@ -56,4 +61,4 @@ python3 vuc/scripts/match_call_sequence_diagnostic.py \
   --config vuc/config/assemble_expr_general_independent_call_sequence_diagnostic_dec01.json
 ```
 
-The retained three diagnostic contracts pass this audit on all three historical wrappers (nine checks). Equal direct-call offsets are 13, 45 and 3, respectively; the destination sequence is identical in all three. This remains a linear machine-code audit, not a proof of runtime semantics.
+The retained four diagnostic contracts pass this audit on all three historical wrappers (twelve checks). Equal direct-call offsets are 13, 45, 3 and 12, respectively; the destination sequence is identical in all four. This remains a linear machine-code audit, not a proof of runtime semantics.

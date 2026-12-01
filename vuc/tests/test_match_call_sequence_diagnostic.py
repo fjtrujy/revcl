@@ -32,7 +32,8 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
         floors = json.loads((config / "gas_configured_partial_checkpoints.json").read_text())
         for suffix, extent, overlap in (("independent_call_sequence", 7990, 699),
                                         ("independent_emission_layout", 7986, 1527),
-                                        ("checked_constant_receiver", 7976, 389)):
+                                        ("checked_constant_receiver", 7976, 389),
+                                        ("named_memory_lsda", 7974, 616)):
             path = config / ("assemble_expr_general_" + suffix + "_diagnostic_dec01.json")
             record = json.loads(path.read_text())
             contract = record["call_sequence_diagnostic"]
