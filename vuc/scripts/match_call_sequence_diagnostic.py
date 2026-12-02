@@ -47,6 +47,119 @@ def direct_calls(code, address, text):
     return calls
 
 
+def audit_memory_arguments(instructions, calls, indexed):
+    """Track actual stack arguments across the three memory-setup calls.
+
+    This intentionally accepts only the observed straight-line i386 MOV/LEA
+    and call sequence. Caller-clobbered registers and outgoing arguments
+    are invalidated at each call; a matching LEA elsewhere is insufficient.
+    """
+    offsets = {o: i for i, (o, _, _) in enumerate(instructions)}
+    first, copy, assemble = calls
+    if any(o not in offsets for o in calls):
+        raise ValueError("memory setup call is not at an instruction boundary")
+    k = offsets[first]
+    starts = [i for i in range(max(0, k - 10), k)
+              if len(instructions[i][1]) == 3
+              and instructions[i][1][0] == 0x8d
+              and instructions[i][1][1] & 0xc7 == 0x45
+              and instructions[i][1][2] == 0xa8]
+    if len(starts) != 1:
+        raise ValueError("memory setup missing unique temporary-name address")
+    registers = {r: ("entry", r) for r in range(8)}
+    stack = {}
+    name = ("slot", -0x58)
+    target = ("slot", -0x38)
+    result = ("slot", -0x68)
+    expr = ("load", ("frame", -0x210) if indexed else ("entry", 3))
+    mask = ("entry", 3 if indexed else 7)
+    zero_channel = False
+    adjusted = False
+    literal = None
+
+    def require(condition, detail):
+        if not condition:
+            raise ValueError("memory setup " + detail)
+
+    for offset, insn, mnemonic in instructions[starts[0]:offsets[assemble] + 1]:
+        if offset in calls:
+            require(len(insn) == 5 and insn[0] == 0xe8 and mnemonic == "call",
+                    "invalid call")
+            if offset == first:
+                literal = stack.get(4)
+                require(stack.get(0) == name and literal is not None
+                        and literal[0] == "imm", "GenTmp arguments changed")
+            elif offset == copy:
+                require(adjusted and stack == {0: target, 4: name},
+                        "string copy arguments changed")
+            else:
+                require(zero_channel and stack == {
+                    0: result, 4: target, 8: expr, 12: ("frame", 0x14),
+                    16: mask}, "recursive assembly arguments changed")
+            stack.clear()
+            for r in (0, 1, 2):
+                registers.pop(r, None)
+            continue
+        if insn == b"\x83\xec\x04":
+            require(offset == first + 5 and not adjusted,
+                    "unexpected stack adjustment")
+            adjusted = True
+        elif len(insn) == 3 and insn[0] == 0x8d and insn[1] & 0xc7 == 0x45:
+            registers[(insn[1] >> 3) & 7] = (
+                "slot", int.from_bytes(insn[2:], "little", signed=True))
+        elif len(insn) == 5 and 0xb8 <= insn[0] <= 0xbf:
+            registers[insn[0] - 0xb8] = ("imm", int.from_bytes(insn[1:], "little"))
+        elif insn[0] == 0x8b and ((len(insn) == 3 and insn[1] & 0xc7 == 0x45)
+                                  or (len(insn) == 6 and insn[1] & 0xc7 == 0x85)):
+            registers[(insn[1] >> 3) & 7] = (
+                "frame", int.from_bytes(insn[2:], "little", signed=True))
+        elif len(insn) == 2 and insn[0] == 0x8b and insn[1] & 0xc0 == 0:
+            base = insn[1] & 7
+            require(base not in (4, 5) and base in registers,
+                    "invalid expression field base")
+            registers[(insn[1] >> 3) & 7] = ("load", registers[base])
+        elif insn[0] == 0x89 and insn[2:3] == b"\x24" and (
+                (len(insn) == 3 and insn[1] & 0xc7 == 0x04)
+                or (len(insn) == 4 and insn[1] & 0xc7 == 0x44)):
+            reg = (insn[1] >> 3) & 7
+            require(reg in registers, "use of clobbered argument register")
+            stack[0 if len(insn) == 3 else insn[3]] = registers[reg]
+        elif insn == bytes.fromhex("c745cc00000000"):
+            require(copy < offset < assemble and not zero_channel,
+                    "unexpected target channel initialization")
+            zero_channel = True
+        else:
+            raise ValueError("memory setup unexpected instruction at " + hex(offset))
+    return dict(start=instructions[starts[0]][0], end=assemble + 5,
+                call_offsets=list(calls), name_slot=-0x58, target_slot=-0x38,
+                result_slot=-0x68, mask_register="ebx" if indexed else "edi",
+                name_literal=hex(literal[1]))
+
+
+def verify_placed_memory_setup(original, candidate, oi, ci, oc, cc, relocations):
+    """Authenticate unindexed placement and both paths' temporary stack reuse."""
+    destinations = [int(relocations[name], 0) for name in (
+        "_ZN15InstructionList6GenTmpEPKc", "_ZN12MLGameStringC1ERKS_",
+        "_Z15AssembleExprRegRKN2IR8RegisterEPNS_9Expr_DataER15InstructionListi")]
+    result = {}
+    for name, index in (("unindexed", 2), ("indexed", 33)):
+        if any([d for _, d in calls[index:index + 3]] != destinations
+               for calls in (oc, cc)):
+            raise ValueError("memory setup call targets changed")
+        a = audit_memory_arguments(oi, [o for o, _ in oc[index:index + 3]], index == 33)
+        b = audit_memory_arguments(ci, [o for o, _ in cc[index:index + 3]], index == 33)
+        if a["name_literal"] != b["name_literal"]:
+            raise ValueError("memory setup temporary-name literal changed")
+        result[name] = dict(original=a, candidate=b)
+    a, b = result["unindexed"]["original"], result["unindexed"]["candidate"]
+    if (a["start"], a["end"], b["start"], b["end"]) != (0xdb, 0x12b, 0xdb, 0x12b):
+        raise ValueError("memory setup unindexed placement changed")
+    if original[0xdb:0x12b] != candidate[0xdb:0x12b]:
+        raise ValueError("memory setup unindexed instruction bytes changed")
+    result["unindexed"]["exact_original_offset_bytes"] = 80
+    return result
+
+
 def verify_negation_spills(original, candidate, original_calls, candidate_calls,
                            original_instructions, candidate_instructions, relocations):
     """Audit the three allocation owners, independently of function extent.
@@ -551,6 +664,14 @@ def run(object_path, config_path):
     for key, value in result.items():
         if expected[key] != value:
             raise ValueError("call diagnostic checkpoint changed: " + key)
+    if "placed_memory_setup" in expected:
+        memory = verify_placed_memory_setup(
+            original, candidate, decoded_instructions(original, address, original_text),
+            decoded_instructions(candidate, address, candidate_text),
+            calls_original, calls_candidate, relocations)
+        if memory != expected["placed_memory_setup"]:
+            raise ValueError("placed memory setup checkpoint changed")
+        result["placed_memory_setup"] = memory
     if "negation_spills" in expected:
         spills = verify_negation_spills(
             original, candidate, calls_original, calls_candidate,

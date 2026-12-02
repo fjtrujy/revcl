@@ -9,6 +9,51 @@ import match_call_sequence_diagnostic as diagnostic
 
 
 class CallSequenceDiagnosticTests(unittest.TestCase):
+    def test_memory_temporary_argument_ownership(self):
+        # Actual indexed setup shape: the mask survives both calls in EBX.
+        # The three LEAs alone would not prove that the correct values reach
+        # the outgoing argument slots.
+        encoded = (
+            "8d75a8", "bfff260708", "897c2404", "8d7dc8", "893424",
+            "e800000000", "83ec04", "8d55c8", "89742404", "891424",
+            "e800000000", "895c2410", "8b4514", "8d5598",
+            "c745cc00000000", "8b9df0fdffff", "8944240c", "8b0b",
+            "891424", "897c2404", "894c2408", "e800000000",
+        )
+
+        def verify(mutation=None):
+            instructions, calls = [], []
+            offset = 0x4e3
+            for i, encoding in enumerate(encoded):
+                if mutation and i == mutation[0]:
+                    encoding = mutation[1]
+                insn = bytes.fromhex(encoding)
+                mnemonic = "call" if i in (5, 10, 21) else "fixture"
+                if mnemonic == "call":
+                    calls.append(offset)
+                instructions.append((offset, insn, mnemonic))
+                offset += len(insn)
+            return diagnostic.audit_memory_arguments(instructions, calls, indexed=True)
+
+        result = verify()
+        self.assertEqual(result["call_offsets"], [0x4f5, 0x507, 0x534])
+        self.assertEqual(result["name_slot"], -0x58)
+        self.assertEqual(result["target_slot"], -0x38)
+        self.assertEqual(result["result_slot"], -0x68)
+        self.assertEqual(result["name_literal"], "0x80726ff")
+        for mutation in (
+                (0, "8d75ac"),         # wrong generated-name storage
+                (8, "897c2404"),       # copy reads target, not generated name
+                (9, "893424"),         # copy overwrites generated name
+                (11, "89442410"),      # clobbered mask
+                (13, "8d5594"),        # wrong result storage
+                (14, "c745cc01000000"), # wrong target channels
+                (15, "8b9decfdffff"),  # wrong field-reference owner
+                (19, "89542404")):    # recursive target points to result
+            with self.subTest(mutation=mutation):
+                with self.assertRaisesRegex(ValueError, "memory setup"):
+                    verify(mutation)
+
     def test_ordered_calls_and_signed_displacements(self):
         code = bytes.fromhex("b8e8000000e80500000090e8f0ffffff")
         text = ("  1000:\tb8 e8 00 00 00\tmov eax,0xe8\n"
