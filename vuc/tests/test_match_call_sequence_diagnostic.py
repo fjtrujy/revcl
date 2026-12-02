@@ -365,7 +365,7 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
         contract = record["call_sequence_diagnostic"]
         self.assertEqual(record["size"], 7990)
         self.assertEqual(contract["candidate_extent"], 7990)
-        self.assertEqual(contract["equal_offset_bytes"], 3842)
+        self.assertEqual(contract["equal_offset_bytes"], 3851)
         self.assertEqual(contract["frame"], 588)
         self.assertEqual(contract["direct_calls"], 252)
         self.assertEqual(contract["lsda_equal_bytes"], 21)

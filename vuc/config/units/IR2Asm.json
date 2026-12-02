@@ -26,7 +26,7 @@
     },
     {
       "manifest": "vuc/config/assemble_expr_general_ir2asm_unit_partial_dec02.json",
-      "minimum_exact_bytes": 3842
+      "minimum_exact_bytes": 3851
     },
     {
       "manifest": "vuc/config/units/IR2Asm/assemble_fragment_gas_configured_exact_nov24.json",

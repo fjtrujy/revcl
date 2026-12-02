@@ -434,8 +434,8 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
     }
     if(expr->kind!=0) { return_target: return target; }
     { FunCall_Data *f=static_cast<FunCall_Data *>(expr);
-    const MLGameString &n=f->name;
     ASTNodeList<Expr_Data *> &args=f->args;
+    const MLGameString &n=f->name;
     const FunCallInfo &info=f->info;
     return AssembleFunCall(info,target,n,args,out); }
 }

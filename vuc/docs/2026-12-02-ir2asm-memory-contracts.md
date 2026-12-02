@@ -73,8 +73,24 @@ all seven existing exact neighbors still exact. However, the general function
 then has 7974 bytes and 250 ordered calls: GCC merges the indexed memory
 conversion at original +0x6d8 and the floating literal construction at
 +0xd7d. This is diagnostic only and does not replace the protected unit.
-The original linked function order and complete compilation-unit options
-are not independently established.
+The original i386 global linked order is BroadcastMove, AssembleExprReg,
+Assemble, AssembleModule. The source definition order and complete
+compilation-unit options are not independently established.
 
 The whole executable remains unlinked. These results do not imply an
 overall byte-match percentage or an increase in the exact-function inventory.
+
+## Function-call field ownership follow-up
+
+Capturing `args`, `name`, then `info` in the final FunCall expression
+(instead of `name`, `args`, `info`) changes GCC's allocation without changing
+the expression or return semantics. Both pointer and reference capture
+variants produce the same relocated digest. The reference version is retained.
+This increases the strict general score from 3842 to 3851/7990 (4139 bytes
+remaining). The relocated SHA-256 is
+`bb2562631064d5278babcc141462179199c309cf6ef861487a0185fa43dc2039`.
+The archived period, Jan25 configured and Dec06 configured compilers agree;
+the exact frame, LSDA, ordered calls and both negation slices remain intact.
+All ten IR2Asm floors, the period partial-checkpoint suite, and 269 host tests
+pass. This is a source-ownership hypothesis supported by generated code,
+not proof that the original source used these declarations.
