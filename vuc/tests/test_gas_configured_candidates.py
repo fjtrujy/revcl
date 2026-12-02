@@ -245,7 +245,7 @@ class GasConfiguredCandidatesTests(unittest.TestCase):
             self.assertNotIn(diagnostic, floors)
         self.assertNotIn("vuc/config/assemble_expr_general_ir2asm_unit_diagnostic_dec02.json", selected)
         self.assertNotIn("vuc/config/assemble_expr_general_ir2asm_unit_diagnostic_dec02.json", floors)
-        self.assertEqual(floors[manifest]["exact_bytes_floor"], 3851)
+        self.assertEqual(floors[manifest]["exact_bytes_floor"], 3852)
         self.assertEqual(floors[manifest]["relocations"], 440)
         self.assertEqual(floors[manifest]["verified_literal_bytes"], 885)
 

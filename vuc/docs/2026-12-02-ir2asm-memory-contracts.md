@@ -94,3 +94,30 @@ the exact frame, LSDA, ordered calls and both negation slices remain intact.
 All ten IR2Asm floors, the period partial-checkpoint suite, and 269 host tests
 pass. This is a source-ownership hypothesis supported by generated code,
 not proof that the original source used these declarations.
+
+The offset audit of the field-capture change shows 12 newly matching bytes
+and three previously matching bytes lost, all in the final FunCall setup
+at offsets 0x67..0x8c. The entire body from offset 0xa0 onward is unchanged.
+The preceding component-helper change gained one matching byte at 0x6ab
+and lost none. These are net original-offset scores, not newly exact slices.
+
+## Channel-mask contract follow-up
+
+A pointer-based `MemoryChannels(Type_Data *)` implementation with a switch
+on the type kind preserves the original semantic cases and gives 3852/7990.
+The equivalent signed and unsigned return variants agree in the period
+compiler. Retain the unsigned return contract. The relocated digest is
+`a343e7b7444829936fee4a49485274c09ffb8971e47776bf23ad748649bf5a32`.
+The direct unindexed temporary alternative instead changes the frame and
+extent and is not retained. The channel mask still needs to be evaluated
+before GenTmp with the original target/result stack-slot reuse; this small
+improvement does not resolve that larger mismatch.
+
+The further composed-capture, branch-guard, mixed reference/pointer capture,
+and channel-helper grids are diagnostic only. Source order and compiler
+configuration hypotheses remain distinct from established original evidence.
+The original i386 global order is known from the ELF symbols; the original
+source definition order and complete compilation-unit options remain unknown.
+All three historical compiler variants reproduce this digest, and the ten
+shared-unit floors, partial-checkpoint suite (zero regression failures),
+and 269 host tests pass.

@@ -402,7 +402,7 @@
   "call_sequence_diagnostic": {
     "original_lsda_address": "0x08089c2b",
     "candidate_extent": 7990,
-    "equal_offset_bytes": 3851,
+    "equal_offset_bytes": 3852,
     "frame": 588,
     "direct_calls": 252,
     "lsda_rows": [
@@ -428,7 +428,7 @@
     "lsda_equal_bytes": 21,
     "relocations": 440,
     "verified_literal_bytes": 885,
-    "relocated_sha256": "bb2562631064d5278babcc141462179199c309cf6ef861487a0185fa43dc2039",
+    "relocated_sha256": "a343e7b7444829936fee4a49485274c09ffb8971e47776bf23ad748649bf5a32",
     "negation_spills": {
       "original_call_offsets": [
         6095,

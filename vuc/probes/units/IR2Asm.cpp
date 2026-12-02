@@ -278,7 +278,7 @@ fallback:
 return_target:
     return target;
 }
-static inline __attribute__((always_inline)) unsigned MemoryChannels(Type_Data &t) { if(t.kind==3) return static_cast<Float4_Data &>(t).channel; if(t.kind==4) return static_cast<Float_Data &>(t).width; return 15; }
+static inline __attribute__((always_inline)) unsigned MemoryChannels(Type_Data *t) { switch(t->kind) {case 3:return static_cast<Float4_Data *>(t)->channel; case 4:return static_cast<Float_Data *>(t)->width; default:return 15;} }
 static inline __attribute__((always_inline)) Register MakeTmp() {return Register(InstructionList::GenTmp("tmp"),0);}
 static inline __attribute__((always_inline)) Type_Data *Int() { return new Int_Data; }
 static inline __attribute__((always_inline)) Operator_Data *Sub(Type_Data *const &t) { return new Sub_Data(t); }
@@ -415,10 +415,10 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
         ConstExpr_Data *rhs=static_cast<ConstExpr_Data *>(a->right);
         Type_Data *const &ct=rhs->type;
         Expr_Data *const &ce=rhs->expr;
-        Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),lhs,out,MemoryChannels(*type));
+        Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),lhs,out,MemoryChannels(type));
         Expr_Data *copy=new ConstExpr_Data(ct,ce);
         Register offset=Assemble(Register(InstructionList::GenTmp("tmp"),0),copy,out);
-        out.Add("lq%s %s, %s(%s)",Suffix(MemoryChannels(*type)),target.name.c_str(),offset.name.c_str(),base.name.c_str());
+        out.Add("lq%s %s, %s(%s)",Suffix(MemoryChannels(type)),target.name.c_str(),offset.name.c_str(),base.name.c_str());
         const char *component=ComponentSuffix(Component(type));
         return Register(MLTempString("%s%s",target.name.c_str(),component),0);
     }
@@ -426,8 +426,8 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
         Mem_Data *m=static_cast<Mem_Data *>(expr);
         Type_Data *matchedType=m->type; Type_Data *const & type=m->type;
         Expr_Data *const & address=m->address;
-        const Register tmp=MakeTmp(); Register base=AssembleExprReg(tmp,address,out,MemoryChannels(*matchedType));
-        const char *baseText=base.name.c_str(); const char *targetText=target.name.c_str(); out.Add("lq%s %s, 0(%s)",Suffix(MemoryChannels(*type)),targetText,baseText);
+        const Register tmp=MakeTmp(); Register base=AssembleExprReg(tmp,address,out,MemoryChannels(matchedType));
+        const char *baseText=base.name.c_str(); const char *targetText=target.name.c_str(); out.Add("lq%s %s, 0(%s)",Suffix(MemoryChannels(type)),targetText,baseText);
         const char *component=ComponentSuffix(Component(type));
         return Register(MLTempString("%s%s",target.name.c_str(),component),0);
     }
