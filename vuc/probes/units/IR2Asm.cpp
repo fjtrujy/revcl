@@ -162,7 +162,7 @@ static inline __attribute__((always_inline)) unsigned Component(Type_Data *t) {
     if(t->kind==4) return static_cast<Float_Data *>(t)->width;
     return 0;
 }
-static inline __attribute__((always_inline)) MLTempString ComponentSuffix(unsigned mask) {
+static inline __attribute__((always_inline)) const char *ComponentSuffix(int mask) {
     MLTempString s("");
     if(mask) {
         s+=MLTempString("[");
@@ -172,7 +172,7 @@ static inline __attribute__((always_inline)) MLTempString ComponentSuffix(unsign
         s+=MLTempString(mask&8?"w":"");
         s+=MLTempString("]");
     }
-    return s;
+    return s.text;
 }
 static inline bool IsUnary(Expr_Data *e,int op) {
     return e->kind==4 && static_cast<UnOp_Data *>(e)->op->kind==op;
@@ -364,8 +364,8 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
         UnOp_Data *u=static_cast<UnOp_Data *>(expr);
         unsigned mask=static_cast<Float_Data *>(static_cast<IntCast_Data *>(u->op)->type)->width;
         const MLGameString &n=InstructionList::GenTmp("tmp"); Register value=AssembleExprReg(Register(n,mask),u->expr,out,15);
-        MLTempString suffix=ComponentSuffix(value.channels);
-        { const char *component=suffix.text; const char *valueText=value.name.c_str(); const char *targetText=target.name.c_str(); out.Add("mtir %s, %s%s",targetText,valueText,component); goto return_target; }
+        const char *component=ComponentSuffix(value.channels);
+        { const char *valueText=value.name.c_str(); const char *targetText=target.name.c_str(); out.Add("mtir %s, %s%s",targetText,valueText,component); goto return_target; }
     }
     if(expr->kind==4) {
     if(static_cast<UnOp_Data *>(expr)->op->kind==2)
@@ -406,7 +406,7 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
             else if(b->op->kind==0) op="_const_bool_or";
             out.Add("%s %s, %s, %s",op,target.name.c_str(),left.name.c_str(),right.name.c_str()); goto return_target;
         }
-    { const MLGameString *regName; Type_Data *const *regType; if(MatchRegFields(expr,regName,regType)) { if((*regType)->kind==4) { MLTempString suffix=ComponentSuffix(static_cast<Float_Data *>((*regType))->width); const char *component=suffix.text; return Register(MLTempString("%s%s",(*regName).c_str(),component),0); } return Register((*regName),0); }}
+    { const MLGameString *regName; Type_Data *const *regType; if(MatchRegFields(expr,regName,regType)) { if((*regType)->kind==4) { const char *component=ComponentSuffix(static_cast<Float_Data *>((*regType))->width); return Register(MLTempString("%s%s",(*regName).c_str(),component),0); } return Register((*regName),0); }}
     if(expr->kind==1) { if(ConstAdd(static_cast<Mem_Data *>(expr)->address)) {
         Mem_Data *m=static_cast<Mem_Data *>(expr);
         Type_Data *const & type=m->type;
@@ -419,8 +419,8 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
         Expr_Data *copy=new ConstExpr_Data(ct,ce);
         Register offset=Assemble(Register(InstructionList::GenTmp("tmp"),0),copy,out);
         out.Add("lq%s %s, %s(%s)",Suffix(MemoryChannels(*type)),target.name.c_str(),offset.name.c_str(),base.name.c_str());
-        MLTempString suffix=ComponentSuffix(Component(type));
-        return Register(MLTempString("%s%s",target.name.c_str(),suffix.text),0);
+        const char *component=ComponentSuffix(Component(type));
+        return Register(MLTempString("%s%s",target.name.c_str(),component),0);
     }
     {
         Mem_Data *m=static_cast<Mem_Data *>(expr);
@@ -428,8 +428,8 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
         Expr_Data *const & address=m->address;
         const Register tmp=MakeTmp(); Register base=AssembleExprReg(tmp,address,out,MemoryChannels(*matchedType));
         const char *baseText=base.name.c_str(); const char *targetText=target.name.c_str(); out.Add("lq%s %s, 0(%s)",Suffix(MemoryChannels(*type)),targetText,baseText);
-        MLTempString suffix=ComponentSuffix(Component(type));
-        const char *component=suffix.text; return Register(MLTempString("%s%s",target.name.c_str(),component),0);
+        const char *component=ComponentSuffix(Component(type));
+        return Register(MLTempString("%s%s",target.name.c_str(),component),0);
     }
     }
     if(expr->kind!=0) { return_target: return target; }

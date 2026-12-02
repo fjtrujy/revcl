@@ -70,7 +70,7 @@
     "function": "_Z8AssembleRKN2IR8RegisterEPNS_9Expr_DataER15InstructionList",
     "address": "0x08052200",
     "original_size": 7990,
-    "exact_bytes_floor": 3841,
+    "exact_bytes_floor": 3842,
     "relocations": 440,
     "verified_literal_bytes": 885
   },
