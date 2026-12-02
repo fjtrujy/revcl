@@ -136,3 +136,25 @@ guard, dispatch/return ordering and checked pointer captures together,
 while preserving the original exception regions and protected
 negation regions. Do not equate local structural recovery with
 strict whole-function progress.
+
+## Final search and protected validation
+
+The completed search contains 926 candidate compilations plus nine
+independent validation builds, all successful. The 935 scored objects
+produce 195 distinct relocated general-function bodies. Of these, 271
+have the original extent (43 distinct bodies); every original-size
+object passed relocation/literal authentication and was compared at
+the original offsets. The maximum remains 3852/7990, with 18 objects
+reproducing the protected body digest. No variant is promoted.
+
+The tests include separate output references, independent and shared
+scalar/dispatch captures, capture objects and unpacking, pointer-return
+matchers, original and alternative guard/return shapes, address
+lifetimes, branch-frequency comparisons and emission ownership.
+All 270 host tests pass. Each of the three historical compilers passes
+the ten protected IR2Asm unit checkpoints and the structural diagnostic.
+The configured partial suite passes 10/10 with no unverified results
+or regression failures (12296/22502 within those partial experiments).
+The broader legacy manifest was also exercised with the period
+compiler, but contains unverified candidates; it is not the configured
+partial suite and is not claimed to pass.
