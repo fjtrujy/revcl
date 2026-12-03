@@ -81,3 +81,68 @@ at 0x004139a8 and 0x004139e8. The i386 original evaluates the
 component suffix before the target name. Nested formatter arguments
 are therefore a stronger cross-architecture source hypothesis than
 explicitly sequencing the component string before the name.
+
+## December 3 continuation search
+
+Two complementary diagnostics were recovered from the shifted and
+rechecked-type experiments. Neither changes the accepted source.
+
+| Property | Original-size ordered | Shortened ordered-count |
+|---|---:|---:|
+| Extent | 7990 | 7974 |
+| Frame | 588 | 588 |
+| Direct calls | 252 | 252 |
+| Ordered destinations | Exact | Different |
+| Placed general setup | 80/80 | 60/80 |
+| Original scalar spills | Not established | Exact |
+| LSDA | 17/21 | Different |
+| Strict instruction bytes | 1625 | Not eligible |
+
+Apply `diagnostics/IR2Asm.ordered-size-dec03.patch` to the protected
+source in an isolated checkout. The period and Jan25 builds both pass
+`match_call_sequence_diagnostic.py` with
+`vuc/config/assemble_expr_general_ordered_size_dispatch_diagnostic_dec03.json`.
+The relocated SHA256 is
+`7cfc7721f1ed5f2f6147fa9cd39572411d0a9cc02c75a407cad83b86fe853348`.
+The cleanup landing pad is at the original 7972 offset, but the cleanup
+call is 19 bytes early (6222 vs 6241). Both general memory argument
+sequences pass; the indexed sequence remains eight bytes early. The
+shared scalar-guard audit refuses the new candidate; independent checked
+capture and exact negation regions are not established. Dec06 instead
+produces 7604 bytes, frame 556, 246 calls.
+
+The `diagnostics/IR2Asm.shortened-ordered-count-dec03.patch` variant
+keeps the original scalar receiver/type spill slots (-484/-488), scalar
+entry (+4672), late address read (+4783), and width read (+4845).
+Its period and Jan25 relocated SHA256 is
+`a61f6589b86e5c18735a1c7923126fb6eb06002c23f7425e3b241351c9bc3735`.
+It lacks the indexed conversion call originally at +0x6d8 and inserts
+an additional string copy at candidate +0x1102. The call-count match
+therefore does not establish ordered calls. Dec06 instead produces
+8006 bytes with the same frame and scalar spill slots.
+
+The trace-only Jan25 compiler produces full objects identical to the
+untouched compiler for the shifted, joined, rechecked and shortened
+variants. In the shortened case the global mask pseudo748 wins EBX at
+rank 36 (4 references, frequency 524, live length 18); the original
+requires the address-field pointer in EBX and the mask in EDI. The
+shifted address pseudo738 wins at rank 51 (2 references, frequency 1568,
+live length 24), but its hotter guard moves the dispatch block. In the
+joined variant the address pseudo725 wins at rank 64 (2 references,
+frequency 504, live length 24) after sharing the scalar capture. This
+explains the conflicting constraints without changing the allocator.
+Pseudo numbers are specific to their individual builds.
+
+The original shared result-channel store has two incoming jumps and
+aligns to +0x240; the rechecked form has the same two incoming jumps but
+starts at +0x238. No padding or forced register assignment has been
+added. Nested MIPS argument construction, independent scalar output
+contracts, actual Ref members, earlier captures, and separated return
+continuations were tested; source hypotheses remain unproven.
+
+All 270 host unit tests passed. Each of the three historical compilers
+passed all ten protected IR2Asm checkpoints and the structural diagnostic
+(3852/7990, exact 21-byte LSDA, original integer/Float4 regions, all 252
+ordered destinations). The configured partial suite passed 10/10 with
+zero unverified results and zero regression failures. The new patches
+are deliberately not in that acceptance suite.
