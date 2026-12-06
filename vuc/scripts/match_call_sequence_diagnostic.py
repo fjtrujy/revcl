@@ -160,6 +160,176 @@ def verify_placed_memory_setup(original, candidate, oi, ci, oc, cc, relocations)
     return result
 
 
+def audit_checked_scalar_memory(instructions, call_offsets):
+    """Trace the independently checked receiver/type through the load calls.
+
+    This is deliberately a restricted straight-line interpreter. It validates
+    the two rejecting edges and the actual values reaching each call, not just
+    the presence of the original stack displacements.
+    """
+    def require(ok, detail):
+        if not ok:
+            raise ValueError("checked scalar memory " + detail)
+
+    pos = {o: i for i, (o, _, _) in enumerate(instructions)}
+    require(len(call_offsets) == 5 and all(o in pos for o in call_offsets),
+            "call boundaries changed")
+    first = pos[call_offsets[0]]
+    starts = []
+    for i in range(max(0, first - 26), first - 3):
+        b = instructions[i][1]
+        if len(b) == 3 and b[0] == 0x8b and b[1] & 0xc7 == 0x47 and b[2] == 12:
+            reg = (b[1] >> 3) & 7
+            cmp = bytes((0x83, 0x78 | reg, 4, 1))
+            if any(x[1] == cmp for x in instructions[i+1:i+4]):
+                starts.append(i)
+    require(len(starts) == 1, "receiver check not unique")
+    begin = starts[0]
+    regs = {7: ("expr",)}
+    slots, args = {}, {}
+    checks, rejects, spills = [], [], []
+    pending = None
+    phase = 0
+    adjustments = []
+    address_read = None
+    node, ty = ("node",), ("checked_type",)
+    literal = ("imm", 0x080726ff)
+    name, target, result = ("slot", -88), ("slot", -56), ("slot", -104)
+
+    def reg(r):
+        require(r in regs, "untracked register")
+        return regs[r]
+
+    def read(base, disp, off):
+        nonlocal address_read
+        if base == 5:
+            if disp in slots:
+                return slots[disp]
+            require(disp in (8, 12, 16, 20), "untracked frame read")
+            return ("param", disp)
+        value = reg(base)
+        if value == ("expr",) and disp == 12 and phase == 0:
+            return node
+        if value == node and disp == 8 and phase == 0:
+            return ty
+        if value == node and disp == 12 and phase == 2:
+            require(address_read is None, "duplicate address read")
+            address_read = off
+            return ("address",)
+        if value == ty and disp == 8 and phase == 5:
+            return ("width",)
+        raise ValueError("checked scalar memory unexpected field read")
+
+    def operand(b):
+        require(len(b) >= 2, "truncated operand")
+        mod, r, base = b[1] >> 6, (b[1] >> 3) & 7, b[1] & 7
+        k = 2
+        if mod == 3:
+            return r, base, None, k
+        if base == 4:
+            require(b[k:k+1] == b"\x24", "unsupported SIB")
+            k += 1
+        require(mod != 0 or base != 5, "absolute operand")
+        n = (0, 1, 4)[mod]
+        require(k + n <= len(b), "truncated displacement")
+        disp = int.from_bytes(b[k:k+n], "little", signed=True)
+        return r, base, disp, k+n
+
+    for off, b, mnemonic in instructions[begin:]:
+        if mnemonic == "call":
+            require(phase < 5 and off == call_offsets[phase]
+                    and len(b) == 5 and b[0] == 0xe8, "unexpected call")
+            expected = ({0: name, 4: literal}, {0: target, 4: name},
+                        {0: result, 4: target, 8: ("address",),
+                         12: ("param", 20), 16: ("imm", 15)},
+                        {0: result}, {0: ("param", 12)})
+            require(args == expected[phase], "outgoing arguments changed")
+            if phase == 0:
+                require(checks == [(node, 1), (ty, 4)] and pending is None
+                        and len(rejects) == 2 and rejects[0] == rejects[1]
+                        and rejects[0] in pos and rejects[0] < instructions[begin][0],
+                        "independent guard edges changed")
+                require(spills == [(node, -484), (ty, -488)], "checked spills changed")
+            elif phase == 2:
+                require(slots.get(-52) == ("imm", 0) and address_read is not None,
+                        "temporary initialization changed")
+                require(adjustments == [1], "name return stack adjustment changed")
+            elif phase == 3:
+                require(adjustments == [1, 3], "recursive return stack adjustment changed")
+            phase += 1
+            args.clear()
+            for r in (0, 1, 2):
+                regs.pop(r, None)
+            regs[0] = ("result", phase)
+        elif b[0] in (0x8b, 0x89, 0x8d):
+            r, base, disp, k = operand(b)
+            require(k == len(b), "move extent changed")
+            if b[0] == 0x8b:
+                regs[r] = reg(base) if disp is None else read(base, disp, off)
+                if regs[r] == ("width",):
+                    require(phase == 5 and slots.get(-492) == ("result", 4)
+                            and slots.get(-496) == ("result", 5),
+                            "width or string lifetime changed")
+                    return dict(start=instructions[begin][0], calls=list(call_offsets),
+                                node_spill=-484, type_spill=-488,
+                                reject_target=rejects[0], address_read=address_read,
+                                width_read=off, name_literal=hex(literal[1]),
+                                result_text_spill=-492, target_text_spill=-496)
+            elif b[0] == 0x8d:
+                require(base == 5 and disp is not None, "nonframe LEA")
+                regs[r] = ("slot", disp)
+            elif disp is None:
+                regs[base] = reg(r)
+            elif base == 5:
+                value = reg(r)
+                slots[disp] = value
+                if phase == 0 and value in (node, ty):
+                    spills.append((value, disp))
+            else:
+                require(base == 4, "unexpected store")
+                args[disp] = reg(r)
+        elif len(b) == 5 and 0xb8 <= b[0] <= 0xbf:
+            regs[b[0]-0xb8] = ("imm", int.from_bytes(b[1:], "little"))
+        elif b[0] == 0xc7:
+            r, base, disp, k = operand(b)
+            require(r == 0 and base in (4, 5) and disp is not None
+                    and k + 4 == len(b), "immediate store changed")
+            (slots if base == 5 else args)[disp] = ("imm", int.from_bytes(b[k:], "little"))
+        elif b == b"\x83\xec\x04":
+            require(phase in (1, 3) and off == call_offsets[phase-1] + 5,
+                    "stack adjustment changed")
+            adjustments.append(phase)
+        elif b[0] == 0x83 and phase == 0:
+            r, base, disp, k = operand(b)
+            require(r == 7 and disp == 4 and k+1 == len(b) and pending is None,
+                    "comparison changed")
+            pending = (reg(base), b[k])
+        elif phase == 0 and len(b) == 6 and b[:2] == b"\x0f\x85":
+            require(pending is not None, "missing comparison")
+            checks.append(pending)
+            pending = None
+            rejects.append(off + 6 + int.from_bytes(b[2:], "little", signed=True))
+        else:
+            raise ValueError("checked scalar memory unsupported instruction at " + hex(off))
+    raise ValueError("checked scalar memory missing final width read")
+
+
+def verify_checked_scalar_memory(oi, ci, oc, cc, relocations):
+    """Require the original independently checked scalar path in both bodies."""
+    destinations = [int(relocations[name], 0) for name in (
+        "_ZN15InstructionList6GenTmpEPKc", "_ZN12MLGameStringC1ERKS_",
+        "_Z15AssembleExprRegRKN2IR8RegisterEPNS_9Expr_DataER15InstructionListi",
+        "_ZNK12MLGameString5c_strEv", "_ZNK12MLGameString5c_strEv")]
+    index = 140
+    results = {}
+    for name, instructions, calls in (("original", oi, oc), ("candidate", ci, cc)):
+        selected = calls[index:index+5]
+        if [d for _, d in selected] != destinations:
+            raise ValueError("checked scalar memory call anchors changed")
+        results[name] = audit_checked_scalar_memory(instructions, [o for o, _ in selected])
+    return results
+
+
 def verify_negation_spills(original, candidate, original_calls, candidate_calls,
                            original_instructions, candidate_instructions, relocations):
     """Audit the three allocation owners, independently of function extent.
@@ -495,13 +665,16 @@ def verify_float_emission_continuation(original, candidate, original_calls, cand
 
 def verify_displaced_instruction_region(original_instructions, candidate_instructions,
                                         address, original_range, candidate_range,
-                                        original_exits=(), candidate_exits=()):
+                                        original_exits=(), candidate_exits=(),
+                                        normalize_verified_exits=False):
     """Compare complete instruction boundaries, with only direct call relocation.
 
     Branch encodings, immediates, memory operands and register selections must
     be identical. Direct calls may have different relative displacements, but
     must resolve to the same canonical address. External branch exits must
-    be explicitly established by the surrounding continuation audit.
+    be explicitly established by the surrounding continuation audit. The
+    optional diagnostic-only mode normalizes those verified exits by role;
+    all existing strict structural contracts retain the default.
     """
     def require(ok, detail):
         if not ok:
@@ -530,6 +703,8 @@ def verify_displaced_instruction_region(original_instructions, candidate_instruc
                     if not start <= dest < end:
                         require(dest in exits, "unverified external branch exit")
                         external.append((o - start, list(exits).index(dest)))
+                        if normalize_verified_exits:
+                            normalized[-(len(b)-n):] = bytes(len(b)-n)
         return ([(o - start, len(b)) for o, b, _ in region],
                 bytes(normalized), calls, external)
 
@@ -539,11 +714,15 @@ def verify_displaced_instruction_region(original_instructions, candidate_instruc
     require(ac == bc, "direct call targets changed")
     require(ae == be, "external branch destinations changed")
     require(ab == bb, "non-call instruction bytes changed")
-    return dict(original_start=original_range[0], candidate_start=candidate_range[0],
-                size=len(ab), instruction_count=len(a), direct_calls=len(ac),
-                non_call_bytes=len(ab) - 5 * len(ac), external_branch_count=len(ae),
-                normalized_sha256=hashlib.sha256(ab).hexdigest(),
-                exact_after_call_relocation=True)
+    result = dict(original_start=original_range[0], candidate_start=candidate_range[0],
+                  size=len(ab), instruction_count=len(a), direct_calls=len(ac),
+                  non_call_bytes=len(ab) - 5 * len(ac), external_branch_count=len(ae),
+                  normalized_sha256=hashlib.sha256(ab).hexdigest())
+    if normalize_verified_exits:
+        result["exact_after_call_and_verified_exit_relocation"] = True
+    else:
+        result["exact_after_call_relocation"] = True
+    return result
 
 
 def verify_typed_negation_regions(original_instructions, candidate_instructions,
@@ -672,6 +851,14 @@ def run(object_path, config_path):
         if memory != expected["placed_memory_setup"]:
             raise ValueError("placed memory setup checkpoint changed")
         result["placed_memory_setup"] = memory
+    if "checked_scalar_memory" in expected:
+        scalar = verify_checked_scalar_memory(
+            decoded_instructions(original, address, original_text),
+            decoded_instructions(candidate, address, candidate_text),
+            calls_original, calls_candidate, relocations)
+        if scalar != expected["checked_scalar_memory"]:
+            raise ValueError("checked scalar memory checkpoint changed")
+        result["checked_scalar_memory"] = scalar
     if "negation_spills" in expected:
         spills = verify_negation_spills(
             original, candidate, calls_original, calls_candidate,
@@ -699,6 +886,21 @@ def run(object_path, config_path):
         if emission != expected["float_emission_continuation"]:
             raise ValueError("float emission continuation checkpoint changed")
         result["float_emission_continuation"] = emission
+    if "displaced_float4" in expected:
+        if "float_emission_continuation" not in result:
+            raise ValueError("displaced Float4 requires verified emission continuation")
+        fa, fb = emission["original"], emission["candidate"]
+        vector = verify_displaced_instruction_region(
+            decoded_instructions(original, address, original_text),
+            decoded_instructions(candidate, address, candidate_text), address,
+            (calls_original[221][0], calls_original[249][0]),
+            (calls_candidate[221][0], calls_candidate[249][0]),
+            (fa["shared_setup_offset"], fa["shared_call_offset"]),
+            (fb["shared_setup_offset"], fb["shared_call_offset"]),
+            normalize_verified_exits=True)
+        if vector["size"] != 767 or vector != expected["displaced_float4"]:
+            raise ValueError("displaced Float4 checkpoint changed")
+        result["displaced_float4"] = vector
     if "typed_negation_regions" in expected:
         if "float_emission_continuation" not in result:
             raise ValueError("typed negation regions require float emission contract")

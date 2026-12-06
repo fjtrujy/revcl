@@ -54,6 +54,70 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "memory setup"):
                     verify(mutation)
 
+    def test_checked_scalar_memory_independent_guards_and_lifetimes(self):
+        # The two rejecting branches reach the same earlier instruction.
+        # All five calls consume actual argument values, not just slot LEAs.
+        encoded = (
+            "90", "8b4f0c", "83790401", "898d1cfeffff", "reject",
+            "8b4108", "83780404", "898518feffff", "reject",
+            "8d55a8", "b8ff260708", "8d7dc8", "891424", "be0f000000",
+            "89442404", "call", "83ec04", "8d4da8", "894c2404", "893c24",
+            "call", "89742410", "8b5d14", "8d7598", "c745cc00000000",
+            "8b851cfeffff", "895c240c", "8b480c", "897c2404", "8d7d98",
+            "894c2408", "893c24", "call", "83ec04", "893424", "call",
+            "898514feffff", "8b550c", "891424", "call", "898510feffff",
+            "8b8d18feffff", "8b7908",
+        )
+
+        def verify(mutation=None):
+            instructions, calls = [], []
+            off = 0
+            for i, value in enumerate(encoded):
+                if mutation and i == mutation[0]:
+                    value = mutation[1]
+                if value == "reject":
+                    b = b"\x0f\x85" + (-off-6).to_bytes(4, "little", signed=True)
+                    mnemonic = "jne"
+                elif value == "call":
+                    b = b"\xe8\x00\x00\x00\x00"
+                    mnemonic = "call"
+                    calls.append(off)
+                else:
+                    b = bytes.fromhex(value)
+                    mnemonic = "fixture"
+                instructions.append((off, b, mnemonic))
+                off += len(b)
+            return diagnostic.audit_checked_scalar_memory(instructions, calls)
+
+        result = verify()
+        self.assertEqual(result["node_spill"], -484)
+        self.assertEqual(result["type_spill"], -488)
+        self.assertEqual(result["reject_target"], 0)
+        self.assertEqual(result["result_text_spill"], -492)
+        self.assertEqual(result["target_text_spill"], -496)
+        self.assertLess(result["calls"][1], result["address_read"])
+        self.assertLess(result["address_read"], result["calls"][2])
+        self.assertLess(result["calls"][4], result["width_read"])
+        for mutation in (
+                (2, "83790402"),        # wrong receiver kind
+                (3, "898d18feffff"),    # wrong checked node slot
+                (4, "0f8500000000"),   # rejecting branch falls through
+                (6, "83780403"),        # wrong checked type kind
+                (7, "89851cfeffff"),    # overwrites checked node
+                (10, "b8fe260708"),     # wrong generated-name literal
+                (13, "be0e000000"),     # wrong recursive mask
+                (16, "83ec08"),         # wrong stack adjustment
+                (24, "c745cc01000000"), # wrong target channels
+                (25, "8b8518feffff"),   # uses type instead of receiver
+                (27, "8b4808"),        # uses type instead of address
+                (31, "891c24"),        # result points to another slot
+                (36, "898510feffff"),   # wrong result string spill
+                (41, "8b8d1cfeffff"),   # width from receiver
+        ):
+            with self.subTest(mutation=mutation):
+                with self.assertRaisesRegex(ValueError, "checked scalar memory"):
+                    verify(mutation)
+
     def test_ordered_calls_and_signed_displacements(self):
         code = bytes.fromhex("b8e8000000e80500000090e8f0ffffff")
         text = ("  1000:\tb8 e8 00 00 00\tmov eax,0xe8\n"
@@ -365,6 +429,64 @@ class CallSequenceDiagnosticTests(unittest.TestCase):
         b, bb, be = build(3)
         with self.assertRaisesRegex(ValueError, "unverified external"):
             diagnostic.verify_displaced_instruction_region(a, b, 0x1000, ab, bb, ae, ())
+
+    def test_displaced_region_requires_verified_external_exit_roles(self):
+        # The internal body is displaced by 8, the external continuation
+        # only by 3. Default verification must reject the changed jump.
+        a = [(0, b"\x90", "nop"), (10, b"\x89\xc3", "mov"),
+             (12, b"\xeb\xf2", "jmp"), (14, b"\x90", "nop")]
+        b = [(3, b"\x90", "nop"), (18, b"\x89\xc3", "mov"),
+             (20, b"\xeb\xed", "jmp"), (22, b"\x90", "nop")]
+        with self.assertRaisesRegex(ValueError, "non-call instruction bytes"):
+            diagnostic.verify_displaced_instruction_region(a, b, 0, (10, 14), (18, 22), (0,), (3,))
+        result = diagnostic.verify_displaced_instruction_region(
+            a, b, 0, (10, 14), (18, 22), (0,), (3,), normalize_verified_exits=True)
+        self.assertTrue(result["exact_after_call_and_verified_exit_relocation"])
+        self.assertNotIn("exact_after_call_relocation", result)
+        self.assertEqual(result["external_branch_count"], 1)
+        with self.assertRaisesRegex(ValueError, "unverified external"):
+            diagnostic.verify_displaced_instruction_region(
+                a, b, 0, (10, 14), (18, 22), (0,), (),
+                normalize_verified_exits=True)
+        with self.assertRaisesRegex(ValueError, "external branch destinations"):
+            diagnostic.verify_displaced_instruction_region(
+                a, b, 0, (10, 14), (18, 22), (0, 3), (0, 3),
+                normalize_verified_exits=True)
+        changed = list(b)
+        changed[1] = (18, b"\x89\xc6", "mov")
+        with self.assertRaisesRegex(ValueError, "non-call instruction bytes"):
+            diagnostic.verify_displaced_instruction_region(
+                a, changed, 0, (10, 14), (18, 22), (0,), (3,),
+                normalize_verified_exits=True)
+
+    def test_independent_scalar_diagnostics_are_structural_only(self):
+        config = ROOT / "vuc/config"
+        selected = json.loads((config / "gas_configured_partial_candidates.json").read_text())
+        floors = json.loads((config / "gas_configured_partial_checkpoints.json").read_text())
+        for suffix, extent, overlap in (("ordered", 7958, 798), ("near_extent", 7974, 809)):
+            path = config / ("assemble_expr_general_independent_scalar_" + suffix + "_diagnostic_dec06.json")
+            data = json.loads(path.read_text())
+            contract = data["call_sequence_diagnostic"]
+            self.assertEqual(data["size"], 7990)
+            self.assertEqual(contract["candidate_extent"], extent)
+            self.assertEqual(contract["equal_offset_bytes"], overlap)
+            self.assertEqual(contract["frame"], 588)
+            self.assertEqual(contract["direct_calls"], 252)
+            self.assertEqual(contract["placed_memory_setup"]["unindexed"]["exact_original_offset_bytes"], 80)
+            scalar = contract["checked_scalar_memory"]["candidate"]
+            self.assertEqual((scalar["node_spill"], scalar["type_spill"]), (-484, -488))
+            self.assertEqual((scalar["result_text_spill"], scalar["target_text_spill"]), (-492, -496))
+            self.assertTrue(contract["recursive_continuation"]["shared_setup_exact"])
+            self.assertTrue(contract["float_emission_continuation"]["shared_setup_exact"])
+            vector = contract["displaced_float4"]
+            self.assertEqual(vector["size"], 767)
+            self.assertEqual(vector["instruction_count"], 193)
+            self.assertEqual(vector["candidate_start"] - vector["original_start"], extent - 7990)
+            self.assertTrue(vector["exact_after_call_and_verified_exit_relocation"])
+            self.assertNotIn("exact_after_call_relocation", vector)
+            self.assertNotIn("placed_typed_negation", contract)
+            self.assertNotIn(str(path.relative_to(ROOT)), selected)
+            self.assertNotIn(str(path.relative_to(ROOT)), floors)
 
     def test_retained_contracts_are_not_selected_for_strict_credit(self):
         config = ROOT / "vuc/config"

@@ -1,0 +1,136 @@
+--- a/vuc/probes/units/IR2Asm.cpp
++++ b/vuc/probes/units/IR2Asm.cpp
+@@ -62,7 +62,7 @@
+ };
+ struct ConstExpr_Data:Expr_Data {
+     Type_Data *type; Expr_Data *expr;
+-    ConstExpr_Data(Type_Data *t,Expr_Data *e):Expr_Data(6),type(t),expr(e) {}
++    ConstExpr_Data(Type_Data *const &t,Expr_Data *const &e):Expr_Data(6),type(t),expr(e) {}
+     ConstExpr_Data(const ConstExpr_Data &o):Expr_Data(6),type(o.type),expr(o.expr) {}
+ };
+ struct ConstLit_Data:Expr_Data { MLGameString value; }; typedef ConstLit_Data Literal_Data;
+@@ -278,8 +278,9 @@
+ return_target:
+     return target;
+ }
+-static inline __attribute__((always_inline)) unsigned MemoryChannels(Type_Data *t) { switch(t->kind) {case 3:return static_cast<Float4_Data *>(t)->channel; case 4:return static_cast<Float_Data *>(t)->width; default:return 15;} }
++static inline __attribute__((always_inline)) unsigned MemoryChannels(Type_Data &t) { if(t.kind==3) return static_cast<Float4_Data &>(t).channel; if(t.kind==4) return static_cast<Float_Data &>(t).width; return 15; }
+ static inline __attribute__((always_inline)) Register MakeTmp() {return Register(InstructionList::GenTmp("tmp"),0);}
++static inline __attribute__((always_inline)) Expr_Data *MakeConstExpr(Type_Data *const &t,Expr_Data *const &e) {return new ConstExpr_Data(t,e);}
+ static inline __attribute__((always_inline)) Type_Data *Int() { return new Int_Data; }
+ static inline __attribute__((always_inline)) Operator_Data *Sub(Type_Data *const &t) { return new Sub_Data(t); }
+ static inline __attribute__((always_inline)) Expr_Data *Reg(const MLGameString &n,Type_Data *const &t) { return new Reg_Data(n,t); }
+@@ -329,7 +330,7 @@
+         return target;
+     }
+     if(__builtin_expect((expr->kind==4),0)) { int opKind=static_cast<UnOp_Data *>(expr)->op->kind;
+-    if(opKind==3) {
++    if(__builtin_expect(opKind==3,0)) {
+         UnOp_Data *u=static_cast<UnOp_Data *>(expr); Operator_Data *op=Sub(Int()); const MLGameString &zero=MLGameString("vi00",false); Expr_Data *z=Reg(zero,Int()); Expr_Data *neg=Binary(op,z,u->expr);
+         return Assemble(target,neg,out);
+     }
+@@ -339,33 +340,43 @@
+         Register value=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),static_cast<UnOp_Data *>(expr)->expr,out,15);
+         out.Add("ibne %s, vi00, %s",value.name.c_str(),end.c_str());
+         out.Add("iaddiu %s, vi00, 1",target.name.c_str());
+-        out.AddL(end); return target;
++        out.AddL(end); goto return_target;
+     }
+-    if(opKind==2 && static_cast<UnOp_Data *>(expr)->expr->kind==1) {
+-        Mem_Data *m=static_cast<Mem_Data *>(static_cast<UnOp_Data *>(expr)->expr);
+-        if(m->type->kind==4 && ConstAdd(m->address)) {
+-            Float_Data *t=static_cast<Float_Data *>(m->type);
+-            BinOp_Data *a=static_cast<BinOp_Data *>(m->address);
+-            Expr_Data *copy=new ConstExpr_Data(*static_cast<ConstExpr_Data *>(a->right));
+-            Register offset=Assemble(Register(InstructionList::GenTmp("tmp"),0),copy,out);
+-            Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),a->left,out,15);
+-            { out.Add("ilw%s %s, %s(%s)",Suffix(t->width),target.name.c_str(),offset.name.c_str(),base.name.c_str()); goto return_target; }
++    if(opKind==2) {
++        Expr_Data *operand=static_cast<UnOp_Data *>(expr)->expr;
++        if(operand->kind==1) {
++            Mem_Data *m=static_cast<Mem_Data *>(operand);
++            Type_Data *checked=m->type;
++            if(checked->kind==4) {
++                Expr_Data *address=m->address;
++                if(ConstAdd(address)) {
++                    Float_Data *t=static_cast<Float_Data *>(checked);
++                    BinOp_Data *a=static_cast<BinOp_Data *>(address);
++                    ConstExpr_Data *rhs=static_cast<ConstExpr_Data *>(a->right);
++                    Expr_Data *copy=new ConstExpr_Data(*rhs);
++                    Register offset=Assemble(Register(InstructionList::GenTmp("tmp"),0),copy,out);
++                    Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),a->left,out,15);
++                    out.Add("ilw%s %s, %s(%s)",Suffix(t->width),target.name.c_str(),offset.name.c_str(),base.name.c_str()); goto return_target;
++                }
++            }
+         }
+     }
+-    }
+-    if(IsUnary(expr,2)) {
+-        Float_Data *t; Expr_Data *const *address;
+-        if(MatchScalarMemory(static_cast<UnOp_Data *>(expr)->expr,t,address)) {
+-            Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),*address,out,15);
+-            { out.Add("ilw%s %s, 0(%s)",Suffix(t->width),target.name.c_str(),base.name.c_str()); goto return_target; }
++    if(static_cast<UnOp_Data *>(expr)->op->kind==2) {
++        Expr_Data *operand=static_cast<UnOp_Data *>(expr)->expr;
++        if(operand->kind==1) {
++            Mem_Data *m=static_cast<Mem_Data *>(operand); Type_Data *checked=m->type;
++            if(checked->kind==4) {
++                Float_Data *t=static_cast<Float_Data *>(checked);
++                Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),m->address,out,15);
++                out.Add("ilw%s %s, 0(%s)",Suffix(t->width),target.name.c_str(),base.name.c_str()); return target;
++            }
+         }
+     }
++    }
+     if(IsUnary(expr,2) && static_cast<IntCast_Data *>(static_cast<UnOp_Data *>(expr)->op)->type->kind==4) {
+         UnOp_Data *u=static_cast<UnOp_Data *>(expr);
+-        unsigned mask=static_cast<Float_Data *>(static_cast<IntCast_Data *>(u->op)->type)->width;
+-        const MLGameString &n=InstructionList::GenTmp("tmp"); Register value=AssembleExprReg(Register(n,mask),u->expr,out,15);
+-        const char *component=ComponentSuffix(value.channels);
+-        { const char *valueText=value.name.c_str(); const char *targetText=target.name.c_str(); out.Add("mtir %s, %s%s",targetText,valueText,component); goto return_target; }
++        unsigned mask=static_cast<Float_Data *>(static_cast<IntCast_Data *>(u->op)->type)->width; const Register tmp(InstructionList::GenTmp("tmp"),mask); Register value=AssembleExprReg(tmp,u->expr,out,15);
++        const char *component=ComponentSuffix(value.channels); const char *valueText=value.name.c_str(); const char *targetText=target.name.c_str(); out.Add("mtir %s, %s%s",targetText,valueText,component); goto return_target;
+     }
+     if(expr->kind==4) {
+     if(static_cast<UnOp_Data *>(expr)->op->kind==2)
+@@ -407,7 +418,7 @@
+             out.Add("%s %s, %s, %s",op,target.name.c_str(),left.name.c_str(),right.name.c_str()); goto return_target;
+         }
+     { const MLGameString *regName; Type_Data *const *regType; if(MatchRegFields(expr,regName,regType)) { if((*regType)->kind==4) { const char *component=ComponentSuffix(static_cast<Float_Data *>((*regType))->width); return Register(MLTempString("%s%s",(*regName).c_str(),component),0); } return Register((*regName),0); }}
+-    if(expr->kind==1) { if(ConstAdd(static_cast<Mem_Data *>(expr)->address)) {
++    if(expr->kind==1 && __builtin_expect(ConstAdd(static_cast<Mem_Data *>(expr)->address),0)) {
+         Mem_Data *m=static_cast<Mem_Data *>(expr);
+         Type_Data *const & type=m->type;
+         BinOp_Data *a=static_cast<BinOp_Data *>(m->address);
+@@ -415,23 +426,22 @@
+         ConstExpr_Data *rhs=static_cast<ConstExpr_Data *>(a->right);
+         Type_Data *const &ct=rhs->type;
+         Expr_Data *const &ce=rhs->expr;
+-        Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),lhs,out,MemoryChannels(type));
+-        Expr_Data *copy=new ConstExpr_Data(ct,ce);
+-        Register offset=Assemble(Register(InstructionList::GenTmp("tmp"),0),copy,out);
+-        out.Add("lq%s %s, %s(%s)",Suffix(MemoryChannels(type)),target.name.c_str(),offset.name.c_str(),base.name.c_str());
++        Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),lhs,out,MemoryChannels(*type));
++        Register offset=Assemble(Register(InstructionList::GenTmp("tmp"),0),MakeConstExpr(ct,ce),out);
++        out.Add("lq%s %s, %s(%s)",Suffix(MemoryChannels(*type)),target.name.c_str(),offset.name.c_str(),base.name.c_str());
+         const char *component=ComponentSuffix(Component(type));
+         return Register(MLTempString("%s%s",target.name.c_str(),component),0);
+     }
+-    {
++    if(__builtin_expect((expr->kind==1),1)) {
+         Mem_Data *m=static_cast<Mem_Data *>(expr);
+-        Type_Data *matchedType=m->type; Type_Data *const & type=m->type;
++        Type_Data *matchedType=m->type;
++        Type_Data *const & type=m->type;
+         Expr_Data *const & address=m->address;
+-        const Register tmp=MakeTmp(); Register base=AssembleExprReg(tmp,address,out,MemoryChannels(matchedType));
+-        const char *baseText=base.name.c_str(); const char *targetText=target.name.c_str(); out.Add("lq%s %s, 0(%s)",Suffix(MemoryChannels(type)),targetText,baseText);
++        Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),address,out,MemoryChannels(*matchedType));
++        const char *baseText=base.name.c_str(); const char *targetText=target.name.c_str(); out.Add("lq%s %s, 0(%s)",Suffix(MemoryChannels(*type)),targetText,baseText);
+         const char *component=ComponentSuffix(Component(type));
+         return Register(MLTempString("%s%s",target.name.c_str(),component),0);
+     }
+-    }
+     if(expr->kind!=0) { return_target: return target; }
+     { FunCall_Data *f=static_cast<FunCall_Data *>(expr);
+     ASTNodeList<Expr_Data *> &args=f->args;
