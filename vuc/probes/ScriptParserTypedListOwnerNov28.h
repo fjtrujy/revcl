@@ -24,7 +24,8 @@ template<class T> struct ASTNodeList {
     ASTNodeList(const ASTNodeList &o) __attribute__((always_inline));
     void Add(const T &x) __attribute__((always_inline));
 };
-template<class T> inline ASTNodeList<T>::ASTNodeList(const ASTNodeList &o):length(0),capacity(0),entries(0) {
+template<class T> inline ASTNodeList<T>::ASTNodeList(const ASTNodeList &o) {
+        capacity=0; entries=0; length=0;
         int cap=o.capacity;
         if(cap) {
             T *old=o.entries; int n=o.length;
