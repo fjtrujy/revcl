@@ -442,8 +442,6 @@ def verify_relocated_jump_tables(object_bytes, target_data, target, tables,
                 or relocation_section[1][9] != 8):
             raise ValueError("missing or invalid jump table relocation section")
         rel = section_bytes(object_bytes, relocation_section[1])
-        if len(rel) != 8 * entries:
-            raise ValueError("jump table relocation coverage is incomplete")
         original_address = int(address_text, 0)
         original_offset = (original_rodata["offset"] +
                            original_address - original_rodata["address"])
@@ -451,6 +449,42 @@ def verify_relocated_jump_tables(object_bytes, target_data, target, tables,
                 original_address + len(candidate) >
                 original_rodata["address"] + original_rodata["size"]):
             raise ValueError("jump table outside original ELF .rodata")
+        if table.get("allow_relocated_literals"):
+            rel_by_offset = {}
+            for pos in range(0, len(rel), 8):
+                offset, info = struct.unpack_from("<II", rel, pos)
+                symbol_index, kind = info >> 8, info & 255
+                if (offset in rel_by_offset or kind != 1 or symbol_index >= len(symbols)
+                        or not (table_offset <= offset < end) or (offset - table_offset) % 4):
+                    raise ValueError("invalid relocated literal table entry")
+                rel_by_offset[offset] = symbols[symbol_index]
+            sec_index_to_name = {idx: name for name, (idx, _) in sections.items()}
+            for i in range(entries):
+                entry_offset = table_offset + i * 4
+                actual = struct.unpack_from("<I", target_data, original_offset + i * 4)[0]
+                if entry_offset in rel_by_offset:
+                    _, reference = rel_by_offset[entry_offset]
+                    addend = struct.unpack_from("<i", candidate, i * 4)[0]
+                    if (reference[3] & 15) == 3 and reference[5] == function[5]:
+                        offset_from_function = addend + reference[1] - function[1]
+                        if not 0 <= offset_from_function < function_size:
+                            raise ValueError("jump table destination outside original function")
+                        relocated = function_address + offset_from_function
+                    elif (reference[3] & 15) == 3 and sec_index_to_name.get(reference[5]) in (literal_ranges or {}):
+                        target_sec = sec_index_to_name[reference[5]]
+                        relocated = resolve_literal_range(literal_ranges[target_sec], addend + reference[1])
+                    else:
+                        raise ValueError("unsupported relocation in rodata table")
+                    if relocated != actual:
+                        raise ValueError("rodata table relocated word mismatch at entry " + str(i))
+                else:
+                    raw_word = struct.unpack_from("<I", candidate, i * 4)[0]
+                    if raw_word != actual:
+                        raise ValueError("rodata table raw word mismatch at entry " + str(i))
+            total += len(candidate)
+            continue
+        if len(rel) != 8 * entries:
+            raise ValueError("jump table relocation coverage is incomplete")
         for i in range(entries):
             offset, info = struct.unpack_from("<II", rel, i * 8)
             symbol_index, kind = info >> 8, info & 255

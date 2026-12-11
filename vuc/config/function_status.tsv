@@ -180,7 +180,7 @@ address	size	status	manifest	candidate_source	symbol	elf_size
 0x08061a20	2510	EXACT	vuc/config/check_actual_param_list_exact_nov30.json	vuc/src/CheckActualParamListRecoveredOwner.cpp	_Z20CheckActualParamListRK11ASTNodeListIP7ASTExprERKSt6vectorI4TypeSaIS6_EERK12MLGameString	2510
 0x080623f0	118	EXACT	vuc/config/check_ast_fun_call_probe.json	vuc/src/CheckASTFunCall.cpp	_Z5CheckP10ASTFunCall	118
 0x08062470	6119	EXACT	vuc/config/check_ast_stmt_exact_nov30.json	vuc/src/CheckASTStmtRecoveredOwner.cpp	_Z5CheckP7ASTStmt	6119
-0x08063c60	19262	EXPERIMENTAL	vuc/config/experimental_expression_checker_merge_return_loop_aligned_regions.json	vuc/probes/CheckASTExprMergeReturnNov29.cpp	_Z5CheckP7ASTExpr	19262
+0x08063c60	19262	EXACT	vuc/config/check_ast_expr_exact.json	vuc/src/CheckASTExprRecoveredOwner.cpp	_Z5CheckP7ASTExpr	19262
 0x080687a0	5174	EXACT	vuc/config/check_ast_lval_expr_exact.json	vuc/src/CheckASTLValExprRecoveredOwner.cpp	_Z5CheckP11ASTLValExpr	5174
 0x08069be0	1183	EXACT	vuc/config/check_ast_decl_exact_nov25.json	vuc/src/CheckASTDeclRecoveredOwner.cpp	_Z5CheckP7ASTDecl	1183
 0x0806a080	40	EXACT	vuc/config/semant_check_exact_probe.json	vuc/src/SemantCheck.cpp	_Z12Semant_CheckP9ASTModule	40
