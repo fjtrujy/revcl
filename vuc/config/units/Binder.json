@@ -38,6 +38,10 @@
       "minimum_exact_bytes": 2691
     },
     {
+      "manifest": "vuc/config/add_float4_members_exact.json",
+      "minimum_exact_bytes": 4538
+    },
+    {
       "manifest": "vuc/config/binder_module_gas_configured_exact_nov25.json",
       "minimum_exact_bytes": 531
     },

@@ -20,8 +20,12 @@ template<class T> struct ASTNodeList { int length,capacity; T *entries; };
 struct Type {
     unsigned flags,component,width;
     bool isParameter,indirect,property2,property3;
-    Type(unsigned k=6):flags(k),component(0),width(0),isParameter(false),
-        indirect(false),property2(false),property3(false) { if (flags==4) flags=0x3c04; }
+    Type():flags(6),component(0),width(0),isParameter(false),indirect(false),property2(false),property3(false) {}
+    Type(unsigned k):flags(k),component(0),width(0),isParameter(false),indirect(false) {
+        if (flags&0x100) property2=true; else property2=false;
+        property3=false;
+        if (flags==4) flags=0x3c04;
+    }
 };
 struct SymbolTableEntry {
     Type type,returnType;
@@ -435,21 +439,22 @@ void Bind(MLGameString &name,SymbolTable &symbols)
 }
 void AddFloat4Members(SymbolTable &table)
 {
-    { const MLGameString name=MLGameString("x",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(3),name); entry->type.width=0x400; table.Enter(MLGameString("x",false),entry); }
-    { const MLGameString name=MLGameString("y",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(3),name); entry->type.width=0x800; table.Enter(MLGameString("y",false),entry); }
-    { const MLGameString name=MLGameString("z",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(3),name); entry->type.width=0x1000; table.Enter(MLGameString("z",false),entry); }
-    { const MLGameString name=MLGameString("w",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(3),name); entry->type.width=0x2000; table.Enter(MLGameString("w",false),entry); }
-    { const MLGameString name=MLGameString("xy",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0xc04),name); table.Enter(MLGameString("xy",false),entry); }
-    { const MLGameString name=MLGameString("xz",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x1404),name); table.Enter(MLGameString("xz",false),entry); }
-    { const MLGameString name=MLGameString("xw",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x2404),name); table.Enter(MLGameString("xw",false),entry); }
-    { const MLGameString name=MLGameString("yz",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x1804),name); table.Enter(MLGameString("yz",false),entry); }
-    { const MLGameString name=MLGameString("yw",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x2804),name); table.Enter(MLGameString("yw",false),entry); }
-    { const MLGameString name=MLGameString("zw",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x3004),name); table.Enter(MLGameString("zw",false),entry); }
-    { const MLGameString name=MLGameString("xyz",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x1c04),name); table.Enter(MLGameString("xyz",false),entry); }
-    { const MLGameString name=MLGameString("xyw",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x2c04),name); table.Enter(MLGameString("xyw",false),entry); }
-    { const MLGameString name=MLGameString("xzw",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x3404),name); table.Enter(MLGameString("xzw",false),entry); }
-    { const MLGameString name=MLGameString("yzw",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x3804),name); table.Enter(MLGameString("yzw",false),entry); }
-    { const MLGameString name=MLGameString("xyzw",false); SymbolTableEntry *entry=new SymbolTableEntry(Type(0x3c04),name); table.Enter(MLGameString("xyzw",false),entry); }
+    SymbolTableEntry *entry;
+    entry = new SymbolTableEntry(Type(3), MLGameString("x", false)); entry->type.width = 0x400; table.Enter(MLGameString("x", false), entry);
+    entry = new SymbolTableEntry(Type(3), MLGameString("y", false)); entry->type.width = 0x800; table.Enter(MLGameString("y", false), entry);
+    entry = new SymbolTableEntry(Type(3), MLGameString("z", false)); entry->type.width = 0x1000; table.Enter(MLGameString("z", false), entry);
+    entry = new SymbolTableEntry(Type(3), MLGameString("w", false)); entry->type.width = 0x2000; table.Enter(MLGameString("w", false), entry);
+    entry = new SymbolTableEntry(Type(0xc04), MLGameString("xy", false)); table.Enter(MLGameString("xy", false), entry);
+    entry = new SymbolTableEntry(Type(0x1404), MLGameString("xz", false)); table.Enter(MLGameString("xz", false), entry);
+    entry = new SymbolTableEntry(Type(0x2404), MLGameString("xw", false)); table.Enter(MLGameString("xw", false), entry);
+    entry = new SymbolTableEntry(Type(0x1804), MLGameString("yz", false)); table.Enter(MLGameString("yz", false), entry);
+    entry = new SymbolTableEntry(Type(0x2804), MLGameString("yw", false)); table.Enter(MLGameString("yw", false), entry);
+    entry = new SymbolTableEntry(Type(0x3004), MLGameString("zw", false)); table.Enter(MLGameString("zw", false), entry);
+    entry = new SymbolTableEntry(Type(0x1c04), MLGameString("xyz", false)); table.Enter(MLGameString("xyz", false), entry);
+    entry = new SymbolTableEntry(Type(0x2c04), MLGameString("xyw", false)); table.Enter(MLGameString("xyw", false), entry);
+    entry = new SymbolTableEntry(Type(0x3404), MLGameString("xzw", false)); table.Enter(MLGameString("xzw", false), entry);
+    entry = new SymbolTableEntry(Type(0x3804), MLGameString("yzw", false)); table.Enter(MLGameString("yzw", false), entry);
+    entry = new SymbolTableEntry(Type(0x3c04), MLGameString("xyzw", false)); table.Enter(MLGameString("xyzw", false), entry);
 }
 
 struct ASTModule {unsigned header[2]; ASTNodeList<MLGameString> globals; ASTNodeList<ASTVarDecl*> variables; ASTNodeList<ASTDecl*> declarations;};

@@ -1,0 +1,218 @@
+{
+  "function": "_Z16AddFloat4MembersR11SymbolTable",
+  "address": "0x0804d7c0",
+  "size": 4538,
+  "source": "vuc/src/BinderRecoveredOwner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-fuse-cxa-atexit",
+    "-ffunction-sections"
+  ],
+  "relocations": {
+    "_Znwj": "0x080499ec",
+    "_ZN12MLGameStringC1EPKcb": "0x08071720",
+    "_ZN12MLGameStringC1ERKS_": "0x08071770",
+    "_ZN11SymbolTable5EnterERK12MLGameStringP16SymbolTableEntry": "0x0806a330",
+    "_ZdlPv": "0x0804973c",
+    "_Unwind_Resume": "0x0804998c",
+    "_ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj": "0x0804997c"
+  },
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 2,
+        "address": "0x8075c5d"
+      },
+      {
+        "offset": 2,
+        "size": 14,
+        "address": "0x8072278"
+      },
+      {
+        "offset": 16,
+        "size": 1,
+        "address": "0x8072286"
+      },
+      {
+        "offset": 17,
+        "size": 12,
+        "address": "0x8072287"
+      },
+      {
+        "offset": 29,
+        "size": 14,
+        "address": "0x8072293"
+      },
+      {
+        "offset": 43,
+        "size": 27,
+        "address": "0x80722a1"
+      },
+      {
+        "offset": 70,
+        "size": 9,
+        "address": "0x80722bc"
+      },
+      {
+        "offset": 79,
+        "size": 7,
+        "address": "0x80722be"
+      },
+      {
+        "offset": 86,
+        "size": 16,
+        "address": "0x80722c5"
+      },
+      {
+        "offset": 102,
+        "size": 18,
+        "address": "0x80722d5"
+      },
+      {
+        "offset": 120,
+        "size": 2,
+        "address": "0x80721d8"
+      },
+      {
+        "offset": 122,
+        "size": 2,
+        "address": "0x80722e8"
+      },
+      {
+        "offset": 124,
+        "size": 2,
+        "address": "0x8072c3a"
+      },
+      {
+        "offset": 126,
+        "size": 2,
+        "address": "0x807303e"
+      },
+      {
+        "offset": 128,
+        "size": 3,
+        "address": "0x80722e7"
+      },
+      {
+        "offset": 131,
+        "size": 3,
+        "address": "0x80722ea"
+      },
+      {
+        "offset": 134,
+        "size": 3,
+        "address": "0x80722ed"
+      },
+      {
+        "offset": 137,
+        "size": 3,
+        "address": "0x80722f1"
+      },
+      {
+        "offset": 140,
+        "size": 3,
+        "address": "0x80722f5"
+      },
+      {
+        "offset": 143,
+        "size": 3,
+        "address": "0x80722fe"
+      },
+      {
+        "offset": 146,
+        "size": 4,
+        "address": "0x80722f0"
+      },
+      {
+        "offset": 150,
+        "size": 4,
+        "address": "0x80722f4"
+      },
+      {
+        "offset": 154,
+        "size": 4,
+        "address": "0x80722f8"
+      },
+      {
+        "offset": 158,
+        "size": 4,
+        "address": "0x80722fd"
+      },
+      {
+        "offset": 162,
+        "size": 5,
+        "address": "0x80722fc"
+      },
+      {
+        "offset": 167,
+        "size": 5,
+        "address": "0x8072301"
+      },
+      {
+        "offset": 172,
+        "size": 6,
+        "address": "0x807308a"
+      },
+      {
+        "offset": 178,
+        "size": 4,
+        "address": "0x8072316"
+      },
+      {
+        "offset": 182,
+        "size": 5,
+        "address": "0x807231a"
+      },
+      {
+        "offset": 187,
+        "size": 6,
+        "address": "0x807231f"
+      },
+      {
+        "offset": 193,
+        "size": 7,
+        "address": "0x8072325"
+      },
+      {
+        "offset": 200,
+        "size": 9,
+        "address": "0x807225e"
+      },
+      {
+        "offset": 209,
+        "size": 5,
+        "address": "0x807232c"
+      },
+      {
+        "offset": 214,
+        "size": 6,
+        "address": "0x8072331"
+      },
+      {
+        "offset": 220,
+        "size": 16,
+        "address": "0x8072306"
+      },
+      {
+        "offset": 236,
+        "size": 21,
+        "address": "0x8072252"
+      },
+      {
+        "offset": 257,
+        "size": 17,
+        "address": "0x8072267"
+      }
+    ],
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 49,
+        "address": "0x8072340"
+      }
+    ]
+  },
+  "relocation_jump_tables": {}
+}
