@@ -23,10 +23,10 @@ class BssCandidateTests(unittest.TestCase):
         cls.records = json.loads(bss.CONFIG.read_text())
         cls.original, cls.target = bss.data.match.decomp.load()
 
-    def test_original_twelve_nonzero_sized_unique_bss_symbols(self):
-        self.assertEqual(len(self.records), 12)
-        self.assertEqual(len({(r["symbol"], r["address"]) for r in self.records}), 12)
-        self.assertEqual(sum(r["size"] for r in self.records), 18437)
+    def test_original_thirty_one_nonzero_sized_unique_bss_symbols(self):
+        self.assertEqual(len(self.records), 31)
+        self.assertEqual(len({(r["symbol"], r["address"]) for r in self.records}), 31)
+        self.assertEqual(sum(r["size"] for r in self.records), 18761)
         for r in self.records:
             self.assertTrue(r["source"].startswith("vuc/src/"))
             self.assertTrue(bss.within_vuc_src(r["source"]).is_file())
