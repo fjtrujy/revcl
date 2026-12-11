@@ -17,14 +17,14 @@ class DataGapInventoryTests(unittest.TestCase):
 
     def test_only_explicitly_accepted_data_objects_count_as_exact(self):
         self.assertEqual(self.report["named_data_symbols"], 334)
-        self.assertEqual(self.report["exact_data_symbols"], 261)
-        self.assertEqual(self.report["unresolved_data_symbols"], 73)
+        self.assertEqual(self.report["exact_data_symbols"], 268)
+        self.assertEqual(self.report["unresolved_data_symbols"], 66)
         self.assertIsNone(self.report["whole_binary_score"])
 
     def test_section_counts_are_not_a_whole_binary_data_coverage_claim(self):
         self.assertEqual(self.report["unresolved_by_section"],
-                         {".bss": 66, ".rodata": 7})
-        self.assertEqual(sum(self.report["unresolved_by_section"].values()), 73)
+                         {".bss": 66})
+        self.assertEqual(sum(self.report["unresolved_by_section"].values()), 66)
 
     def test_type_name_tables_from_exact_owners_are_accepted(self):
         outstanding = {

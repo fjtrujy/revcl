@@ -1,0 +1,12 @@
+{
+  "symbol": "yy_meta",
+  "address": "0x8075460",
+  "size": 224,
+  "section": ".rodata",
+  "source": "vuc/src/ScriptScannerTablesGenerated.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {}
+}

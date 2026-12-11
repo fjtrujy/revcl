@@ -259,5 +259,12 @@
   "vuc/config/data_bison_yypact.json",
   "vuc/config/data_bison_yypgoto.json",
   "vuc/config/data_bison_yytable.json",
-  "vuc/config/data_bison_yycheck.json"
+  "vuc/config/data_bison_yycheck.json",
+  "vuc/config/data_flex_yy_accept.json",
+  "vuc/config/data_flex_yy_ec.json",
+  "vuc/config/data_flex_yy_meta.json",
+  "vuc/config/data_flex_yy_base.json",
+  "vuc/config/data_flex_yy_def.json",
+  "vuc/config/data_flex_yy_nxt.json",
+  "vuc/config/data_flex_yy_chk.json"
 ]
