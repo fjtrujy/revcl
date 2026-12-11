@@ -1,5 +1,3 @@
-// Provisional reconstruction of the float4 binary assembler at 0x08056210.
-// IR layout from the recovered translation functions; emission paths from ELF.
 #include "../src/MLGameString.h"
 #include <iostream>
 template<class T> struct ASTNodeList { int length,capacity; T *entries; };
@@ -34,6 +32,7 @@ struct FunCall_Data:Expr_Data { MLGameString name; ASTNodeList<Expr_Data *> args
 struct Register {
     MLGameString name; unsigned channels;
     Register(const MLGameString &n,const unsigned &c):name(n),channels(c) {}
+    Register(const char *n,unsigned c):name(n,false),channels(c) {}
 };
 }
 class InstructionList {
@@ -51,8 +50,8 @@ IR::Register AssembleFunCall(const IR::FunCallInfo &,const IR::Register &,const 
 using namespace IR;
 IR::Register BroadcastMove(const IR::Register &,const IR::Register &,InstructionList &);
 bool IsAccumulatorable(IR::Operator_Data *);
-extern int error;
-static inline __attribute__((always_inline)) const char *Suffix(const unsigned &mask) {
+extern bool error;
+static inline __attribute__((always_inline)) const char *Suffix(unsigned mask) {
     if(mask==15 || mask==0) return "";
     MLTempString s(".");
     s+=MLTempString(mask&1?"x":"");
@@ -61,16 +60,12 @@ static inline __attribute__((always_inline)) const char *Suffix(const unsigned &
     s+=MLTempString(mask&8?"w":"");
     return s.text;
 }
-static inline bool IsOp(Expr_Data *e,int op,int type) {
-    return e->kind==5 && static_cast<BinOp_Data *>(e)->op->kind==op
-        && static_cast<Sub_Data *>(static_cast<BinOp_Data *>(e)->op)->type->kind==type;
-}
 static inline bool IsOne(Expr_Data *e,const char *literal) {
     return e->kind==6 && static_cast<ConstExpr_Data *>(e)->type->kind==4
         && static_cast<ConstExpr_Data *>(e)->expr->kind==7
         && static_cast<ConstLit_Data *>(static_cast<ConstExpr_Data *>(e)->expr)->value==MLGameString(literal,false);
 }
-static inline __attribute__((always_inline)) void EmitCompare(const Register &target, Expr_Data *leftArg,Expr_Data *rightArg, InstructionList &out,const char *opcode) {
+static inline __attribute__((always_inline)) void EmitCompare(const Register &target, Expr_Data *&leftArg,Expr_Data *&rightArg, InstructionList &out,const char *opcode) {
     MLTempString branch(opcode);
     Expr_Data *left=leftArg;
     Expr_Data *right=rightArg;
@@ -87,74 +82,136 @@ static inline __attribute__((always_inline)) void EmitCompare(const Register &ta
     out.Add("iaddiu %s, vi00, 1",target.name.c_str());
     out.AddL(end);
 }
-static inline __attribute__((always_inline)) void EmitOrdinary(const Register &target,Expr_Data *left,Expr_Data *right,InstructionList &out,const char *format,unsigned mask) {
+static inline __attribute__((always_inline)) void EmitOrdinary(const Register &target,Expr_Data *&left,Expr_Data *&right,InstructionList &out,const char *format,unsigned mask) {
     MLTempString opcode(format,Suffix(mask));
     Expr_Data *lExpr=left; unsigned lChannels=target.channels; Register l=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),lChannels),lExpr,out,15);
     Expr_Data *rExpr=right; unsigned rChannels=target.channels; Register r=Assemble(Register(InstructionList::GenTmp("tmp"),rChannels),rExpr,out);
     out.Add("%s %s, %s, %s",opcode.text,target.name.c_str(),l.name.c_str(),r.name.c_str());
 }
-static inline __attribute__((always_inline)) void EmitAccumulator(const Register &target,BinOp_Data *acc,Expr_Data *left,Expr_Data *right,unsigned mask,InstructionList &out,const char *format) {
-    Expr_Data *lExpr=left; unsigned lChannels=target.channels; Register l=Assemble(Register(InstructionList::GenTmp("tmp"),lChannels),lExpr,out);
-    Expr_Data *rExpr=right; unsigned rChannels=target.channels; Register r=Assemble(Register(InstructionList::GenTmp("tmp"),rChannels),rExpr,out);
+static inline __attribute__((always_inline)) void EmitAccumulator(const Register &target,BinOp_Data *acc,BinOp_Data *mul,Float4_Data *t,InstructionList &out,const char *format) {
+    unsigned lChannels=target.channels; Register l=Assemble(Register(InstructionList::GenTmp("tmp"),lChannels),mul->left,out);
+    unsigned rChannels=target.channels; Register r=Assemble(Register(InstructionList::GenTmp("tmp"),rChannels),mul->right,out);
     Expr_Data *copy=new BinOp_Data(*acc);
-    const Register dest(MLGameString("acc",false),mask); AssembleExprReg(dest,copy,out,15);
-    out.Add(format,Suffix(mask),target.name.c_str(),l.name.c_str(),r.name.c_str());
+    const Register dest("acc",t->channels); AssembleExprReg(dest,copy,out,15);
+    out.Add(format,Suffix(t->channels),target.name.c_str(),l.name.c_str(),r.name.c_str());
 }
 IR::Register AssembleBinOpFloat4(const IR::Register &target,IR::Expr_Data *expr,InstructionList &out)
 {
-    BinOp_Data *b=static_cast<BinOp_Data *>(expr);
-    if(IsOp(expr,13,3) && b->left->kind==5 && IsOp(b->right,11,3)
-        && IsAccumulatorable(static_cast<BinOp_Data *>(b->left)->op)) {
-        EmitAccumulator(target,static_cast<BinOp_Data *>(b->left),static_cast<BinOp_Data *>(b->right)->left,static_cast<BinOp_Data *>(b->right)->right,static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->op)->type)->channels,out,"madd%s %s, %s, %s");
-        return target;
-    }
-    if(IsOp(expr,12,3) && b->left->kind==5 && IsOp(b->right,11,3)
-        && IsAccumulatorable(static_cast<BinOp_Data *>(b->left)->op)) {
-        EmitAccumulator(target,static_cast<BinOp_Data *>(b->left),static_cast<BinOp_Data *>(b->right)->left,static_cast<BinOp_Data *>(b->right)->right,static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->op)->type)->channels,out,"msub%s %s, %s, %s");
-        return target;
-    }
-    if(IsOp(expr,11,3)) {
-        EmitOrdinary(target,b->left,b->right,out,"mul%s",static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->op)->type)->channels);
-        return target;
-    }
-    if(IsOp(expr,13,3)) {
-        EmitOrdinary(target,b->left,b->right,out,"add%s",static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->op)->type)->channels);
-        return target;
-    }
-    if(IsOp(expr,12,3)) {
-        EmitOrdinary(target,b->left,b->right,out,"sub%s",static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->op)->type)->channels);
-        return target;
-    }
-    if(IsOp(expr,11,4)) {
-        EmitOrdinary(target,b->left,b->right,out,"mul%s",target.channels);
-        return target;
-    }
-    if(IsOp(expr,13,4)) {
-        EmitOrdinary(target,b->left,b->right,out,"add%s",target.channels);
-        return target;
-    }
-    if(IsOp(expr,12,4)) {
-        EmitOrdinary(target,b->left,b->right,out,"sub%s",target.channels);
-        return target;
-    }
-    if(IsOp(expr,10,4) && IsOne(b->left,"1.000000e+000")) {
-        Expr_Data *rightExpr=b->right; unsigned rightChannels=0; Register right=Assemble(Register(InstructionList::GenTmp("tmp"),rightChannels),rightExpr,out);
-        out.Add("div q, vf00[w], %s",right.name.c_str());
-        return BroadcastMove(target,Register(MLGameString("q",false),0),out);
-    }
-    if(IsOp(expr,10,4) && IsOne(b->left,"1.000000e+00")) {
-        Expr_Data *rightExpr=b->right; unsigned rightChannels=0; Register right=Assemble(Register(InstructionList::GenTmp("tmp"),rightChannels),rightExpr,out);
-        out.Add("div q, vf00[w], %s",right.name.c_str());
-        return BroadcastMove(target,Register(MLGameString("q",false),0),out);
-    }
-    if(IsOp(expr,10,4)) {
-        Expr_Data *leftExpr=b->left; unsigned leftChannels=1; Register left=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),leftChannels),leftExpr,out,15);
-        Expr_Data *rightExpr=b->right; unsigned rightChannels=1; Register right=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),rightChannels),rightExpr,out,15);
-        out.Add("div q, %s[x], %s[x]",left.name.c_str(),right.name.c_str());
-        BroadcastMove(target,Register(MLGameString("q",false),0),out);
-        return target;
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==13) {
+            Type_Data *t=static_cast<Sub_Data *>(b->op)->type;
+            if(t->kind==3) {
+                Expr_Data *acc=b->left;
+                if(acc->kind==5) {
+                    Expr_Data *mul=b->right;
+                    if(mul->kind==5) {
+                        Operator_Data *mop=static_cast<BinOp_Data *>(mul)->op;
+                        if(mop->kind==11 && static_cast<Sub_Data *>(mop)->type->kind==3) {
+                            if(IsAccumulatorable(static_cast<BinOp_Data *>(acc)->op)) {
+                                EmitAccumulator(target,static_cast<BinOp_Data *>(acc),static_cast<BinOp_Data *>(mul),static_cast<Float4_Data *>(t),out,"madd%s %s, %s, %s");
+                                return target;
+                            }
+                            goto after_acc;
+                        }
+                    }
+                }
+            }
+        }
     }
     if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==12) {
+            Type_Data *t=static_cast<Sub_Data *>(b->op)->type;
+            if(t->kind==3) {
+                Expr_Data *acc=b->left;
+                if(acc->kind==5) {
+                    Expr_Data *mul=b->right;
+                    if(mul->kind==5) {
+                        Operator_Data *mop=static_cast<BinOp_Data *>(mul)->op;
+                        if(mop->kind==11 && static_cast<Sub_Data *>(mop)->type->kind==3) {
+                            if(IsAccumulatorable(static_cast<BinOp_Data *>(acc)->op)) {
+                                EmitAccumulator(target,static_cast<BinOp_Data *>(acc),static_cast<BinOp_Data *>(mul),static_cast<Float4_Data *>(t),out,"msub%s %s, %s, %s");
+                                return target;
+                            }
+                            goto after_acc;
+                        }
+                    }
+                }
+            }
+        }
+    }
+after_acc:
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==11 && static_cast<Sub_Data *>(b->op)->type->kind==3) {
+            EmitOrdinary(target,b->left,b->right,out,"mul%s",static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->op)->type)->channels);
+            return target;
+        }
+    }
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==13 && static_cast<Sub_Data *>(b->op)->type->kind==3) {
+            EmitOrdinary(target,b->left,b->right,out,"add%s",static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->op)->type)->channels);
+            return target;
+        }
+    }
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==12 && static_cast<Sub_Data *>(b->op)->type->kind==3) {
+            EmitOrdinary(target,b->left,b->right,out,"sub%s",static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->op)->type)->channels);
+            return target;
+        }
+    }
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==11 && static_cast<Sub_Data *>(b->op)->type->kind==4) {
+            EmitOrdinary(target,b->left,b->right,out,"mul%s",target.channels);
+            return target;
+        }
+    }
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==13 && static_cast<Sub_Data *>(b->op)->type->kind==4) {
+            EmitOrdinary(target,b->left,b->right,out,"add%s",target.channels);
+            return target;
+        }
+    }
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==12 && static_cast<Sub_Data *>(b->op)->type->kind==4) {
+            EmitOrdinary(target,b->left,b->right,out,"sub%s",target.channels);
+            return target;
+        }
+    }
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==10 && static_cast<Sub_Data *>(b->op)->type->kind==4 && IsOne(b->left,"1.000000e+000")) {
+            Register right=Assemble(Register(InstructionList::GenTmp("tmp"),0),b->right,out);
+            out.Add("div q, vf00[w], %s",right.name.c_str());
+            return BroadcastMove(target,Register("q",0),out);
+        }
+    }
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==10 && static_cast<Sub_Data *>(b->op)->type->kind==4 && IsOne(b->left,"1.000000e+00")) {
+            Register right=Assemble(Register(InstructionList::GenTmp("tmp"),0),b->right,out);
+            out.Add("div q, vf00[w], %s",right.name.c_str());
+            return BroadcastMove(target,Register("q",0),out);
+        }
+    }
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
+        if(b->op->kind==10 && static_cast<Sub_Data *>(b->op)->type->kind==4) {
+            Register left=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),1),b->left,out,15);
+            Register right=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),1),b->right,out,15);
+            out.Add("div q, %s[x], %s[x]",left.name.c_str(),right.name.c_str());
+            BroadcastMove(target,Register("q",0),out);
+            return target;
+        }
+    }
+    if(expr->kind==5) {
+        BinOp_Data *b=static_cast<BinOp_Data *>(expr);
         if(b->op->kind==7) { EmitCompare(target,b->left,b->right,out,"_float_BEQZ"); return target; }
         if(b->op->kind==6) { EmitCompare(target,b->right,b->left,out,"_float_BNEZ"); return target; }
         if(b->op->kind==5) { EmitCompare(target,b->left,b->right,out,"_float_BGTZ"); return target; }
@@ -162,7 +219,7 @@ IR::Register AssembleBinOpFloat4(const IR::Register &target,IR::Expr_Data *expr,
         if(b->op->kind==3) { EmitCompare(target,b->right,b->left,out,"_float_BGEZ"); return target; }
         if(b->op->kind==2) { EmitCompare(target,b->left,b->right,out,"_float_BLEZ"); return target; }
     }
-    error=1;
+    error=true;
     std::cout << "Float4 bin expr (eq | ne | gt | lt | ge | le | and | or) not implemented yet\n";
     return target;
 }
