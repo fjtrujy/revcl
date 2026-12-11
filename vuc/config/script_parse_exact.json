@@ -1,0 +1,607 @@
+{
+  "function": "_Z12script_parsev",
+  "address": "0x0805cd30",
+  "size": 14922,
+  "source": "vuc/src/ScriptParserRecoveredOwner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-fuse-cxa-atexit",
+    "-I/work/vuc/src"
+  ],
+  "relocations": {
+    "_Unwind_Resume": "0x804998c",
+    "_Z10script_lexv": "0x806fa50",
+    "_Z12script_errorPKc": "0x806fa80",
+    "_ZN12MLGameStringC1EPKcb": "0x8071720",
+    "_ZN12MLGameStringC1ERKS_": "0x8071770",
+    "_ZN12MLGameStringC1Ev": "0x80716d0",
+    "_ZN13ASTReturnStmt7regNameE": "0x808abf0",
+    "_ZN7ASTNodenwEj": "0x804a880",
+    "_ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj": "0x804997c",
+    "_ZTV10ASTAsmStmt": "0x8074828",
+    "_ZTV10ASTBinExpr": "0x8074968",
+    "_ZTV10ASTForStmt": "0x8074898",
+    "_ZTV10ASTFunCall": "0x8074978",
+    "_ZTV10ASTVarDecl": "0x80748f8",
+    "_ZTV11ASTFuncDecl": "0x80748d8",
+    "_ZTV12ASTBlockStmt": "0x8074878",
+    "_ZTV12ASTBreakStmt": "0x8074838",
+    "_ZTV13ASTAssignStmt": "0x8074888",
+    "_ZTV13ASTLValIDExpr": "0x8074938",
+    "_ZTV13ASTReturnStmt": "0x8074848",
+    "_ZTV14ASTFunCallExpr": "0x8074908",
+    "_ZTV14ASTFunCallStmt": "0x8074868",
+    "_ZTV14ASTLValMemExpr": "0x8074918",
+    "_ZTV14ASTVarDeclStmt": "0x8074858",
+    "_ZTV15ASTArrayVarDecl": "0x80748e8",
+    "_ZTV15ASTConstValExpr": "0x8074948",
+    "_ZTV15ASTFunctionDecl": "0x80748c8",
+    "_ZTV16ASTLValArrayExpr": "0x8074928",
+    "_ZTV9ASTDoStmt": "0x80748a8",
+    "_ZTV9ASTIfStmt": "0x80748b8",
+    "_ZTV9ASTModule": "0x8074988",
+    "_ZTV9ASTUnExpr": "0x8074958",
+    "_ZdlPv": "0x804973c",
+    "_Znaj": "0x80499ac",
+    "_Znwj": "0x80499ec",
+    "__strtol_internal": "0x804984c",
+    "asmBuffer": "0x8077ba0",
+    "fprintf": "0x80496bc",
+    "result": "0x808bcd0",
+    "script_char": "0x808bc98",
+    "script_debug": "0x808bc94",
+    "script_line": "0x808bcc4",
+    "script_lval": "0x808bc9c",
+    "script_nerrs": "0x808bca0",
+    "stderr": "0x808a9d4",
+    "stpcpy": "0x804985c",
+    "strlen": "0x804982c"
+  },
+  "relocation_literals": {
+    ".rodata": [
+      {
+        "offset": 5184,
+        "size": 2,
+        "address": "0x8074820"
+      }
+    ],
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 16,
+        "address": "0x8073030"
+      },
+      {
+        "offset": 16,
+        "size": 4,
+        "address": "0x8072970"
+      },
+      {
+        "offset": 20,
+        "size": 2,
+        "address": "0x8073070"
+      },
+      {
+        "offset": 22,
+        "size": 2,
+        "address": "0x807335e"
+      },
+      {
+        "offset": 24,
+        "size": 1,
+        "address": "0x8072286"
+      },
+      {
+        "offset": 25,
+        "size": 4,
+        "address": "0x8073004"
+      },
+      {
+        "offset": 29,
+        "size": 8,
+        "address": "0x8073008"
+      },
+      {
+        "offset": 37,
+        "size": 25,
+        "address": "0x8073010"
+      },
+      {
+        "offset": 62,
+        "size": 23,
+        "address": "0x8073029"
+      },
+      {
+        "offset": 85,
+        "size": 23,
+        "address": "0x8073040"
+      },
+      {
+        "offset": 108,
+        "size": 27,
+        "address": "0x8073057"
+      },
+      {
+        "offset": 135,
+        "size": 13,
+        "address": "0x8073072"
+      },
+      {
+        "offset": 148,
+        "size": 5,
+        "address": "0x807307f"
+      },
+      {
+        "offset": 153,
+        "size": 12,
+        "address": "0x8073084"
+      },
+      {
+        "offset": 165,
+        "size": 25,
+        "address": "0x8073090"
+      },
+      {
+        "offset": 190,
+        "size": 21,
+        "address": "0x80730a9"
+      },
+      {
+        "offset": 211,
+        "size": 3,
+        "address": "0x80730be"
+      },
+      {
+        "offset": 214,
+        "size": 22,
+        "address": "0x80730c1"
+      },
+      {
+        "offset": 236,
+        "size": 18,
+        "address": "0x80730d7"
+      },
+      {
+        "offset": 254,
+        "size": 19,
+        "address": "0x80730e9"
+      },
+      {
+        "offset": 273,
+        "size": 22,
+        "address": "0x80730fc"
+      },
+      {
+        "offset": 295,
+        "size": 16,
+        "address": "0x8073112"
+      },
+      {
+        "offset": 311,
+        "size": 2,
+        "address": "0x8073122"
+      },
+      {
+        "offset": 313,
+        "size": 6,
+        "address": "0x807308a"
+      },
+      {
+        "offset": 319,
+        "size": 12,
+        "address": "0x8073124"
+      },
+      {
+        "offset": 331,
+        "size": 5,
+        "address": "0x8073130"
+      },
+      {
+        "offset": 336,
+        "size": 5,
+        "address": "0x8073135"
+      },
+      {
+        "offset": 341,
+        "size": 6,
+        "address": "0x807313a"
+      },
+      {
+        "offset": 347,
+        "size": 8,
+        "address": "0x8073140"
+      },
+      {
+        "offset": 355,
+        "size": 6,
+        "address": "0x8073148"
+      },
+      {
+        "offset": 361,
+        "size": 7,
+        "address": "0x807314e"
+      },
+      {
+        "offset": 368,
+        "size": 7,
+        "address": "0x8073155"
+      },
+      {
+        "offset": 375,
+        "size": 6,
+        "address": "0x807315c"
+      },
+      {
+        "offset": 381,
+        "size": 9,
+        "address": "0x8073162"
+      },
+      {
+        "offset": 390,
+        "size": 13,
+        "address": "0x807316b"
+      },
+      {
+        "offset": 403,
+        "size": 13,
+        "address": "0x8073178"
+      },
+      {
+        "offset": 416,
+        "size": 13,
+        "address": "0x8073185"
+      },
+      {
+        "offset": 429,
+        "size": 7,
+        "address": "0x8073192"
+      },
+      {
+        "offset": 436,
+        "size": 7,
+        "address": "0x8073199"
+      },
+      {
+        "offset": 443,
+        "size": 7,
+        "address": "0x80731a0"
+      },
+      {
+        "offset": 450,
+        "size": 5,
+        "address": "0x80731a7"
+      },
+      {
+        "offset": 455,
+        "size": 8,
+        "address": "0x80731ac"
+      },
+      {
+        "offset": 463,
+        "size": 9,
+        "address": "0x80731b4"
+      },
+      {
+        "offset": 472,
+        "size": 6,
+        "address": "0x80731bd"
+      },
+      {
+        "offset": 478,
+        "size": 7,
+        "address": "0x80731c3"
+      },
+      {
+        "offset": 485,
+        "size": 7,
+        "address": "0x80731ca"
+      },
+      {
+        "offset": 492,
+        "size": 7,
+        "address": "0x80731d1"
+      },
+      {
+        "offset": 499,
+        "size": 6,
+        "address": "0x80731d8"
+      },
+      {
+        "offset": 505,
+        "size": 6,
+        "address": "0x80731de"
+      },
+      {
+        "offset": 511,
+        "size": 8,
+        "address": "0x80731e4"
+      },
+      {
+        "offset": 519,
+        "size": 9,
+        "address": "0x80731ec"
+      },
+      {
+        "offset": 528,
+        "size": 9,
+        "address": "0x80731f5"
+      },
+      {
+        "offset": 537,
+        "size": 8,
+        "address": "0x80731fe"
+      },
+      {
+        "offset": 545,
+        "size": 8,
+        "address": "0x8073206"
+      },
+      {
+        "offset": 553,
+        "size": 11,
+        "address": "0x807320e"
+      },
+      {
+        "offset": 564,
+        "size": 13,
+        "address": "0x8073219"
+      },
+      {
+        "offset": 577,
+        "size": 6,
+        "address": "0x8073226"
+      },
+      {
+        "offset": 583,
+        "size": 5,
+        "address": "0x807322c"
+      },
+      {
+        "offset": 588,
+        "size": 6,
+        "address": "0x8073231"
+      },
+      {
+        "offset": 594,
+        "size": 5,
+        "address": "0x8073237"
+      },
+      {
+        "offset": 599,
+        "size": 6,
+        "address": "0x807323c"
+      },
+      {
+        "offset": 605,
+        "size": 6,
+        "address": "0x8073242"
+      },
+      {
+        "offset": 611,
+        "size": 4,
+        "address": "0x8073248"
+      },
+      {
+        "offset": 615,
+        "size": 4,
+        "address": "0x807324c"
+      },
+      {
+        "offset": 619,
+        "size": 6,
+        "address": "0x8073250"
+      },
+      {
+        "offset": 625,
+        "size": 6,
+        "address": "0x8073256"
+      },
+      {
+        "offset": 631,
+        "size": 4,
+        "address": "0x807325c"
+      },
+      {
+        "offset": 635,
+        "size": 4,
+        "address": "0x8073260"
+      },
+      {
+        "offset": 639,
+        "size": 4,
+        "address": "0x8073264"
+      },
+      {
+        "offset": 643,
+        "size": 4,
+        "address": "0x8073268"
+      },
+      {
+        "offset": 647,
+        "size": 4,
+        "address": "0x807326c"
+      },
+      {
+        "offset": 651,
+        "size": 4,
+        "address": "0x8073270"
+      },
+      {
+        "offset": 655,
+        "size": 9,
+        "address": "0x8073274"
+      },
+      {
+        "offset": 664,
+        "size": 4,
+        "address": "0x807327d"
+      },
+      {
+        "offset": 668,
+        "size": 4,
+        "address": "0x8073281"
+      },
+      {
+        "offset": 672,
+        "size": 4,
+        "address": "0x8073285"
+      },
+      {
+        "offset": 676,
+        "size": 4,
+        "address": "0x8073289"
+      },
+      {
+        "offset": 680,
+        "size": 4,
+        "address": "0x807328d"
+      },
+      {
+        "offset": 684,
+        "size": 4,
+        "address": "0x8073291"
+      },
+      {
+        "offset": 688,
+        "size": 4,
+        "address": "0x8073295"
+      },
+      {
+        "offset": 692,
+        "size": 4,
+        "address": "0x8073299"
+      },
+      {
+        "offset": 696,
+        "size": 8,
+        "address": "0x807329d"
+      },
+      {
+        "offset": 704,
+        "size": 5,
+        "address": "0x80732a5"
+      },
+      {
+        "offset": 709,
+        "size": 5,
+        "address": "0x80732d4"
+      },
+      {
+        "offset": 714,
+        "size": 7,
+        "address": "0x80732aa"
+      },
+      {
+        "offset": 721,
+        "size": 5,
+        "address": "0x80732c6"
+      },
+      {
+        "offset": 726,
+        "size": 12,
+        "address": "0x80732b1"
+      },
+      {
+        "offset": 738,
+        "size": 14,
+        "address": "0x80732bd"
+      },
+      {
+        "offset": 752,
+        "size": 14,
+        "address": "0x80732cb"
+      },
+      {
+        "offset": 766,
+        "size": 13,
+        "address": "0x80732d9"
+      },
+      {
+        "offset": 779,
+        "size": 9,
+        "address": "0x80732e6"
+      },
+      {
+        "offset": 788,
+        "size": 10,
+        "address": "0x80732ef"
+      },
+      {
+        "offset": 798,
+        "size": 10,
+        "address": "0x80732f9"
+      },
+      {
+        "offset": 808,
+        "size": 6,
+        "address": "0x8073303"
+      },
+      {
+        "offset": 814,
+        "size": 16,
+        "address": "0x8073309"
+      },
+      {
+        "offset": 830,
+        "size": 9,
+        "address": "0x8073310"
+      },
+      {
+        "offset": 839,
+        "size": 16,
+        "address": "0x8073319"
+      },
+      {
+        "offset": 855,
+        "size": 18,
+        "address": "0x8073329"
+      },
+      {
+        "offset": 873,
+        "size": 18,
+        "address": "0x807333b"
+      },
+      {
+        "offset": 891,
+        "size": 19,
+        "address": "0x807334d"
+      },
+      {
+        "offset": 910,
+        "size": 14,
+        "address": "0x8073360"
+      },
+      {
+        "offset": 924,
+        "size": 13,
+        "address": "0x807336e"
+      },
+      {
+        "offset": 937,
+        "size": 12,
+        "address": "0x807337b"
+      },
+      {
+        "offset": 949,
+        "size": 16,
+        "address": "0x8073387"
+      }
+    ],
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 33,
+        "address": "0x80733a0"
+      }
+    ]
+  },
+  "relocation_jump_tables": {
+    ".rodata": {
+      "offset": 0,
+      "entries": 1296,
+      "address": "0x080733e0",
+      "allow_relocated_literals": true
+    }
+  }
+}
