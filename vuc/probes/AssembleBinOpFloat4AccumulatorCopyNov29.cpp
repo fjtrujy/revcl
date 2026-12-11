@@ -70,7 +70,7 @@ static inline __attribute__((always_inline)) void EmitCompare(const Register &ta
     Type_Data *t=new Float_Data(1);
     Operator_Data *op=new Sub_Data(t);
     Expr_Data *diff=new BinOp_Data(op,left,right);
-    const Register cmp(InstructionList::GenTmp("cmp"),1); Assemble(cmp,diff,out);
+    Assemble(Register(InstructionList::GenTmp("cmp"),1),diff,out);
     MLGameString yes=InstructionList::GenLabel("CMP_TRUE");
     MLGameString end=InstructionList::GenLabel("CMP_END");
     out.Add("%s %s",branch.text,yes.c_str());
