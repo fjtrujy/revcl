@@ -246,5 +246,18 @@
   "vuc/config/type_stream_input_names_exact_nov27.json",
   "vuc/config/data_type_stream_output_names.json",
   "vuc/config/data_mltemp_vformat_pretty_function.json",
-  "vuc/config/data_mltemp_reserve_pretty_function.json"
+  "vuc/config/data_mltemp_reserve_pretty_function.json",
+  "vuc/config/data_bison_yytranslate.json",
+  "vuc/config/data_bison_yyprhs.json",
+  "vuc/config/data_bison_yyrhs.json",
+  "vuc/config/data_bison_yyrline.json",
+  "vuc/config/data_bison_yytname.json",
+  "vuc/config/data_bison_yyr1.json",
+  "vuc/config/data_bison_yyr2.json",
+  "vuc/config/data_bison_yydefact.json",
+  "vuc/config/data_bison_yydefgoto.json",
+  "vuc/config/data_bison_yypact.json",
+  "vuc/config/data_bison_yypgoto.json",
+  "vuc/config/data_bison_yytable.json",
+  "vuc/config/data_bison_yycheck.json"
 ]

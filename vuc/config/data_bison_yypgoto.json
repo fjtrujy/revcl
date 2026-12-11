@@ -1,0 +1,12 @@
+{
+  "symbol": "yypgoto",
+  "address": "0x80740c0",
+  "size": 46,
+  "section": ".rodata",
+  "source": "vuc/src/ScriptParserTablesGenerated.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {}
+}

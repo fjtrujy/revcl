@@ -1,0 +1,12 @@
+{
+  "symbol": "yydefgoto",
+  "address": "0x8073f00",
+  "size": 46,
+  "section": ".rodata",
+  "source": "vuc/src/ScriptParserTablesGenerated.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {}
+}

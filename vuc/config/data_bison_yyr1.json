@@ -1,0 +1,12 @@
+{
+  "symbol": "yyr1",
+  "address": "0x8073c00",
+  "size": 180,
+  "section": ".rodata",
+  "source": "vuc/src/ScriptParserTablesGenerated.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {}
+}
