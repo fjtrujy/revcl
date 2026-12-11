@@ -47,16 +47,18 @@ struct ASTNode {
     ASTNode(int l):line(l){}
 };
 struct ASTExpr:ASTNode {
-    int kind; Type type;
-    ASTExpr(int k,int l):ASTNode(l),kind(k),type(){}
+    enum Kind { BIN=0, UN=1, CONST=2, LVAL=3, CALL=4 } kind; Type type;
+    ASTExpr(int k,int l):ASTNode(l),kind((Kind)k),type(){}
 };
 struct ASTBinExpr:ASTExpr {
-    ASTExpr *left,*right; int op; Type operandType;
-    ASTBinExpr(ASTExpr *a,ASTExpr *b,int k):ASTExpr(0,a->line),left(a),right(b),op(k),operandType(){}
+    enum Operator { O0=0 };
+    ASTExpr *left,*right; Operator op; Type operandType;
+    ASTBinExpr(ASTExpr *a,ASTExpr *b,int k):ASTExpr(0,a->line),left(a),right(b),op((Operator)k),operandType(){}
 };
 struct ASTUnExpr:ASTExpr {
-    ASTExpr *operand; int op; Type operandType;
-    ASTUnExpr(ASTExpr *a,int k):ASTExpr(1,a->line),operand(a),op(k),operandType(){}
+    enum Operator { O0=0 };
+    ASTExpr *operand; Operator op; Type operandType;
+    ASTUnExpr(ASTExpr *a,int k):ASTExpr(1,a->line),operand(a),op((Operator)k),operandType(){}
 };
 struct ASTConstValExpr:ASTExpr {
     MLGameString value; int literalIndex;
@@ -66,8 +68,9 @@ struct ASTConstValExpr:ASTExpr {
 };
 struct SymbolTableEntry;
 struct ASTLValExpr:ASTExpr {
-    int lvalKind; SymbolTableEntry *entry;
-    ASTLValExpr(int k,int l):ASTExpr(3,l),lvalKind(k){}
+    enum LValKind { L0=0 };
+    LValKind lvalKind; SymbolTableEntry *entry;
+    ASTLValExpr(int k,int l):ASTExpr(3,l),lvalKind((LValKind)k){}
 };
 struct ASTLValIDExpr:ASTLValExpr {
     MLGameString name;
@@ -90,8 +93,8 @@ struct ASTFunCallExpr:ASTExpr {
     ASTFunCallExpr(ASTFunCall *c):ASTExpr(4,c->line),call(c){}
 };
 struct ASTStmt:ASTNode {
-    int kind;
-    ASTStmt(int k,int l):ASTNode(l),kind(k){}
+    enum Kind { K0=0,K1,K2,K3,K4,K5,K6,K7,K8,K9 } kind;
+    ASTStmt(int k,int l):ASTNode(l),kind((Kind)k){}
 };
 struct ASTIfStmt:ASTStmt {
     ASTExpr *condition; ASTStmt *body,*otherwise;
@@ -137,8 +140,8 @@ struct ASTAsmStmt:ASTStmt {
     ASTAsmStmt(int l,const char *s):ASTStmt(9,l){text=MLGameString(s,false);}
 };
 struct ASTDecl:ASTNode {
-    int kind;
-    ASTDecl(int k,int l):ASTNode(l),kind(k){}
+    enum Kind { D0=0, D1=1, D2=2, D3=3 } kind;
+    ASTDecl(int k,int l):ASTNode(l),kind((Kind)k){}
 };
 inline ASTForStmt::ASTForStmt(ASTDecl *i,ASTExpr *c,ASTStmt *s,ASTStmt *b):ASTStmt(2,0),initial(i),condition(c),step(s),body(b){if(i)line=i->line;}
 inline ASTVarDeclStmt::ASTVarDeclStmt(ASTDecl *d):ASTStmt(6,d->line),decl(d){}
@@ -149,7 +152,7 @@ struct ASTVarDecl:ASTDecl {
 };
 struct ASTArrayVarDecl:ASTVarDecl {
     MLGameString length;
-    ASTArrayVarDecl(const MLGameString &n,const Type *t,int l,const MLGameString &len):ASTVarDecl(l,t,n),length(len){kind=1;}
+    ASTArrayVarDecl(const MLGameString &n,const Type *t,int l,const MLGameString &len):ASTVarDecl(l,t,n),length(len){kind=D1;}
 };
 struct ASTFuncDecl:ASTDecl {
     MLGameString name; ASTNodeList<ASTVarDecl *> parameters; SymbolTableEntry *entry,*result;
