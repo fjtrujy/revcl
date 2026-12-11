@@ -15,7 +15,7 @@ struct IntCast_Data:UnOperator_Data { Type_Data *type; };
 struct UnOp_Data:Expr_Data { UnOperator_Data *op; Expr_Data *expr; };
 struct BinOp_Data:Expr_Data {
     Operator_Data *op; Expr_Data *left,*right;
-    BinOp_Data(Operator_Data *o,Expr_Data *const &l,Expr_Data *const &r):Expr_Data(5),op(o),left(l),right(r) {}
+    BinOp_Data(Operator_Data *const &o,Expr_Data *const &l,Expr_Data *const &r):Expr_Data(5),op(o),left(l),right(r) {}
 };
 struct Mem_Data:Expr_Data { Type_Data *type; Expr_Data *address; };
 struct Reg_Data:Expr_Data {
@@ -60,10 +60,8 @@ static inline __attribute__((always_inline)) const char *Suffix(unsigned mask) {
     s+=MLTempString(mask&8?"w":"");
     return s.text;
 }
-static inline bool IsOne(Expr_Data *e,const char *literal) {
-    return e->kind==6 && static_cast<ConstExpr_Data *>(e)->type->kind==4
-        && static_cast<ConstExpr_Data *>(e)->expr->kind==7
-        && static_cast<ConstLit_Data *>(static_cast<ConstExpr_Data *>(e)->expr)->value==MLGameString(literal,false);
+static inline bool EqLit(const MLGameString &v,const char *lit) {
+    return v==MLGameString(lit,false);
 }
 static inline __attribute__((always_inline)) void EmitCompare(const Register &target, Expr_Data *&leftArg,Expr_Data *&rightArg, InstructionList &out,const char *opcode) {
     MLTempString branch(opcode);
@@ -91,8 +89,8 @@ static inline __attribute__((always_inline)) void EmitOrdinary(const Register &t
 static inline __attribute__((always_inline)) void EmitAccumulator(const Register &target,BinOp_Data *acc,BinOp_Data *mul,Float4_Data *t,InstructionList &out,const char *format) {
     unsigned lChannels=target.channels; Register l=Assemble(Register(InstructionList::GenTmp("tmp"),lChannels),mul->left,out);
     unsigned rChannels=target.channels; Register r=Assemble(Register(InstructionList::GenTmp("tmp"),rChannels),mul->right,out);
-    Expr_Data *copy=new BinOp_Data(*acc);
-    const Register dest("acc",t->channels); AssembleExprReg(dest,copy,out,15);
+    Expr_Data *copy=new BinOp_Data(acc->op,acc->left,acc->right);
+    AssembleExprReg(Register("acc",t->channels),copy,out,15);
     out.Add(format,Suffix(t->channels),target.name.c_str(),l.name.c_str(),r.name.c_str());
 }
 IR::Register AssembleBinOpFloat4(const IR::Register &target,IR::Expr_Data *expr,InstructionList &out)
@@ -134,7 +132,6 @@ IR::Register AssembleBinOpFloat4(const IR::Register &target,IR::Expr_Data *expr,
                                 EmitAccumulator(target,static_cast<BinOp_Data *>(acc),static_cast<BinOp_Data *>(mul),static_cast<Float4_Data *>(t),out,"msub%s %s, %s, %s");
                                 return target;
                             }
-                            goto after_acc;
                         }
                     }
                 }
@@ -186,7 +183,10 @@ after_acc:
     }
     if(expr->kind==5) {
         BinOp_Data *b=static_cast<BinOp_Data *>(expr);
-        if(b->op->kind==10 && static_cast<Sub_Data *>(b->op)->type->kind==4 && IsOne(b->left,"1.000000e+000")) {
+        if(b->op->kind==10 && static_cast<Sub_Data *>(b->op)->type->kind==4
+           && b->left->kind==6 && static_cast<ConstExpr_Data *>(b->left)->type->kind==4
+           && static_cast<ConstExpr_Data *>(b->left)->expr->kind==7
+           && EqLit(static_cast<ConstLit_Data *>(static_cast<ConstExpr_Data *>(b->left)->expr)->value,"1.000000e+000")) {
             Register right=Assemble(Register(InstructionList::GenTmp("tmp"),0),b->right,out);
             out.Add("div q, vf00[w], %s",right.name.c_str());
             return BroadcastMove(target,Register("q",0),out);
@@ -194,7 +194,10 @@ after_acc:
     }
     if(expr->kind==5) {
         BinOp_Data *b=static_cast<BinOp_Data *>(expr);
-        if(b->op->kind==10 && static_cast<Sub_Data *>(b->op)->type->kind==4 && IsOne(b->left,"1.000000e+00")) {
+        if(b->op->kind==10 && static_cast<Sub_Data *>(b->op)->type->kind==4
+           && b->left->kind==6 && static_cast<ConstExpr_Data *>(b->left)->type->kind==4
+           && static_cast<ConstExpr_Data *>(b->left)->expr->kind==7
+           && EqLit(static_cast<ConstLit_Data *>(static_cast<ConstExpr_Data *>(b->left)->expr)->value,"1.000000e+00")) {
             Register right=Assemble(Register(InstructionList::GenTmp("tmp"),0),b->right,out);
             out.Add("div q, vf00[w], %s",right.name.c_str());
             return BroadcastMove(target,Register("q",0),out);
@@ -213,10 +216,10 @@ after_acc:
     if(expr->kind==5) {
         BinOp_Data *b=static_cast<BinOp_Data *>(expr);
         if(b->op->kind==7) { EmitCompare(target,b->left,b->right,out,"_float_BEQZ"); return target; }
-        if(b->op->kind==6) { EmitCompare(target,b->right,b->left,out,"_float_BNEZ"); return target; }
+        if(b->op->kind==6) { EmitCompare(target,b->left,b->right,out,"_float_BNEZ"); return target; }
         if(b->op->kind==5) { EmitCompare(target,b->left,b->right,out,"_float_BGTZ"); return target; }
-        if(b->op->kind==4) { EmitCompare(target,b->right,b->left,out,"_float_BLTZ"); return target; }
-        if(b->op->kind==3) { EmitCompare(target,b->right,b->left,out,"_float_BGEZ"); return target; }
+        if(b->op->kind==4) { EmitCompare(target,b->left,b->right,out,"_float_BLTZ"); return target; }
+        if(b->op->kind==3) { EmitCompare(target,b->left,b->right,out,"_float_BGEZ"); return target; }
         if(b->op->kind==2) { EmitCompare(target,b->left,b->right,out,"_float_BLEZ"); return target; }
     }
     error=true;
