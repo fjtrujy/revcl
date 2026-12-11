@@ -242,5 +242,9 @@
   "vuc/config/data_runtime_abi__fp_hw.json",
   "vuc/config/data_runtime_abi__IO_stdin_used.json",
   "vuc/config/data_streambuf_pback_c.json",
-  "vuc/config/data_streambuf_pback_w.json"
+  "vuc/config/data_streambuf_pback_w.json",
+  "vuc/config/type_stream_input_names_exact_nov27.json",
+  "vuc/config/data_type_stream_output_names.json",
+  "vuc/config/data_mltemp_vformat_pretty_function.json",
+  "vuc/config/data_mltemp_reserve_pretty_function.json"
 ]

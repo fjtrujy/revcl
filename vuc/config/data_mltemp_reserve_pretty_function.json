@@ -1,0 +1,12 @@
+{
+  "symbol": "_ZZN16MLTempStringData7ReserveEiE19__PRETTY_FUNCTION__",
+  "address": "0x080768a0",
+  "size": 37,
+  "section": ".rodata",
+  "source": "vuc/src/MLTempVFormatExact.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers"
+  ],
+  "relocations": {}
+}

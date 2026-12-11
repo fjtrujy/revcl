@@ -17,24 +17,22 @@ class DataGapInventoryTests(unittest.TestCase):
 
     def test_only_explicitly_accepted_data_objects_count_as_exact(self):
         self.assertEqual(self.report["named_data_symbols"], 334)
-        self.assertEqual(self.report["exact_data_symbols"], 244)
-        self.assertEqual(self.report["unresolved_data_symbols"], 90)
+        self.assertEqual(self.report["exact_data_symbols"], 248)
+        self.assertEqual(self.report["unresolved_data_symbols"], 86)
         self.assertIsNone(self.report["whole_binary_score"])
 
     def test_section_counts_are_not_a_whole_binary_data_coverage_claim(self):
         self.assertEqual(self.report["unresolved_by_section"],
-                         {".bss": 66, ".data": 2, ".rodata": 22})
-        self.assertEqual(sum(self.report["unresolved_by_section"].values()), 90)
+                         {".bss": 66, ".rodata": 20})
+        self.assertEqual(sum(self.report["unresolved_by_section"].values()), 86)
 
-    def test_two_matching_type_name_probes_remain_unaccepted(self):
+    def test_type_name_tables_from_exact_owners_are_accepted(self):
         outstanding = {
             (r["symbol"], r["address"]): r
             for r in self.report["unresolved"]
         }
-        self.assertEqual(
-            outstanding[("_ZZrsRSiR4TypeE2tn", "0x0807700c")]["size"], 28)
-        self.assertEqual(
-            outstanding[("_ZZlsRSo4TypeE2tn", "0x08077b60")]["size"], 28)
+        self.assertNotIn(("_ZZrsRSiR4TypeE2tn", "0x0807700c"), outstanding)
+        self.assertNotIn(("_ZZlsRSo4TypeE2tn", "0x08077b60"), outstanding)
         self.assertTrue(all(r["status"] == "UNRESOLVED"
                             for r in self.report["unresolved"]))
 
