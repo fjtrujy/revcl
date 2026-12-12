@@ -1,0 +1,266 @@
+{
+  "source": "vuc/src/Canonize2Unit.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss",
+    "-I/work/vuc/src"
+  ],
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 8,
+        "address": "0x0807247f"
+      },
+      {
+        "offset": 8,
+        "size": 7,
+        "address": "0x08072487"
+      },
+      {
+        "offset": 15,
+        "size": 1,
+        "address": "0x08072286"
+      },
+      {
+        "offset": 16,
+        "size": 3,
+        "address": "0x0807248e"
+      },
+      {
+        "offset": 19,
+        "size": 9,
+        "address": "0x08072491"
+      },
+      {
+        "offset": 28,
+        "size": 2,
+        "address": "0x0807248f"
+      },
+      {
+        "offset": 30,
+        "size": 2,
+        "address": "0x0807249b"
+      },
+      {
+        "offset": 32,
+        "size": 3,
+        "address": "0x0807249a"
+      },
+      {
+        "offset": 35,
+        "size": 3,
+        "address": "0x0807249d"
+      },
+      {
+        "offset": 38,
+        "size": 3,
+        "address": "0x080724a0"
+      },
+      {
+        "offset": 41,
+        "size": 2,
+        "address": "0x080724a3"
+      },
+      {
+        "offset": 43,
+        "size": 2,
+        "address": "0x080724a5"
+      },
+      {
+        "offset": 45,
+        "size": 3,
+        "address": "0x080724a7"
+      },
+      {
+        "offset": 48,
+        "size": 3,
+        "address": "0x080724aa"
+      },
+      {
+        "offset": 51,
+        "size": 2,
+        "address": "0x080724ad"
+      },
+      {
+        "offset": 53,
+        "size": 2,
+        "address": "0x080724af"
+      },
+      {
+        "offset": 55,
+        "size": 2,
+        "address": "0x080724b1"
+      },
+      {
+        "offset": 57,
+        "size": 2,
+        "address": "0x080724b3"
+      },
+      {
+        "offset": 59,
+        "size": 3,
+        "address": "0x08072971"
+      }
+    ],
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 64,
+        "address": "0x080723e0"
+      },
+      {
+        "offset": 64,
+        "size": 64,
+        "address": "0x08072420"
+      },
+      {
+        "offset": 128,
+        "size": 31,
+        "address": "0x08072460"
+      }
+    ]
+  },
+  "relocation_objects": {
+    ".bss": {
+      "_ZSt8__ioinit": "0x0808ac20",
+      "globalEnv": "0x0808ac40",
+      "localEnv": "0x0808b460"
+    }
+  },
+  "plain_text_base": "0x0804f4d0",
+  "members": [
+    {
+      "manifest": "vuc/config/iostream_static_is_foldable_probe.json",
+      "candidate_symbol": "_Z41__static_initialization_and_destruction_0ii",
+      "minimum_exact_bytes": 193
+    },
+    {
+      "manifest": "vuc/config/is_foldable_exact_probe.json",
+      "candidate_symbol": "_Z10IsFoldablePN2IR13Operator_DataE",
+      "minimum_exact_bytes": 41
+    },
+    {
+      "manifest": "vuc/config/conv_val_float_exact_probe.json",
+      "candidate_symbol": "_Z7ConvValRK12MLGameStringRf",
+      "minimum_exact_bytes": 51
+    },
+    {
+      "manifest": "vuc/config/conv_val_int_exact_probe.json",
+      "candidate_symbol": "_Z7ConvValRK12MLGameStringRi",
+      "minimum_exact_bytes": 60
+    },
+    {
+      "manifest": "vuc/config/conv_val_uint_exact_probe.json",
+      "candidate_symbol": "_Z7ConvValRK12MLGameStringRj",
+      "minimum_exact_bytes": 60
+    },
+    {
+      "manifest": "vuc/config/canonize_reduce_exact_nov27.json",
+      "candidate_symbol": "_Z15Canonize_ReducePN2IR9Expr_DataE",
+      "minimum_exact_bytes": 955
+    },
+    {
+      "manifest": "vuc/config/canonize_rotate_gas_configured_exact_nov25.json",
+      "candidate_symbol": "_Z15Canonize_RotatePN2IR9Expr_DataE",
+      "minimum_exact_bytes": 1277
+    },
+    {
+      "manifest": "vuc/config/canonize2_context_exact_oct13.json",
+      "candidate_symbol": "_Z16Canonize2_ReducePN2IR11Module_DataE",
+      "minimum_exact_bytes": 85
+    },
+    {
+      "manifest": "vuc/config/canonize_try_reduce_unsigned_exact_nov25.json",
+      "candidate_symbol": "_Z22Canonize_TryReduceExprIjEbPN2IR9Expr_DataERT_",
+      "minimum_exact_bytes": 359
+    },
+    {
+      "manifest": "vuc/config/canonize_try_reduce_signed_exact_nov25.json",
+      "candidate_symbol": "_Z22Canonize_TryReduceExprIiEbPN2IR9Expr_DataERT_",
+      "minimum_exact_bytes": 359
+    },
+    {
+      "manifest": "vuc/config/iostream_cleanup_08050290_probe.json",
+      "candidate_symbol": "__tcf_0",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/global_env_tcf_1_probe.json",
+      "candidate_symbol": "__tcf_1",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/global_env_tcf_2_probe.json",
+      "candidate_symbol": "__tcf_2",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/canonize_fold_exact_nov30.json",
+      "candidate_symbol": "_Z17Canonize_FoldExprPN2IR9Expr_DataE",
+      "minimum_exact_bytes": 410
+    },
+    {
+      "manifest": "vuc/config/canonize_fragment_gas_configured_exact_nov24.json",
+      "candidate_symbol": "_Z15Canonize_ReducePN2IR13Fragment_DataE",
+      "minimum_exact_bytes": 224
+    },
+    {
+      "manifest": "vuc/config/reduce_binop_unsigned_partial_oct15o.json",
+      "candidate_symbol": "_Z11ReduceBinOpIjEbPN2IR13Operator_DataERKT_S5_RS3_",
+      "minimum_exact_bytes": 315
+    },
+    {
+      "manifest": "vuc/config/reduce_binop_signed_partial_oct15o.json",
+      "candidate_symbol": "_Z11ReduceBinOpIiEbPN2IR13Operator_DataERKT_S5_RS3_",
+      "minimum_exact_bytes": 315
+    },
+    {
+      "manifest": "vuc/config/concatenate_binop_gas_configured_exact_nov24.json",
+      "candidate_symbol": "_Z16ConcatenateBinOpPN2IR13Operator_DataERK12MLGameStringS4_",
+      "minimum_exact_bytes": 346
+    },
+    {
+      "manifest": "vuc/config/canonize_stmt_exact_nov24.json",
+      "candidate_symbol": "_Z15Canonize_ReducePN2IR9Stmt_DataE",
+      "minimum_exact_bytes": 608
+    },
+    {
+      "manifest": "vuc/config/iostream_global_is_foldable_probe.json",
+      "candidate_symbol": "_GLOBAL__I__Z10IsFoldablePN2IR13Operator_DataE",
+      "minimum_exact_bytes": 31
+    },
+    {
+      "manifest": "vuc/config/hash_string_findptr_probe.json",
+      "candidate_symbol": "_ZN11MLHashTableI12MLGameStringS0_9MLHashFunIS0_ELi513EE7FindPtrERKS0_",
+      "minimum_exact_bytes": 114
+    },
+    {
+      "manifest": "vuc/config/noop_08050c20_probe.json",
+      "candidate_symbol": "_ZN2IR9Type_Data16zzzzMakeRTTIWorkEv",
+      "minimum_exact_bytes": 5
+    },
+    {
+      "manifest": "vuc/config/noop_08050c30_probe.json",
+      "candidate_symbol": "_ZN2IR13Operator_Data16zzzzMakeRTTIWorkEv",
+      "minimum_exact_bytes": 5
+    },
+    {
+      "manifest": "vuc/config/noop_08050c40_probe.json",
+      "candidate_symbol": "_ZN2IR9Expr_Data16zzzzMakeRTTIWorkEv",
+      "minimum_exact_bytes": 5
+    },
+    {
+      "manifest": "vuc/config/ir_commutative_exact_probe.json",
+      "candidate_symbol": "_Z13IsCommutativePN2IR13Operator_DataE",
+      "minimum_exact_bytes": 66
+    },
+    {
+      "manifest": "vuc/config/hash_game_string_clear_probe.json",
+      "candidate_symbol": "_ZN11MLHashTableI12MLGameStringS0_9MLHashFunIS0_ELi513EE5clearEv",
+      "minimum_exact_bytes": 64
+    }
+  ]
+}
