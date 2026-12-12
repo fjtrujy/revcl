@@ -178,6 +178,12 @@ struct Stmt_Data {
     int kind;
     explicit Stmt_Data(int k):kind(k){}
 };
+struct Fragment_Data {virtual void zzzzMakeRTTIWork() {}int kind;explicit Fragment_Data(int k):kind(k){}};
+struct Module_Data {
+    virtual void zzzzMakeRTTIWork() {}
+    int kind;
+    Module_Data() : kind(0) {}
+};
 struct Asm_Data:Stmt_Data {
     MLGameString text; std::vector<AsmVariable> variables; int line;
     Asm_Data(const MLGameString &t,const std::vector<AsmVariable> &v,const int &l):
@@ -606,7 +612,6 @@ struct ASTFunction {unsigned header[3];MLGameString name;ASTNodeList<ASTVarDecl*
 struct ASTFunDecl:ASTDecl {ASTFunction *function;ASTStmt *body;};
 namespace IR {
  struct Stmt_Data;
- struct Fragment_Data {virtual void zzzzMakeRTTIWork() {}int kind;explicit Fragment_Data(int k):kind(k){}};
  class FragImport_Data : public Fragment_Data {
  public:
      MLGameString name;
@@ -705,12 +710,6 @@ struct ASTModule {
 };
 
 namespace IR {
-struct Fragment_Data;
-struct Module_Data {
-    virtual void zzzzMakeRTTIWork() {}
-    int kind;
-    Module_Data() : kind(0) {}
-};
 struct OrdModule_Data : Module_Data {
     ASTNodeList<Fragment_Data *> fragments;
     explicit OrdModule_Data(const ASTNodeList<Fragment_Data *> &items)

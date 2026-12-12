@@ -1,10 +1,12 @@
 {
-  "source": "vuc/probes/units/IR2Asm.cpp",
+  "source": "vuc/src/IR2AsmUnit.cpp",
   "flags": [
     "-O2",
     "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss",
     "-fuse-cxa-atexit",
-    "-ffunction-sections"
+    "-Ivuc/src"
   ],
   "literal_manifest": "vuc/config/assemble_expr_general_ir2asm_unit_partial_dec02.json",
   "members": [

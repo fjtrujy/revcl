@@ -230,8 +230,11 @@ FindOrCreate(SymbolTable &symbols, const MLGameString &name)
 }
 
 
+struct BuiltinIDString : MLGameString {
+    BuiltinIDString(const char *s, bool b) : MLGameString(s, b) {}
+};
 bool exportModule;
-static MLGameString enclosingFunID("@@enclosing_function",true),enclosingLoopID("@@enclosing_loop",true);
+static BuiltinIDString enclosingFunID("@@enclosing_function",true),enclosingLoopID("@@enclosing_loop",true);
 SymbolTable float4MemSymbols;
 
 void Bind(ASTFunCall *call, SymbolTable &symbols)

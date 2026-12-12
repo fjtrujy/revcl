@@ -13,5 +13,8 @@ struct MatchStack {
     MatchStack() : length(0), capacity(0), entries(0) {}
 };
 MatchStack matchStack;
-struct ASTReturnStmt { static MLGameString regName; };
-MLGameString ASTReturnStmt::regName("_return_value", true);
+struct RegNameString : MLGameString {
+    RegNameString(const char *s, bool b) : MLGameString(s, b) {}
+};
+struct ASTReturnStmt { static RegNameString regName; };
+RegNameString ASTReturnStmt::regName("_return_value", true);

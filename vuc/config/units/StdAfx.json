@@ -4,7 +4,8 @@
     "-O2",
     "-frename-registers",
     "-finline-functions",
-    "-fno-zero-initialized-in-bss"
+    "-fno-zero-initialized-in-bss",
+    "-frandom-seed=7adcgagb"
   ],
   "text_relocation_base": "0x0806a260",
   "members": [

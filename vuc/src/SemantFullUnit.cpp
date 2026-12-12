@@ -51,6 +51,23 @@ struct Type {
     bool IsAssignable(const Type &other, bool allow) const __attribute__((pure));
 };
 
+inline bool Type::IsAssignable(const Type &other, bool allow) const
+{
+    if (flags != other.flags) {
+        if ((flags & 0xffffc3ffu) == 4 &&
+            (other.flags & 0xffffc3ffu) == 4) {
+            if ((other.flags & flags) == flags)
+                return true;
+        }
+        return false;
+    }
+    if ((flags & 0x100u) && !component && other.component)
+        return false;
+    if (indirect && (!other.indirect || !allow))
+        return false;
+    return true;
+}
+
 struct ASTNode { virtual void apa(); int line; };
 struct ASTExpr : ASTNode { int kind; Type type; };
 struct ASTBinExpr : ASTExpr { ASTExpr *left, *right; unsigned op; Type operandType; };
@@ -206,18 +223,6 @@ static inline __attribute__((always_inline)) Type CheckEqual(const Type &actual,
     return actual;
 }
 
-static inline __attribute__((always_inline)) void CheckBlockStmt(ASTStmt *node) {
-    ScopedNode scope(node);
-    Check(static_cast<ASTBlockStmt*>(node)->statements);
-}
-static inline __attribute__((always_inline)) void CheckReturnStmt(ASTStmt *node) {
-    ScopedNode scope(node);
-    Check(static_cast<ASTReturnStmt*>(node)->value);
-}
-static inline __attribute__((always_inline)) void CheckBreakStmt(ASTStmt *node) {
-    ScopedNode scope(node);
-}
-
 static inline __attribute__((always_inline)) const char *BinaryOperatorName(unsigned op)
 {
     const char *names[14] = {"+","-","*","/","==","!=",">","<",">=","<=","and","or",0,0};
@@ -252,6 +257,18 @@ Type Check(ASTFunCall *call)
     Check(call->args);
     CheckActualParamList(call->args, call->callee->entry->params, call->callee->entry->name);
     return call->callee->entry->type;
+}
+
+static inline __attribute__((always_inline)) void CheckBlockStmt(ASTStmt *node) {
+    ScopedNode scope(node);
+    Check(static_cast<ASTBlockStmt*>(node)->statements);
+}
+static inline __attribute__((always_inline)) void CheckReturnStmt(ASTStmt *node) {
+    ScopedNode scope(node);
+    Check(static_cast<ASTReturnStmt*>(node)->value);
+}
+static inline __attribute__((always_inline)) void CheckBreakStmt(ASTStmt *node) {
+    ScopedNode scope(node);
 }
 
 void Check(ASTStmt *node)
@@ -443,6 +460,13 @@ static inline void AddFormalTypes(ASTFuncDecl *decl)
         params.push_back(parameters[i]->entry->type);
 }
 
+template<class T>
+void Check(ASTNodeList<T> &list)
+{
+    for (int i = 0; i < list.length; ++i)
+        Check(list.entries[i]);
+}
+
 void Check(ASTDecl *node)
 {
     if (!node) return;
@@ -494,28 +518,4 @@ void Semant_Check(ASTModule *module)
 {
     Check(module->vars);
     Check(module->decls);
-}
-
-template<class T>
-void Check(ASTNodeList<T> &list)
-{
-    for (int i = 0; i < list.length; ++i)
-        Check(list.entries[i]);
-}
-
-inline bool Type::IsAssignable(const Type &other, bool allow) const
-{
-    if (flags != other.flags) {
-        if ((flags & 0xffffc3ffu) == 4 &&
-            (other.flags & 0xffffc3ffu) == 4) {
-            if ((other.flags & flags) == flags)
-                return true;
-        }
-        return false;
-    }
-    if ((flags & 0x100u) && !component && other.component)
-        return false;
-    if (indirect && (!other.indirect || !allow))
-        return false;
-    return true;
 }
