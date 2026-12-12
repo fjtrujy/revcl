@@ -105,17 +105,17 @@
 program : import_list const_decl_list fn_decl_list { result = new ASTModule(*$1.imports, *$2.vars, *$3.functions); } ;
 
 
-type : T_INT { $$.type=new Type(1); }
-  | T_UINT { $$.type=new Type(1); $$.type->isUnsigned=true; }
-  | T_BOOL { $$.type=new Type(2); }
-  | T_VOID { $$.type=new Type(6); }
-  | T_FLOAT { $$.type=new Type(3); }
-  | T_FLOAT4 { $$.type=new Type(4); } ;
+type : T_INT { $$.type=new Type(1, false); }
+  | T_UINT { $$.type=new Type(1, false); $$.type->isUnsigned=true; }
+  | T_BOOL { $$.type=new Type(2, false); }
+  | T_VOID { $$.type=new Type(6, false); }
+  | T_FLOAT { $$.type=new Type(3, false); }
+  | T_FLOAT4 { $$.type=new Type(4, false); } ;
 
 
-expr : T_FNUM { $$.expr=new ASTConstValExpr(script_line,Type(3),MLGameString($1.text,false)); }
-  | T_BNUM { $$.expr=new ASTConstValExpr(script_line,Type(2),MLGameString($1.text,false)); }
-  | T_INUM { $$.expr=new ASTConstValExpr(script_line,Type(1),MLGameString($1.text,false)); }
+expr : T_FNUM { $$.expr=new ASTConstValExpr(script_line,Type(3, false),MLGameString($1.text,false)); }
+  | T_BNUM { $$.expr=new ASTConstValExpr(script_line,Type(2, false),MLGameString($1.text,false)); }
+  | T_INUM { $$.expr=new ASTConstValExpr(script_line,Type(1, false),MLGameString($1.text,false)); }
   | lvalue { $$.expr=$1.lval; }
   | expr T_EQ expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Eq); }
   | expr T_NEQ expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::NEq); }
@@ -164,10 +164,10 @@ assign_stmt : lvalue T_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,$3.expr);
   | lvalue T_ADD_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,$3.expr,ASTBinExpr::Add)); }
   | lvalue T_SUB_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,$3.expr,ASTBinExpr::Sub)); }
   | lvalue T_MUL_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,$3.expr,ASTBinExpr::Mul)); }
-  | lvalue T_PLUSPLUS { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Add)); }
-  | T_PLUSPLUS lvalue { $$.stmt=new ASTAssignStmt($2.lval,new ASTBinExpr($2.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Add)); }
-  | lvalue T_MINUSMINUS { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Sub)); }
-  | T_MINUSMINUS lvalue { $$.stmt=new ASTAssignStmt($2.lval,new ASTBinExpr($2.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Sub)); } ;
+  | lvalue T_PLUSPLUS { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Add)); }
+  | T_PLUSPLUS lvalue { $$.stmt=new ASTAssignStmt($2.lval,new ASTBinExpr($2.lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Add)); }
+  | lvalue T_MINUSMINUS { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Sub)); }
+  | T_MINUSMINUS lvalue { $$.stmt=new ASTAssignStmt($2.lval,new ASTBinExpr($2.lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Sub)); } ;
 
 
 for_init_stmt : { $$.var=0; }
@@ -233,6 +233,6 @@ import_list : import_list T_IMPORT T_ID ';' { $1.imports->Add(MLGameString($3.te
   | { $$.imports=new ASTNodeList<MLGameString>; } ;
 
 
-const_decl_list : const_decl_list T_CONST type T_ID T_ASSIGN T_INUM ';' { $3.type->isConstant=true; $1.vars->Add(new ASTVarDecl(script_line,$3.type,MLGameString($4.text,false),new ASTAssignStmt(new ASTLValIDExpr(script_line,MLGameString($4.text,false)),new ASTConstValExpr(script_line,Type(1),MLGameString($6.text,false)),true))); $$.vars=$1.vars; }
+const_decl_list : const_decl_list T_CONST type T_ID T_ASSIGN T_INUM ';' { $3.type->isConstant=true; $1.vars->Add(new ASTVarDecl(script_line,$3.type,MLGameString($4.text,false),new ASTAssignStmt(new ASTLValIDExpr(script_line,MLGameString($4.text,false)),new ASTConstValExpr(script_line,Type(1, false),MLGameString($6.text,false)),true))); $$.vars=$1.vars; }
   | { $$.vars=new ASTNodeList<ASTVarDecl *>; } ;
 %%

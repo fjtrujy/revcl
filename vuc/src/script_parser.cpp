@@ -1105,39 +1105,39 @@ case 1:
     break;}
 case 2:
 #line 108 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(1); ;
+{ yyval.type=new Type(1, false); ;
     break;}
 case 3:
 #line 109 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(1); yyval.type->isUnsigned=true; ;
+{ yyval.type=new Type(1, false); yyval.type->isUnsigned=true; ;
     break;}
 case 4:
 #line 110 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(2); ;
+{ yyval.type=new Type(2, false); ;
     break;}
 case 5:
 #line 111 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(6); ;
+{ yyval.type=new Type(6, false); ;
     break;}
 case 6:
 #line 112 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(3); ;
+{ yyval.type=new Type(3, false); ;
     break;}
 case 7:
 #line 113 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(4); ;
+{ yyval.type=new Type(4, false); ;
     break;}
 case 8:
 #line 116 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTConstValExpr(script_line,Type(3),MLGameString(yyvsp[0].text,false)); ;
+{ yyval.expr=new ASTConstValExpr(script_line,Type(3, false),MLGameString(yyvsp[0].text,false)); ;
     break;}
 case 9:
 #line 117 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTConstValExpr(script_line,Type(2),MLGameString(yyvsp[0].text,false)); ;
+{ yyval.expr=new ASTConstValExpr(script_line,Type(2, false),MLGameString(yyvsp[0].text,false)); ;
     break;}
 case 10:
 #line 118 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTConstValExpr(script_line,Type(1),MLGameString(yyvsp[0].text,false)); ;
+{ yyval.expr=new ASTConstValExpr(script_line,Type(1, false),MLGameString(yyvsp[0].text,false)); ;
     break;}
 case 11:
 #line 119 "/work/vuc/src/ScriptParserExact.y"
@@ -1309,19 +1309,19 @@ case 52:
     break;}
 case 53:
 #line 167 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[-1].lval,new ASTBinExpr(yyvsp[-1].lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Add)); ;
+{ yyval.stmt=new ASTAssignStmt(yyvsp[-1].lval,new ASTBinExpr(yyvsp[-1].lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Add)); ;
     break;}
 case 54:
 #line 168 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[0].lval,new ASTBinExpr(yyvsp[0].lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Add)); ;
+{ yyval.stmt=new ASTAssignStmt(yyvsp[0].lval,new ASTBinExpr(yyvsp[0].lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Add)); ;
     break;}
 case 55:
 #line 169 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[-1].lval,new ASTBinExpr(yyvsp[-1].lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Sub)); ;
+{ yyval.stmt=new ASTAssignStmt(yyvsp[-1].lval,new ASTBinExpr(yyvsp[-1].lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Sub)); ;
     break;}
 case 56:
 #line 170 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[0].lval,new ASTBinExpr(yyvsp[0].lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Sub)); ;
+{ yyval.stmt=new ASTAssignStmt(yyvsp[0].lval,new ASTBinExpr(yyvsp[0].lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Sub)); ;
     break;}
 case 57:
 #line 173 "/work/vuc/src/ScriptParserExact.y"
@@ -1449,7 +1449,7 @@ case 87:
     break;}
 case 88:
 #line 236 "/work/vuc/src/ScriptParserExact.y"
-{ yyvsp[-4].type->isConstant=true; yyvsp[-6].vars->Add(new ASTVarDecl(script_line,yyvsp[-4].type,MLGameString(yyvsp[-3].text,false),new ASTAssignStmt(new ASTLValIDExpr(script_line,MLGameString(yyvsp[-3].text,false)),new ASTConstValExpr(script_line,Type(1),MLGameString(yyvsp[-1].text,false)),true))); yyval.vars=yyvsp[-6].vars; ;
+{ yyvsp[-4].type->isConstant=true; yyvsp[-6].vars->Add(new ASTVarDecl(script_line,yyvsp[-4].type,MLGameString(yyvsp[-3].text,false),new ASTAssignStmt(new ASTLValIDExpr(script_line,MLGameString(yyvsp[-3].text,false)),new ASTConstValExpr(script_line,Type(1, false),MLGameString(yyvsp[-1].text,false)),true))); yyval.vars=yyvsp[-6].vars; ;
     break;}
 case 89:
 #line 237 "/work/vuc/src/ScriptParserExact.y"

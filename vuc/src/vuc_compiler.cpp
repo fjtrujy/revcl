@@ -144,7 +144,8 @@ int ParseFile()
 #include <iostream>
 #include <fstream>
 #include <cstring>
-struct Type { unsigned flags,component,width; bool isParameter,isConstant,unsizedArray,isUnsigned; Type() {}  };
+#include "Type.h"
+
 #include "ASTNode.h"
 struct ASTExpr : ASTNode { int kind; Type type; };
 struct SymbolTableEntry {

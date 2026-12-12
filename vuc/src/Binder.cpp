@@ -39,31 +39,13 @@ template <class T> struct ASTNodeList
     }
 };
 
-struct Type
-{
-    unsigned flags, component, width;
-    bool isParameter, isConstant, unsizedArray, isUnsigned;
-    Type()
-        : flags(6), component(0), width(0), isParameter(false), isConstant(false),
-          unsizedArray(false), isUnsigned(false)
-    {
-    }
-    Type(unsigned k) : flags(k), component(0), width(0), isParameter(false), isConstant(false)
-    {
-        if (flags & TypeArrayFlag)
-            unsizedArray = true;
-        else
-            unsizedArray = false;
-        isUnsigned = false;
-        if (flags == 4)
-            flags = TypeFloat4WithComponents;
-    }
-};
+#include "Type.h"
+
 #include <cstdlib>
 inline std::istream &operator>>(std::istream &input, Type &type)
 {
     static const char *tn[] = {"error", "int", "bool", "float", "float4", "function", "void"};
-    Type temporary(0);
+    Type temporary(0u, Type::FromBinding);
     char text[1024];
     type = temporary;
     input >> text;
@@ -271,7 +253,7 @@ FindOrCreate(SymbolTable &symbols, const MLGameString &name)
         ReportDuplicate(name);
         return entry;
     }
-    entry = new SymbolTableEntry(Type(0), name);
+    entry = new SymbolTableEntry(Type(0, Type::FromBinding), name);
     symbols.Enter(name, entry);
     return entry;
 }
@@ -332,7 +314,7 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
         ScopedNode scope(node);
         ASTDoStmt *s = static_cast<ASTDoStmt *>(node);
         symbols.BeginScope();
-        s->loop = new SymbolTableEntry(Type(0), enclosingLoopID);
+        s->loop = new SymbolTableEntry(Type(0, Type::FromBinding), enclosingLoopID);
         symbols.Enter(enclosingLoopID, s->loop);
         Bind(s->condition, symbols);
         Bind(s->body, symbols);
@@ -344,7 +326,7 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
         ScopedNode scope(node);
         ASTForStmt *s = static_cast<ASTForStmt *>(node);
         symbols.BeginScope();
-        s->loop = new SymbolTableEntry(Type(0), enclosingLoopID);
+        s->loop = new SymbolTableEntry(Type(0, Type::FromBinding), enclosingLoopID);
         symbols.Enter(enclosingLoopID, s->loop);
         Bind(s->initial, symbols);
         Bind(s->condition, symbols);
@@ -593,7 +575,7 @@ void Bind(MLGameString &name, SymbolTable &symbols)
         input >> token;
         if (token[0] == '$')
         {
-            Type type(0);
+            Type type(0u, Type::FromBinding);
             input >> type;
             type.isParameter = false;
             char reg[1024];
@@ -605,19 +587,19 @@ void Bind(MLGameString &name, SymbolTable &symbols)
         }
         else if (!input.eof())
         {
-            Type result(0);
+            Type result(0u, Type::FromBinding);
             std::vector<Type> params;
             int count;
             input >> result;
             input >> count;
             for (int i = 0; i < count; ++i)
             {
-                Type type(0);
+                Type type(0u, Type::FromBinding);
                 input >> type;
                 params.push_back(type);
             }
             SymbolTableEntry *entry =
-                new SymbolTableEntry(Type(5), MLGameString(token, false), params);
+                new SymbolTableEntry(Type(5, Type::FromBinding), MLGameString(token, false), params);
             entry->returnType = Type(result);
             symbols.Enter(MLGameString(token, false), entry);
         }
@@ -626,39 +608,39 @@ void Bind(MLGameString &name, SymbolTable &symbols)
 void AddFloat4Members(SymbolTable &table)
 {
     SymbolTableEntry *entry;
-    entry = new SymbolTableEntry(Type(3), MLGameString("x", false));
+    entry = new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("x", false));
     entry->type.width = TypeComponentX;
     table.Enter(MLGameString("x", false), entry);
-    entry = new SymbolTableEntry(Type(3), MLGameString("y", false));
+    entry = new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("y", false));
     entry->type.width = TypeComponentY;
     table.Enter(MLGameString("y", false), entry);
-    entry = new SymbolTableEntry(Type(3), MLGameString("z", false));
+    entry = new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("z", false));
     entry->type.width = TypeComponentZ;
     table.Enter(MLGameString("z", false), entry);
-    entry = new SymbolTableEntry(Type(3), MLGameString("w", false));
+    entry = new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("w", false));
     entry->type.width = TypeComponentW;
     table.Enter(MLGameString("w", false), entry);
-    entry = new SymbolTableEntry(Type(0xc04), MLGameString("xy", false));
+    entry = new SymbolTableEntry(Type(0xc04, Type::FromBinding), MLGameString("xy", false));
     table.Enter(MLGameString("xy", false), entry);
-    entry = new SymbolTableEntry(Type(0x1404), MLGameString("xz", false));
+    entry = new SymbolTableEntry(Type(0x1404, Type::FromBinding), MLGameString("xz", false));
     table.Enter(MLGameString("xz", false), entry);
-    entry = new SymbolTableEntry(Type(0x2404), MLGameString("xw", false));
+    entry = new SymbolTableEntry(Type(0x2404, Type::FromBinding), MLGameString("xw", false));
     table.Enter(MLGameString("xw", false), entry);
-    entry = new SymbolTableEntry(Type(0x1804), MLGameString("yz", false));
+    entry = new SymbolTableEntry(Type(0x1804, Type::FromBinding), MLGameString("yz", false));
     table.Enter(MLGameString("yz", false), entry);
-    entry = new SymbolTableEntry(Type(0x2804), MLGameString("yw", false));
+    entry = new SymbolTableEntry(Type(0x2804, Type::FromBinding), MLGameString("yw", false));
     table.Enter(MLGameString("yw", false), entry);
-    entry = new SymbolTableEntry(Type(0x3004), MLGameString("zw", false));
+    entry = new SymbolTableEntry(Type(0x3004, Type::FromBinding), MLGameString("zw", false));
     table.Enter(MLGameString("zw", false), entry);
-    entry = new SymbolTableEntry(Type(0x1c04), MLGameString("xyz", false));
+    entry = new SymbolTableEntry(Type(0x1c04, Type::FromBinding), MLGameString("xyz", false));
     table.Enter(MLGameString("xyz", false), entry);
-    entry = new SymbolTableEntry(Type(0x2c04), MLGameString("xyw", false));
+    entry = new SymbolTableEntry(Type(0x2c04, Type::FromBinding), MLGameString("xyw", false));
     table.Enter(MLGameString("xyw", false), entry);
-    entry = new SymbolTableEntry(Type(0x3404), MLGameString("xzw", false));
+    entry = new SymbolTableEntry(Type(0x3404, Type::FromBinding), MLGameString("xzw", false));
     table.Enter(MLGameString("xzw", false), entry);
-    entry = new SymbolTableEntry(Type(0x3804), MLGameString("yzw", false));
+    entry = new SymbolTableEntry(Type(0x3804, Type::FromBinding), MLGameString("yzw", false));
     table.Enter(MLGameString("yzw", false), entry);
-    entry = new SymbolTableEntry(Type(TypeFloat4WithComponents), MLGameString("xyzw", false));
+    entry = new SymbolTableEntry(Type(TypeFloat4WithComponents, Type::FromBinding), MLGameString("xyzw", false));
     table.Enter(MLGameString("xyzw", false), entry);
 }
 

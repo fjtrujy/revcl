@@ -7,11 +7,8 @@ extern "C" double __strtod_internal(const char *, char **, int);
 #include "MLGameString.h"
 #include <vector>
 #include <cstring>
-struct Type
-{
-    unsigned flags, component, width;
-    bool isParameter, isConstant, unsizedArray, isUnsigned;
-};
+#include "Type.h"
+
 #include "ASTNode.h"
 struct ASTExpr : ASTNode
 {

@@ -5,89 +5,7 @@
 #include <cstring>
 #include <iostream>
 
-struct Type
-{
-    unsigned flags, component, width;
-    bool isParameter, isConstant, unsizedArray, isUnsigned;
-    Type()
-    {
-    }
-    Type(const Type &left, const Type &right)
-    {
-        if ((left.flags & ~static_cast<unsigned>(TypeComponents)) ==
-            (right.flags & ~static_cast<unsigned>(TypeComponents)))
-            flags = left.flags & right.flags;
-        else
-            flags = left.flags;
-        component = 0;
-        isParameter = false;
-        isConstant = left.isConstant && right.isConstant;
-        unsizedArray = left.unsizedArray || right.unsizedArray;
-        width = left.width;
-        isUnsigned = left.isUnsigned || right.isUnsigned;
-    }
-    Type(unsigned k) : flags(k), component(0), width(0), isParameter(false), isConstant(false)
-    {
-        bool p2 = false;
-        if (flags & TypeArrayFlag)
-            p2 = true;
-        unsizedArray = p2;
-        isUnsigned = false;
-        if (flags == 4)
-            flags |= TypeComponents;
-    }
-    Type(int k) : flags(k), component(0), width(0), isParameter(false), isConstant(false)
-    {
-        bool p2;
-        if (flags & TypeArrayFlag)
-            p2 = true;
-        else
-            p2 = false;
-        unsizedArray = p2;
-        isUnsigned = false;
-        if (flags == 4)
-            flags |= TypeComponents;
-    }
-    Type(unsigned f, unsigned c, unsigned w, bool p, bool i, bool q, bool r)
-        : flags(f), component(c), width(w), isParameter(p), isConstant(i), unsizedArray(q),
-          isUnsigned(r)
-    {
-    }
-    inline void Merge(const Type &left, const Type &right)
-    {
-        if ((left.flags & ~static_cast<unsigned>(TypeComponents)) ==
-            (right.flags & ~static_cast<unsigned>(TypeComponents)))
-            flags = left.flags & right.flags;
-        else
-            flags = left.flags;
-        component = 0;
-        isParameter = false;
-        isConstant = left.isConstant && right.isConstant;
-        unsizedArray = left.unsizedArray || right.unsizedArray;
-        width = left.width;
-        isUnsigned = left.isUnsigned || right.isUnsigned;
-    }
-    bool IsAssignable(const Type &other, bool allow) const __attribute__((pure));
-};
-
-inline bool Type::IsAssignable(const Type &other, bool allow) const
-{
-    if (flags != other.flags)
-    {
-        if ((flags & 0xffffc3ffu) == 4 && (other.flags & 0xffffc3ffu) == 4)
-        {
-            if ((other.flags & flags) == flags)
-                return true;
-        }
-        return false;
-    }
-    if ((flags & static_cast<unsigned>(TypeArrayFlag)) && !component && other.component)
-        return false;
-    if (isConstant && (!other.isConstant || !allow))
-        return false;
-    return true;
-}
-
+#include "Type.h"
 #include "ASTNode.h"
 struct ASTExpr : ASTNode
 {
@@ -454,7 +372,7 @@ void Check(ASTStmt *node)
     {
         ScopedNode scope(node);
         ASTAssignStmt *s = static_cast<ASTAssignStmt *>(node);
-        Type result;
+        Type result(Type::Uninitialized);
         Type left = Check(s->left);
         Type right = Check(s->right);
         if (!left.IsAssignable(right, s->allowConstant))

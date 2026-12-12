@@ -6,7 +6,8 @@
 
 // SymbolTableEntry's register name follows two Type records, the source
 // name and the parameter vector (not a fixed 48-byte prefix on LP64).
-struct Type { unsigned flags, component, width; bool isParameter, isConstant, unsizedArray, isUnsigned; };
+#include "Type.h"
+
 struct SymbolTableEntry {
     Type type, returnType;
     MLGameString name;

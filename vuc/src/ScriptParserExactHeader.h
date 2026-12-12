@@ -16,18 +16,8 @@ static inline unsigned ParserArrayLength(const char *s)
 {
     return __strtol_internal(s, 0, 10, 0);
 }
-struct Type
-{
-    unsigned flags, component, width;
-    bool isParameter, isConstant, unsizedArray, isUnsigned;
-    Type(unsigned k = 0, bool u = false)
-        : flags(k), component(0), width(0), isParameter(false), isConstant(false),
-          unsizedArray(false), isUnsigned(u)
-    {
-        if (flags == 4)
-            flags = TypeFloat4WithComponents;
-    }
-};
+#include "Type.h"
+
 template <class T> struct ASTNodeList
 {
     int length, capacity;
@@ -114,7 +104,7 @@ struct ASTExpr : ASTNode
     } kind;
     Type type;
     ASTExpr(int expressionKind, int sourceLine)
-        : ASTNode(sourceLine), kind((Kind)expressionKind), type()
+        : ASTNode(sourceLine), kind((Kind)expressionKind), type(0, false)
     {
     }
 };
@@ -142,7 +132,7 @@ struct ASTBinExpr : ASTExpr
     Type operandType;
     ASTBinExpr(ASTExpr *lhs, ASTExpr *rhs, int operatorKind)
         : ASTExpr(Binary, lhs->line), left(lhs), right(rhs), operatorKind((Operator)operatorKind),
-          operandType()
+          operandType(0, false)
     {
     }
 };
@@ -161,7 +151,7 @@ struct ASTUnExpr : ASTExpr
     Type operandType;
     ASTUnExpr(ASTExpr *expression, int operatorKind)
         : ASTExpr(Unary, expression->line), operand(expression),
-          operatorKind((Operator)operatorKind), operandType()
+          operatorKind((Operator)operatorKind), operandType(0, false)
     {
     }
 };
@@ -248,13 +238,13 @@ struct ASTVarDecl : ASTDecl
     SymbolTableEntry *entry;
     ASTVarDecl(int sourceLine, const Type *declaredType, const MLGameString &identifier,
                ASTStmt *initialization)
-        : ASTDecl(Variable, sourceLine), name(identifier), type(), initializer(initialization)
+        : ASTDecl(Variable, sourceLine), name(identifier), type(0, false), initializer(initialization)
     {
         if (declaredType)
             type = *declaredType;
     }
     ASTVarDecl(int sourceLine, const Type *declaredType, const MLGameString &identifier)
-        : ASTDecl(Variable, sourceLine), name(identifier), type(), initializer(0)
+        : ASTDecl(Variable, sourceLine), name(identifier), type(0, false), initializer(0)
     {
         if (declaredType)
             type = *declaredType;
@@ -290,7 +280,7 @@ struct ASTFunctionDecl : ASTDecl
     Type returnType;
     ASTFunctionDecl(const Type *resultType, ASTFuncDecl *functionSignature, ASTStmt *functionBody)
         : ASTDecl(Function, functionSignature->line), signature(functionSignature),
-          body(functionBody), returnType()
+          body(functionBody), returnType(0, false)
     {
         if (resultType)
             returnType = *resultType;
@@ -349,7 +339,7 @@ struct ASTAssignStmt : ASTStmt
     Type type;
     bool allowConstant;
     ASTAssignStmt(ASTLValExpr *destination, ASTExpr *expression, bool allow = false)
-        : ASTStmt(Assign, destination->line), left(destination), right(expression), type(),
+        : ASTStmt(Assign, destination->line), left(destination), right(expression), type(0, false),
           allowConstant(allow)
     {
     }
