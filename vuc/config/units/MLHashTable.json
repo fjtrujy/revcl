@@ -1,0 +1,20 @@
+{
+  "source": "vuc/src/MLHashTableUnit.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss"
+  ],
+  "plain_text_base": "0x08071ee0",
+  "members": [
+    {
+      "manifest": "vuc/config/hash_cstring_exact_probe.json",
+      "minimum_exact_bytes": 86
+    },
+    {
+      "manifest": "vuc/config/hash_cstr_equal_probe.json",
+      "minimum_exact_bytes": 40
+    }
+  ]
+}
