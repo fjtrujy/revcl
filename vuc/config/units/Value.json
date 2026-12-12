@@ -1,0 +1,180 @@
+{
+  "source": "vuc/src/ValueUnit.cpp",
+  "flags": [
+    "-O2",
+    "-ffast-math",
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss",
+    "-I/work/vuc/src"
+  ],
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 5,
+        "address": "0x08075f78"
+      },
+      {
+        "offset": 5,
+        "size": 6,
+        "address": "0x0807668a"
+      },
+      {
+        "offset": 11,
+        "size": 3,
+        "address": "0x08072971"
+      },
+      {
+        "offset": 14,
+        "size": 12,
+        "address": "0x08076690"
+      },
+      {
+        "offset": 26,
+        "size": 3,
+        "address": "0x08076699"
+      }
+    ],
+    ".rodata": [
+      {
+        "offset": 0,
+        "size": 64,
+        "address": "0x0807669c"
+      }
+    ]
+  },
+  "relocation_objects": {
+    ".bss": {
+      "_ZSt8__ioinit": "0x0808bcb8"
+    }
+  },
+  "plain_text_base": "0x0806e6f0",
+  "members": [
+    {
+      "manifest": "vuc/config/iostream_static_0806e6f0_probe.json",
+      "candidate_symbol": "_Z41__static_initialization_and_destruction_0ii",
+      "minimum_exact_bytes": 66
+    },
+    {
+      "manifest": "vuc/config/value_default_c2_probe.json",
+      "candidate_symbol": "_ZN5ValueC2Ev",
+      "minimum_exact_bytes": 44
+    },
+    {
+      "manifest": "vuc/config/value_default_c1_probe.json",
+      "candidate_symbol": "_ZN5ValueC1Ev",
+      "minimum_exact_bytes": 44
+    },
+    {
+      "manifest": "vuc/config/value_dispatch_exact_probe.json",
+      "candidate_symbol": "_ZN5Value3SetEPK7ASTExpr",
+      "minimum_exact_bytes": 42
+    },
+    {
+      "manifest": "vuc/config/value_set_constval_partial_oct15b.json",
+      "candidate_symbol": "_ZN5Value3SetEPK15ASTConstValExpr",
+      "minimum_exact_bytes": 455
+    },
+    {
+      "manifest": "vuc/config/noop_0806e9a0_probe.json",
+      "candidate_symbol": "_ZN5Value3SetEPK11ASTLValExpr",
+      "minimum_exact_bytes": 5
+    },
+    {
+      "manifest": "vuc/config/value_addition_partial_oct14_probe.json",
+      "candidate_symbol": "_ZNK5ValueplERKS_",
+      "minimum_exact_bytes": 219
+    },
+    {
+      "manifest": "vuc/config/value_arithmetic_minus_probe.json",
+      "candidate_symbol": "_ZNK5ValuemiERKS_",
+      "minimum_exact_bytes": 221
+    },
+    {
+      "manifest": "vuc/config/value_multiply_exact_oct13.json",
+      "candidate_symbol": "_ZNK5ValuemlERKS_",
+      "minimum_exact_bytes": 222
+    },
+    {
+      "manifest": "vuc/config/value_division_partial_oct13.json",
+      "candidate_symbol": "_ZNK5ValuedvERKS_",
+      "minimum_exact_bytes": 235
+    },
+    {
+      "manifest": "vuc/config/value_comparison_eq_probe.json",
+      "candidate_symbol": "_ZNK5ValueeqERKS_",
+      "minimum_exact_bytes": 254
+    },
+    {
+      "manifest": "vuc/config/value_comparison_ne_probe.json",
+      "candidate_symbol": "_ZNK5ValueneERKS_",
+      "minimum_exact_bytes": 254
+    },
+    {
+      "manifest": "vuc/config/value_relational_gt_probe.json",
+      "candidate_symbol": "_ZNK5ValuegtERKS_",
+      "minimum_exact_bytes": 254
+    },
+    {
+      "manifest": "vuc/config/value_relational_lt_probe.json",
+      "candidate_symbol": "_ZNK5ValueltERKS_",
+      "minimum_exact_bytes": 254
+    },
+    {
+      "manifest": "vuc/config/value_relational_ge_probe.json",
+      "candidate_symbol": "_ZNK5ValuegeERKS_",
+      "minimum_exact_bytes": 254
+    },
+    {
+      "manifest": "vuc/config/value_relational_le_probe.json",
+      "candidate_symbol": "_ZNK5ValueleERKS_",
+      "minimum_exact_bytes": 254
+    },
+    {
+      "manifest": "vuc/config/value_logical_and_partial_oct14_probe.json",
+      "candidate_symbol": "_ZNK5ValueaaERKS_",
+      "minimum_exact_bytes": 325
+    },
+    {
+      "manifest": "vuc/config/value_logical_or_exact_oct14_probe.json",
+      "candidate_symbol": "_ZNK5ValueooERKS_",
+      "minimum_exact_bytes": 309
+    },
+    {
+      "manifest": "vuc/config/value_bitwise_and_probe.json",
+      "candidate_symbol": "_ZNK5ValueanERKS_",
+      "minimum_exact_bytes": 143
+    },
+    {
+      "manifest": "vuc/config/value_bitwise_or_probe.json",
+      "candidate_symbol": "_ZNK5ValueorERKS_",
+      "minimum_exact_bytes": 143
+    },
+    {
+      "manifest": "vuc/config/value_to_string_oct13_probe.json",
+      "candidate_symbol": "_ZNK5Value8ToStringEv",
+      "minimum_exact_bytes": 221
+    },
+    {
+      "manifest": "vuc/config/value_type_convert_oct13_probe.json",
+      "candidate_symbol": "_ZN5Value11TypeConvertERKS_S1_RS_S2_",
+      "minimum_exact_bytes": 220
+    },
+    {
+      "manifest": "vuc/config/value_type_convert_force_oct13_probe.json",
+      "candidate_symbol": "_ZN5Value16TypeConvertForceE6TypeIDRKS_S2_RS_S3_",
+      "minimum_exact_bytes": 257
+    },
+    {
+      "manifest": "vuc/config/iostream_cleanup_0806f9c0_probe.json",
+      "candidate_symbol": "__tcf_0",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/value_global_genuine_context_oct13.json",
+      "candidate_symbol": "_GLOBAL__I__ZN5ValueC2Ev",
+      "minimum_exact_bytes": 31
+    }
+  ]
+}
