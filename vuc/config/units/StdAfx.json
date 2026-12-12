@@ -1,0 +1,24 @@
+{
+  "source": "vuc/src/StdAfx.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss"
+  ],
+  "text_relocation_base": "0x0806a260",
+  "members": [
+    {
+      "manifest": "vuc/config/iostream_static_0806a260_probe.json",
+      "minimum_exact_bytes": 66
+    },
+    {
+      "manifest": "vuc/config/iostream_cleanup_0806a2b0_probe.json",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/stdafx_global_wrapper_probe.json",
+      "minimum_exact_bytes": 31
+    }
+  ]
+}

@@ -22,6 +22,7 @@ def member_configs(unit):
     shared_literals = unit.get("relocation_literals", {})
     if "literal_manifest" in unit:
         shared_literals = load_config(unit["literal_manifest"])["relocation_literals"]
+    shared_objects = unit.get("relocation_objects", {})
     tables = {}
     if "jump_table_manifest" in unit:
         tables = load_config(unit["jump_table_manifest"])["relocation_shared_jump_tables"]
@@ -37,6 +38,11 @@ def member_configs(unit):
             raise ValueError("invalid unit member byte floor")
         config.update(source=unit["source"], flags=unit["flags"],
                       relocation_literals=shared_literals)
+        if shared_objects:
+            merged_objects = {sec: dict(objs) for sec, objs in config.get("relocation_objects", {}).items()}
+            for sec, objs in shared_objects.items():
+                merged_objects.setdefault(sec, {}).update(objs)
+            config["relocation_objects"] = merged_objects
         text_base = unit.get("plain_text_base", unit.get("text_relocation_base"))
         if text_base is not None:
             # All functions must share the original .text-relative base.

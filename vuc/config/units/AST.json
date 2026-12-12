@@ -1,0 +1,33 @@
+{
+  "source": "vuc/src/AST.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss"
+  ],
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 14,
+        "address": "0x08072244"
+      }
+    ]
+  },
+  "plain_text_base": "0x0804a720",
+  "members": [
+    {
+      "manifest": "vuc/config/ast_matchstack_init_oct13_probe.json",
+      "minimum_exact_bytes": 145
+    },
+    {
+      "manifest": "vuc/config/iostream_cleanup_0804a7c0_probe.json",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/iostream_global_matchStack_probe.json",
+      "minimum_exact_bytes": 31
+    }
+  ]
+}
