@@ -80,6 +80,7 @@ inline ASTNodeList<T>::ASTNodeList(const ASTNodeList<T> &other) : length(0), cap
         length = n;
     }
 }
+#include "IRFragments.h"
 namespace IR
 {
 struct Type_Data
@@ -321,22 +322,9 @@ using namespace IR;
 namespace IR
 {
 struct Stmt_Data;
-struct Fragment_Data
-{
-    virtual ~Fragment_Data();
-    int kind;
-    MLGameString name;
-};
-struct AssignmentFragment_Data : Fragment_Data
-{
-    MLGameString value;
-};
-struct MacroFragment_Data : Fragment_Data
-{
-    ASTNodeList<MLGameString> parameters;
-    Stmt_Data *body;
-    MLGameString endingLabel;
-};
+
+
+
 } // namespace IR
 
 static void Assemble(IR::Stmt_Data *, InstructionList &);
@@ -933,10 +921,10 @@ static void Assemble(IR::Fragment_Data *fragment, InstructionList &instructions)
     if (fragment->kind == IR::FragmentFunction)
     {
         {
-            IR::MacroFragment_Data *macro = static_cast<IR::MacroFragment_Data *>(fragment);
-            const ASTNodeList<MLGameString> &parameters = macro->parameters;
+            IR::FragFunction_Data *macro = static_cast<IR::FragFunction_Data *>(fragment);
+            const ASTNodeList<MLGameString> &parameters = macro->params;
             IR::Stmt_Data *const &statement = macro->body;
-            const MLGameString &endingLabel = macro->endingLabel;
+            const MLGameString &endingLabel = macro->exit;
             const MLGameString &macroName = macro->name;
             if (!statement)
                 return;
@@ -958,8 +946,8 @@ static void Assemble(IR::Fragment_Data *fragment, InstructionList &instructions)
     if (fragment->kind == IR::FragmentConstant)
     {
         {
-            IR::AssignmentFragment_Data *assignment =
-                static_cast<IR::AssignmentFragment_Data *>(fragment);
+            IR::FragConstant_Data *assignment =
+                static_cast<IR::FragConstant_Data *>(fragment);
             const MLGameString &name = assignment->name;
             const MLGameString &value = assignment->value;
             instructions.Add("%s .assign %s", name.c_str(), value.c_str());
@@ -969,7 +957,7 @@ static void Assemble(IR::Fragment_Data *fragment, InstructionList &instructions)
     if (fragment->kind == IR::FragmentImport)
     {
 
-        instructions.Add(".include \"%s.i\"", fragment->name.c_str());
+        instructions.Add(".include \"%s.i\"", static_cast<IR::FragImport_Data *>(fragment)->name.c_str());
         return;
     }
 }

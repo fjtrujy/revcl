@@ -32,6 +32,7 @@ struct MLHashTable {
     }
 };
 
+#include "IRFragments.h"
 namespace IR {
 struct Type_Data {
     virtual void zzzzMakeRTTIWork() {}
@@ -109,15 +110,9 @@ struct ConstExpr_Data : Expr_Data {
 };
 
 struct Stmt_Data { virtual void zzzzMakeRTTIWork(); int kind; };
-struct Fragment_Data { virtual void zzzzMakeRTTIWork(); int kind; };
-struct FragConstant_Data : Fragment_Data { MLGameString name, output; };
-struct FragFunction_Data : Fragment_Data { MLGameString name;
-#ifdef REVCL_VUC_NATIVE_ABI
-    ASTNodeList<MLGameString> parameters;
-#else
-    int unknown[3];
-#endif
-    Stmt_Data *stmt; };
+
+
+
 struct Module_Data {
 #ifdef REVCL_VUC_NATIVE_ABI
     void *tag;
@@ -464,14 +459,14 @@ static void Canonize_Reduce(IR::Fragment_Data *fragment)
 {
     if (fragment->kind == IR::FragmentFunction) {
         IR::FragFunction_Data *f = static_cast<IR::FragFunction_Data *>(fragment);
-        if (f->stmt) {
+        if (f->body) {
             localEnv.clear();
-            Canonize_Reduce(f->stmt);
+            Canonize_Reduce(f->body);
         }
     } else if (fragment->kind == IR::FragmentConstant) {
         IR::FragConstant_Data *f = static_cast<IR::FragConstant_Data *>(fragment);
         const MLGameString &name = f->name;
-        const MLGameString &value = f->output;
+        const MLGameString &value = f->value;
         Env::Node *node = new Env::Node(name, MLHashFun<MLGameString>().Hash(name), value);
         unsigned index = node->hash % 513;
         node->next = globalEnv.heads[index];

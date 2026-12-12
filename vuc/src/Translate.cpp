@@ -538,16 +538,11 @@ struct Stmt_Data
     {
     }
 };
-struct Fragment_Data
+
+} // namespace IR
+#include "IRFragment.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork()
-    {
-    }
-    int kind;
-    explicit Fragment_Data(int k) : kind(k)
-    {
-    }
-};
 struct Module_Data
 {
     virtual void zzzzMakeRTTIWork()
@@ -1236,35 +1231,13 @@ struct ASTFunDecl : ASTDecl
 namespace IR
 {
 struct Stmt_Data;
-class FragImport_Data : public Fragment_Data
+} // namespace IR
+#include "IRFragments.h"
+namespace IR
 {
-  public:
-    MLGameString name;
-    explicit FragImport_Data(const MLGameString &text)
-        : Fragment_Data(IR::FragmentImport), name(text)
-    {
-    }
-};
-struct FragConstant_Data : Fragment_Data
-{
-    MLGameString name, value;
-    FragConstant_Data(const MLGameString &n, const MLGameString &v)
-        : Fragment_Data(IR::FragmentConstant), name(n), value(v)
-    {
-    }
-};
-struct FragFunction_Data : Fragment_Data
-{
-    MLGameString name;
-    ASTNodeList<MLGameString> params;
-    Stmt_Data *body;
-    MLGameString exit;
-    FragFunction_Data(const MLGameString &n, const ASTNodeList<MLGameString> &p,
-                      Stmt_Data *const &b, const MLGameString &e)
-        : Fragment_Data(IR::FragmentFunction), name(n), params(p), body(b), exit(e)
-    {
-    }
-};
+
+
+
 } // namespace IR
 IR::Stmt_Data *Translate(ASTStmt *);
 template <class T> void Translate(ASTNodeList<T> &list)
