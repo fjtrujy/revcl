@@ -21,7 +21,7 @@ struct AsmVariable {
     AsmVariable() : offset(0), symbol(0) {}
     AsmVariable(unsigned o, SymbolTableEntry *s) : offset(o), symbol(s) {}
 };
-struct ASTNode { virtual void apa(); int line; };
+#include "ASTNode.h"
 struct ASTStmt : ASTNode { int kind; };
 struct ASTAsmStmt : ASTStmt {
     MLGameString source;

@@ -6,12 +6,7 @@
 #include <iostream>
 #include "../src/MLGameString.h"
 struct ASTNode;
-struct MatchStack {
-    int length;
-    int capacity;
-    ASTNode **entries;
-    MatchStack() : length(0), capacity(0), entries(0) {}
-};
+#include "MatchStack.h"
 MatchStack matchStack;
 struct RegNameString : MLGameString {
     RegNameString(const char *s, bool b) : MLGameString(s, b) {}

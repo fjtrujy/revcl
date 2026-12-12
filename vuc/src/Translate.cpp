@@ -12,11 +12,7 @@ struct Type
     unsigned flags, component, width;
     bool isParameter, isConstant, unsizedArray, isUnsigned;
 };
-struct ASTNode
-{
-    virtual void apa();
-    int line;
-};
+#include "ASTNode.h"
 struct ASTExpr : ASTNode
 {
     int kind;
@@ -60,44 +56,8 @@ struct ASTMemberLVal : ASTLValExpr
 #endif
     ASTLValExpr *base;
 };
-struct MatchStack
-{
-    int length, capacity;
-    ASTNode **entries;
-    void Resize(int expanded)
-    {
-        int previous = length;
-        ASTNode **old = entries;
-        entries = new ASTNode *[expanded];
-        if (old)
-            __builtin_memcpy(entries, old, previous * sizeof(ASTNode *));
-        capacity = expanded;
-        length = previous;
-    }
-    void Add(ASTNode *const &node)
-    {
-        if (length >= capacity)
-            Resize(capacity ? 2 * capacity : 16);
-        entries[length++] = node;
-    }
-    void Pop()
-    {
-        if (length > 0)
-            --length;
-    }
-};
-extern MatchStack matchStack;
-struct ScopedNode
-{
-    explicit ScopedNode(ASTNode *node)
-    {
-        matchStack.Add(node);
-    }
-    ~ScopedNode()
-    {
-        matchStack.Pop();
-    }
-};
+#include "MatchStack.h"
+
 
 template <class T> struct ASTNodeList
 {

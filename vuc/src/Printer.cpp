@@ -4,7 +4,7 @@
 template<class T> struct ASTNodeList { int length,capacity; T *entries; T &operator[](int i) { return entries[i]; } };
 struct ASTDecl; struct ASTStmt;
 struct SymbolTableEntry;
-struct ASTNode { virtual void apa(); int line; };
+#include "ASTNode.h"
 struct ASTExpr : ASTNode {
     int kind;
     unsigned exprFields[4];
@@ -15,28 +15,8 @@ struct ASTLValExpr : ASTExpr {
 };
 
 // Original diagnostic stack layout; storage growth retains its previous size.
-struct MatchStack {
-    int length,capacity;
-    ASTNode **entries;
-    void Resize(int expanded) {
-        int previous=length;
-        ASTNode **old=entries;
-        entries=new ASTNode *[expanded];
-        if (old) __builtin_memcpy(entries,old,previous*sizeof(ASTNode *));
-        capacity=expanded;
-        length=previous;
-    }
-    void Add(ASTNode *const &node) {
-        if (length>=capacity) Resize(capacity ? 2*capacity : 16);
-        entries[length++]=node;
-    }
-    void Pop() { if (length>0) --length; }
-};
-extern MatchStack matchStack;
-struct ScopedNode {
-    explicit ScopedNode(ASTNode *node) { matchStack.Add(node); }
-    ~ScopedNode() { matchStack.Pop(); }
-};
+#include "MatchStack.h"
+
 struct ASTBinExpr : ASTExpr { ASTExpr *left,*right; };
 struct ASTUnExpr : ASTExpr { ASTExpr *operand; };
 struct ASTConstValExpr : ASTExpr { MLGameString value; };

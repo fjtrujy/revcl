@@ -76,21 +76,7 @@ template <class T> inline void ASTNodeList<T>::Add(const T &x)
         Resize(capacity ? capacity * 2 : 16, *this);
     entries[length++] = x;
 }
-struct ASTNode
-{
-#ifdef VUC_SCRIPT_PARSER_FULL_UNIT
-    virtual void apa()
-    {
-    }
-#else
-    virtual void apa();
-#endif
-    static void *operator new(std::size_t);
-    int line;
-    ASTNode(int sourceLine) : line(sourceLine)
-    {
-    }
-};
+#include "ASTNode.h"
 struct ASTVarDecl;
 struct ASTFunctionDecl;
 struct ASTExpr;

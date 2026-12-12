@@ -16,7 +16,7 @@ struct Type {
     unsigned char isParameter, isConstant, unsizedArray, isUnsigned;
 };
 
-struct ASTNode { virtual void apa(); int line; };
+#include "ASTNode.h"
 struct ASTExpr : ASTNode { unsigned kind; };
 
 struct ASTLValExpr;

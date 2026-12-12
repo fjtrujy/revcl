@@ -88,11 +88,7 @@ inline bool Type::IsAssignable(const Type &other, bool allow) const
     return true;
 }
 
-struct ASTNode
-{
-    virtual void apa();
-    int line;
-};
+#include "ASTNode.h"
 struct ASTExpr : ASTNode
 {
     int kind;
@@ -146,63 +142,9 @@ struct ASTMemberLVal : ASTLValExpr
     ASTNamedLVal *member;
 };
 
-struct MatchStack
-{
-    int length, capacity;
-    ASTNode **entries;
-    void Resize(int expanded)
-    {
-        int previous = length;
-        ASTNode **old = entries;
-        entries = new ASTNode *[expanded];
-        if (old)
-            __builtin_memcpy(entries, old, previous * sizeof(ASTNode *));
-        capacity = expanded;
-        length = previous;
-    }
-    void Add(ASTNode *const &node)
-    {
-        if (length >= capacity)
-            Resize(capacity ? 2 * capacity : 16);
-        entries[length++] = node;
-    }
-    ASTNode *Last() const
-    {
-        int n = length;
-        --n;
-        return entries[n];
-    }
-    ASTNode *Top() const
-    {
-        int n = length;
-        --n;
-        return entries[n];
-    }
-    ASTNode *GetLast() const
-    {
-        int n = length;
-        --n;
-        return entries[n];
-    }
-    void Pop()
-    {
-        if (length > 0)
-            --length;
-    }
-};
-extern MatchStack matchStack;
+#include "MatchStack.h"
 
-struct ScopedNode
-{
-    explicit ScopedNode(ASTNode *node)
-    {
-        matchStack.Add(node);
-    }
-    ~ScopedNode()
-    {
-        matchStack.Pop();
-    }
-};
+
 
 template <class T> struct ASTNodeList
 {

@@ -27,11 +27,7 @@ struct ArenaMem {
     }
 };
 
-class ASTNode {
-public:
-    static ArenaMem mem;
-    static void *operator new(std::size_t size);
-};
+#include "ASTNode.h"
 
 ArenaMem ASTNode::mem;
 

@@ -10,11 +10,7 @@
 #include <vector>
 #include "MLGameString.h"
 
-struct ASTNode
-{
-    virtual void apa();
-    int line;
-};
+#include "ASTNode.h"
 struct ASTStmt : ASTNode
 {
     int kind;
@@ -222,52 +218,8 @@ struct ASTBreakStmt : ASTStmt
 {
     SymbolTableEntry *loop;
 };
-struct MatchStack
-{
-    int length, capacity;
-    ASTNode **entries;
-    void Resize(int expanded)
-    {
-        int previous = length;
-        ASTNode **old = entries;
-        entries = new ASTNode *[expanded];
-        if (old)
-            __builtin_memcpy(entries, old, previous * sizeof(ASTNode *));
-        capacity = expanded;
-        length = previous;
-    }
-    void Add(ASTNode *const &node)
-    {
-        if (length >= capacity)
-            Resize(capacity ? 2 * capacity : 16);
-        entries[length++] = node;
-    }
-    int Size() const
-    {
-        return length;
-    }
-    ASTNode *&operator[](int i)
-    {
-        return entries[i];
-    }
-    void Pop()
-    {
-        if (length > 0)
-            --length;
-    }
-};
-extern MatchStack matchStack;
-struct ScopedNode
-{
-    explicit ScopedNode(ASTNode *node)
-    {
-        matchStack.Add(node);
-    }
-    ~ScopedNode()
-    {
-        matchStack.Pop();
-    }
-};
+#include "MatchStack.h"
+
 extern char *currFileName;
 extern bool error;
 void Bind(ASTDecl *, SymbolTable &);
