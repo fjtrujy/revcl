@@ -41,28 +41,13 @@ struct Float4_Data : Type_Data
 {
     unsigned channels, width;
 };
-struct Operator_Data
+
+
+
+} // namespace IR
+#include "IROperators.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-    explicit Operator_Data(int k) : kind(k)
-    {
-    }
-};
-struct TypedOperator_Data : Operator_Data
-{
-    Type_Data *type;
-    explicit TypedOperator_Data(int k, Type_Data *t) : Operator_Data(k), type(t)
-    {
-    }
-};
-struct Sub_Data : Operator_Data
-{
-    Type_Data *type;
-    explicit Sub_Data(Type_Data *const &t) : Operator_Data(IR::OpSubtract), type(t)
-    {
-    }
-};
 struct Expr_Data
 {
     virtual void zzzzMakeRTTIWork();
@@ -168,51 +153,50 @@ inline __attribute__((noinline)) IR::Type_Data *GetOpType(IR::Expr_Data *expr)
 {
     if (expr->kind == IR::ExprBinary)
     {
-        IR::TypedOperator_Data *op =
-            static_cast<IR::TypedOperator_Data *>(static_cast<IR::BinOp_Data *>(expr)->operation);
+        IR::Operator_Data *op = static_cast<IR::BinOp_Data *>(expr)->operation;
         if (op->kind == IR::OpMultiply)
-            return op->type;
+            return static_cast<IR::Mul_Data *>(op)->type;
         if (op->kind == IR::OpAdd)
-            return op->type;
+            return static_cast<IR::Add_Data *>(op)->type;
         if (op->kind == IR::OpSubtract)
-            return op->type;
+            return static_cast<IR::Sub_Data *>(op)->type;
         if (op->kind == IR::OpDivide)
-            return op->type;
+            return static_cast<IR::Div_Data *>(op)->type;
         if (op->kind == IR::OpEqual)
-            return op->type;
+            return static_cast<IR::Eq_Data *>(op)->type;
         if (op->kind == IR::OpNotEqual)
-            return op->type;
+            return static_cast<IR::NEq_Data *>(op)->type;
         if (op->kind == IR::OpGreater)
-            return op->type;
+            return static_cast<IR::Gt_Data *>(op)->type;
         if (op->kind == IR::OpLess)
-            return op->type;
+            return static_cast<IR::Lt_Data *>(op)->type;
         if (op->kind == IR::OpGreaterEqual)
-            return op->type;
+            return static_cast<IR::Gte_Data *>(op)->type;
         if (op->kind == IR::OpLessEqual)
-            return op->type;
+            return static_cast<IR::Lte_Data *>(op)->type;
     }
     return new IR::UInt_Data();
 }
 
 inline __attribute__((noinline)) bool IsAccumulatorable(IR::Operator_Data *op_base)
 {
-    IR::TypedOperator_Data *op = static_cast<IR::TypedOperator_Data *>(op_base);
+    IR::Operator_Data *op = op_base;
     int k = op->kind;
     if (__builtin_expect(k == 11, 0))
     {
-        if (op->type->kind != IR::TypeFloat4)
+        if (static_cast<IR::Mul_Data *>(op)->type->kind != IR::TypeFloat4)
             goto next_case11;
         return true;
     }
 next_case11:
     if (__builtin_expect(k == 13, 0))
     {
-        if (op->type->kind == IR::TypeFloat4)
+        if (static_cast<IR::Add_Data *>(op)->type->kind == IR::TypeFloat4)
             return true;
     }
     if (k == 12)
     {
-        if (__builtin_expect(op->type->kind == IR::TypeFloat4, 0))
+        if (__builtin_expect(static_cast<IR::Sub_Data *>(op)->type->kind == IR::TypeFloat4, 0))
             return true;
     }
     return false;
@@ -290,7 +274,7 @@ IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr
         BinOp_Data *b = static_cast<BinOp_Data *>(expr);
         if (b->operation->kind == IR::OpAdd)
         {
-            Type_Data *t = static_cast<Sub_Data *>(b->operation)->type;
+            Type_Data *t = static_cast<Add_Data *>(b->operation)->type;
             if (t->kind == IR::TypeFloat4)
             {
                 Expr_Data *acc = b->left;
@@ -301,7 +285,7 @@ IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr
                     {
                         Operator_Data *mop = static_cast<BinOp_Data *>(mul)->operation;
                         if (mop->kind == IR::OpMultiply &&
-                            static_cast<Sub_Data *>(mop)->type->kind == IR::TypeFloat4)
+                            static_cast<Mul_Data *>(mop)->type->kind == IR::TypeFloat4)
                         {
                             if (IsAccumulatorable(static_cast<BinOp_Data *>(acc)->operation))
                             {
@@ -334,7 +318,7 @@ IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr
                     {
                         Operator_Data *mop = static_cast<BinOp_Data *>(mul)->operation;
                         if (mop->kind == IR::OpMultiply &&
-                            static_cast<Sub_Data *>(mop)->type->kind == IR::TypeFloat4)
+                            static_cast<Mul_Data *>(mop)->type->kind == IR::TypeFloat4)
                         {
                             if (IsAccumulatorable(static_cast<BinOp_Data *>(acc)->operation))
                             {
@@ -355,11 +339,11 @@ after_acc:
     {
         BinOp_Data *b = static_cast<BinOp_Data *>(expr);
         if (b->operation->kind == IR::OpMultiply &&
-            static_cast<Sub_Data *>(b->operation)->type->kind == IR::TypeFloat4)
+            static_cast<Mul_Data *>(b->operation)->type->kind == IR::TypeFloat4)
         {
             EmitOrdinary(
                 target, b->left, b->right, out, "mul%s",
-                static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->operation)->type)->channels);
+                static_cast<Float4_Data *>(static_cast<Mul_Data *>(b->operation)->type)->channels);
             return target;
         }
     }
@@ -367,11 +351,11 @@ after_acc:
     {
         BinOp_Data *b = static_cast<BinOp_Data *>(expr);
         if (b->operation->kind == IR::OpAdd &&
-            static_cast<Sub_Data *>(b->operation)->type->kind == IR::TypeFloat4)
+            static_cast<Add_Data *>(b->operation)->type->kind == IR::TypeFloat4)
         {
             EmitOrdinary(
                 target, b->left, b->right, out, "add%s",
-                static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->operation)->type)->channels);
+                static_cast<Float4_Data *>(static_cast<Add_Data *>(b->operation)->type)->channels);
             return target;
         }
     }
@@ -391,7 +375,7 @@ after_acc:
     {
         BinOp_Data *b = static_cast<BinOp_Data *>(expr);
         if (b->operation->kind == IR::OpMultiply &&
-            static_cast<Sub_Data *>(b->operation)->type->kind == IR::TypeFloat)
+            static_cast<Mul_Data *>(b->operation)->type->kind == IR::TypeFloat)
         {
             EmitOrdinary(target, b->left, b->right, out, "mul%s", target.channels);
             return target;
@@ -401,7 +385,7 @@ after_acc:
     {
         BinOp_Data *b = static_cast<BinOp_Data *>(expr);
         if (b->operation->kind == IR::OpAdd &&
-            static_cast<Sub_Data *>(b->operation)->type->kind == IR::TypeFloat)
+            static_cast<Add_Data *>(b->operation)->type->kind == IR::TypeFloat)
         {
             EmitOrdinary(target, b->left, b->right, out, "add%s", target.channels);
             return target;
@@ -421,7 +405,7 @@ after_acc:
     {
         BinOp_Data *b = static_cast<BinOp_Data *>(expr);
         if (b->operation->kind == IR::OpDivide &&
-            static_cast<Sub_Data *>(b->operation)->type->kind == IR::TypeFloat &&
+            static_cast<Div_Data *>(b->operation)->type->kind == IR::TypeFloat &&
             b->left->kind == IR::ExprConstant &&
             static_cast<ConstExpr_Data *>(b->left)->type->kind == IR::TypeFloat &&
             static_cast<ConstExpr_Data *>(b->left)->expr->kind == IR::ExprLiteral &&
@@ -437,7 +421,7 @@ after_acc:
     {
         BinOp_Data *b = static_cast<BinOp_Data *>(expr);
         if (b->operation->kind == IR::OpDivide &&
-            static_cast<Sub_Data *>(b->operation)->type->kind == IR::TypeFloat &&
+            static_cast<Div_Data *>(b->operation)->type->kind == IR::TypeFloat &&
             b->left->kind == IR::ExprConstant &&
             static_cast<ConstExpr_Data *>(b->left)->type->kind == IR::TypeFloat &&
             static_cast<ConstExpr_Data *>(b->left)->expr->kind == IR::ExprLiteral &&
@@ -453,7 +437,7 @@ after_acc:
     {
         BinOp_Data *b = static_cast<BinOp_Data *>(expr);
         if (b->operation->kind == IR::OpDivide &&
-            static_cast<Sub_Data *>(b->operation)->type->kind == IR::TypeFloat)
+            static_cast<Div_Data *>(b->operation)->type->kind == IR::TypeFloat)
         {
             Register left =
                 AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 1), b->left, out, 15);

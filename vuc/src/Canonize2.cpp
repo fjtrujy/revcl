@@ -42,16 +42,13 @@ struct Type_Data {
 struct UInt_Data : Type_Data { UInt_Data() : Type_Data(IR::TypeUInt) {} };
 struct Int_Data : Type_Data { Int_Data() : Type_Data(IR::TypeInt) {} };
 
-struct Operator_Data {
-    virtual void zzzzMakeRTTIWork() {}
-    int kind;
-    explicit Operator_Data(int k) : kind(k) {}
-};
-struct Add_Data : Operator_Data {
-    Type_Data *type;
-    explicit Add_Data(Type_Data *t) : Operator_Data(IR::OpAdd), type(t) {}
-};
 
+
+
+} // namespace IR
+#include "IROperators.h"
+namespace IR
+{
 struct UnOperator_Data {
     virtual void zzzzMakeRTTIWork();
     int kind;

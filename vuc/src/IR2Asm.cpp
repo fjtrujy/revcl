@@ -47,21 +47,12 @@ struct Float_Data : Type_Data
     {
     }
 };
-struct Operator_Data
+
+
+} // namespace IR
+#include "IROperators.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-    explicit Operator_Data(int k) : kind(k)
-    {
-    }
-};
-struct Sub_Data : Operator_Data
-{
-    Type_Data *type;
-    Sub_Data(Type_Data *t) : Operator_Data(IR::OpSubtract), type(t)
-    {
-    }
-};
 struct Expr_Data
 {
     virtual void zzzzMakeRTTIWork();
@@ -1149,7 +1140,7 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
     {
         Assign_Data *s = static_cast<Assign_Data *>(stmt);
         Reg_Data *l = static_cast<Reg_Data *>(s->left);
-        Float_Data *leftType = static_cast<Float_Data *>(l->type);
+        Type_Data *leftType = l->type;
         if (leftType->kind == IR::TypeFloat && s->right->kind == IR::ExprRegister &&
             static_cast<Reg_Data *>(s->right)->type->kind == IR::TypeFloat)
         {
@@ -1157,7 +1148,7 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             Float_Data *rt = static_cast<Float_Data *>(r->type);
             const MLGameString &ln = l->name;
             const MLGameString &rn = r->name;
-            Float_Data *lt = new Float_Data(leftType->width);
+            Float_Data *lt = new Float_Data(static_cast<Float_Data *>(leftType)->width);
             const Register &dst = Register(ln, lt->width);
             Float_Data *copyType = new Float_Data(rt->width);
             const Register &value = Assemble(Register(rn, 0), CopyReg(rn, copyType), out);
