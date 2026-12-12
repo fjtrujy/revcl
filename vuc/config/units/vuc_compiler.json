@@ -1,8 +1,11 @@
 {
-  "source": "vuc/probes/units/vuc_compiler.cpp",
+  "source": "vuc/src/VucCompilerFullUnit.cpp",
   "flags": [
     "-O2",
-    "-frename-registers"
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss",
+    "-I/work/vuc/src"
   ],
   "relocation_literals": {
     ".rodata.str1.1": [
@@ -140,22 +143,84 @@
       }
     ]
   },
+  "relocation_objects": {
+    ".data": {
+      "currFileName": "0x08077b80"
+    },
+    ".bss": {
+      "_ZSt8__ioinit": "0x0808bcbc",
+      "error": "0x0808bccc"
+    }
+  },
+  "plain_text_base": "0x0806f9f0",
   "members": [
     {
+      "manifest": "vuc/config/iostream_static_curr_file_probe.json",
+      "candidate_symbol": "_Z41__static_initialization_and_destruction_0ii",
+      "minimum_exact_bytes": 88
+    },
+    {
       "manifest": "vuc/config/script_lex_probe.json",
+      "candidate_symbol": "_Z10script_lexv",
       "minimum_exact_bytes": 39
     },
     {
       "manifest": "vuc/config/script_error_exact_nov26.json",
-      "minimum_exact_bytes": 155
+      "candidate_symbol": "_Z12script_errorPKc",
+      "minimum_exact_bytes": 161
     },
     {
-      "manifest": "vuc/config/parsefile_partial_nov25.json",
-      "minimum_exact_bytes": 1354
+      "manifest": "vuc/config/parsefile_exact_nov27.json",
+      "candidate_symbol": "_Z9ParseFilev",
+      "minimum_exact_bytes": 2059
+    },
+    {
+      "manifest": "vuc/config/export_symbols_exact_nov30.json",
+      "candidate_symbol": "_Z13ExportSymbolsP9ASTModule",
+      "minimum_exact_bytes": 4583
     },
     {
       "manifest": "vuc/config/main_probe.json",
+      "candidate_symbol": "main",
       "minimum_exact_bytes": 63
+    },
+    {
+      "manifest": "vuc/config/iostream_cleanup_08071570_probe.json",
+      "candidate_symbol": "__tcf_0",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/iostream_currfile_real_context_oct13.json",
+      "candidate_symbol": "_GLOBAL__I_currFileName",
+      "minimum_exact_bytes": 31
+    },
+    {
+      "manifest": "vuc/config/hash_int_clear_probe.json",
+      "candidate_symbol": "_ZN11MLHashTableIii9MLHashFunIiELi513EE5clearEv",
+      "minimum_exact_bytes": 64
+    }
+  ],
+  "code_sections": [
+    {
+      "name": ".text",
+      "base": "0x0806f9f0",
+      "members": [
+        "0x0806f9f0",
+        "0x0806fa50",
+        "0x0806fa80",
+        "0x0806fb30",
+        "0x08070340",
+        "0x08071530",
+        "0x08071570",
+        "0x08071580"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN11MLHashTableIii9MLHashFunIiELi513EE5clearEv",
+      "base": "0x080715a0",
+      "members": [
+        "0x080715a0"
+      ]
     }
   ]
 }
