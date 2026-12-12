@@ -1,0 +1,2 @@
+int add(int a, int b) { return a + b; }
+void main() { int a = add(1, 2); }

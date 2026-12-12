@@ -481,7 +481,11 @@ return_target:
 namespace IR {
 struct Fragment_Data;
 struct Module_Data {
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *tag;
+#else
     int tag;
+#endif
     int error;
     ASTNodeList<Fragment_Data *> fragments;
 };

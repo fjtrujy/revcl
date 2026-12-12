@@ -1,20 +1,28 @@
 {
   "version": 5,
-  "cmakeMinimumRequired": {"major": 3, "minor": 23, "patch": 0},
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
   "configurePresets": [
     {
       "name": "linux-gcc",
       "displayName": "Native Linux (GCC, x86_64 or ARM64)",
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/tmp/cmake/linux-gcc",
-      "cacheVariables": {"CMAKE_CXX_COMPILER": "g++"}
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "g++"
+      }
     },
     {
       "name": "linux-clang",
       "displayName": "Native Linux (Clang, x86_64 or ARM64)",
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/tmp/cmake/linux-clang",
-      "cacheVariables": {"CMAKE_CXX_COMPILER": "clang++"}
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
     },
     {
       "name": "macos",
@@ -32,18 +40,74 @@
         "REVCL_HISTORICAL": "ON",
         "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/rh9.cmake"
       }
+    },
+    {
+      "name": "historical-vuc",
+      "displayName": "Historical Debian GCC 3.3.3 (Linux i386)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/tmp/cmake/historical-vuc",
+      "cacheVariables": {
+        "REVCL_HISTORICAL_VUC": "ON"
+      }
     }
   ],
   "buildPresets": [
-    {"name":"macos","configurePreset":"macos"},
-    {"name":"linux-gcc","configurePreset":"linux-gcc"},
-    {"name":"linux-clang","configurePreset":"linux-clang"},
-    {"name":"historical","configurePreset":"historical"}
+    {
+      "name": "macos",
+      "configurePreset": "macos"
+    },
+    {
+      "name": "linux-gcc",
+      "configurePreset": "linux-gcc"
+    },
+    {
+      "name": "linux-clang",
+      "configurePreset": "linux-clang"
+    },
+    {
+      "name": "historical",
+      "configurePreset": "historical"
+    },
+    {
+      "name": "historical-vuc",
+      "configurePreset": "historical-vuc"
+    }
   ],
   "testPresets": [
-    {"name":"macos","configurePreset":"macos","output":{"outputOnFailure":true}},
-    {"name":"linux-gcc","configurePreset":"linux-gcc","output":{"outputOnFailure":true}},
-    {"name":"linux-clang","configurePreset":"linux-clang","output":{"outputOnFailure":true}},
-    {"name":"historical","configurePreset":"historical","output":{"outputOnFailure":true}}
+    {
+      "name": "macos",
+      "configurePreset": "macos",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-gcc",
+      "configurePreset": "linux-gcc",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-clang",
+      "configurePreset": "linux-clang",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "historical",
+      "configurePreset": "historical",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "historical-vuc",
+      "configurePreset": "historical-vuc",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
   ]
 }

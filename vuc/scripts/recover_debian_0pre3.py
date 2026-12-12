@@ -210,6 +210,21 @@ def extract_runtime_objects(iso, out):
         print(hashlib.sha256(data).hexdigest(), path, flush=True)
 
 
+def verify_headers(out, manifest, prefix, expected_count):
+    count = 0
+    for line in manifest.read_text().splitlines():
+        digest, path = line.split(maxsplit=1)
+        path = path.strip()
+        if not path.startswith(prefix):
+            continue
+        require('..' not in Path(path).parts, 'invalid header path')
+        require(hashlib.md5((out / path).read_bytes()).hexdigest() == digest,
+                'cached header MD5 mismatch: ' + path)
+        count += 1
+    require(count == expected_count, 'unexpected cached header count')
+    print(f'Verified {count} cached headers', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True, type=Path, help='scratch directory for extracted files')
@@ -218,18 +233,28 @@ def main():
     parser.add_argument('--runtime-objects', action='store_true',
                         help='extract and authenticate libc6-dev CRT objects')
     parser.add_argument('--url', default=URL, help='alternate mirror of the pinned ISO')
+    parser.add_argument('--verify-only', action='store_true', help='verify cached extraction without network access')
     args = parser.parse_args()
-    iso = make_reader(args.url)
+    iso = None if args.verify_only else make_reader(args.url)
     files = dict(FILES)
     if args.libc_headers or args.runtime_objects:
         files[LIBC_MANIFEST] = LIBC_MANIFEST_SHA256
     for path, digest in files.items():
-        data = iso.file(path)
+        data = (args.out / path).read_bytes() if args.verify_only else iso.file(path)
         require(hashlib.sha256(data).hexdigest() == digest, 'SHA-256 mismatch: ' + path)
         dest = args.out / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
+        if not args.verify_only:
+            dest.write_bytes(data)
         print(digest, path, flush=True)
+    if args.verify_only:
+        if args.headers:
+            verify_headers(args.out, args.out / "var/lib/dpkg/info/libstdc++5-3.3-dev.md5sums", "usr/include/c++/", 186)
+        if args.libc_headers:
+            verify_headers(args.out, args.out / LIBC_MANIFEST, "usr/include/", 368)
+        if args.runtime_objects:
+            raise ValueError("Verify runtime objects using recover_period_link_inputs.py --verify-only")
+        return
     if args.headers:
         extract_headers(iso, args.out,
                         args.out / 'var/lib/dpkg/info/libstdc++5-3.3-dev.md5sums',

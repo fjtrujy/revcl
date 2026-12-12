@@ -1,6 +1,39 @@
 cmake_minimum_required(VERSION 3.23)
 
 option(REVCL_HISTORICAL "Reproduce the original VCL binary with RH9 GCC 3.2.2" OFF)
+option(REVCL_HISTORICAL_VUC "Reproduce original VUC with archived Debian GCC 3.3.3" OFF)
+if(REVCL_HISTORICAL AND REVCL_HISTORICAL_VUC)
+  message(FATAL_ERROR "Choose either historical VCL or historical VUC, not both in one build directory")
+endif()
+if(REVCL_HISTORICAL_VUC)
+  project(REVCL LANGUAGES NONE)
+  include(CTest)
+  set(REVCL_VUC_COMPILER "${CMAKE_CURRENT_SOURCE_DIR}/tmp/vuc-toolchain/g++-period" CACHE FILEPATH "Archived GCC 3.3.3 wrapper")
+  set(REVCL_VUC_PERIOD_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/tmp/vuc-toolchain/period-link" CACHE PATH "Authenticated historical linker/runtime root")
+  if(NOT EXISTS "${REVCL_VUC_COMPILER}" OR NOT EXISTS "${REVCL_VUC_PERIOD_ROOT}/usr/bin/as")
+    message(FATAL_ERROR "Bootstrap the VUC period toolchain or set REVCL_VUC_COMPILER and REVCL_VUC_PERIOD_ROOT")
+  endif()
+  find_program(REVCL_VUC_PYTHON NAMES python3 REQUIRED)
+  set(_vuc_output "${CMAKE_CURRENT_BINARY_DIR}/vuc")
+  set(_vuc_sha_command "${CMAKE_COMMAND}" "-DREVCL_BINARY=${_vuc_output}"
+    "-DREVCL_SHA_FILE=${CMAKE_CURRENT_SOURCE_DIR}/tools/vuc/vuc.sha256"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifySha.cmake")
+  add_custom_target(vuc-byte-exact ALL
+    COMMAND "${REVCL_VUC_PYTHON}" "${CMAKE_CURRENT_SOURCE_DIR}/vuc/scripts/build_byte_exact_vuc.py"
+      --compiler "${REVCL_VUC_COMPILER}" --period-root "${REVCL_VUC_PERIOD_ROOT}"
+      --work-dir "${CMAKE_CURRENT_BINARY_DIR}/objects" --output "${_vuc_output}" --skip-gate
+    COMMAND ${_vuc_sha_command}
+    BYPRODUCTS "${_vuc_output}" VERBATIM USES_TERMINAL)
+  if(BUILD_TESTING)
+    add_test(NAME vuc-exact-sha256 COMMAND ${_vuc_sha_command})
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/archive/upstream/vuc/downloads/X86linux_vuc2004_1.zip")
+      add_test(NAME vuc-whole-elf COMMAND "${REVCL_VUC_PYTHON}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/vuc/scripts/whole_elf_gate.py" --candidate "${_vuc_output}")
+    endif()
+  endif()
+  return()
+endif()
+
 project(REVCL LANGUAGES CXX)
 include(CTest)
 include(config/vcl-link-order.cmake)
@@ -10,22 +43,53 @@ if(NOT VCL_SOURCE_COUNT EQUAL 131)
   message(FATAL_ERROR "Expected 131 VCL translation units, got ${VCL_SOURCE_COUNT}")
 endif()
 
-# VCL and VUC share one CMake project but NOT a compiler, ABI, or final link.
-# The VUC reconstruction is currently compilable only as independent source
-# fragments. Keep it out of VCL's historical GCC 3.2.2 byte-exact build.
-if(REVCL_HISTORICAL)
-  set(_revcl_vuc_default OFF)
-else()
-  set(_revcl_vuc_default ON)
-endif()
-option(REVCL_BUILD_VUC "Build portable VUC reconstruction objects" ${_revcl_vuc_default})
-if(REVCL_HISTORICAL AND REVCL_BUILD_VUC)
-  message(FATAL_ERROR
-    "VCL's GCC 3.2.2 historical toolchain cannot build VUC's GCC 3.3.3 sources. "
-    "Configure without REVCL_BUILD_VUC for historical VCL reproduction.")
-endif()
-if(REVCL_BUILD_VUC)
-  add_subdirectory(vuc)
+# Native builds link both independent programs. Historical VCL uses GCC 3.2.2;
+# historical VUC is built separately using its own period compiler and linker.
+if(NOT REVCL_HISTORICAL)
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/vuc/config/source_units.tsv")
+  file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/vuc/config/source_units.tsv" _vuc_units)
+  list(REMOVE_AT _vuc_units 0)
+  set(VUC_SOURCES)
+  foreach(_line IN LISTS _vuc_units)
+    if(_line MATCHES "^([^	]+)\\.cpp	")
+      set(_unit_config "${CMAKE_CURRENT_SOURCE_DIR}/vuc/config/units/${CMAKE_MATCH_1}.json")
+      set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_unit_config}")
+      file(READ "${_unit_config}" _unit_json)
+      string(JSON _source GET "${_unit_json}" source)
+      list(APPEND VUC_SOURCES "${_source}")
+    endif()
+  endforeach()
+  list(LENGTH VUC_SOURCES VUC_SOURCE_COUNT)
+  if(NOT VUC_SOURCE_COUNT EQUAL 22)
+    message(FATAL_ERROR "Expected 22 VUC translation units, got ${VUC_SOURCE_COUNT}")
+  endif()
+  add_executable(vuc ${VUC_SOURCES} vuc/src/NativeCompatibility.cpp)
+  target_include_directories(vuc PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/vuc/src")
+  target_compile_definitions(vuc PRIVATE REVCL_VUC_NATIVE_ABI)
+  target_compile_options(vuc PRIVATE -std=gnu++98 -O2 -Wno-write-strings)
+  target_link_libraries(vuc PRIVATE m)
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(vuc PRIVATE -fpermissive)
+  endif()
+  if(BUILD_TESTING)
+    add_test(NAME vuc-cli-banner COMMAND "${CMAKE_COMMAND}"
+      "-DREVCL_BINARY=$<TARGET_FILE:vuc>" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVucCLI.cmake")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+      "${CMAKE_CURRENT_SOURCE_DIR}/vuc/tests/fixtures/output.sha256")
+    file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/vuc/tests/fixtures/output.sha256" _vuc_fixture_hashes)
+    foreach(_fixture IN LISTS _vuc_fixture_hashes)
+      if(NOT _fixture MATCHES "^[0-9a-f]+  ([a-z0-9_-]+)\\.vcl$")
+        message(FATAL_ERROR "Invalid VUC fixture manifest entry: ${_fixture}")
+      endif()
+      set(_name "${CMAKE_MATCH_1}")
+      add_test(NAME "vuc-fixture-${_name}" COMMAND "${CMAKE_COMMAND}"
+        "-DREVCL_BINARY=$<TARGET_FILE:vuc>" "-DREVCL_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+        "-DREVCL_OUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}/vuc-fixture-results" "-DREVCL_CASE=${_name}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVucFixture.cmake")
+      set_tests_properties("vuc-fixture-${_name}" PROPERTIES TIMEOUT 20)
+    endforeach()
+  endif()
 endif()
 
 add_executable(vcl ${VCL_SOURCES})

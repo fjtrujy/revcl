@@ -157,8 +157,20 @@ struct SymbolTableEntry {
 };
 struct ASTLValExpr : ASTExpr { int lvalKind; };
 struct ASTNamedLVal : ASTLValExpr { SymbolTableEntry *entry; };
-struct ASTIndexedLVal : ASTLValExpr { unsigned field; ASTLValExpr *base; ASTExpr *index; };
-struct ASTMemberLVal : ASTLValExpr { unsigned field; ASTLValExpr *base; };
+struct ASTIndexedLVal : ASTLValExpr {
+#ifdef REVCL_VUC_NATIVE_ABI
+    SymbolTableEntry *field;
+#else
+    unsigned field;
+#endif
+    ASTLValExpr *base; ASTExpr *index; };
+struct ASTMemberLVal : ASTLValExpr {
+#ifdef REVCL_VUC_NATIVE_ABI
+    SymbolTableEntry *field;
+#else
+    unsigned field;
+#endif
+    ASTLValExpr *base; };
 struct MatchStack {
     int length,capacity;
     ASTNode **entries;
@@ -189,7 +201,13 @@ struct ASTVarDecl:ASTDecl { MLGameString name; Type type; void *initializer; Sym
 struct ASTFuncDecl:ASTDecl { MLGameString name; ASTNodeList<ASTVarDecl*> parameters; SymbolTableEntry *entry; };
 struct ASTFunctionDecl:ASTDecl { ASTFuncDecl *signature; };
 struct ASTModule {
+
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *vtable; int line;
+#else
     unsigned header[2];
+#endif
+
     ASTNodeList<MLGameString> imports;
     ASTNodeList<ASTVarDecl*> variables;
     ASTNodeList<ASTDecl*> declarations;

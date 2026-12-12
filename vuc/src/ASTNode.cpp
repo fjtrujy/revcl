@@ -4,18 +4,23 @@
 #include <new>
 #include <cstddef>
 
+#ifdef REVCL_VUC_NATIVE_ABI
+static const std::size_t arenaHeader = sizeof(void *) * 2;
+#else
+static const std::size_t arenaHeader = 4;
+#endif
 struct ArenaMem {
     char *p;
     ArenaMem() {
-        char *chunk = (char *)::operator new(0x10008);
-        *(char **)chunk = chunk + 4;
-        *(char **)(chunk + 0x10004) = 0;
+        char *chunk = (char *)::operator new((0x10000 + arenaHeader + sizeof(char *)));
+        *(char **)chunk = chunk + arenaHeader;
+        *(char **)(chunk + (0x10000 + arenaHeader)) = 0;
         p = chunk;
     }
     ~ArenaMem() {
         while (p) {
             char *current = p;
-            char *next = *(char **)(current + 0x10004);
+            char *next = *(char **)(current + (0x10000 + arenaHeader));
             ::operator delete(current);
             p = next;
         }
@@ -32,10 +37,15 @@ ArenaMem ASTNode::mem;
 
 void *ASTNode::operator new(std::size_t size)
 {
-    if (*(char **)mem.p + size > mem.p + 0x10004) {
-        char *chunk = (char *)::operator new(0x10008);
-        *(char **)chunk = chunk + 4;
-        *(char **)(chunk + 0x10004) = mem.p;
+#ifdef REVCL_VUC_NATIVE_ABI
+    const std::size_t alignment = sizeof(void *) * 2;
+    size = (size + alignment - 1) & ~(alignment - 1);
+    if (size > 0x10000) throw std::bad_alloc();
+#endif
+    if (*(char **)mem.p + size > mem.p + (0x10000 + arenaHeader)) {
+        char *chunk = (char *)::operator new((0x10000 + arenaHeader + sizeof(char *)));
+        *(char **)chunk = chunk + arenaHeader;
+        *(char **)(chunk + (0x10000 + arenaHeader)) = mem.p;
         mem.p = chunk;
     }
     char *result = *(char **)mem.p;

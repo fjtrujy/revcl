@@ -1,4 +1,4 @@
-name: VCL tagged release
+name: REVCL tagged release
 
 on:
   push:
@@ -12,6 +12,12 @@ on:
       - 'tools/rh9/vcl-reference-archive.sha256'
       - 'docs/RELEASING.md'
       - 'README.md'
+      - 'CMakeLists.txt'
+      - 'CMakePresets.json'
+      - 'tools/vuc/**'
+      - 'scripts/ci/bootstrap_vuc.sh'
+      - 'scripts/ci/verify-vuc.sh'
+      - 'vuc/scripts/build_byte_exact_vuc.py'
   # Manual runs validate and upload packages as CI artifacts; they NEVER publish.
   workflow_dispatch:
 
@@ -40,12 +46,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      - name: Configure and build native executable
+      - name: Configure and build both native executables
         run: |
           test "$(uname -m)" = "${{ matrix.arch }}"
           cmake --preset ${{ matrix.preset }}
           cmake --build --preset ${{ matrix.preset }} --parallel "$(sh scripts/ci/cpu-count.sh)"
-          file tmp/cmake/${{ matrix.preset }}/vcl
+          file tmp/cmake/${{ matrix.preset }}/vcl tmp/cmake/${{ matrix.preset }}/vuc
 
       - name: Run native CTests
         run: ctest --preset ${{ matrix.preset }} --parallel "$(sh scripts/ci/cpu-count.sh)" --output-on-failure
@@ -55,6 +61,15 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: tmp/cmake/${{ matrix.preset }}/vcl
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload validated native VUC executable (only with redistribution clearance)
+        if: vars.REVCL_VUC_REDISTRIBUTION_APPROVED == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}-vuc
+          path: tmp/cmake/${{ matrix.preset }}/vuc
           if-no-files-found: error
           retention-days: 14
 
@@ -98,10 +113,35 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  package:
-    name: Verify and package seven release binaries
+  historical-vuc:
+    name: Package input — original VUC byte-exact Linux i386
     runs-on: ubuntu-24.04
-    needs: [native, historical]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cache historical VUC extraction
+        uses: actions/cache@v6
+        with:
+          path: |
+            tmp/vuc-toolchain/compiler-root
+            tmp/vuc-toolchain/period-link
+            tmp/vuc-toolchain/complete
+          key: vuc-period-${{ hashFiles('vuc/scripts/recover_debian_0pre3.py', 'vuc/config/period_link_inputs.json', 'vuc/scripts/recover_period_link_inputs.py', 'scripts/ci/bootstrap_vuc.sh') }}
+      - name: Rebuild and verify historical VUC via root CMake
+        run: sh scripts/ci/verify-vuc.sh
+      - name: Upload verified historical VUC (only with redistribution clearance)
+        if: vars.REVCL_VUC_REDISTRIBUTION_APPROVED == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: revcl-release-original-vuc-i386
+          path: tmp/cmake/historical-vuc/vuc
+          if-no-files-found: error
+          retention-days: 14
+
+  package:
+    name: Verify and package release binaries
+    runs-on: ubuntu-24.04
+    needs: [native, historical, historical-vuc]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -118,6 +158,13 @@ jobs:
           name: revcl-release-original-i386
           path: tmp/release-input/historical
 
+      - name: Download verified historical VUC
+        if: vars.REVCL_VUC_REDISTRIBUTION_APPROVED == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          name: revcl-release-original-vuc-i386
+          path: tmp/release-input/historical
+
       - name: Download historical reference for licensing and independent byte comparison
         run: |
           mkdir -p tmp/release-input/vendor
@@ -130,6 +177,7 @@ jobs:
       - name: Build release packages and their checksum manifests
         env:
           RELEASE_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0' }}
+          REVCL_VUC_REDISTRIBUTION_APPROVED: ${{ vars.REVCL_VUC_REDISTRIBUTION_APPROVED }}
         run: |
           bash scripts/ci/package-release.sh \
             "$RELEASE_VERSION" \
@@ -194,11 +242,11 @@ jobs:
           fi
           if [ -z "$existing_draft" ]; then
             gh release create "$TAG_NAME" --verify-tag --draft \
-              --title "REVCL $TAG_NAME — VCL 1.4 beta 7 byte-exact reconstruction" \
+              --title "REVCL $TAG_NAME — VCL and VUC reconstructions" \
               --notes-file tmp/release-assets/RELEASE_NOTES.md
           fi
           gh release upload "$TAG_NAME" tmp/release-assets/* --clobber
           gh release edit "$TAG_NAME" --draft=false --latest \
-            --title "REVCL $TAG_NAME — VCL 1.4 beta 7 byte-exact reconstruction" \
+            --title "REVCL $TAG_NAME — VCL and VUC reconstructions" \
             --notes-file tmp/release-assets/RELEASE_NOTES.md
           gh release view "$TAG_NAME" --json url --jq .url

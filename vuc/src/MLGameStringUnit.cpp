@@ -192,7 +192,13 @@ char *MLTempStringData::FormatString(const char *format, ...)
 {
     va_list arguments;
     va_start(arguments, format);
-    char *result = VFormatString(format, (char *)arguments);
+    char *result = VFormatString(format,
+#ifdef REVCL_VUC_NATIVE_ABI
+        reinterpret_cast<char *>(&arguments)
+#else
+        (char *)arguments
+#endif
+    );
     va_end(arguments);
     return result;
 }
@@ -209,6 +215,21 @@ inline char *MLTempStringData::Reserve(int strLen)
 
 char *MLTempStringData::VFormatString(const char *format, char *arguments)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    va_list &args = *reinterpret_cast<va_list *>(arguments);
+    va_list copy;
+    va_copy(copy, args);
+    int length = vsnprintf(0, 0, format, copy);
+    va_end(copy);
+    if (length < 0 || length >= Max())
+        throw std::bad_alloc();
+    char *start = Reserve(length + 1);
+    va_copy(copy, args);
+    vsnprintf(start, length + 1, format, copy);
+    va_end(copy);
+    used_ += length + 1;
+    return start;
+#else
     int strLen = strlen(format);
     char *start = Reserve(strLen + 1);
     int numWritten = vsprintf(start, format, (va_list)arguments);
@@ -221,13 +242,20 @@ char *MLTempStringData::VFormatString(const char *format, char *arguments)
     }
     used_ += numWritten + 1;
     return start;
+#endif
 }
 
 MLTempString::MLTempString(const char *format, ...)
 {
     va_list arguments;
     va_start(arguments, format);
-    text = MLTempStringData::Get()->VFormatString(format, (char *)arguments);
+    text = MLTempStringData::Get()->VFormatString(format,
+#ifdef REVCL_VUC_NATIVE_ABI
+        reinterpret_cast<char *>(&arguments)
+#else
+        (char *)arguments
+#endif
+    );
     va_end(arguments);
 }
 
@@ -240,7 +268,13 @@ MLTempString *MLTempString::Set(const char *format, ...)
 {
     va_list arguments;
     va_start(arguments, format);
-    text = MLTempStringData::Get()->VFormatString(format, (char *)arguments);
+    text = MLTempStringData::Get()->VFormatString(format,
+#ifdef REVCL_VUC_NATIVE_ABI
+        reinterpret_cast<char *>(&arguments)
+#else
+        (char *)arguments
+#endif
+    );
     va_end(arguments);
     return this;
 }

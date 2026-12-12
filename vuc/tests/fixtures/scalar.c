@@ -1,0 +1,1 @@
+void main() { float a = 1.0; float b = 2.0; a = a + b; }

@@ -68,15 +68,22 @@ struct Mem_Data : Expr_Data {
     void *memory;
     Expr_Data *address;
 };
+// These fields carry type pointers. The historical 32-bit view uses an
+// unsigned word to reproduce the original compiler's instruction selection.
+#ifdef REVCL_VUC_NATIVE_ABI
+typedef Type_Data *RegisterTypeWord;
+#else
+typedef unsigned RegisterTypeWord;
+#endif
 struct IndReg_Data : Expr_Data {
     MLGameString name;
-    unsigned channels;
+    RegisterTypeWord channels;
     Expr_Data *index;
 };
 struct Reg_Data : Expr_Data {
     MLGameString name;
-    unsigned channels;
-    Reg_Data(const MLGameString &n, const unsigned &c) : Expr_Data(3), name(n), channels(c) {}
+    RegisterTypeWord channels;
+    Reg_Data(const MLGameString &n, const RegisterTypeWord &c) : Expr_Data(3), name(n), channels(c) {}
 };
 struct UnOp_Data : Expr_Data {
     UnOperator_Data *op;
@@ -103,9 +110,19 @@ struct ConstExpr_Data : Expr_Data {
 struct Stmt_Data { virtual void zzzzMakeRTTIWork(); int kind; };
 struct Fragment_Data { virtual void zzzzMakeRTTIWork(); int kind; };
 struct FragConstant_Data : Fragment_Data { MLGameString name, output; };
-struct FragFunction_Data : Fragment_Data { MLGameString name; int unknown[3]; Stmt_Data *stmt; };
+struct FragFunction_Data : Fragment_Data { MLGameString name;
+#ifdef REVCL_VUC_NATIVE_ABI
+    ASTNodeList<MLGameString> parameters;
+#else
+    int unknown[3];
+#endif
+    Stmt_Data *stmt; };
 struct Module_Data {
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *tag;
+#else
     int tag;
+#endif
     int flag;
     ASTNodeList<Fragment_Data *> fragments;
 };
@@ -285,7 +302,7 @@ IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
         if (r->index->kind == 6) {
             ConstExpr_Data *c = static_cast<ConstExpr_Data *>(r->index);
             const MLGameString &name = r->name;
-            const unsigned &channels = r->channels;
+            const RegisterTypeWord &channels = r->channels;
             if (c->type->kind == 1) {
                 unsigned index;
                 ConstExpr_Data *copy = new ConstExpr_Data(*c);

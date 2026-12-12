@@ -75,3 +75,18 @@ MLHashTable<Key, Value, Hasher, Buckets>::MLHashTable(const MLHashTable &other)
         if (head) CopyList(heads[i], head);
     }
 }
+
+#ifdef REVCL_VUC_NATIVE_ABI
+template <class Key, class Value, class Hasher, int Buckets>
+void MLHashTable<Key, Value, Hasher, Buckets>::clear()
+{
+    for (int i = 0; i < Buckets; ++i) {
+        while (heads[i]) {
+            Node *node = heads[i];
+            heads[i] = node->next;
+            delete node;
+        }
+    }
+}
+template void SymbolScope::clear();
+#endif

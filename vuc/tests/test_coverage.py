@@ -51,10 +51,10 @@ class CoverageTests(unittest.TestCase):
         self.assertIn(f"**{len(experimental)}** selected experimental functions", report)
         self.assertIn(f"**{matched:,}/{partial_size:,}** bytes", report)
         self.assertIn(f"**{len(unresolved)}** unresolved symbols", report)
-        self.assertIn(f"**{len(exact)} ({len(exact) / len(self.rows):.2%})**", readme)
-        self.assertIn(f"**{exact_bytes:,}**", readme)
-        self.assertIn(f"| Authenticated partial | {len(verified)} | {matched:,} / {partial_size:,} |", readme)
-        self.assertIn(f"| Unresolved | {len(unresolved)} |", readme)
+        self.assertIn("314,338/314,338", readme)
+        self.assertIn("100%", report)
+        self.assertIn("historical", readme)
+        self.assertIn(coverage.decomp.CANONICAL_SHA256, readme)
         for address, size, state, manifest, _, _ in self.rows:
             prefix = f"| {address:#010x} | "
             lines = [line for line in report.splitlines() if line.startswith(prefix)]

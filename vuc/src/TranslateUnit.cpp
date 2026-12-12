@@ -20,8 +20,20 @@ struct SymbolTableEntry {
 };
 struct ASTLValExpr : ASTExpr { int lvalKind; };
 struct ASTNamedLVal : ASTLValExpr { SymbolTableEntry *entry; };
-struct ASTIndexedLVal : ASTLValExpr { unsigned field; ASTLValExpr *base; ASTExpr *index; };
-struct ASTMemberLVal : ASTLValExpr { unsigned field; ASTLValExpr *base; };
+struct ASTIndexedLVal : ASTLValExpr {
+#ifdef REVCL_VUC_NATIVE_ABI
+    SymbolTableEntry *field;
+#else
+    unsigned field;
+#endif
+    ASTLValExpr *base; ASTExpr *index; };
+struct ASTMemberLVal : ASTLValExpr {
+#ifdef REVCL_VUC_NATIVE_ABI
+    SymbolTableEntry *field;
+#else
+    unsigned field;
+#endif
+    ASTLValExpr *base; };
 struct MatchStack {
     int length,capacity;
     ASTNode **entries;
@@ -86,7 +98,13 @@ struct ASTBinExpr : ASTExpr {
 struct ASTUnExpr:ASTExpr {ASTExpr *operand; int op; Type operandType;};
 struct ASTLiteral:ASTExpr {MLGameString value;};
 
-struct ASTFunCall { unsigned header[2]; ASTNamedLVal *callee; ASTNodeList<ASTExpr*> args; };
+struct ASTFunCall {
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *vtable; int line;
+#else
+    unsigned header[2];
+#endif
+ ASTNamedLVal *callee; ASTNodeList<ASTExpr*> args; };
 struct ASTCallExpr:ASTExpr {ASTFunCall *call; SymbolTableEntry *entry;};
 
 struct ASTCallStmt:ASTStmt { ASTFunCall *call; };
@@ -608,7 +626,13 @@ IR::Stmt_Data *Translate(ASTDecl *node)
 struct ASTLiteralLVal {unsigned fields[7];MLGameString value;};
 struct ASTAssignment {unsigned fields[4];ASTLiteralLVal *value;};
 struct ASTGroupDecl:ASTDecl {unsigned field;ASTNodeList<ASTVarDecl*> variables;};
-struct ASTFunction {unsigned header[3];MLGameString name;ASTNodeList<ASTVarDecl*> params;SymbolTableEntry *entry,*returnEntry;};
+struct ASTFunction {
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *vtable; int line, kind;
+#else
+    unsigned header[3];
+#endif
+MLGameString name;ASTNodeList<ASTVarDecl*> params;SymbolTableEntry *entry,*returnEntry;};
 struct ASTFunDecl:ASTDecl {ASTFunction *function;ASTStmt *body;};
 namespace IR {
  struct Stmt_Data;
@@ -703,7 +727,13 @@ IR::Fragment_Data *TranslateFrag(const MLGameString &name)
 
 
 struct ASTModule {
+
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *vtable; int line;
+#else
     unsigned header[2];
+#endif
+
     ASTNodeList<MLGameString> imports;
     ASTNodeList<ASTVarDecl *> variables;
     ASTNodeList<ASTDecl *> declarations;

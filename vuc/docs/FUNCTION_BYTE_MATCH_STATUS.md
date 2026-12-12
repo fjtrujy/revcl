@@ -7,10 +7,15 @@ configurations, plus independently verified experimental instruction regions.
 Promoted identities are counted once; selected partials
 use the strongest protected checkpoint.
 
-**Function scores do not measure the entire linked ELF.** No runnable
-or complete byte-exact VUC executable has been reconstructed yet.
+**Current whole-ELF status: 100% (314,338/314,338 bytes).** Commit `6f841c01`
+(December 12, 2026) closes all remaining functions and the entire executable.
+The original SHA-256 is `14c77997057f279ab25a3591c6a379d6e4744f2b1551271d43602948c037d8cf`.
+See the [current reproduction procedure](../../docs/VUC_REPRODUCIBLE_BUILD.md).
 
-## Totals
+The following totals preserve the older independently authenticated *isolated
+function-manifest* checkpoint, not the current executable completion status.
+
+## Historical checkpoint totals
 
 - Named text symbols: **298**.
 - **285** exact functions (95.64% of named symbols), **94,509** verified exact instruction bytes.
@@ -22,7 +27,7 @@ or complete byte-exact VUC executable has been reconstructed yet.
 - **5** size-independent region experiments matching **8,875/55,568** original instruction bytes.
   Region scores exclude unverified dispatch instructions and do not count as strict partials.
 - **0** unresolved symbols; all six zero-sized ELF symbols have recovered extents.
-- Whole executable: **not yet buildable; no overall byte-match score**.
+- Historical isolated-function checkpoint only; superseded by the full ELF gate.
 
 ## Strict partial checkpoints (sorted by missing instruction bytes)
 

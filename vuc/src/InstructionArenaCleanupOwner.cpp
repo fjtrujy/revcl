@@ -8,18 +8,23 @@
 #include <cstdio>
 #include <cstdarg>
 #include "MLGameString.h"
+#ifdef REVCL_VUC_NATIVE_ABI
+static const std::size_t arenaHeader = sizeof(void *) * 2;
+#else
+static const std::size_t arenaHeader = 4;
+#endif
 struct InstrArena {
     char *p;
     InstrArena() {
-        char *chunk = (char *)::operator new(0x2008);
-        *(char **)chunk = chunk + 4;
-        *(char **)(chunk + 0x2004) = 0;
+        char *chunk = (char *)::operator new((0x2000 + arenaHeader + sizeof(char *)));
+        *(char **)chunk = chunk + arenaHeader;
+        *(char **)(chunk + (0x2000 + arenaHeader)) = 0;
         p = chunk;
     }
     ~InstrArena() {
         while (p) {
             char *current = p;
-            char *next = *(char **)(current + 0x2004);
+            char *next = *(char **)(current + (0x2000 + arenaHeader));
             ::operator delete(current);
             p = next;
         }
@@ -126,10 +131,15 @@ const char *Instruction::ToString()
 
 void *Instruction::operator new(std::size_t size)
 {
-    if (*(char **)instrData.p + size > instrData.p + 0x2004) {
-        char *chunk = (char *)::operator new(0x2008);
-        *(char **)chunk = chunk + 4;
-        *(char **)(chunk + 0x2004) = instrData.p;
+#ifdef REVCL_VUC_NATIVE_ABI
+    const std::size_t alignment = sizeof(void *) * 2;
+    size = (size + alignment - 1) & ~(alignment - 1);
+    if (size > 0x2000) throw std::bad_alloc();
+#endif
+    if (*(char **)instrData.p + size > instrData.p + (0x2000 + arenaHeader)) {
+        char *chunk = (char *)::operator new((0x2000 + arenaHeader + sizeof(char *)));
+        *(char **)chunk = chunk + arenaHeader;
+        *(char **)(chunk + (0x2000 + arenaHeader)) = instrData.p;
         instrData.p = chunk;
     }
     char *result = *(char **)instrData.p;

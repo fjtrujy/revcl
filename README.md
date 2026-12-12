@@ -1,27 +1,26 @@
 # REVCL
 
-REVCL develops two independent historical PlayStation 2 VU compiler
-reconstructions: **VCL 1.4 beta 7** (complete and byte-exact) and
-**VUC 2004.1** (ongoing, 283 of 298 named function bodies byte-exact,
-including 277 reconstructed and 6 runtime;
-[full function inventory](vuc/docs/FUNCTION_BYTE_MATCH_STATUS.md)).
+REVCL reconstructs two historical PlayStation 2 Vector Unit tools from C++:
+**VCL 1.4 beta 7** (VU assembly compiler) and **VUC 2004.1** (C-like
+language compiler producing VCL). Both complete historical executables have
+been independently rebuilt and verified byte-for-byte.
 
-The VCL reconstruction reproduces
-the SHA-256 of the original stripped Linux i386 executable when built with the
-period-correct Red Hat Linux 9 compiler and libraries.
+| Tool | Historical compiler | ELF size | Match |
+| --- | --- | ---: | --- |
+| VCL 1.4 beta 7 | Red Hat Linux 9 GCC 3.2.2 | 482,736 bytes (stripped) | 100% |
+| VUC 2004.1 | Archived Debian GCC 3.3.3 | 314,338 bytes (unstripped) | 100% |
 
-The same C++ source builds natively on modern **Linux x86_64 / ARM64** and
-**macOS Intel / Apple Silicon**. Modern binaries are checked with standalone
-input fixtures, including exact generated-output hashes.
+The root CMake project builds native `vcl` and `vuc` executables for modern
+64-bit Linux and macOS. Historical reproduction uses separate toolchains
+because the original compiler versions and ELF layouts differ.
 
 ## Releases
 
-Download native binaries for all six Linux/macOS builds and the original-
-compatible, byte-exact Linux i386 build from the
-[latest GitHub release](https://github.com/fjtrujy/revcl/releases/latest).
-Future releases are built, tested, packaged and published automatically on
-annotated version tags. See [release instructions](docs/RELEASING.md) for
-dry-run validation, checksums, licensing details, and the tag-push process.
+See the [latest GitHub release](https://github.com/fjtrujy/revcl/releases/latest).
+Version tags trigger six native platform/compiler builds and both historical
+SHA-256 gates. VUC binary publication is subject to its separate redistribution
+terms; it is disabled by default until the maintainers document clearance.
+See [release instructions](docs/RELEASING.md) for details.
 
 ## Provenance and third-party rights
 
@@ -37,13 +36,12 @@ its documentation, or other third-party materials.
 
 ## Build and test
 
-CMake 3.23+ and a native 64-bit C++ compiler are required. Python is not needed
-for the default CMake build and tests. This builds both the executable `vcl`
-and the partial VUC object-library target `vuc`; it does not link a VUC
-executable. To build one product's source objects alone, use
-`cmake --build --preset macos --target vcl` or `--target vuc` (substitute your
-platform preset). See [VUC project notes](vuc/README.md) for the current
-state and historically byte-exact function verification process.
+CMake 3.23+ and a native 64-bit C++ compiler are required. No Python is
+needed for the default build or native CTests. A single configuration builds
+both executables from the root `CMakeLists.txt`. Use `--target vcl` or
+`--target vuc` to build only one. VUC consumes the 22 consolidated source units
+from its historical source-order manifest; its old probe/fragment files are
+not linked into the executable.
 
 ### Linux (x86_64 or ARM64)
 
@@ -71,11 +69,14 @@ cmake --build build --parallel "$(sh scripts/ci/cpu-count.sh)"
 ctest --test-dir build --parallel "$(sh scripts/ci/cpu-count.sh)" --output-on-failure
 ```
 
-CTest verifies the CLI, project consistency and eleven complete-output fixture
-hashes. All six native compiler/architecture combinations are also tested in
-[GitHub Actions](.github/workflows/vcl-modern.yml).
+CTest verifies both CLIs, VCL's eleven complete-output fixture hashes, and
+ten VUC generated-output fixture hashes captured from the original compiler.
+[GitHub Actions](.github/workflows/vcl-modern.yml) runs both programs through
+the six native compiler/architecture combinations.
 
-## Reproduce the historical Linux x86 executable
+## Reproduce the historical Linux i386 executables
+
+### VCL 1.4 beta 7
 
 The historical compiler and libraries are independently fetched, verified
 against pinned hashes, and assembled into a Docker image. Neither the original
@@ -107,11 +108,34 @@ documents recovered numeric domains and why link input order stays explicit.
 The [enum-typed fields and compiler-flag follow-up](docs/ENUM_TYPES_AND_COMPILER_FLAGS.md)
 explains the five remaining per-file compiler options and recovered typed fields.
 
+### VUC 2004.1
+
+On an x86-64-capable Docker host (native or emulated):
+
+```sh
+sh scripts/ci/verify-vuc.sh
+```
+
+This bootstraps the authenticated archived GCC 3.3.3 and historical Debian
+assembler/linker inputs, runs `cmake --preset historical-vuc`, builds and tests
+the unstripped `tmp/cmake/historical-vuc/vuc`. The SHA-256 must equal:
+
+```text
+14c77997057f279ab25a3591c6a379d6e4744f2b1551271d43602948c037d8cf
+```
+
+If the original ZIP is separately available at the path specified in
+[vuc/README.md](vuc/README.md), CTest also compares every byte directly.
+The original executable is not a build input. No post-link patching is used.
+See [VUC reproducible build details](docs/VUC_REPRODUCIBLE_BUILD.md).
+
 ## Development
 
-The 131 C++ translation units are in `src/`. `config/vcl-link-order.cmake`
+The 131 VCL C++ translation units are in `src/`. `config/vcl-link-order.cmake`
 preserves their original object ordering and `config/build.json` preserves the
-historical compiler options. The frozen fixtures are in `tests/oracle/`.
+historical compiler options. The frozen VCL fixtures are in `tests/oracle/`. VUC uses the 22 units selected by
+`vuc/config/source_units.tsv` and `vuc/config/units/*.json`; its fixture
+hashes are in `vuc/tests/fixtures/`.
 Reverse-engineering research material and third-party downloads are maintained
 separately rather than redistributed here.
 
@@ -130,7 +154,5 @@ what is excluded from this repository, and the limits of its MIT license.
 [CONTRIBUTING.md](CONTRIBUTING.md) describes how to submit code and tests
 without adding proprietary or unreviewed reference materials.
 
-The separate [VUC 2004.1 reconstruction](vuc/README.md) lives in `vuc/`.
-Its source fragments have independent historical compiler/ABI requirements
-and do not yet form a complete, linkable executable. No original VUC binaries
-or extracted vendor distributions are committed or released.
+The [VUC 2004.1 reconstruction](vuc/README.md) has its own historical ABI
+and licensing constraints. Neither vendor distribution is committed.

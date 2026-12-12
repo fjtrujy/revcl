@@ -1,9 +1,11 @@
-name: VCL modern compilers and tests
+name: REVCL modern compilers and tests
 
 on:
   push:
     branches:
       - main
+      - vuc
+      - 'feature/**'
       - 'ci/**'
   pull_request:
   workflow_dispatch:
@@ -28,30 +30,38 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {platform: Linux, arch: x86_64, compiler: GCC, runner: ubuntu-24.04, preset: linux-gcc, artifact: vcl-native-linux-x86_64-gcc}
-          - {platform: Linux, arch: x86_64, compiler: Clang, runner: ubuntu-24.04, preset: linux-clang, artifact: vcl-native-linux-x86_64-clang}
-          - {platform: Linux, arch: aarch64, compiler: GCC, runner: ubuntu-24.04-arm, preset: linux-gcc, artifact: vcl-native-linux-arm64-gcc}
-          - {platform: Linux, arch: aarch64, compiler: Clang, runner: ubuntu-24.04-arm, preset: linux-clang, artifact: vcl-native-linux-arm64-clang}
-          - {platform: macOS, arch: arm64, compiler: Apple-Clang, runner: macos-15, preset: macos, artifact: vcl-native-macos-arm64}
-          - {platform: macOS, arch: x86_64, compiler: Apple-Clang, runner: macos-15-intel, preset: macos, artifact: vcl-native-macos-x86_64}
+          - {platform: Linux, arch: x86_64, compiler: GCC, runner: ubuntu-24.04, preset: linux-gcc, artifact: revcl-native-linux-x86_64-gcc}
+          - {platform: Linux, arch: x86_64, compiler: Clang, runner: ubuntu-24.04, preset: linux-clang, artifact: revcl-native-linux-x86_64-clang}
+          - {platform: Linux, arch: aarch64, compiler: GCC, runner: ubuntu-24.04-arm, preset: linux-gcc, artifact: revcl-native-linux-arm64-gcc}
+          - {platform: Linux, arch: aarch64, compiler: Clang, runner: ubuntu-24.04-arm, preset: linux-clang, artifact: revcl-native-linux-arm64-clang}
+          - {platform: macOS, arch: arm64, compiler: Apple-Clang, runner: macos-15, preset: macos, artifact: revcl-native-macos-arm64}
+          - {platform: macOS, arch: x86_64, compiler: Apple-Clang, runner: macos-15-intel, preset: macos, artifact: revcl-native-macos-x86_64}
 
     steps:
       - uses: actions/checkout@v7
 
-      - name: Configure and build native VCL
+      - name: Configure and build native VCL and VUC
         run: |
           test "$(uname -m)" = "${{ matrix.arch }}"
           cmake --version
           cmake --preset ${{ matrix.preset }}
           cmake --build --preset ${{ matrix.preset }} --parallel "$(sh scripts/ci/cpu-count.sh)"
-          file tmp/cmake/${{ matrix.preset }}/vcl
+          file tmp/cmake/${{ matrix.preset }}/vcl tmp/cmake/${{ matrix.preset }}/vuc
 
       - name: Run Python-free CTest checks in parallel
         run: ctest --preset ${{ matrix.preset }} --parallel "$(sh scripts/ci/cpu-count.sh)" --output-on-failure
 
-      - name: Upload native executable
+      - name: Upload native VCL executable
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
           path: tmp/cmake/${{ matrix.preset }}/vcl
+          if-no-files-found: error
+
+      - name: Upload native VUC executable (only with redistribution clearance)
+        if: vars.REVCL_VUC_REDISTRIBUTION_APPROVED == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}-vuc
+          path: tmp/cmake/${{ matrix.preset }}/vuc
           if-no-files-found: error

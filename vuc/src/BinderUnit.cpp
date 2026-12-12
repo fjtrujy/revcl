@@ -1,6 +1,9 @@
 // Historical match-only Binder.cpp unit: shared recovered binder functions, globals,
 // stream reader, and genuine template instantiations. Not a complete or
 // link-ready reconstruction; only individually verified symbols are credited.
+#ifdef REVCL_VUC_NATIVE_ABI
+#include <cstring>
+#endif
 #include <fstream>
 #include <iostream>
 template <class Key, class Value, class Hasher, int Buckets>
@@ -138,7 +141,13 @@ struct ASTLValArrayExpr : ASTLValExpr { ASTLValExpr *base; ASTExpr *index; };
 struct ASTLValMemExpr : ASTLValExpr { ASTLValExpr *base, *member; };
 
 struct ASTFunCall {
+
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *vtable; int line;
+#else
     unsigned header[2];
+#endif
+
     ASTLValExpr *callee;
     ASTNodeList<ASTExpr *> arguments;
 };
@@ -538,7 +547,13 @@ void AddFloat4Members(SymbolTable &table)
     entry = new SymbolTableEntry(Type(0x3c04), MLGameString("xyzw", false)); table.Enter(MLGameString("xyzw", false), entry);
 }
 
-struct ASTModule {unsigned header[2]; ASTNodeList<MLGameString> globals; ASTNodeList<ASTVarDecl*> variables; ASTNodeList<ASTDecl*> declarations;};
+struct ASTModule {
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *vtable; int line;
+#else
+    unsigned header[2];
+#endif
+ ASTNodeList<MLGameString> globals; ASTNodeList<ASTVarDecl*> variables; ASTNodeList<ASTDecl*> declarations;};
 extern bool exportModule;
 void Binder_Bind(ASTModule *module)
 {

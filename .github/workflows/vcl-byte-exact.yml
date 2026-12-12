@@ -1,9 +1,11 @@
-name: VCL byte-exact build
+name: REVCL byte-exact builds
 
 on:
   push:
     branches:
       - main
+      - vuc
+      - 'feature/**'
       - 'ci/**'
   pull_request:
   workflow_dispatch:
@@ -56,3 +58,20 @@ jobs:
             tmp/cmake/historical/vcl
             tmp/cmake/historical/vcl.stripped
           if-no-files-found: ignore
+
+  verify-vuc-sha256:
+    name: Rebuild VUC 2004.1 and verify SHA-256
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cache historical VUC extraction
+        uses: actions/cache@v6
+        with:
+          path: |
+            tmp/vuc-toolchain/compiler-root
+            tmp/vuc-toolchain/period-link
+            tmp/vuc-toolchain/complete
+          key: vuc-period-${{ hashFiles('vuc/scripts/recover_debian_0pre3.py', 'vuc/config/period_link_inputs.json', 'vuc/scripts/recover_period_link_inputs.py', 'scripts/ci/bootstrap_vuc.sh') }}
+      - name: Rebuild and verify historical VUC via root CMake
+        run: sh scripts/ci/verify-vuc.sh

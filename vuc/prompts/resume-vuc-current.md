@@ -1,3 +1,13 @@
+# VUC — reconstruction complete
+
+VUC reached full executable byte identity at `6f841c01`. The current
+work is maintaining both native executables and their historical SHA gates
+under the root CMake project. See [the README](../README.md) and
+[reproduction guide](../../docs/VUC_REPRODUCIBLE_BUILD.md). The following
+research prompt is preserved as a historical snapshot, not an active task.
+
+---
+
 # Resume VUC — current reconstruction workflow
 
 Continue in the existing REVCL checkout, on branch `vuc`. On the Mac the

@@ -80,8 +80,20 @@ struct SymbolTableEntry {
 };
 struct ASTLValExpr : ASTExpr { int lvalKind; };
 struct ASTNamedLVal : ASTLValExpr { SymbolTableEntry *entry; };
-struct ASTIndexedLVal : ASTLValExpr { unsigned field; ASTLValExpr *base; ASTExpr *index; };
-struct ASTMemberLVal : ASTLValExpr { unsigned field; ASTLValExpr *base; ASTNamedLVal *member; };
+struct ASTIndexedLVal : ASTLValExpr {
+#ifdef REVCL_VUC_NATIVE_ABI
+    SymbolTableEntry *field;
+#else
+    unsigned field;
+#endif
+    ASTLValExpr *base; ASTExpr *index; };
+struct ASTMemberLVal : ASTLValExpr {
+#ifdef REVCL_VUC_NATIVE_ABI
+    SymbolTableEntry *field;
+#else
+    unsigned field;
+#endif
+    ASTLValExpr *base; ASTNamedLVal *member; };
 
 struct MatchStack {
     int length, capacity;
@@ -143,7 +155,13 @@ struct ASTDoStmt : ASTStmt { ASTExpr *condition; ASTStmt *body; SymbolTableEntry
 struct ASTForStmt : ASTStmt { ASTDecl *initial; ASTExpr *condition; ASTStmt *step, *body; SymbolTableEntry *loop; };
 struct ASTAssignStmt : ASTStmt { ASTLValExpr *left; ASTExpr *right; Type type; bool allowConstant; };
 struct ASTBlockStmt : ASTStmt { ASTNodeList<ASTStmt*> statements; };
-struct ASTFunCall { unsigned header[2]; ASTNamedLVal *callee; ASTNodeList<ASTExpr*> args; };
+struct ASTFunCall {
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *vtable; int line;
+#else
+    unsigned header[2];
+#endif
+ ASTNamedLVal *callee; ASTNodeList<ASTExpr*> args; };
 struct ASTFunCallExpr : ASTExpr { ASTFunCall *call; };
 struct ASTCallStmt : ASTStmt { ASTFunCall *call; };
 struct ASTDeclStmt : ASTStmt { ASTDecl *decl; };
@@ -169,7 +187,11 @@ struct ASTFunctionDecl : ASTDecl {
     Type returnType;
 };
 struct ASTModule {
+#ifdef REVCL_VUC_NATIVE_ABI
+    void *vtable; int line; ASTNodeList<MLGameString> imports;
+#else
     char header_[0x14];
+#endif
     ASTNodeList<ASTVarDecl*> vars;
     ASTNodeList<ASTDecl*> decls;
 };
