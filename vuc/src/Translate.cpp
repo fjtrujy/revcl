@@ -318,16 +318,10 @@ struct Stmt_Data
 #include "IRFragment.h"
 namespace IR
 {
-struct Module_Data
+} // namespace IR
+#include "IRModule.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork()
-    {
-    }
-    int kind;
-    Module_Data() : kind(0)
-    {
-    }
-};
 struct Asm_Data : Stmt_Data
 {
     MLGameString text;
@@ -1088,14 +1082,10 @@ IR::Fragment_Data *TranslateFrag(const MLGameString &name)
 
 namespace IR
 {
-struct OrdModule_Data : Module_Data
+} // namespace IR
+#include "IRModules.h"
+namespace IR
 {
-    ASTNodeList<Fragment_Data *> fragments;
-    explicit OrdModule_Data(const ASTNodeList<Fragment_Data *> &items)
-        : Module_Data(), fragments(items)
-    {
-    }
-};
 } // namespace IR
 
 template <class T> ASTNodeList<IR::Fragment_Data *> TranslateFragList(ASTNodeList<T> &input)

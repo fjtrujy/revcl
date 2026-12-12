@@ -113,15 +113,10 @@ struct Stmt_Data { virtual void zzzzMakeRTTIWork(); int kind; };
 
 
 
-struct Module_Data {
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *tag;
-#else
-    int tag;
-#endif
-    int flag;
-    ASTNodeList<Fragment_Data *> fragments;
-};
+} // namespace IR
+#include "IRModules.h"
+namespace IR
+{
 struct Seq_Data : Stmt_Data { Stmt_Data *first, *second; };
 struct FunCallStmt_Data : Stmt_Data {
     void *call;
@@ -476,8 +471,8 @@ static void Canonize_Reduce(IR::Fragment_Data *fragment)
 
 void Canonize2_Reduce(IR::Module_Data *module)
 {
-    if (module->flag) return;
-    ASTNodeList<IR::Fragment_Data *> &fragments = module->fragments;
+    if (module->kind) return;
+    ASTNodeList<IR::Fragment_Data *> &fragments = static_cast<IR::OrdModule_Data *>(module)->fragments;
     globalEnv.clear();
     for (int i = 0; i < fragments.length; ++i)
         Canonize_Reduce(fragments.entries[i]);

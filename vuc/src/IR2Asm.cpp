@@ -830,16 +830,10 @@ return_target:
 namespace IR
 {
 struct Fragment_Data;
-struct Module_Data
+} // namespace IR
+#include "IRModules.h"
+namespace IR
 {
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *tag;
-#else
-    int tag;
-#endif
-    int error;
-    ASTNodeList<Fragment_Data *> fragments;
-};
 } // namespace IR
 static void Assemble(IR::Fragment_Data *frag, InstructionList &instructions);
 
@@ -1341,9 +1335,9 @@ static void Assemble(IR::Stmt_Data *stmt, InstructionList &out)
 
 void AssembleModule(IR::Module_Data *module, InstructionList &instructions)
 {
-    if (module->error)
+    if (module->kind)
         return;
-    ASTNodeList<IR::Fragment_Data *> &fragments = module->fragments;
+    ASTNodeList<IR::Fragment_Data *> &fragments = static_cast<IR::OrdModule_Data *>(module)->fragments;
     for (int i = 0; i < fragments.length; ++i)
     {
         IR::Fragment_Data **entries = fragments.entries;
