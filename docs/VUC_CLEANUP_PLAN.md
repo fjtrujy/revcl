@@ -248,3 +248,56 @@ ownership, not their spelling. Preserve historical symbol names and code
 generation; the two necessary compiler exceptions remain. The full UBSan
 run must eventually pass. Continue expanding the original-output oracle
 coverage when new paths are recovered.
+
+## Seventh completed batch: canonical AST and IR ownership
+
+The structural work after `88a48ca9` is split into independently verified
+commits. The historical unstripped ELF SHA-256 remains unchanged; every
+accepted source batch passed 35 native macOS CTests and the three historical
+VUC tests (SHA, complete ELF comparison and override necessity).
+
+- `2a046299`: shared AST base node and diagnostic stack.
+- `cdadcacb`: actual `FragImport_Data`, `FragConstant_Data` and
+  `FragFunction_Data` declarations replace incompatible fragment views.
+- `c39191da`: one `Type.h`, preserving the original binding constructor,
+  explicit parser initialization, semantic scratch initialization and signed
+  Value dispatch. No additional compiler flags are needed.
+- `1821fe4c`: one `ASTNodeList` layout with explicit parser copy/append and
+  translator copy/add operations. The two observed historical allocation
+  and inlining contracts are retained; they are not per-TU class definitions.
+- `c7ae9833`: canonical `AST.h` and `SymbolTableEntry.h`. The parser's
+  function-declaration semantic value is `ASTDecl *`, matching the original
+  `TranslateFragList<ASTDecl *>` symbol. Keep original enum storage and an
+  explicit unsigned comparison in Semant. These choices recover the exact
+  parser and semantic objects without alternative layout views.
+- `546f9faa`: shared original IR module base and ordinary module class.
+- `6e6bbe57`: shared binary operator hierarchy, kind-checked derived casts,
+  and guarded scalar assignment downcast. Original virtual function
+  definition and declaration order preserve linker RTTI ownership. Some
+  intermediate objects differ in redundant linkonce sections; the final ELF
+  is identical, which is the acceptance criterion.
+
+The Linux x86_64 Clang 14 combined AddressSanitizer/UndefinedBehaviorSanitizer
+suite now passes **22/22 VUC CTests** at `6e6bbe57`, with
+`ASAN_OPTIONS=detect_leaks=0` and `UBSAN_OPTIONS=halt_on_error=1`. Vptr checks
+remain enabled. This supersedes the earlier failing sanitizer diagnostic
+checkpoint. It does not establish that all possible programs are free of UB,
+and leak detection is still not claimed to pass.
+
+The fixed-baseline declaration census now records 189 record definitions
+(previously 376), 419 other fields (795), 2 generic fields (28), 461 parameter
+review candidates (576), 322 variable review candidates (328), and 6 generic
+enumerator candidates (22). See the current naming report for details.
+
+Remaining structural research: the IR type, expression, statement and
+register definitions still have partial per-unit views. An isolated IRTypes
+prototype is exact for Canonize2, Translate and IR2AsmBinExpr at final link
+level, but changes IR2Asm code generation (notably Float_Data constructor
+store ordering and register scheduling). Eight constructor/signedness trials
+failed the combined original ELF gate; none were accepted. Preserve the
+verified production implementation while recovering that contract. The local
+experiment tree is `tmp/vuc-cleanup-audit/ast-consolidation`, with the
+`ir-types17`, `irtypes-link.tsv`, `type18-link.tsv` and variant results.
+Continue semantic naming and additional original-output fixtures, especially
+uncovered IR paths. Passing the current sanitizer suite is a milestone, not
+proof that the remaining declaration consolidation is complete.

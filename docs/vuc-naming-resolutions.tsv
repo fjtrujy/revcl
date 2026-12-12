@@ -12,3 +12,8 @@ IR node kinds	numeric discriminants	IRKinds.h	Translate constructors and owner-q
 Type flags	0x100,0x400,0x800,0x1000,0x2000,0x3c00,0x3c04	TypeFlags.h	Array grammar actions, component symbol registration and semantic/translation masks
 Instruction	int kind	InstructionKind kind	Four known discriminants, compile-time storage-width check and full ELF gate
 MLTempString	conflicting Set declaration	MLTempString *Set	Original implementation return type and shared declaration
+AST base and diagnostic stack	multiple partial declarations	ASTNode.h and MatchStack.h	Original ASTNode and MatchStack layout, exact ELF
+AST classes and symbol entries	incompatible derived type views	AST.h and SymbolTableEntry.h	Original parser RTTI, ASTDecl pointer list, consumer casts, exact ELF
+Type and ASTNodeList	multiple definitions	Type.h and ASTNodeList.h	Original constructor and allocation contracts, whole ELF identity
+IR fragments and modules	incompatible reconstructed views	IRFragment(s).h and IRModule(s).h	Original RTTI names and member layouts, exact ELF
+IR operators	TypedOperator_Data and false Sub_Data casts	IROperators.h and kind-checked actual subclasses	Original operator constructors and discriminants, exact linked ELF and sanitizer suite
