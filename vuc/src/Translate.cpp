@@ -56,64 +56,8 @@ struct ASTMemberLVal : ASTLValExpr
 #include "MatchStack.h"
 
 
-template <class T> struct ASTNodeList
-{
-    int length, capacity;
-    T *entries;
-    T &operator[](int i)
-    {
-        return entries[i];
-    }
-    const T &operator[](int i) const
-    {
-        return entries[i];
-    }
-    int Size() const
-    {
-        return length;
-    }
-    void Resize(int expanded)
-    {
-        Resize(expanded, entries, length);
-    }
-    void Resize(int expanded, T *old, int n)
-    {
-        entries = reinterpret_cast<T *>(new char[expanded * sizeof(T)]);
-        if (old)
-            __builtin_memcpy(entries, old, n * sizeof(T));
-        capacity = expanded;
-        length = n;
-    }
-    void Add(const T &item)
-    {
-        if (length >= capacity)
-            Resize(capacity ? 2 * capacity : 16);
-        entries[length++] = item;
-    }
-    ASTNodeList &operator+=(const ASTNodeList &o)
-    {
-        for (int i = 0; i < o.length; ++i)
-            Add(o.entries[i]);
-        return *this;
-    }
-    ASTNodeList &operator=(const ASTNodeList &other)
-    {
-        if (other.capacity)
-            Resize(other.capacity, other.entries, other.length);
-        return *this;
-    }
-    ASTNodeList() : length(0), capacity(0), entries(0)
-    {
-    }
-    ASTNodeList(const ASTNodeList &other)
-    {
-        capacity = 0;
-        entries = 0;
-        length = 0;
-        if (other.capacity)
-            Resize(other.capacity, other.entries, other.length);
-    }
-};
+#include "ASTNodeList.h"
+
 struct AsmVariable
 {
     unsigned offset;

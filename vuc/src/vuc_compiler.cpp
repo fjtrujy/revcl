@@ -174,7 +174,8 @@ struct ASTMemberLVal : ASTLValExpr {
 
 
 
-template<class T> struct ASTNodeList { int length,capacity; T *entries; T &At(int i) {return entries[i];} T const &At(int i) const {return entries[i];} int Length() const {return length;} };
+#include "ASTNodeList.h"
+
 struct ASTDecl:ASTNode { int kind; };
 struct ASTVarDecl:ASTDecl { MLGameString name; Type type; void *initializer; SymbolTableEntry *entry; };
 struct ASTFuncDecl:ASTDecl { MLGameString name; ASTNodeList<ASTVarDecl*> parameters; SymbolTableEntry *entry; };

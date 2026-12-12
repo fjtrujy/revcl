@@ -18,54 +18,7 @@ static inline unsigned ParserArrayLength(const char *s)
 }
 #include "Type.h"
 
-template <class T> struct ASTNodeList
-{
-    int length, capacity;
-    T *entries;
-    static void *operator new(std::size_t n)
-    {
-        return ::operator new[](n);
-    }
-    ASTNodeList() : length(0), capacity(0), entries(0)
-    {
-    }
-    ASTNodeList(const ASTNodeList &o) __attribute__((always_inline));
-    void Resize(int cap, const ASTNodeList &src) __attribute__((always_inline));
-    void Add(const T &x) __attribute__((always_inline));
-};
-template <class T> inline ASTNodeList<T>::ASTNodeList(const ASTNodeList &o)
-{
-    capacity = 0;
-    entries = 0;
-    length = 0;
-    int cap = o.capacity;
-    if (cap)
-    {
-        T *old = o.entries;
-        int n = o.length;
-        entries = static_cast<T *>(::operator new[](cap * sizeof(T)));
-        if (old)
-            __builtin_memcpy(entries, old, n * sizeof(T));
-        capacity = cap;
-        length = n;
-    }
-}
-template <class T> inline void ASTNodeList<T>::Resize(int cap, const ASTNodeList &src)
-{
-    T *old = src.entries;
-    int n = src.length;
-    entries = static_cast<T *>(::operator new[](cap * sizeof(T)));
-    if (old)
-        __builtin_memcpy(entries, old, n * sizeof(T));
-    capacity = cap;
-    length = n;
-}
-template <class T> inline void ASTNodeList<T>::Add(const T &x)
-{
-    if (length >= capacity)
-        Resize(capacity ? capacity * 2 : 16, *this);
-    entries[length++] = x;
-}
+#include "ASTNodeList.h"
 #include "ASTNode.h"
 struct ASTVarDecl;
 struct ASTFunctionDecl;
@@ -79,7 +32,7 @@ struct ASTModule : ASTNode
     ASTModule(const ASTNodeList<MLGameString> &moduleImports,
               const ASTNodeList<ASTVarDecl *> &moduleConstants,
               const ASTNodeList<ASTFunctionDecl *> &moduleFunctions)
-        : ASTNode(1), imports(moduleImports), constants(moduleConstants), functions(moduleFunctions)
+        : ASTNode(1), imports(moduleImports, true), constants(moduleConstants, true), functions(moduleFunctions, true)
     {
     }
 };
@@ -88,7 +41,7 @@ struct ASTFunCall : ASTNode
     ASTLValExpr *callee;
     ASTNodeList<ASTExpr *> args;
     ASTFunCall(int sourceLine, ASTLValExpr *function, const ASTNodeList<ASTExpr *> &arguments)
-        : ASTNode(sourceLine), callee(function), args(arguments)
+        : ASTNode(sourceLine), callee(function), args(arguments, true)
     {
     }
 };
@@ -268,7 +221,7 @@ struct ASTFuncDecl : ASTDecl
     int extra;
     ASTFuncDecl(int sourceLine, const MLGameString &identifier,
                 const ASTNodeList<ASTVarDecl *> &formalParameters)
-        : ASTDecl(FunctionSignature, sourceLine), name(identifier), parameters(formalParameters),
+        : ASTDecl(FunctionSignature, sourceLine), name(identifier), parameters(formalParameters, true),
           result(0)
     {
     }
@@ -348,7 +301,7 @@ struct ASTBlockStmt : ASTStmt
 {
     ASTNodeList<ASTStmt *> statements;
     ASTBlockStmt(const ASTNodeList<ASTStmt *> &bodyStatements, int sourceLine)
-        : ASTStmt(Block, sourceLine), statements(bodyStatements)
+        : ASTStmt(Block, sourceLine), statements(bodyStatements, true)
     {
     }
 };

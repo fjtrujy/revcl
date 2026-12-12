@@ -64,40 +64,8 @@ struct ASTMemberLVal : ASTLValExpr
 
 
 
-template <class T> struct ASTNodeList
-{
-    int length, capacity;
-    T *entries;
-    ASTNodeList() : length(0), capacity(0), entries(0)
-    {
-    }
-    ASTNodeList(const ASTNodeList &other) : length(0), capacity(0), entries(0)
-    {
-        int cap = other.capacity;
-        if (cap)
-        {
-            int n = other.length;
-            T *old = other.entries;
-            entries = new T[cap];
-            if (old)
-                __builtin_memcpy(entries, old, n * sizeof(T));
-            capacity = cap;
-            length = n;
-        }
-    }
-    int Size() const
-    {
-        return length;
-    }
-    T &operator[](int i)
-    {
-        return entries[i];
-    }
-    const T &operator[](int i) const
-    {
-        return entries[i];
-    }
-};
+#include "ASTNodeList.h"
+
 
 struct AsmVariable
 {

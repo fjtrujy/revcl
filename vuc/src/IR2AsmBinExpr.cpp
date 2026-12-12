@@ -5,11 +5,8 @@
 #include <cstdlib>
 #include <new>
 
-template <class T> struct ASTNodeList
-{
-    int length, capacity;
-    T *entries;
-};
+#include "ASTNodeList.h"
+
 
 namespace IR
 {

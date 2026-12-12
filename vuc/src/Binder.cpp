@@ -25,19 +25,8 @@ struct ASTFunCall;
 struct ASTAsmStmt : ASTStmt
 {
 };
-template <class T> struct ASTNodeList
-{
-    int length, capacity;
-    T *entries;
-    int Size() const
-    {
-        return length;
-    }
-    T &operator[](int i)
-    {
-        return entries[i];
-    }
-};
+#include "ASTNodeList.h"
+
 
 #include "Type.h"
 

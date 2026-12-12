@@ -1,7 +1,8 @@
 // Exact statement printer (0x0805b7e0), with genuine lvalue and call printer predecessors.
 #include "MLGameString.h"
 #include <iostream>
-template<class T> struct ASTNodeList { int length,capacity; T *entries; T &operator[](int i) { return entries[i]; } };
+#include "ASTNodeList.h"
+
 struct ASTDecl; struct ASTStmt;
 struct SymbolTableEntry;
 #include "ASTNode.h"
