@@ -23,7 +23,8 @@
     ".text.__tcf_1": "0x0804ebc0",
     "_ZN11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS0_ELi513EE5clearEv": "0x0804f020",
     "_Unwind_Resume": "0x0804998c",
-    "_ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj": "0x0804997c"
+    "_ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj": "0x0804997c",
+    ".text": "0x0804a940"
   },
   "relocation_objects": {
     ".bss": {

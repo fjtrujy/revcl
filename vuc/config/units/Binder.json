@@ -1,17 +1,365 @@
 {
-  "source": "vuc/src/BinderRecoveredOwner.cpp",
+  "source": "vuc/src/BinderUnit.cpp",
   "flags": [
-    "-O2",
-    "-frename-registers",
+    "-O3",
     "-fuse-cxa-atexit",
-    "-ffunction-sections"
+    "-Ivuc/src"
   ],
-  "literal_manifest": "vuc/config/bind_import_exact_nov27.json",
-  "jump_table_manifest": "vuc/config/bind_ast_decl_exact_nov27.json",
+  "literal_manifest": "vuc/config/units/Binder.json",
+  "jump_table_manifest": "vuc/config/units/Binder.json",
+  "relocation_objects": {
+    ".bss": {
+      "_ZSt8__ioinit": "0x0808abfc",
+      "exportModule": "0x0808abfd",
+      "enclosingFunID": "0x0808ac00",
+      "enclosingLoopID": "0x0808ac04",
+      "float4MemSymbols": "0x0808ac08"
+    }
+  },
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 21,
+        "address": "0x08072252"
+      },
+      {
+        "offset": 21,
+        "size": 17,
+        "address": "0x08072267"
+      },
+      {
+        "offset": 38,
+        "size": 2,
+        "address": "0x08075c5d"
+      },
+      {
+        "offset": 40,
+        "size": 14,
+        "address": "0x08072278"
+      },
+      {
+        "offset": 54,
+        "size": 1,
+        "address": "0x08072286"
+      },
+      {
+        "offset": 55,
+        "size": 12,
+        "address": "0x08072287"
+      },
+      {
+        "offset": 67,
+        "size": 14,
+        "address": "0x08072293"
+      },
+      {
+        "offset": 81,
+        "size": 27,
+        "address": "0x080722a1"
+      },
+      {
+        "offset": 108,
+        "size": 9,
+        "address": "0x080722bc"
+      },
+      {
+        "offset": 117,
+        "size": 7,
+        "address": "0x080722be"
+      },
+      {
+        "offset": 124,
+        "size": 16,
+        "address": "0x080722c5"
+      },
+      {
+        "offset": 140,
+        "size": 18,
+        "address": "0x080722d5"
+      },
+      {
+        "offset": 158,
+        "size": 2,
+        "address": "0x080721d8"
+      },
+      {
+        "offset": 160,
+        "size": 2,
+        "address": "0x080722e8"
+      },
+      {
+        "offset": 162,
+        "size": 2,
+        "address": "0x08072c3a"
+      },
+      {
+        "offset": 164,
+        "size": 2,
+        "address": "0x0807303e"
+      },
+      {
+        "offset": 166,
+        "size": 3,
+        "address": "0x080722e7"
+      },
+      {
+        "offset": 169,
+        "size": 3,
+        "address": "0x080722ea"
+      },
+      {
+        "offset": 172,
+        "size": 3,
+        "address": "0x080722ed"
+      },
+      {
+        "offset": 175,
+        "size": 3,
+        "address": "0x080722f1"
+      },
+      {
+        "offset": 178,
+        "size": 3,
+        "address": "0x080722f5"
+      },
+      {
+        "offset": 181,
+        "size": 3,
+        "address": "0x080722fe"
+      },
+      {
+        "offset": 184,
+        "size": 4,
+        "address": "0x080722f0"
+      },
+      {
+        "offset": 188,
+        "size": 4,
+        "address": "0x080722f4"
+      },
+      {
+        "offset": 192,
+        "size": 4,
+        "address": "0x080722f8"
+      },
+      {
+        "offset": 196,
+        "size": 4,
+        "address": "0x080722fd"
+      },
+      {
+        "offset": 200,
+        "size": 5,
+        "address": "0x080722fc"
+      },
+      {
+        "offset": 205,
+        "size": 5,
+        "address": "0x08072301"
+      },
+      {
+        "offset": 210,
+        "size": 6,
+        "address": "0x0807308a"
+      },
+      {
+        "offset": 216,
+        "size": 4,
+        "address": "0x08072316"
+      },
+      {
+        "offset": 220,
+        "size": 5,
+        "address": "0x0807231a"
+      },
+      {
+        "offset": 225,
+        "size": 6,
+        "address": "0x0807231f"
+      },
+      {
+        "offset": 231,
+        "size": 7,
+        "address": "0x08072325"
+      },
+      {
+        "offset": 238,
+        "size": 9,
+        "address": "0x0807225e"
+      },
+      {
+        "offset": 247,
+        "size": 5,
+        "address": "0x0807232c"
+      },
+      {
+        "offset": 252,
+        "size": 6,
+        "address": "0x08072331"
+      },
+      {
+        "offset": 258,
+        "size": 16,
+        "address": "0x08072306"
+      }
+    ],
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 49,
+        "address": "0x08072340"
+      }
+    ]
+  },
+  "relocation_shared_jump_tables": {
+    ".rodata": [
+      {
+        "offset": 0,
+        "entries": 11,
+        "address": "0x08072374",
+        "function": "_Z4BindP7ASTStmtR11SymbolTable",
+        "function_address": "0x0804ac00"
+      },
+      {
+        "offset": 44,
+        "entries": 6,
+        "address": "0x080723a0",
+        "function": "_Z4BindP7ASTExprR11SymbolTable",
+        "function_address": "0x0804b830"
+      },
+      {
+        "offset": 68,
+        "entries": 5,
+        "address": "0x080723b8",
+        "function": "_Z4BindP7ASTDeclR11SymbolTable",
+        "function_address": "0x0804bf80"
+      }
+    ]
+  },
+  "code_sections": [
+    {
+      "name": ".text",
+      "base": "0x0804a940",
+      "members": [
+        "0x0804a940",
+        "0x0804aad0",
+        "0x0804ac00",
+        "0x0804b830",
+        "0x0804bbf0",
+        "0x0804bf80",
+        "0x0804ca30",
+        "0x0804cd30",
+        "0x0804d7c0",
+        "0x0804e980",
+        "0x0804ebb0",
+        "0x0804ebc0",
+        "0x0804ec30"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZrsRSiR4Type",
+      "base": "0x0804f2a0",
+      "members": [
+        "0x0804f2a0"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZNSt6vectorI11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS1_ELi513EESaIS6_EE7reserveEj",
+      "base": "0x0804ec50",
+      "members": [
+        "0x0804ec50"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._Z4BindIP7ASTExprEvR11ASTNodeListIT_ER11SymbolTable",
+      "base": "0x0804ed50",
+      "members": [
+        "0x0804ed50"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._Z4BindIP7ASTStmtEvR11ASTNodeListIT_ER11SymbolTable",
+      "base": "0x0804ed90",
+      "members": [
+        "0x0804ed90"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._Z4BindIP10ASTVarDeclEvR11ASTNodeListIT_ER11SymbolTable",
+      "base": "0x0804edd0",
+      "members": [
+        "0x0804edd0"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZNSt6vectorI4TypeSaIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S2_EERKS0_",
+      "base": "0x0804ee10",
+      "members": [
+        "0x0804ee10"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS0_ELi513EE5clearEv",
+      "base": "0x0804f020",
+      "members": [
+        "0x0804f020"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._Z4BindI12MLGameStringEvR11ASTNodeListIT_ER11SymbolTable",
+      "base": "0x0804f060",
+      "members": [
+        "0x0804f060"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._Z4BindIP7ASTDeclEvR11ASTNodeListIT_ER11SymbolTable",
+      "base": "0x0804f0a0",
+      "members": [
+        "0x0804f0a0"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIPK4TypeSt6vectorIS2_SaIS2_EEEEPS2_ET0_T_SB_SA_12__false_type",
+      "base": "0x0804f0e0",
+      "members": [
+        "0x0804f0e0"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZNSt6vectorI11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS1_ELi513EESaIS6_EE20_M_allocate_and_copyIPS6_EESA_jT_SB_",
+      "base": "0x0804f130",
+      "members": [
+        "0x0804f130"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIP4TypeSt6vectorIS2_SaIS2_EEEES7_ET0_T_S9_S8_12__false_type",
+      "base": "0x0804f1c0",
+      "members": [
+        "0x0804f1c0"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZSt24__uninitialized_copy_auxIP11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS1_ELi513EES7_ET0_T_S9_S8_12__false_type",
+      "base": "0x0804f220",
+      "members": [
+        "0x0804f220"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS0_ELi513EEC1ERKS5_",
+      "base": "0x0804f420",
+      "members": [
+        "0x0804f420"
+      ]
+    }
+  ],
   "members": [
     {
       "manifest": "vuc/config/export_module_static_initializer_probe.json",
-      "minimum_exact_bytes": 364
+      "minimum_exact_bytes": 393
     },
     {
       "manifest": "vuc/config/bind_ast_fun_call_gas_configured_exact_nov25.json",
@@ -24,6 +372,10 @@
     {
       "manifest": "vuc/config/bind_ast_expr_exact_nov24.json",
       "minimum_exact_bytes": 959
+    },
+    {
+      "manifest": "vuc/config/bind_ast_lval_exact_nov27.json",
+      "minimum_exact_bytes": 911
     },
     {
       "manifest": "vuc/config/bind_ast_decl_exact_nov27.json",
@@ -43,15 +395,23 @@
     },
     {
       "manifest": "vuc/config/binder_module_gas_configured_exact_nov25.json",
-      "minimum_exact_bytes": 531
+      "minimum_exact_bytes": 552
     },
     {
       "manifest": "vuc/config/iostream_cleanup_0804ebb0_probe.json",
       "minimum_exact_bytes": 16
     },
     {
+      "manifest": "vuc/config/scope_vector_teardown_probe.json",
+      "minimum_exact_bytes": 107
+    },
+    {
       "manifest": "vuc/config/export_module_scope_wrapper_probe.json",
       "minimum_exact_bytes": 31
+    },
+    {
+      "manifest": "vuc/config/scope_vector_reserve_gas_configured_exact_nov24.json",
+      "minimum_exact_bytes": 241
     },
     {
       "manifest": "vuc/config/bind_list_expr_exact_probe.json",
@@ -63,11 +423,15 @@
     },
     {
       "manifest": "vuc/config/list_dispatch_bind_exact_probe.json",
-      "minimum_exact_bytes": 49
+      "minimum_exact_bytes": 57
     },
     {
       "manifest": "vuc/config/type_vector_checker_exact_nov27.json",
-      "minimum_exact_bytes": 489
+      "minimum_exact_bytes": 525
+    },
+    {
+      "manifest": "vuc/config/hash_symbol_clear_exact_probe.json",
+      "minimum_exact_bytes": 64
     },
     {
       "manifest": "vuc/config/bind_list_string_probe.json",
@@ -82,12 +446,24 @@
       "minimum_exact_bytes": 79
     },
     {
+      "manifest": "vuc/config/scope_allocate_and_copy_probe.json",
+      "minimum_exact_bytes": 143
+    },
+    {
       "manifest": "vuc/config/uninitialized_type_mut_probe.json",
       "minimum_exact_bytes": 86
     },
     {
+      "manifest": "vuc/config/hash_scope_uninitialized_probe.json",
+      "minimum_exact_bytes": 120
+    },
+    {
       "manifest": "vuc/config/type_stream_input_partial_oct15n.json",
-      "minimum_exact_bytes": 229
+      "minimum_exact_bytes": 369
+    },
+    {
+      "manifest": "vuc/config/hash_copy_exact_nov27.json",
+      "minimum_exact_bytes": 166
     }
   ]
 }
