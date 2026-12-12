@@ -32,7 +32,11 @@ while read -r expected path; do
     if [[ "$path" == "tools/rh9/rpms/glibc-2.3.2-27.9.7.i686.rpm" ]]; then
         url="$update_url/${path##*/}"
     fi
-    curl --fail --location --silent --show-error --retry 4 --retry-delay 2 \
+    # Historical mirrors occasionally reset TLS connections. Retry transport
+    # errors as well as transient HTTP responses, with bounded attempts.
+    curl --fail --location --silent --show-error \
+        --retry 5 --retry-all-errors --retry-delay 2 \
+        --connect-timeout 20 --max-time 180 --retry-max-time 600 \
         --output "$path.part" "$url"
     echo "$expected  $path.part" | sha256sum --check --status || {
         echo "Downloaded RPM checksum mismatch: $path" >&2
