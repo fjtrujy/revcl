@@ -93,3 +93,7 @@ the complete historical ELF SHA and native CTest suite are authoritative.
 Historical and native builds are tested in CI. VUC binary distribution is
 subject to the original authors' separate terms, regardless of byte matching.
 See [release policy](RELEASING.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+
+The expanded native suite also checks diagnostic status and output, module
+export/import artifacts, and arena rollover against original-executable
+fixtures. See `VUC_CLEANUP_PLAN.md` for the layout fixes and evidence.

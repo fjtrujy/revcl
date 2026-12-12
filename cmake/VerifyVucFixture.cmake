@@ -3,7 +3,11 @@ set(work "${REVCL_OUTPUT_DIR}/${REVCL_CASE}")
 file(MAKE_DIRECTORY "${work}")
 file(COPY "${REVCL_SOURCE_DIR}/vuc/tests/fixtures/${REVCL_CASE}.c" DESTINATION "${work}")
 file(REMOVE "${work}/${REVCL_CASE}.vcl")
-execute_process(COMMAND "${REVCL_BINARY}" "${REVCL_CASE}.c"
+set(options)
+if(EXISTS "${REVCL_SOURCE_DIR}/vuc/tests/fixtures/${REVCL_CASE}.args")
+  file(STRINGS "${REVCL_SOURCE_DIR}/vuc/tests/fixtures/${REVCL_CASE}.args" options)
+endif()
+execute_process(COMMAND "${REVCL_BINARY}" ${options} "${REVCL_CASE}.c"
   WORKING_DIRECTORY "${work}" RESULT_VARIABLE status OUTPUT_VARIABLE stdout ERROR_VARIABLE stderr TIMEOUT 15)
 if(NOT "${status}" STREQUAL "0")
   message(FATAL_ERROR "VUC ${REVCL_CASE}: exit ${status}\n${stdout}\n${stderr}")

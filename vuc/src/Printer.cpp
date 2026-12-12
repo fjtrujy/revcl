@@ -58,7 +58,7 @@ struct ASTVarDeclStmt : ASTStmt { ASTDecl *declaration; };
 struct ASTDecl : ASTNode { int kind; };
 struct ASTVarDecl : ASTDecl {};
 struct ASTFuncDecl : ASTDecl { MLGameString name; ASTNodeList<ASTVarDecl *> parameters; };
-struct ASTFunctionDecl : ASTDecl { unsigned field12; ASTStmt *body; };
+struct ASTFunctionDecl : ASTDecl { ASTFuncDecl *signature; ASTStmt *body; };
 struct ASTLValIDExpr : ASTLValExpr {
     MLGameString name;
 };
@@ -274,8 +274,9 @@ void Print(ASTDecl *node,std::ostream &output)
 }
 
 
-struct ASTModule {
-    char reserved_[0x20];
+struct ASTModule : ASTNode {
+    ASTNodeList<MLGameString> imports;
+    ASTNodeList<ASTVarDecl *> constants;
     ASTNodeList<ASTDecl *> declarations_;
 };
 void Printer_UglyPrint(ASTModule *module, std::ostream &output)

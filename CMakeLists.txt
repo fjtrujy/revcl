@@ -77,6 +77,14 @@ if(NOT REVCL_HISTORICAL)
   if(BUILD_TESTING)
     add_test(NAME vuc-cli-banner COMMAND "${CMAKE_COMMAND}"
       "-DREVCL_BINARY=$<TARGET_FILE:vuc>" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVucCLI.cmake")
+    foreach(scenario Diagnostics Module)
+      string(TOLOWER "${scenario}" scenario_name)
+      add_test(NAME "vuc-${scenario_name}" COMMAND "${CMAKE_COMMAND}"
+        "-DREVCL_BINARY=$<TARGET_FILE:vuc>" "-DREVCL_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+        "-DREVCL_OUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}/vuc-fixture-results"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVuc${scenario}.cmake")
+      set_tests_properties("vuc-${scenario_name}" PROPERTIES TIMEOUT 60)
+    endforeach()
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
       "${CMAKE_CURRENT_SOURCE_DIR}/vuc/tests/fixtures/output.sha256")
     file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/vuc/tests/fixtures/output.sha256" _vuc_fixture_hashes)

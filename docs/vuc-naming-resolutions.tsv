@@ -3,3 +3,9 @@ ArenaMem	p	currentChunk	Arena construction, teardown and bump-allocation accesse
 InstrArena	p	currentChunk	Instruction arena construction, teardown and allocation
 Instruction	reserved	sourceLine	AddLineComment writes and AsmOutput_Emit reads matching field
 Instruction	0-3	InstructionKind	Add, AddB, AddL and AddLineComment construct distinct kind values
+ASTExpr/ASTStmt/ASTDecl/ASTLVal	generic discriminants	semantic nested enumerators	Parser construction and matching consumers preserve original integer values
+ASTBinExpr/ASTUnExpr	op	operatorKind	Parser actions and operator dispatch agree on original values
+IR::BinOp/IR::UnOp	op	operation	Clang owner-qualified declaration and member references
+IR::Ref	p	pointer	Pointer storage, dereference and copy operations
+Type	ambiguous flags	isConstant,unsizedArray,isUnsigned	Parser type construction and binder/semantic consumers
+IR node kinds	numeric discriminants	IRKinds.h	Translate constructors and owner-qualified comparisons/case labels

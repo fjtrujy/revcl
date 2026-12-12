@@ -106,7 +106,7 @@ program : import_list const_decl_list fn_decl_list { result = new ASTModule(*$1.
 
 
 type : T_INT { $$.type=new Type(1); }
-  | T_UINT { $$.type=new Type(1); $$.type->unsignedValue=true; }
+  | T_UINT { $$.type=new Type(1); $$.type->isUnsigned=true; }
   | T_BOOL { $$.type=new Type(2); }
   | T_VOID { $$.type=new Type(6); }
   | T_FLOAT { $$.type=new Type(3); }
@@ -117,25 +117,25 @@ expr : T_FNUM { $$.expr=new ASTConstValExpr(script_line,Type(3),MLGameString($1.
   | T_BNUM { $$.expr=new ASTConstValExpr(script_line,Type(2),MLGameString($1.text,false)); }
   | T_INUM { $$.expr=new ASTConstValExpr(script_line,Type(1),MLGameString($1.text,false)); }
   | lvalue { $$.expr=$1.lval; }
-  | expr T_EQ expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,4); }
-  | expr T_NEQ expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,5); }
-  | expr T_AND expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,10); }
-  | expr T_OR expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,11); }
-  | expr T_GTE expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,8); }
-  | expr T_LTE expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,9); }
-  | expr '>' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,6); }
-  | expr '<' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,7); }
-  | expr '*' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,2); }
-  | expr '/' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,3); }
-  | expr '+' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,0); }
-  | expr '-' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,1); }
-  | expr '&' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,12); }
-  | expr '|' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,13); }
-  | '-' expr %prec T_UMINUS { $$.expr=new ASTUnExpr($2.expr,1); }
-  | '!' expr %prec T_NEG { $$.expr=new ASTUnExpr($2.expr,0); }
-  | T_INT '(' expr ')' { $$.expr=new ASTUnExpr($3.expr,2); }
-  | T_FLOAT '(' expr ')' { $$.expr=new ASTUnExpr($3.expr,3); }
-  | T_FLOAT4 '(' expr ')' { $$.expr=new ASTUnExpr($3.expr,4); }
+  | expr T_EQ expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Eq); }
+  | expr T_NEQ expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::NEq); }
+  | expr T_AND expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::And); }
+  | expr T_OR expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Or); }
+  | expr T_GTE expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Gte); }
+  | expr T_LTE expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Lte); }
+  | expr '>' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Gt); }
+  | expr '<' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Lt); }
+  | expr '*' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Mul); }
+  | expr '/' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Div); }
+  | expr '+' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Add); }
+  | expr '-' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Sub); }
+  | expr '&' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::BitwiseAnd); }
+  | expr '|' expr { $$.expr=new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::BitwiseOr); }
+  | '-' expr %prec T_UMINUS { $$.expr=new ASTUnExpr($2.expr,ASTUnExpr::Negate); }
+  | '!' expr %prec T_NEG { $$.expr=new ASTUnExpr($2.expr,ASTUnExpr::Not); }
+  | T_INT '(' expr ')' { $$.expr=new ASTUnExpr($3.expr,ASTUnExpr::ToInt); }
+  | T_FLOAT '(' expr ')' { $$.expr=new ASTUnExpr($3.expr,ASTUnExpr::ToFloat); }
+  | T_FLOAT4 '(' expr ')' { $$.expr=new ASTUnExpr($3.expr,ASTUnExpr::ToFloat4); }
   | '(' expr ')' { $$.expr=$2.expr; }
   | func_call { $$.expr=new ASTFunCallExpr($1.call); } ;
 
@@ -161,13 +161,13 @@ stmt : T_IF '(' expr ')' stmt { $$.stmt=new ASTIfStmt($3.expr,$5.stmt); }
 
 
 assign_stmt : lvalue T_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,$3.expr); }
-  | lvalue T_ADD_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,$3.expr,0)); }
-  | lvalue T_SUB_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,$3.expr,1)); }
-  | lvalue T_MUL_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,$3.expr,2)); }
-  | lvalue T_PLUSPLUS { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),0)); }
-  | T_PLUSPLUS lvalue { $$.stmt=new ASTAssignStmt($2.lval,new ASTBinExpr($2.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),0)); }
-  | lvalue T_MINUSMINUS { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),1)); }
-  | T_MINUSMINUS lvalue { $$.stmt=new ASTAssignStmt($2.lval,new ASTBinExpr($2.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),1)); } ;
+  | lvalue T_ADD_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,$3.expr,ASTBinExpr::Add)); }
+  | lvalue T_SUB_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,$3.expr,ASTBinExpr::Sub)); }
+  | lvalue T_MUL_ASSIGN expr { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,$3.expr,ASTBinExpr::Mul)); }
+  | lvalue T_PLUSPLUS { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Add)); }
+  | T_PLUSPLUS lvalue { $$.stmt=new ASTAssignStmt($2.lval,new ASTBinExpr($2.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Add)); }
+  | lvalue T_MINUSMINUS { $$.stmt=new ASTAssignStmt($1.lval,new ASTBinExpr($1.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Sub)); }
+  | T_MINUSMINUS lvalue { $$.stmt=new ASTAssignStmt($2.lval,new ASTBinExpr($2.lval,new ASTConstValExpr(script_line,Type(1),MLGameString("1",false)),ASTBinExpr::Sub)); } ;
 
 
 for_init_stmt : { $$.var=0; }
@@ -195,10 +195,10 @@ stmt_list : stmt_list stmt { $$.stmts=$1.stmts; $1.stmts->Add($2.stmt); }
 block : T_BEGIN stmt_list T_END { $$.stmt=new ASTBlockStmt(*$2.stmts,script_line); } ;
 
 
-simple_var_decl : T_CONST type T_ID { $2.type->constant=true; $$.var=new ASTVarDecl(script_line,$2.type,MLGameString($3.text,false)); }
+simple_var_decl : T_CONST type T_ID { $2.type->isConstant=true; $$.var=new ASTVarDecl(script_line,$2.type,MLGameString($3.text,false)); }
   | type T_ID { $$.var=new ASTVarDecl(script_line,$1.type,MLGameString($2.text,false)); }
-  | type T_ID '[' T_INUM ']' { $1.type->component=ParserArrayLength($4.text); $1.type->unsized=false; $1.type->flags|=0x100; $$.var=new ASTArrayVarDecl(script_line,$1.type,MLGameString($2.text,false),MLGameString($4.text,false)); }
-  | type T_ID '[' ']' { $1.type->component=0; $1.type->unsized=true; $1.type->flags|=0x100; $$.var=new ASTArrayVarDecl(script_line,$1.type,MLGameString($2.text,false),MLGameString("",false)); } ;
+  | type T_ID '[' T_INUM ']' { $1.type->component=ParserArrayLength($4.text); $1.type->unsizedArray=false; $1.type->flags|=0x100; $$.var=new ASTArrayVarDecl(script_line,$1.type,MLGameString($2.text,false),MLGameString($4.text,false)); }
+  | type T_ID '[' ']' { $1.type->component=0; $1.type->unsizedArray=true; $1.type->flags|=0x100; $$.var=new ASTArrayVarDecl(script_line,$1.type,MLGameString($2.text,false),MLGameString("",false)); } ;
 
 
 var_decl : simple_var_decl T_ASSIGN expr ';' { $$.var=$1.var; $$.var->initializer=new ASTAssignStmt(new ASTLValIDExpr(script_line,$1.var->name),$3.expr,true); }
@@ -233,6 +233,6 @@ import_list : import_list T_IMPORT T_ID ';' { $1.imports->Add(MLGameString($3.te
   | { $$.imports=new ASTNodeList<MLGameString>; } ;
 
 
-const_decl_list : const_decl_list T_CONST type T_ID T_ASSIGN T_INUM ';' { $3.type->constant=true; $1.vars->Add(new ASTVarDecl(script_line,$3.type,MLGameString($4.text,false),new ASTAssignStmt(new ASTLValIDExpr(script_line,MLGameString($4.text,false)),new ASTConstValExpr(script_line,Type(1),MLGameString($6.text,false)),true))); $$.vars=$1.vars; }
+const_decl_list : const_decl_list T_CONST type T_ID T_ASSIGN T_INUM ';' { $3.type->isConstant=true; $1.vars->Add(new ASTVarDecl(script_line,$3.type,MLGameString($4.text,false),new ASTAssignStmt(new ASTLValIDExpr(script_line,MLGameString($4.text,false)),new ASTConstValExpr(script_line,Type(1),MLGameString($6.text,false)),true))); $$.vars=$1.vars; }
   | { $$.vars=new ASTNodeList<ASTVarDecl *>; } ;
 %%

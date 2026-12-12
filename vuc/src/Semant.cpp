@@ -6,7 +6,7 @@
 
 struct Type {
     unsigned flags, component, width;
-    bool isParameter, indirect, property2, property3;
+    bool isParameter, isConstant, unsizedArray, isUnsigned;
     Type() {}
     Type(const Type &left, const Type &right) {
         if ((left.flags & ~0x3c00u) == (right.flags & ~0x3c00u))
@@ -15,27 +15,27 @@ struct Type {
             flags = left.flags;
         component = 0;
         isParameter = false;
-        indirect = left.indirect && right.indirect;
-        property2 = left.property2 || right.property2;
+        isConstant = left.isConstant && right.isConstant;
+        unsizedArray = left.unsizedArray || right.unsizedArray;
         width = left.width;
-        property3 = left.property3 || right.property3;
+        isUnsigned = left.isUnsigned || right.isUnsigned;
     }
-    Type(unsigned k) : flags(k), component(0), width(0), isParameter(false), indirect(false) {
+    Type(unsigned k) : flags(k), component(0), width(0), isParameter(false), isConstant(false) {
         bool p2 = false;
         if (flags & 0x100) p2 = true;
-        property2 = p2;
-        property3 = false;
+        unsizedArray = p2;
+        isUnsigned = false;
         if (flags == 4) flags |= 0x3c00;
     }
-    Type(int k) : flags(k), component(0), width(0), isParameter(false), indirect(false) {
+    Type(int k) : flags(k), component(0), width(0), isParameter(false), isConstant(false) {
         bool p2;
         if (flags & 0x100) p2 = true; else p2 = false;
-        property2 = p2;
-        property3 = false;
+        unsizedArray = p2;
+        isUnsigned = false;
         if (flags == 4) flags |= 0x3c00;
     }
     Type(unsigned f, unsigned c, unsigned w, bool p, bool i, bool q, bool r)
-        : flags(f), component(c), width(w), isParameter(p), indirect(i), property2(q), property3(r) {}
+        : flags(f), component(c), width(w), isParameter(p), isConstant(i), unsizedArray(q), isUnsigned(r) {}
     inline void Merge(const Type &left, const Type &right) {
         if ((left.flags & ~0x3c00u) == (right.flags & ~0x3c00u))
             flags = left.flags & right.flags;
@@ -43,10 +43,10 @@ struct Type {
             flags = left.flags;
         component = 0;
         isParameter = false;
-        indirect = left.indirect && right.indirect;
-        property2 = left.property2 || right.property2;
+        isConstant = left.isConstant && right.isConstant;
+        unsizedArray = left.unsizedArray || right.unsizedArray;
         width = left.width;
-        property3 = left.property3 || right.property3;
+        isUnsigned = left.isUnsigned || right.isUnsigned;
     }
     bool IsAssignable(const Type &other, bool allow) const __attribute__((pure));
 };
@@ -63,15 +63,15 @@ inline bool Type::IsAssignable(const Type &other, bool allow) const
     }
     if ((flags & 0x100u) && !component && other.component)
         return false;
-    if (indirect && (!other.indirect || !allow))
+    if (isConstant && (!other.isConstant || !allow))
         return false;
     return true;
 }
 
 struct ASTNode { virtual void apa(); int line; };
 struct ASTExpr : ASTNode { int kind; Type type; };
-struct ASTBinExpr : ASTExpr { ASTExpr *left, *right; unsigned op; Type operandType; };
-struct ASTUnExpr : ASTExpr { ASTExpr *operand; unsigned op; Type operandType; };
+struct ASTBinExpr : ASTExpr { ASTExpr *left, *right; unsigned operatorKind; Type operandType; };
+struct ASTUnExpr : ASTExpr { ASTExpr *operand; unsigned operatorKind; Type operandType; };
 struct SymbolTableEntry {
     Type type, returnType;
     MLGameString name;
@@ -225,10 +225,10 @@ inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out
     unsigned base = type.flags & ~0x3d00u;
     if (array) {
         const char *suffix = ChannelSuffix(type);
-        return out << (type.indirect ? "const " : "") << tn[base] << "[" << (int)type.component << "]" << suffix;
+        return out << (type.isConstant ? "const " : "") << tn[base] << "[" << (int)type.component << "]" << suffix;
     }
     const char *suffix = ChannelSuffix(type);
-    return out << (type.indirect ? "const " : "") << tn[base] << suffix;
+    return out << (type.isConstant ? "const " : "") << tn[base] << suffix;
 }
 
 static inline std::ostream &ErrorPrefix()
@@ -359,27 +359,27 @@ Type Check(ASTExpr *node)
         ASTBinExpr *s=static_cast<ASTBinExpr *>(node);
         Type left=Check(s->left);
         Type right=Check(s->right);
-        if(s->op<=1 && (left.flags&0x100) && right.flags==1) {
+        if(s->operatorKind<=1 && (left.flags&0x100) && right.flags==1) {
             s->operandType=left;
             return node->type=left;
         }
         CheckEqual(left,right);
-        switch(BinaryOperatorClass(s->op)) {
+        switch(BinaryOperatorClass(s->operatorKind)) {
         case 1:
-            if(left.flags&4) if(!(left.flags&0x100)) InvalidBinary(s->op,left);
+            if(left.flags&4) if(!(left.flags&0x100)) InvalidBinary(s->operatorKind,left);
             s->operandType=left;
             node->type=Type(2);
-            node->type.indirect=left.indirect && right.indirect;
+            node->type.isConstant=left.isConstant && right.isConstant;
             return node->type;
         case 2:
-            if((left.flags&0x100) || (right.flags&0x100)) InvalidBinary(s->op,left);
+            if((left.flags&0x100) || (right.flags&0x100)) InvalidBinary(s->operatorKind,left);
             CheckEqual(left,Type(2));
             s->operandType=Type(2);
             return node->type=Type(2);
         case 0:
-            if((left.flags&0x100) || (right.flags&0x100)) InvalidBinary(s->op,left);
-            if(left.flags==2) InvalidBinary(s->op,left);
-            if(s->op==3 && (left.flags&4))
+            if((left.flags&0x100) || (right.flags&0x100)) InvalidBinary(s->operatorKind,left);
+            if(left.flags==2) InvalidBinary(s->operatorKind,left);
+            if(s->operatorKind==3 && (left.flags&4))
                 ErrorPrefix() << "): the operator '/' is not defined for operands of type 'float4'." << std::endl;
             s->operandType=Type(left,right);
             return node->type=s->operandType;
@@ -390,7 +390,7 @@ Type Check(ASTExpr *node)
         ScopedNode scope(node);
         ASTUnExpr *s=static_cast<ASTUnExpr *>(node);
         Type operand=Check(s->operand);
-        switch(s->op) {
+        switch(s->operatorKind) {
         case 0:
             CheckEqual(operand,Type(2));
             node->type=operand;
@@ -450,7 +450,7 @@ Type Check(ASTLValExpr *node)
         Type base = Check(n->base);
         CheckEqual(base, Type(base.flags | 0x100));
         CheckEqual(Check(n->index), Type(1));
-        if (base.component && !n->index->type.indirect)
+        if (base.component && !n->index->type.isConstant)
             ErrorPrefix() << "): the indexing expression of a fixed length array must be a compile time constant (all terms constants)" << std::endl;
         node->type = base;
         node->type.flags &= ~0x100u;
@@ -461,7 +461,7 @@ Type Check(ASTLValExpr *node)
         ASTMemberLVal *n = static_cast<ASTMemberLVal *>(node);
         Type base = Check(n->base);
         if (base.flags & 4) {
-            n->member->entry->type.property2 = base.property2;
+            n->member->entry->type.unsizedArray = base.unsizedArray;
             node->type = n->member->entry->type;
             return node->type;
         }

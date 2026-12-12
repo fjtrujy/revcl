@@ -10,21 +10,18 @@ extern "C" double __strtod_internal(const char *, char **, int);
 enum TypeID { ValueUnknown = 0, ValueInteger = 1 };
 
 struct Type {
-    Type() : kind(0), component(0), width(0), flag0(0), flag1(0), flag2(0), flag3(0) {}
+    Type() : kind(0), component(0), width(0), isParameter(0), isConstant(0), unsizedArray(0), isUnsigned(0) {}
     int kind;
     unsigned component, width;
-    unsigned char flag0, flag1, flag2, flag3;
+    unsigned char isParameter, isConstant, unsizedArray, isUnsigned;
 };
 
-struct ASTExpr {
-    unsigned field0, field1;
-    unsigned kind;
-};
+struct ASTNode { virtual void apa(); int line; };
+struct ASTExpr : ASTNode { unsigned kind; };
 
 struct ASTLValExpr;
 
-struct ASTConstValExpr {
-    unsigned char original_ast_header[12];
+struct ASTConstValExpr : ASTExpr {
     Type type;
     MLGameString source;
 };

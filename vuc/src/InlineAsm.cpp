@@ -4,7 +4,15 @@
 #include <cstring>
 #include "MLGameString.h"
 
-struct SymbolTableEntry { unsigned fieldsBeforeRegisterName[12]; MLGameString registerName; };
+// SymbolTableEntry's register name follows two Type records, the source
+// name and the parameter vector (not a fixed 48-byte prefix on LP64).
+struct Type { unsigned flags, component, width; bool isParameter, isConstant, unsizedArray, isUnsigned; };
+struct SymbolTableEntry {
+    Type type, returnType;
+    MLGameString name;
+    std::vector<Type> params;
+    MLGameString registerName;
+};
 #include "Instruction.h"
 
 struct AsmVariable {
@@ -13,8 +21,9 @@ struct AsmVariable {
     AsmVariable() : offset(0), symbol(0) {}
     AsmVariable(unsigned o, SymbolTableEntry *s) : offset(o), symbol(s) {}
 };
-struct ASTAsmStmt {
-    unsigned header[3];
+struct ASTNode { virtual void apa(); int line; };
+struct ASTStmt : ASTNode { int kind; };
+struct ASTAsmStmt : ASTStmt {
     MLGameString source;
     std::vector<AsmVariable> variables;
     const char *Text() const { return source.c_str(); }

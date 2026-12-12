@@ -171,10 +171,35 @@ instruction comment field is `sourceLine`. `InstructionKind` enumerators
 identify the four existing instruction discriminants without widening storage.
 Both historical ELF comparison and the 24 native macOS tests passed.
 
+## Fourth completed batch: semantic kinds and native-width layout
+
+The parser AST now uses meaningful names for expression, declaration,
+statement, lvalue and operator discriminants. Grammar actions and generated
+parser actions were updated together without changing their original line
+counts. IRKinds.h records the six independently identified IR kind domains.
+The optional C tool `tools/vuc-ast-edits.c` produced 555 unique owner-qualified
+source-token proposals. Each original token at its reported byte offset was
+checked before applying changes. Numeric field storage remains unchanged.
+The naming census is regenerated against the fixed production baseline.
+
+New native fixtures exposed crashes in a bound inline-assembly variable and
+in a global constant initializer. The original executable succeeded in both.
+InlineAsm and Translate had i386-specific field offsets masquerading as
+structural declarations; both now use pointer-width-correct structural views.
+Value and Printer also replace related raw layout prefixes with actual fields.
+The two formerly crashing cases match the original output hashes exactly.
+
+There are now nineteen ordinary VUC output fixtures, four diagnostic cases
+and a module export/import scenario with three authenticated output hashes.
+The original executable supplied every expected hash and diagnostic status.
+Tests include a 600-statement arena stress case, inline assembly, constants,
+loops, casts, source comments and module symbols. All 35 native macOS CTests
+and all three historical VUC CTests passed, including full unstripped ELF
+comparison and independent compiler-override necessity checks.
+
 ## Next implementation batch
 
-Start the active-owner AST naming census and inventory shared declarations.
-Do not rename real historical symbols or delete research merely to reduce
-counts. Use small independent semantic batches and validate both exact ELF
-SHA gates and native behavior before merging. The full naming and structural
-cleanup remains open.
+Consolidate remaining compatible shared declarations, name additional
+verified constant domains, test enum-typed storage and improve source
+readability. Run native sanitizers independently of byte-identity checks.
+Keep unresolved review entries visible rather than renaming blindly.

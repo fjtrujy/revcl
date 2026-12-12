@@ -143,7 +143,7 @@ int ParseFile()
 #include <iostream>
 #include <fstream>
 #include <cstring>
-struct Type { unsigned flags,component,width; bool isParameter,indirect,property2,property3; Type() {}  };
+struct Type { unsigned flags,component,width; bool isParameter,isConstant,unsizedArray,isUnsigned; Type() {}  };
 struct ASTNode { virtual void apa(); int line; };
 struct ASTExpr : ASTNode { int kind; Type type; };
 struct SymbolTableEntry {
@@ -230,10 +230,10 @@ inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out
     unsigned base=type.flags&~0x3d00u;
     if(array) {
         const char *suffix=ChannelSuffix(type);
-        return WriteInt(out << (type.indirect?"const ":"") << tn[base] << "[",(int)type.component) << "]" << suffix;
+        return WriteInt(out << (type.isConstant?"const ":"") << tn[base] << "[",(int)type.component) << "]" << suffix;
     }
     const char *suffix=ChannelSuffix(type);
-    return out << (type.indirect?"const ":"") << tn[base] << suffix;
+    return out << (type.isConstant?"const ":"") << tn[base] << suffix;
 }
 static inline __attribute__((always_inline)) void WriteSymbols(ASTModule &obj,std::ofstream *stream){std::ofstream &out=*stream;ASTModule *module=&obj;
         for(int i=0;i<module->variables.Length();++i) {

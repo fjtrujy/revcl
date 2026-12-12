@@ -8,12 +8,12 @@ original ELF symbol names are protected; no goal of renaming every short name.
 
 | Review category | Baseline | Current | Change |
 | --- | ---: | ---: | ---: |
-| Record definitions | 376 | 366 | -10 |
-| Other fields | 795 | 787 | -8 |
-| Generic fields | 28 | 25 | -3 |
-| Parameters requiring review | 576 | 554 | -22 |
+| Record definitions | 376 | 370 | -6 |
+| Other fields | 795 | 819 | +24 |
+| Generic fields | 28 | 2 | -26 |
+| Parameters requiring review | 576 | 484 | -92 |
 | Variables requiring review | 328 | 327 | -1 |
-| Generic enumerators | 22 | 22 | +0 |
+| Generic enumerators | 22 | 10 | -12 |
 
 The baseline and current declaration inventories are `vuc-naming-baseline.tsv`
 and `vuc-naming-declarations.tsv` (category, location, owner, identifier, type).

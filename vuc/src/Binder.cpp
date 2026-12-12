@@ -22,11 +22,11 @@ template<class T> struct ASTNodeList { int length,capacity; T *entries; int Size
 
 struct Type {
     unsigned flags,component,width;
-    bool isParameter,indirect,property2,property3;
-    Type():flags(6),component(0),width(0),isParameter(false),indirect(false),property2(false),property3(false) {}
-    Type(unsigned k):flags(k),component(0),width(0),isParameter(false),indirect(false) {
-        if (flags&0x100) property2=true; else property2=false;
-        property3=false;
+    bool isParameter,isConstant,unsizedArray,isUnsigned;
+    Type():flags(6),component(0),width(0),isParameter(false),isConstant(false),unsizedArray(false),isUnsigned(false) {}
+    Type(unsigned k):flags(k),component(0),width(0),isParameter(false),isConstant(false) {
+        if (flags&0x100) unsizedArray=true; else unsizedArray=false;
+        isUnsigned=false;
         if (flags==4) flags=0x3c04;
     }
 };
@@ -41,7 +41,7 @@ inline std::istream &operator>>(std::istream &input, Type &type)
     type = temporary;
     input >> text;
     if (std::strcmp(text, "const") == 0) {
-        type.indirect = 1;
+        type.isConstant = 1;
         input >> text;
     }
     for (unsigned i = 0; i <= 6; ++i)
@@ -56,11 +56,11 @@ inline std::istream &operator>>(std::istream &input, Type &type)
         *right = 0;
         type.component = std::atoi(left + 1);
         if (type.component == 0)
-            type.property2 = 1;
+            type.unsizedArray = 1;
     }
     type.isParameter = 1;
     if (std::strstr(text, "const"))
-        type.indirect = 0;
+        type.isConstant = 0;
     type.width = 0;
     return input;
 }

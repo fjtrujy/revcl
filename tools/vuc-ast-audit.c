@@ -69,7 +69,11 @@ static enum CXChildVisitResult visit(CXCursor cursor, CXCursor parent, CXClientD
                 printf("%s\t%s:%u:%u\t",category,path+prefix+1,line,col);
                 print_owner(clang_getCursorSemanticParent(cursor),0);
                 putchar('\t'); print_string(clang_getCursorSpelling(cursor));
-                putchar('\t'); print_string(clang_getTypeSpelling(clang_getCursorType(cursor)));
+                putchar('\t');
+                CXString type = clang_getTypeSpelling(clang_getCursorType(cursor));
+                const char *type_name = clang_getCString(type);
+                if (!type_name || !*type_name) putchar('-');
+                print_string(type);
                 putchar('\n');
             }
             clang_disposeString(name);
