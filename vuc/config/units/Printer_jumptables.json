@@ -1,0 +1,27 @@
+{
+  "relocation_shared_jump_tables": {
+    ".rodata": [
+      {
+        "offset": 0,
+        "entries": 10,
+        "address": "0x08072fb0",
+        "function": "_Z5PrintP7ASTStmtRSo",
+        "function_address": "0x0805b7e0"
+      },
+      {
+        "offset": 40,
+        "entries": 6,
+        "address": "0x08072fd8",
+        "function": "_Z5PrintP7ASTExprRSo",
+        "function_address": "0x0805c0a0"
+      },
+      {
+        "offset": 64,
+        "entries": 5,
+        "address": "0x08072ff0",
+        "function": "_Z5PrintP7ASTDeclRSo",
+        "function_address": "0x0805c7f0"
+      }
+    ]
+  }
+}
