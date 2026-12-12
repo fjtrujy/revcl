@@ -328,7 +328,7 @@ static IR::Register AssembleFunCall(const IR::FunCallInfo &info,const IR::Regist
 
 IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,InstructionList &out)
 {
-    if(__builtin_expect((expr->kind==5),0))
+    if(expr->kind==5)
         return AssembleBinOp(target,expr,out);
     if(IsUnary(expr,3) && static_cast<Neg_Data *>(static_cast<UnOp_Data *>(expr)->op)->type->kind==3) {
         UnOp_Data *u=static_cast<UnOp_Data *>(expr);
@@ -346,9 +346,9 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
     if(IsUnary(expr,3) && static_cast<Neg_Data *>(static_cast<UnOp_Data *>(expr)->op)->type->kind==4) {
         UnOp_Data *u=static_cast<UnOp_Data *>(expr);
         Float_Data *type=static_cast<Float_Data *>(static_cast<Neg_Data *>(u->op)->type);
-        const Register &value=Assemble(target,u->expr,out);
+        Register value=Assemble(target,u->expr,out);
         Register zero(InstructionList::GenTmp("zero"),0);
-        if(__builtin_expect((type->width&8)!=0,1)) {
+        if(type->width&8) {
             out.Add("mul %s, vf00, vf00[x]",zero.name.c_str());
             out.Add("sub%s %s, %s, %s",Suffix(target.channels),target.name.c_str(),zero.name.c_str(),value.name.c_str());
         } else {
@@ -394,7 +394,7 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
         unsigned mask=static_cast<Float_Data *>(static_cast<IntCast_Data *>(u->op)->type)->width;
         Register value=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),mask),u->expr,out,15);
         const char *component=ComponentSuffix(value.channels);
-        { const char *valueText=value.name.c_str(); const char *targetText=target.name.c_str(); out.Add("mtir %s, %s%s",targetText,valueText,component); goto return_target; }
+        { out.Add("mtir %s, %s%s",target.name.c_str(),value.name.c_str(),component); goto return_target; }
     }
     if(expr->kind==4) {
     if(static_cast<UnOp_Data *>(expr)->op->kind==2)
@@ -464,8 +464,8 @@ IR::Register Assemble(const IR::Register &target,IR::Expr_Data *expr,Instruction
         Mem_Data *m=static_cast<Mem_Data *>(expr);
         Type_Data *matchedType=m->type; Type_Data *const & type=m->type;
         Expr_Data *const & address=m->address;
-        const Register tmp=MakeTmp(); Register base=AssembleExprReg(tmp,address,out,MemoryChannels(matchedType));
-        const char *baseText=base.name.c_str(); const char *targetText=target.name.c_str(); out.Add("lq%s %s, 0(%s)",Suffix(MemoryChannels(type)),targetText,baseText);
+        Register base=AssembleExprReg(Register(InstructionList::GenTmp("tmp"),0),address,out,MemoryChannels(matchedType));
+        out.Add("lq%s %s, 0(%s)",Suffix(MemoryChannels(type)),target.name.c_str(),base.name.c_str());
         const char *component=ComponentSuffix(Component(type));
         return Register(MLTempString("%s%s",target.name.c_str(),component),0);
     }
