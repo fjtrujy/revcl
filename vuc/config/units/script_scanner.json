@@ -1,0 +1,232 @@
+{
+  "source": "vuc/src/script_scanner.cpp",
+  "flags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss",
+    "-I/work/vuc/src"
+  ],
+  "relocation_literals": {
+    ".rodata.str1.1": [
+      {
+        "offset": 0,
+        "size": 29,
+        "address": "0x8075ba6"
+      }
+    ],
+    ".rodata.str1.32": [
+      {
+        "offset": 0,
+        "size": 64,
+        "address": "0x8074cc0"
+      },
+      {
+        "offset": 64,
+        "size": 64,
+        "address": "0x8074d00"
+      },
+      {
+        "offset": 128,
+        "size": 64,
+        "address": "0x8074d40"
+      },
+      {
+        "offset": 192,
+        "size": 64,
+        "address": "0x8074d80"
+      },
+      {
+        "offset": 256,
+        "size": 32,
+        "address": "0x8074dc0"
+      },
+      {
+        "offset": 288,
+        "size": 44,
+        "address": "0x8074de0"
+      }
+    ]
+  },
+  "relocation_objects": {
+    ".bss": {
+      "_ZSt8__ioinit": "0x0808bca4"
+    },
+    ".rodata": {
+      "yy_accept": "0x08074f40",
+      "yy_ec": "0x08075060",
+      "yy_meta": "0x08075460",
+      "yy_base": "0x08075540",
+      "yy_def": "0x08075660",
+      "yy_nxt": "0x08075780",
+      "yy_chk": "0x080759a0"
+    }
+  },
+  "plain_text_base": "0x080607c0",
+  "members": [
+    {
+      "manifest": "vuc/config/iostream_static_080607c0_probe.json",
+      "minimum_exact_bytes": 66
+    },
+    {
+      "manifest": "vuc/config/yylex_exact_nov26.json",
+      "minimum_exact_bytes": 1698,
+      "relocation_literals": {
+        ".rodata": [
+          {
+            "offset": 260,
+            "size": 3202,
+            "address": "0x08074f24"
+          }
+        ]
+      }
+    },
+    {
+      "manifest": "vuc/config/flex_ctor_c2_oct12_probe.json",
+      "minimum_exact_bytes": 138
+    },
+    {
+      "manifest": "vuc/config/flex_ctor_c1_oct12_probe.json",
+      "minimum_exact_bytes": 138
+    },
+    {
+      "manifest": "vuc/config/yy_destructor_D2_probe.json",
+      "minimum_exact_bytes": 78
+    },
+    {
+      "manifest": "vuc/config/yy_destructor_D1_probe.json",
+      "minimum_exact_bytes": 78
+    },
+    {
+      "manifest": "vuc/config/yy_destructor_D0_probe.json",
+      "minimum_exact_bytes": 78
+    },
+    {
+      "manifest": "vuc/config/yy_switch_streams_probe.json",
+      "minimum_exact_bytes": 96
+    },
+    {
+      "manifest": "vuc/config/yy_lexer_input_probe.json",
+      "minimum_exact_bytes": 97
+    },
+    {
+      "manifest": "vuc/config/flex_output_exact_probe.json",
+      "minimum_exact_bytes": 18
+    },
+    {
+      "manifest": "vuc/config/yy_get_next_buffer_exact_nov25.json",
+      "minimum_exact_bytes": 550
+    },
+    {
+      "manifest": "vuc/config/yy_get_previous_state_oct13_probe.json",
+      "minimum_exact_bytes": 205
+    },
+    {
+      "manifest": "vuc/config/yy_try_nul_trans_oct13_probe.json",
+      "minimum_exact_bytes": 161
+    },
+    {
+      "manifest": "vuc/config/yyunput_reconstruct_oct13_probe.json",
+      "minimum_exact_bytes": 167
+    },
+    {
+      "manifest": "vuc/config/yyinput_reconstruct_oct13_probe.json",
+      "minimum_exact_bytes": 170
+    },
+    {
+      "manifest": "vuc/config/yy_restart_probe.json",
+      "minimum_exact_bytes": 93
+    },
+    {
+      "manifest": "vuc/config/yy_switch_buffer_probe.json",
+      "minimum_exact_bytes": 75
+    },
+    {
+      "manifest": "vuc/config/yy_load_buffer_probe.json",
+      "minimum_exact_bytes": 39
+    },
+    {
+      "manifest": "vuc/config/yy_create_buffer_probe.json",
+      "minimum_exact_bytes": 139
+    },
+    {
+      "manifest": "vuc/config/yy_delete_buffer_probe.json",
+      "minimum_exact_bytes": 87
+    },
+    {
+      "manifest": "vuc/config/yy_init_buffer_probe.json",
+      "minimum_exact_bytes": 53
+    },
+    {
+      "manifest": "vuc/config/yy_flush_buffer_probe.json",
+      "minimum_exact_bytes": 80
+    },
+    {
+      "manifest": "vuc/config/flex_lexer_error_probe.json",
+      "minimum_exact_bytes": 54
+    },
+    {
+      "manifest": "vuc/config/iostream_cleanup_08061970_probe.json",
+      "minimum_exact_bytes": 16
+    },
+    {
+      "manifest": "vuc/config/lexer_yylex_startup_oct13_probe.json",
+      "minimum_exact_bytes": 31
+    },
+    {
+      "manifest": "vuc/config/flex_destructor_c1_probe.json",
+      "minimum_exact_bytes": 14
+    },
+    {
+      "manifest": "vuc/config/flex_destructor_c0_probe.json",
+      "minimum_exact_bytes": 18
+    }
+  ],
+  "code_sections": [
+    {
+      "name": ".text",
+      "base": "0x080607c0",
+      "members": [
+        "0x080607c0",
+        "0x08060810",
+        "0x08060ec0",
+        "0x08060f50",
+        "0x08060fe0",
+        "0x08061030",
+        "0x08061080",
+        "0x080610d0",
+        "0x08061130",
+        "0x080611a0",
+        "0x080611c0",
+        "0x080613f0",
+        "0x080614c0",
+        "0x08061570",
+        "0x08061620",
+        "0x080616d0",
+        "0x08061730",
+        "0x08061780",
+        "0x080617b0",
+        "0x08061840",
+        "0x080618a0",
+        "0x080618e0",
+        "0x08061930",
+        "0x08061970",
+        "0x08061980"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN9FlexLexerD1Ev",
+      "base": "0x080619a0",
+      "members": [
+        "0x080619a0"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN9FlexLexerD0Ev",
+      "base": "0x080619b0",
+      "members": [
+        "0x080619b0"
+      ]
+    }
+  ]
+}

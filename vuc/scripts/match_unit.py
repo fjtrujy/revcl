@@ -37,8 +37,10 @@ def member_configs(unit):
         if type(floor) is not int or not 0 < floor <= config["size"]:
             raise ValueError("invalid unit member byte floor")
         config.update(source=unit["source"], flags=unit["flags"])
-        if shared_literals:
-            config["relocation_literals"] = shared_literals
+        if shared_literals or member.get("relocation_literals"):
+            merged_literals = dict(shared_literals)
+            merged_literals.update(member.get("relocation_literals", {}))
+            config["relocation_literals"] = merged_literals
         if shared_objects:
             merged_objects = {sec: dict(objs) for sec, objs in config.get("relocation_objects", {}).items()}
             for sec, objs in shared_objects.items():
