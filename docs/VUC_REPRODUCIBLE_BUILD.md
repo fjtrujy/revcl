@@ -28,8 +28,11 @@ Native builds use the historical VUC unit source mapping without its old
 compiler flags. `REVCL_VUC_NATIVE_ABI` selects host-sized layouts, arena
 alignment, variadic formatting, and libc compatibility. The historical
 build uses `vuc/scripts/build_byte_exact_vuc.py`, with the original source
-filenames, unit flags, period assembler and linker/runtime order. CMake
+filenames, common flags and per-unit exceptions in `vuc/config/build.json`,
+period assembler and linker/runtime order. CMake
 always checks the unstripped binary SHA-256 using `tools/vuc/vuc.sha256`.
+The historical CTest suite also verifies that each remaining per-unit
+compiler option is individually required. See [cleanup plan](VUC_CLEANUP_PLAN.md).
 
 ## Historical toolchain bootstrap
 

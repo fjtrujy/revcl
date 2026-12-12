@@ -34,12 +34,16 @@ reference archive path is
 is `X86linux_vuc2004_1/vuc`. It is not required for SHA-only CI verification.
 
 The canonical source order is `config/source_units.tsv`; unit configurations
-in `config/units/` select the consolidated owners and historical flags.
+in `config/units/` select the consolidated owners and retain earlier research
+flags. Production historical flags live in `config/build.json`.
 The root build uses these same owners (plus a native-only compatibility unit).
 Experimental fragments and function manifests remain available for research,
 but they are not the current build or acceptance gate.
 
-## Reconstruction history
+## Cleanup and reconstruction history
+
+See the [post-reconstruction cleanup plan](../docs/VUC_CLEANUP_PLAN.md) for
+semantic naming, enum domains, canonical headers and build simplification.
 
 The [function-match inventory](docs/FUNCTION_BYTE_MATCH_STATUS.md) preserves
 the previous isolated-function checkpoint ledger for reproducibility. Whole-ELF

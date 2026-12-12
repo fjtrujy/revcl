@@ -1,0 +1,13 @@
+{
+  "cxxflags": [
+    "-O2",
+    "-frename-registers",
+    "-finline-functions",
+    "-fno-zero-initialized-in-bss",
+    "-fuse-cxa-atexit"
+  ],
+  "units": {
+    "StdAfx.cpp": ["-frandom-seed=7adcgagb"],
+    "Value.cpp": ["-ffast-math"]
+  }
+}

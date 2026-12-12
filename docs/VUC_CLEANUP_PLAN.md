@@ -1,0 +1,150 @@
+# VUC post-reconstruction cleanup
+
+Baseline: `ed7a7954`, the integrated VCL/VUC build with successful native,
+historical and release CI. VUC is a complete, unstripped 314,338-byte ELF.
+Historical acceptance is the original SHA-256
+`14c77997057f279ab25a3591c6a379d6e4744f2b1551271d43602948c037d8cf`.
+VCL's original stripped ELF SHA-256 remains
+`83bee75205b5b0f37dbefc2c2769eba2c353befa532472c49aedb2ebaf168274`.
+The cleanup is source maintainability work, not further byte-matching work.
+
+## Lessons from VCL
+
+Read `NAMING_AUDIT.md`, `NAMING_PROGRESS.md`,
+`MAGIC_NUMBERS_AND_BUILD_AUDIT.md`, `ENUM_TYPES_AND_COMPILER_FLAGS.md`, and
+`SCHEDULER_CSE_RECONSTRUCTION.md`. VCL resolved 16 address filenames,
+4 numeric classes, 9 provisional class/struct names, 436 address functions,
+614 offset fields, 879 parameter reviews and 2,291 local reviews, plus 85
+address globals and 4 placeholders. The queues are reviewed candidates,
+not proof that all underlying meanings are known. Its owner-qualified Clang
+AST checks and evidence ledgers avoid unsafe global text substitution. It
+introduced integer enum constants before enum-typed storage, verified signedness
+and width, removed a custom linker script and reduced 20 per-file options to
+five required exceptions. Every accepted change preserved the full stripped SHA.
+
+## VUC-specific constraints
+
+VUC is not stripped. Preserve local and global ELF symbols, typeinfo names,
+source-file symbols, compiler-generated constructor names, object order,
+strings, unwind data and metadata. The odd `zzzzMakeRTTIWork` and `ASTNode::apa`
+spellings are actually in the matched original symbol table; do not rename them
+merely because they look provisional. Prefer explanatory comments where a real
+historical name is awkward. No function-name macros or artificial assembler
+aliases to hide a renamed symbol. Do not remove padding or change a layout
+without a demonstrated original contract and complete historical verification.
+Keep C++98 historical compatibility and isolate any native-only ABI changes.
+
+The 22 historical owners are selected by `vuc/config/source_units.tsv` and
+`vuc/config/units/*.json`. Native builds add one compatibility translation unit.
+There are 181 `.cpp` files under `vuc/src` (158 not selected as native owners),
+848 tracked probe files and 889 tracked configuration files at the baseline.
+Non-selected files are not automatically dead: scripts, historical manifests,
+generated sources or documentation may reference them. Build a dependency and
+provenance inventory before moving or deleting anything. Preserve old evidence
+in Git and avoid invalidating checksums to make historical audits appear green.
+
+The existing C naming scanner was run on the 22 active units, native compatibility
+unit and five directly named project headers. Its two lexical candidates are
+recorded in `vuc-cleanup-active-identifiers.tsv`. This is not a declaration
+census; the scanner misses such names as `D0`, `K0`, `O0`, generic locals and
+owner-specific layout fields. Generated parser/scanner tables must be treated
+separately from hand-written source and grammar actions.
+
+## Phases and acceptance criteria
+
+1. **Production ownership inventory.** Freeze the 22 historical owners, their
+   original staged filenames and link sequence. Map includes, grammar/scanner
+   generation, native-only code, probe and manifest references. Identify what
+   can be archived; no bulk deletion until the current build and historical
+   evidence have been separated.
+2. **Naming audit.** Extract native Clang AST declarations for active owners,
+   including owner-qualified fields, local variables, parameters and provisional
+   types. Establish a fixed baseline, resolution TSVs and a generated report
+   similar to VCL's. Resolve with actual consumers, constructors, original
+   symbols and disassembly; preserve ABI-facing names. Review simple indices
+   as legitimate if clear in scope. Use `reserved` or `uninterpreted` only
+   when use/absence of use is established. Start with string/arena/list and
+   symbol table support before binder, semantic checks and code generation.
+3. **Magic numbers.** Recover separate AST expression/statement/declaration,
+   lvalue, unary/binary operator, IR expression/type/operator, type-flag,
+   channel-mask, symbol-entry and parser-token domains. Evidence includes
+   constructor discriminants, parser reductions, switch consumers and output
+   mnemonics. The AST header's D0-D3, K0-K9 and L0/O0 placeholders are examples.
+   Do not assume equal AST and IR tag values have equal meanings. Introduce
+   named integer constants first, keeping exact types and values. Convert
+   enum-typed storage only after layout, range, signedness and SHA checks.
+   Keep generated parse tables and original string bytes intact.
+4. **Canonical headers and ABI layout.** Inventory duplicate AST, IR, Type,
+   ASTNodeList, MLGameString and symbol-table views. Verify sizes/offsets and
+   constructor semantics, and consolidate one owner at a time. In particular,
+   investigate pointer-width assumptions such as ValueUnit's 12-byte AST
+   prefix and the existing native header adapters; do not assume the ten
+   native fixtures cover every path. Avoid ODR mismatches and blanket packing.
+   No historical ABI changes or large unverified header rewrite.
+5. **Source organization and readability.** Replace reconstruction-specific
+   owner file names (RecoveredUnit, FullUnit, etc.) with clear canonical source
+   names once conflicting old fragments have been classified. Retain the
+   original staged .cpp basename and object order, since the VUC symbol table
+   records both. Format hand-written source in small batches; keep generated
+   sources tied to their grammar and exact historical provenance. Move inactive
+   research out of the production tree only with explicit reference tracking.
+6. **Build simplification.** First batch completed below. Keep the historical
+   linker/runtime inputs authenticated and the unstripped output. Investigate
+   remaining exceptions without replacing original behavior with forced
+   registers, assembly, patching or arbitrary optimizer workarounds. The
+   existing linker uses the period default script; there is no custom linker
+   script to remove. Avoid blindly replacing the known historical link command
+   with a modern driver invocation.
+7. **Native validation and documentation.** Expand independent original-output
+   tests, especially constant expressions, arrays, vectors, calls, import/export,
+   invalid source diagnostics, arena rollover and formatting. Run sanitizers as
+   a separate check, not as evidence of byte identity. Maintain native C++ builds
+   on six platform/compiler combinations, both historical SHA gates and release
+   dry run. Update the roadmap and evidence ledgers with each accepted batch.
+
+## First completed batch: historical build configuration
+
+The prior production builder read a full set of flags from each of 22 research
+unit configurations, including eight absolute `/work/vuc/src` includes and
+redundant common flags. 48 individual removal trials and 30 common-flag
+addition/removal trials recompiled one original-named unit, replaced its object
+at its exact link position and compared the unstripped complete ELF. No
+instruction-only or size-only acceptance. See `vuc-cleanup-flag-audit.tsv` for
+all 78 outcomes (the two `-O3` trials initially used the old common options).
+
+The old configuration's 16 `-fno-zero-initialized-in-bss` flags were individually
+necessary in InlineAsm, ParseArguments and vuc_compiler only; adding it to
+all six units missing it individually matched. Three of the twenty explicit
+`-finline-functions` instances could be removed; adding it and
+`-frename-registers` to the two O3 units individually matched. Removal of
+`-frename-registers` in each of the 20 explicit uses changed the ELF. The eight
+absolute include path removals were exact in the isolated Linux guest; the
+complete combined Docker build confirms they are unnecessary in the actual
+`/work` environment too. All full link commands kept the original object order.
+
+The combined configuration with five common options and four exceptions
+passed the historical Docker SHA and direct ELF check. A new CMake CTest
+`vuc-historical-compiler-override-necessity` then recompiled exceptional
+units using the simplified common options. Both `-O3` exceptions were now
+redundant: their previous apparent necessity was coupled to implicit optimizer
+options. This audit correctly failed until those options were removed. The
+remaining common configuration is defined in `vuc/config/build.json`:
+
+- `-O2 -frename-registers -finline-functions -fno-zero-initialized-in-bss -fuse-cxa-atexit`
+- `StdAfx.cpp`: `-frandom-seed=7adcgagb` (historical compiler-generated symbol)
+- `Value.cpp`: `-ffast-math` (historical floating-point code generation)
+
+These are requirements for our current source, not proof of the original
+build command. Research unit configs retain their previous flags as evidence;
+the production builder now uses the common configuration with only explicit
+exceptions. The new CTest compares whole unstripped ELF hashes and fails if
+any exception is redundant; errors compiling or linking are not accepted as
+proof of necessity. All audit output stays under ignored build directories.
+
+## Next implementation batch
+
+Start the active-owner AST naming census and inventory shared declarations.
+Do not rename real historical symbols or delete research merely to reduce
+counts. Use small independent semantic batches and validate both exact ELF
+SHA gates and native behavior before merging. The full naming and structural
+cleanup remains open.

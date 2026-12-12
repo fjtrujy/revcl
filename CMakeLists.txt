@@ -26,6 +26,12 @@ if(REVCL_HISTORICAL_VUC)
     BYPRODUCTS "${_vuc_output}" VERBATIM USES_TERMINAL)
   if(BUILD_TESTING)
     add_test(NAME vuc-exact-sha256 COMMAND ${_vuc_sha_command})
+    add_test(NAME vuc-historical-compiler-override-necessity COMMAND "${CMAKE_COMMAND}"
+      "-DREVCL_VUC_BUILD=${CMAKE_CURRENT_BINARY_DIR}"
+      "-DREVCL_VUC_COMPILER=${REVCL_VUC_COMPILER}"
+      "-DREVCL_VUC_PERIOD_ROOT=${REVCL_VUC_PERIOD_ROOT}"
+      -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/AuditHistoricalVucOverrides.cmake")
+    set_tests_properties(vuc-historical-compiler-override-necessity PROPERTIES TIMEOUT 180)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/archive/upstream/vuc/downloads/X86linux_vuc2004_1.zip")
       add_test(NAME vuc-whole-elf COMMAND "${REVCL_VUC_PYTHON}"
         "${CMAKE_CURRENT_SOURCE_DIR}/vuc/scripts/whole_elf_gate.py" --candidate "${_vuc_output}")

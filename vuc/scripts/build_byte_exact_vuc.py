@@ -40,6 +40,11 @@ def main() -> int:
     repo_root = pathlib.Path(__file__).resolve().parents[2]
     period_root = pathlib.Path(args.period_root).resolve()
     units = load_units(repo_root)
+    build = json.loads((repo_root / "vuc/config/build.json").read_text())
+    if len(units) != 22 or len(set(units)) != len(units):
+        raise ValueError("Invalid historical VUC unit order")
+    if set(build["units"]) - set(units):
+        raise ValueError("Unknown historical VUC compiler override")
 
     work_dir_ctx = None
     if args.work_dir:
@@ -63,15 +68,10 @@ def main() -> int:
             stem = unit[:-4]
             cfg = json.loads((repo_root / f"vuc/config/units/{stem}.json").read_text())
             src = repo_root / cfg["source"]
-            flags = [
-                f"-I{repo_root / f[2:]}" if f.startswith("-I") and not f.startswith("-I/") else f
-                for f in cfg.get("flags", [])
-            ]
-            include_src = f"-I{repo_root / 'vuc/src'}"
-            if include_src not in flags:
-                flags.append(include_src)
-            if "-fuse-cxa-atexit" not in flags:
-                flags.append("-fuse-cxa-atexit")
+            # Keep the original unit filenames, source ownership and link order.
+            # Unit manifests retain the older matching flags as research evidence.
+            flags = [*build["cxxflags"], *build["units"].get(unit, []),
+                     f"-I{repo_root / 'vuc/src'}"]
 
             dst_cpp = work_dir / unit
             dst_s = work_dir / f"{stem}.s"
