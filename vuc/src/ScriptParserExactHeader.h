@@ -53,6 +53,20 @@ struct ASTNode {
     int line;
     ASTNode(int l):line(l){}
 };
+struct ASTVarDecl;
+struct ASTFunctionDecl;
+struct ASTExpr;
+struct ASTLValExpr;
+struct ASTModule:ASTNode {
+    ASTNodeList<MLGameString> imports;
+    ASTNodeList<ASTVarDecl *> constants;
+    ASTNodeList<ASTFunctionDecl *> functions;
+    ASTModule(const ASTNodeList<MLGameString> &i,const ASTNodeList<ASTVarDecl *> &c,const ASTNodeList<ASTFunctionDecl *> &f):ASTNode(1),imports(i),constants(c),functions(f){}
+};
+struct ASTFunCall:ASTNode {
+    ASTLValExpr *callee; ASTNodeList<ASTExpr *> args;
+    ASTFunCall(int l,ASTLValExpr *c,const ASTNodeList<ASTExpr *> &a):ASTNode(l),callee(c),args(a){}
+};
 struct ASTExpr:ASTNode {
     enum Kind { BIN=0, UN=1, CONST=2, LVAL=3, CALL=4 } kind; Type type;
     ASTExpr(int k,int l):ASTNode(l),kind((Kind)k),type(){}
@@ -91,13 +105,31 @@ struct ASTLValMemExpr:ASTLValExpr {
     ASTLValExpr *base,*member;
     ASTLValMemExpr(ASTLValExpr *b,ASTLValExpr *m):ASTLValExpr(2,b->line),base(b),member(m){}
 };
-struct ASTFunCall:ASTNode {
-    ASTLValExpr *callee; ASTNodeList<ASTExpr *> args;
-    ASTFunCall(int l,ASTLValExpr *c,const ASTNodeList<ASTExpr *> &a):ASTNode(l),callee(c),args(a){}
-};
 struct ASTFunCallExpr:ASTExpr {
     ASTFunCall *call;
     ASTFunCallExpr(ASTFunCall *c):ASTExpr(4,c->line),call(c){}
+};
+struct ASTStmt;
+struct ASTDecl:ASTNode {
+    enum Kind { D0=0, D1=1, D2=2, D3=3 } kind;
+    ASTDecl(int k,int l):ASTNode(l),kind((Kind)k){}
+};
+struct ASTVarDecl:ASTDecl {
+    MLGameString name; Type type; ASTStmt *initializer; SymbolTableEntry *entry;
+    ASTVarDecl(int l,const Type *t,const MLGameString &n,ASTStmt *init):ASTDecl(0,l),name(n),type(),initializer(init){if(t)type=*t;}
+    ASTVarDecl(int l,const Type *t,const MLGameString &n):ASTDecl(0,l),name(n),type(),initializer(0){if(t)type=*t;}
+};
+struct ASTArrayVarDecl:ASTVarDecl {
+    MLGameString length;
+    ASTArrayVarDecl(int l,const Type *t,const MLGameString &n,const MLGameString &len):ASTVarDecl(l,t,n),length(len){kind=D1;}
+};
+struct ASTFuncDecl:ASTDecl {
+    MLGameString name; ASTNodeList<ASTVarDecl *> parameters; SymbolTableEntry *entry,*result; int extra;
+    ASTFuncDecl(int l,const MLGameString &n,const ASTNodeList<ASTVarDecl *> &p):ASTDecl(2,l),name(n),parameters(p),result(0){}
+};
+struct ASTFunctionDecl:ASTDecl {
+    ASTFuncDecl *signature; ASTStmt *body; Type returnType;
+    ASTFunctionDecl(const Type *t,ASTFuncDecl *s,ASTStmt *b):ASTDecl(3,s->line),signature(s),body(b),returnType(){if(t)returnType=*t;}
 };
 struct ASTStmt:ASTNode {
     enum Kind { K0=0,K1,K2,K3,K4,K5,K6,K7,K8,K9 } kind;
@@ -111,7 +143,6 @@ struct ASTDoStmt:ASTStmt {
     ASTExpr *condition; ASTStmt *body; SymbolTableEntry *loop;
     ASTDoStmt(ASTExpr *c,ASTStmt *b):ASTStmt(1,c->line),condition(c),body(b){}
 };
-struct ASTDecl;
 struct ASTForStmt:ASTStmt {
     ASTDecl *initial; ASTExpr *condition; ASTStmt *step,*body; SymbolTableEntry *loop;
     ASTForStmt(ASTDecl *i,ASTExpr *c,ASTStmt *s,ASTStmt *b);
@@ -146,35 +177,8 @@ struct ASTAsmStmt:ASTStmt {
     MLGameString text; std::vector<AsmVariable> variables;
     ASTAsmStmt(int l,const char *s):ASTStmt(9,l){text=MLGameString(s,false);}
 };
-struct ASTDecl:ASTNode {
-    enum Kind { D0=0, D1=1, D2=2, D3=3 } kind;
-    ASTDecl(int k,int l):ASTNode(l),kind((Kind)k){}
-};
 inline ASTForStmt::ASTForStmt(ASTDecl *i,ASTExpr *c,ASTStmt *s,ASTStmt *b):ASTStmt(2,0),initial(i),condition(c),step(s),body(b){if(i)line=i->line;}
 inline ASTVarDeclStmt::ASTVarDeclStmt(ASTDecl *d):ASTStmt(6,d->line),decl(d){}
-struct ASTVarDecl:ASTDecl {
-    MLGameString name; Type type; ASTStmt *initializer; SymbolTableEntry *entry;
-    ASTVarDecl(int l,const Type *t,const MLGameString &n,ASTStmt *init):ASTDecl(0,l),name(n),type(),initializer(init){if(t)type=*t;}
-    ASTVarDecl(int l,const Type *t,const MLGameString &n):ASTDecl(0,l),name(n),type(),initializer(0){if(t)type=*t;}
-};
-struct ASTArrayVarDecl:ASTVarDecl {
-    MLGameString length;
-    ASTArrayVarDecl(int l,const Type *t,const MLGameString &n,const MLGameString &len):ASTVarDecl(l,t,n),length(len){kind=D1;}
-};
-struct ASTFuncDecl:ASTDecl {
-    MLGameString name; ASTNodeList<ASTVarDecl *> parameters; SymbolTableEntry *entry,*result; int extra;
-    ASTFuncDecl(int l,const MLGameString &n,const ASTNodeList<ASTVarDecl *> &p):ASTDecl(2,l),name(n),parameters(p),result(0){}
-};
-struct ASTFunctionDecl:ASTDecl {
-    ASTFuncDecl *signature; ASTStmt *body; Type returnType;
-    ASTFunctionDecl(const Type *t,ASTFuncDecl *s,ASTStmt *b):ASTDecl(3,s->line),signature(s),body(b),returnType(){if(t)returnType=*t;}
-};
-struct ASTModule:ASTNode {
-    ASTNodeList<MLGameString> imports;
-    ASTNodeList<ASTVarDecl *> constants;
-    ASTNodeList<ASTFunctionDecl *> functions;
-    ASTModule(const ASTNodeList<MLGameString> &i,const ASTNodeList<ASTVarDecl *> &c,const ASTNodeList<ASTFunctionDecl *> &f):ASTNode(1),imports(i),constants(c),functions(f){}
-};
 extern ASTModule *result;
 template<class T> static inline T *node(void *p) { return static_cast<T *>(p); }
 

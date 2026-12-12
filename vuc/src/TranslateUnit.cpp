@@ -121,6 +121,19 @@ struct Array_Data : Type_Data {
 };
 
 struct Operator_Data { virtual void zzzzMakeRTTIWork(); int kind; explicit Operator_Data(int k):kind(k){} };
+struct Or_Data  : Operator_Data { Or_Data()  : Operator_Data(0) {} };
+struct And_Data : Operator_Data { And_Data() : Operator_Data(1) {} };
+struct Lte_Data : Operator_Data { Type_Data *type; explicit Lte_Data(Type_Data *t) : Operator_Data(2), type(t) {} };
+struct Gte_Data : Operator_Data { Type_Data *type; explicit Gte_Data(Type_Data *t) : Operator_Data(3), type(t) {} };
+struct Lt_Data  : Operator_Data { Type_Data *type; explicit Lt_Data(Type_Data *t)  : Operator_Data(4), type(t) {} };
+struct Gt_Data  : Operator_Data { Type_Data *type; explicit Gt_Data(Type_Data *t)  : Operator_Data(5), type(t) {} };
+struct NEq_Data : Operator_Data { Type_Data *type; explicit NEq_Data(Type_Data *t) : Operator_Data(6), type(t) {} };
+struct Eq_Data  : Operator_Data { Type_Data *type; explicit Eq_Data(Type_Data *t)  : Operator_Data(7), type(t) {} };
+struct BitwiseOr_Data  : Operator_Data { BitwiseOr_Data()  : Operator_Data(8) {} };
+struct BitwiseAnd_Data : Operator_Data { BitwiseAnd_Data() : Operator_Data(9) {} };
+struct Div_Data : Operator_Data { Type_Data *type; explicit Div_Data(Type_Data *t) : Operator_Data(10), type(t) {} };
+struct Mul_Data : Operator_Data { Type_Data *type; explicit Mul_Data(Type_Data *t) : Operator_Data(11), type(t) {} };
+struct Sub_Data : Operator_Data { Type_Data *type; explicit Sub_Data(Type_Data *t) : Operator_Data(12), type(t) {} };
 struct Add_Data : Operator_Data { Type_Data *type; explicit Add_Data(Type_Data *t):Operator_Data(13),type(t){} };
 struct Expr_Data { virtual void zzzzMakeRTTIWork(); int kind; explicit Expr_Data(int k):kind(k){} };
 struct BinOp_Data : Expr_Data {
@@ -128,11 +141,11 @@ struct BinOp_Data : Expr_Data {
     BinOp_Data(Operator_Data *o,Expr_Data *const &a,Expr_Data *const &b):Expr_Data(5),op(o),left(a),right(b){}
 };
 struct UnOperator_Data {virtual void zzzzMakeRTTIWork() {}int kind;explicit UnOperator_Data(int k):kind(k){}};
-struct Not_Data:UnOperator_Data {Not_Data():UnOperator_Data(4){}};
-struct Neg_Data:UnOperator_Data {Type_Data *type;Neg_Data(Type_Data *t):UnOperator_Data(3),type(t){}};
-struct IntCast_Data:UnOperator_Data {Type_Data *type;IntCast_Data(Type_Data *t):UnOperator_Data(2),type(t){}};
-struct Float4Cast_Data:UnOperator_Data {Float4Cast_Data():UnOperator_Data(1){}};
 struct FloatCast_Data:UnOperator_Data {FloatCast_Data():UnOperator_Data(0){}};
+struct Float4Cast_Data:UnOperator_Data {Float4Cast_Data():UnOperator_Data(1){}};
+struct IntCast_Data:UnOperator_Data {Type_Data *type;IntCast_Data(Type_Data *t):UnOperator_Data(2),type(t){}};
+struct Neg_Data:UnOperator_Data {Type_Data *type;Neg_Data(Type_Data *t):UnOperator_Data(3),type(t){}};
+struct Not_Data:UnOperator_Data {Not_Data():UnOperator_Data(4){}};
 struct UnOp_Data:Expr_Data {UnOperator_Data *op;Expr_Data *expr;UnOp_Data(UnOperator_Data *const &o,Expr_Data *e):Expr_Data(4),op(o),expr(e){}};
 struct FunCallInfo {bool registerReturn; ASTNodeList<bool> format; ASTNodeList<unsigned> parameterFlags; FunCallInfo(bool r,const ASTNodeList<bool> &f,const ASTNodeList<unsigned> &p):registerReturn(r),format(f),parameterFlags(p){} };
 struct FunCall_Data:Expr_Data {
@@ -165,40 +178,40 @@ struct Stmt_Data {
     int kind;
     explicit Stmt_Data(int k):kind(k){}
 };
-struct If_Data:Stmt_Data {
-    Expr_Data *condition; Stmt_Data *body,*otherwise; int line;
-    If_Data(Expr_Data *c,Stmt_Data *b,Stmt_Data *o,const int &l):Stmt_Data(7),condition(c),body(b),otherwise(o),line(l){}
+struct Asm_Data:Stmt_Data {
+    MLGameString text; std::vector<AsmVariable> variables; int line;
+    Asm_Data(const MLGameString &t,const std::vector<AsmVariable> &v,const int &l):
+        Stmt_Data(0),text(t),variables(v),line(l){}
 };
-struct Do_Data:Stmt_Data {
-    Expr_Data *condition; Stmt_Data *body; MLGameString exit; int line;
-    Do_Data(Expr_Data *c,Stmt_Data *b,const MLGameString &e,const int &l):Stmt_Data(6),condition(c),body(b),exit(e),line(l){}
+struct Seq_Data:Stmt_Data {
+    Stmt_Data *first,*second;
+    Seq_Data(Stmt_Data *const &a,Stmt_Data *const &b):Stmt_Data(1),first(a),second(b){}
 };
-struct For_Data:Stmt_Data {
-    Stmt_Data *initial; Expr_Data *condition; Stmt_Data *step,*body; MLGameString exit; int line;
-    For_Data(Stmt_Data *i,Expr_Data *c,Stmt_Data *s,Stmt_Data *b,const MLGameString &e,const int &l):
-        Stmt_Data(5),initial(i),condition(c),step(s),body(b),exit(e),line(l){}
-};
-struct Assign_Data:Stmt_Data {
-    Expr_Data *left,*right; int line;
-    Assign_Data(Expr_Data *a,Expr_Data *b,const int &l):Stmt_Data(4),left(a),right(b),line(l){}
+struct Jump_Data:Stmt_Data {
+    MLGameString label; int line;
+    Jump_Data(const int &l,const MLGameString &n):Stmt_Data(2),label(n),line(l){}
 };
 struct FunCallStmt_Data:Stmt_Data {
     MLGameString name; ASTNodeList<Expr_Data*> args; FunCallInfo info; int line;
     FunCallStmt_Data(const MLGameString &n,const ASTNodeList<Expr_Data*> &a,const FunCallInfo &i,const int &l):
         Stmt_Data(3),name(n),args(a),info(i),line(l){}
 };
-struct Jump_Data:Stmt_Data {
-    MLGameString label; int line;
-    Jump_Data(const int &l,const MLGameString &n):Stmt_Data(2),label(n),line(l){}
+struct Assign_Data:Stmt_Data {
+    Expr_Data *left,*right; int line;
+    Assign_Data(Expr_Data *a,Expr_Data *b,const int &l):Stmt_Data(4),left(a),right(b),line(l){}
 };
-struct Seq_Data:Stmt_Data {
-    Stmt_Data *first,*second;
-    Seq_Data(Stmt_Data *const &a,Stmt_Data *const &b):Stmt_Data(1),first(a),second(b){}
+struct For_Data:Stmt_Data {
+    Stmt_Data *initial; Expr_Data *condition; Stmt_Data *step,*body; MLGameString exit; int line;
+    For_Data(Stmt_Data *i,Expr_Data *c,Stmt_Data *s,Stmt_Data *b,const MLGameString &e,const int &l):
+        Stmt_Data(5),initial(i),condition(c),step(s),body(b),exit(e),line(l){}
 };
-struct Asm_Data:Stmt_Data {
-    MLGameString text; std::vector<AsmVariable> variables; int line;
-    Asm_Data(const MLGameString &t,const std::vector<AsmVariable> &v,const int &l):
-        Stmt_Data(0),text(t),variables(v),line(l){}
+struct Do_Data:Stmt_Data {
+    Expr_Data *condition; Stmt_Data *body; MLGameString exit; int line;
+    Do_Data(Expr_Data *c,Stmt_Data *b,const MLGameString &e,const int &l):Stmt_Data(6),condition(c),body(b),exit(e),line(l){}
+};
+struct If_Data:Stmt_Data {
+    Expr_Data *condition; Stmt_Data *body,*otherwise; int line;
+    If_Data(Expr_Data *c,Stmt_Data *b,Stmt_Data *o,const int &l):Stmt_Data(7),condition(c),body(b),otherwise(o),line(l){}
 };
 
 static inline __attribute__((always_inline)) Stmt_Data *MakeDo(const int &line,Expr_Data *condition,Stmt_Data *body,const MLGameString &label) { return new Do_Data(condition,body,label,line); }
@@ -222,21 +235,6 @@ ASTNodeList<IR::Expr_Data*> Translate(ASTNodeList<ASTExpr*> &);
 IR::FunCallInfo TranslateCallInfo(ASTFunCall *);
 
 IR::Type_Data *Translate(const Type &,unsigned,int);
-namespace IR {
-struct Sub_Data : Operator_Data { Type_Data *type; explicit Sub_Data(Type_Data *t) : Operator_Data(12), type(t) {} };
-struct Mul_Data : Operator_Data { Type_Data *type; explicit Mul_Data(Type_Data *t) : Operator_Data(11), type(t) {} };
-struct Div_Data : Operator_Data { Type_Data *type; explicit Div_Data(Type_Data *t) : Operator_Data(10), type(t) {} };
-struct Eq_Data  : Operator_Data { Type_Data *type; explicit Eq_Data(Type_Data *t)  : Operator_Data(7), type(t) {} };
-struct NEq_Data : Operator_Data { Type_Data *type; explicit NEq_Data(Type_Data *t) : Operator_Data(6), type(t) {} };
-struct Gt_Data  : Operator_Data { Type_Data *type; explicit Gt_Data(Type_Data *t)  : Operator_Data(5), type(t) {} };
-struct Lt_Data  : Operator_Data { Type_Data *type; explicit Lt_Data(Type_Data *t)  : Operator_Data(4), type(t) {} };
-struct Gte_Data : Operator_Data { Type_Data *type; explicit Gte_Data(Type_Data *t) : Operator_Data(3), type(t) {} };
-struct Lte_Data : Operator_Data { Type_Data *type; explicit Lte_Data(Type_Data *t) : Operator_Data(2), type(t) {} };
-struct And_Data : Operator_Data { And_Data() : Operator_Data(1) {} };
-struct Or_Data  : Operator_Data { Or_Data()  : Operator_Data(0) {} };
-struct BitwiseAnd_Data : Operator_Data { BitwiseAnd_Data() : Operator_Data(9) {} };
-struct BitwiseOr_Data  : Operator_Data { BitwiseOr_Data()  : Operator_Data(8) {} };
-}
 inline IR::Operator_Data *Translate(ASTBinExpr::Operator op, Type type,
                              unsigned int channels, unsigned int allocation)
 {
@@ -609,6 +607,12 @@ struct ASTFunDecl:ASTDecl {ASTFunction *function;ASTStmt *body;};
 namespace IR {
  struct Stmt_Data;
  struct Fragment_Data {virtual void zzzzMakeRTTIWork() {}int kind;explicit Fragment_Data(int k):kind(k){}};
+ class FragImport_Data : public Fragment_Data {
+ public:
+     MLGameString name;
+     explicit FragImport_Data(const MLGameString &text)
+         : Fragment_Data(0), name(text) {}
+ };
  struct FragConstant_Data:Fragment_Data {MLGameString name,value;FragConstant_Data(const MLGameString &n,const MLGameString &v):Fragment_Data(1),name(n),value(v){}};
  struct FragFunction_Data:Fragment_Data {MLGameString name;ASTNodeList<MLGameString> params;Stmt_Data *body;MLGameString exit;FragFunction_Data(const MLGameString &n,const ASTNodeList<MLGameString> &p,Stmt_Data *const &b,const MLGameString &e):Fragment_Data(2),name(n),params(p),body(b),exit(e){}};
 }
@@ -687,14 +691,6 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
  return 0;
 }
 
-namespace IR {
-class FragImport_Data : public Fragment_Data {
-public:
-    MLGameString name;
-    explicit FragImport_Data(const MLGameString &text)
-        : Fragment_Data(0), name(text) {}
-};
-}
 IR::Fragment_Data *TranslateFrag(const MLGameString &name)
 {
     return new IR::FragImport_Data(name);
