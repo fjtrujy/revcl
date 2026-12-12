@@ -14,7 +14,8 @@
     "_ZNSt8ios_base4InitC1Ev": "0x0804974c",
     ".text.__tcf_0": "0x0806a0b0",
     "__dso_handle": "0x08077004",
-    "__cxa_atexit": "0x0804972c"
+    "__cxa_atexit": "0x0804972c",
+    ".text": "0x080619d0"
   },
   "relocation_objects": {
     ".bss": {

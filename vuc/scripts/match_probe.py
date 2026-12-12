@@ -508,7 +508,7 @@ def verify_relocated_jump_tables(object_bytes, target_data, target, tables,
 
 
 def verify_shared_jump_tables(object_bytes, target_data, target, groups,
-                              function_name, function_address):
+                              function_name, function_address, literal_ranges=None):
     """Authenticate multiple complete switch tables sharing one ELF section.
 
     Each table has a canonical original function owner. Require full byte
@@ -586,9 +586,37 @@ def verify_shared_jump_tables(object_bytes, target_data, target, groups,
             if owner == function_name and owner_address == function_address:
                 selected = True
             original_offset = rodata["offset"] + address - rodata["address"]
+            sec_index_to_name = {idx: sname for sname, (idx, _) in sections.items()}
+            allow_literals = bool(table.get("allow_relocated_literals"))
             for i in range(count):
                 pos = offset + i * 4
+                expected = struct.unpack_from("<I", target_data, original_offset + i * 4)[0]
                 info = rel.pop(pos, None)
+                if allow_literals:
+                    if info is None:
+                        raw_word = struct.unpack_from("<I", candidate, pos)[0]
+                        if raw_word != expected:
+                            raise ValueError("shared rodata table raw word mismatch")
+                        continue
+                    if info & 255 != 1 or info >> 8 >= len(symbols):
+                        raise ValueError("shared jump table requires one R_386_32 per entry")
+                    reference = symbols[info >> 8][1]
+                    addend = struct.unpack_from("<i", candidate, pos)[0]
+                    if reference[3] & 15 == 3 and reference[5] == function[5]:
+                        relative = addend + reference[1] - function[1]
+                        if not 0 <= relative < function[2]:
+                            raise ValueError("shared jump table destination outside function")
+                        if owner_address + relative != expected:
+                            raise ValueError("shared jump table original destination mismatch")
+                    elif (reference[3] & 15 == 3
+                          and sec_index_to_name.get(reference[5]) in (literal_ranges or {})):
+                        target_sec = sec_index_to_name[reference[5]]
+                        relocated = resolve_literal_range(literal_ranges[target_sec], addend + reference[1])
+                        if relocated != expected:
+                            raise ValueError("shared rodata table relocated word mismatch")
+                    else:
+                        raise ValueError("unsupported relocation in shared rodata table")
+                    continue
                 if info is None or info & 255 != 1 or info >> 8 >= len(symbols):
                     raise ValueError("shared jump table requires one R_386_32 per entry")
                 reference = symbols[info >> 8][1]
@@ -597,7 +625,6 @@ def verify_shared_jump_tables(object_bytes, target_data, target, groups,
                 relative = struct.unpack_from("<i", candidate, pos)[0] + reference[1] - function[1]
                 if not 0 <= relative < function[2]:
                     raise ValueError("shared jump table destination outside function")
-                expected = struct.unpack_from("<I", target_data, original_offset + i * 4)[0]
                 if owner_address + relative != expected:
                     raise ValueError("shared jump table original destination mismatch")
             covered[offset:end] = b"\x01" * (end - offset)
@@ -671,7 +698,7 @@ def run(object_path, config_path=CONFIG):
     if set(shared_tables) & (set(config["relocations"]) | set(resolved_ranges) | set(jump_tables)):
         raise ValueError("ambiguous shared jump table mapping")
     shared_count, shared_ranges = verify_shared_jump_tables(
-        object_bytes, data, target, shared_tables, config["function"], original_address)
+        object_bytes, data, target, shared_tables, config["function"], original_address, resolved_ranges)
     jump_count += shared_count
     resolved_ranges.update(shared_ranges)
     verified_reference_objects = config.get("verified_reference_objects", {})
