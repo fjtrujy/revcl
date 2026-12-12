@@ -33,27 +33,35 @@ reference archive path is
 `archive/upstream/vuc/downloads/X86linux_vuc2004_1.zip`; the original member
 is `X86linux_vuc2004_1/vuc`. It is not required for SHA-only CI verification.
 
-The canonical source order is `config/source_units.tsv`; unit configurations
-in `config/units/` select the consolidated owners and retain earlier research
-flags. Production historical flags live in `config/build.json`.
-The root build uses these same owners (plus a native-only compatibility unit).
-Experimental fragments and function manifests remain available for research,
-but they are not the current build or acceptance gate.
+The canonical source order is `config/source_units.tsv`. Each of the 22
+historical files now has its original basename in `src/`. The native build
+adds `NativeCompatibility.cpp`; historical common flags and per-unit exceptions
+are in `config/build.json`.
 
 ## Cleanup and reconstruction history
 
 See the [post-reconstruction cleanup plan](../docs/VUC_CLEANUP_PLAN.md) for
 semantic naming, enum domains, canonical headers and build simplification.
+The [whole-ELF status](docs/FUNCTION_BYTE_MATCH_STATUS.md) supersedes the older
+function-level checkpoint scores.
 
-The [function-match inventory](docs/FUNCTION_BYTE_MATCH_STATUS.md) preserves
-the previous isolated-function checkpoint ledger for reproducibility. Whole-ELF
-equality supersedes those partial scores: all 298 named text symbols, runtime,
-exception data, padding, linker metadata and all other original bytes match.
-For historical research, see the dated [notes](docs/), [probes](probes/),
-[matching scripts](scripts/) and [research tests](tests/). Earlier notes and
-prompts describe their own dated state, not the current completion status.
-The previous detailed progress log remains available in the
-[pre-integration README](https://github.com/fjtrujy/revcl/blob/6f841c010f9e9c0c05606aa72d3b8f65e7b9af0a/vuc/README.md).
+## Research archive
+
+The complete pre-cleanup VUC research tree (including the old source names,
+probes, manifests, tests and dated notes) is preserved at Git revision
+`2c1ab178862848185989a5c66400f49ae7d4f855`. To inspect or reproduce those
+experiments without changing the production checkout, run from the root:
+
+```sh
+git worktree add --detach ../revcl-vuc-research 2c1ab178862848185989a5c66400f49ae7d4f855
+```
+
+The [source inventory](../docs/vuc-cleanup-source-inventory.tsv) identifies
+each archived path and the canonical replacement for production owners.
+Historical reference ZIPs and toolchain caches are not tracked; provide those
+separately if reproducing the old audits. The archived experiments retain their
+original source bytes and paths, including pre-existing stale partial-manifest
+checksums; they are not current production gates.
 
 See [third-party notices](../THIRD_PARTY_NOTICES.md) for original VUC authorship
 and licensing restrictions. Binary publication is disabled by default pending

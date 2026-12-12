@@ -141,6 +141,17 @@ exceptions. The new CTest compares whole unstripped ELF hashes and fails if
 any exception is redundant; errors compiling or linking are not accepted as
 proof of necessity. All audit output stays under ignored build directories.
 
+## Second completed batch: production source ownership
+
+The complete original research tree is preserved in ancestor
+`2c1ab178862848185989a5c66400f49ae7d4f855`; see the archive worktree instructions
+in `vuc/README.md`. All 2,440 paths were classified in
+`vuc-cleanup-source-inventory.tsv`: 30 production files, 31 retained reference,
+build/test and documentation files, and 2,379 snapshot-only paths. Both
+production build drivers now select the 22 original basenames directly from
+`vuc/config/source_units.tsv`. No historical research files were rewritten
+to repair their prior checksums. Native CMake uses exactly 23 `.cpp` files.
+
 ## Next implementation batch
 
 Start the active-owner AST naming census and inventory shared declarations.

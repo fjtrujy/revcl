@@ -81,7 +81,8 @@ complete generated files, exit status, stdout and stderr. The native tests
 need neither Python nor the vendor archive. These fixtures are regression
 coverage, not a proof of all possible native behavior.
 
-The old partial reconstruction manifests are retained as research history.
+The old partial reconstruction manifests are preserved in the frozen
+[research archive](../vuc/README.md#research-archive).
 Some source checksums in those manifests were already stale at `6f841c01`
 (for example `experimental_float4_assembler_accumulator_copy_regions.json`).
 The isolated-function coverage audit is therefore not a current release gate;

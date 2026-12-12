@@ -66,10 +66,9 @@ def main() -> int:
         objs: list[str] = []
         for unit in units:
             stem = unit[:-4]
-            cfg = json.loads((repo_root / f"vuc/config/units/{stem}.json").read_text())
-            src = repo_root / cfg["source"]
+            src = repo_root / "vuc/src" / unit
             # Keep the original unit filenames, source ownership and link order.
-            # Unit manifests retain the older matching flags as research evidence.
+            # The frozen research snapshot retains the older matching recipes.
             flags = [*build["cxxflags"], *build["units"].get(unit, []),
                      f"-I{repo_root / 'vuc/src'}"]
 

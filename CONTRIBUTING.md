@@ -30,7 +30,8 @@ whether a change preserves the exact binary or changes only modern behavior.
 
 ## VUC development (`vuc/`)
 
-Follow `vuc/README.md` and its existing research/test workflows. Original
+Follow `vuc/README.md` for the production build and the frozen research
+archive. Original
 VUC ZIPs must be obtained separately and verified against the recorded
 checksums. Distinguish exact function matches from partial candidates in
 historical research reports. Both whole executables are now byte-exact.

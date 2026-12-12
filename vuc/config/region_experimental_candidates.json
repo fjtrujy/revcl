@@ -1,7 +1,0 @@
-[
-  "vuc/config/experimental_float4_members_label_aligned_regions.json",
-  "vuc/config/experimental_integer_assembler_regions.json",
-  "vuc/config/experimental_float4_assembler_accumulator_copy_regions.json",
-  "vuc/config/experimental_parser_formal_list_result_regions.json",
-  "vuc/config/experimental_expression_checker_merge_return_loop_aligned_regions.json"
-]

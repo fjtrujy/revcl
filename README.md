@@ -134,10 +134,12 @@ See [VUC reproducible build details](docs/VUC_REPRODUCIBLE_BUILD.md).
 The 131 VCL C++ translation units are in `src/`. `config/vcl-link-order.cmake`
 preserves their original object ordering and `config/build.json` preserves the
 historical compiler options. The frozen VCL fixtures are in `tests/oracle/`. VUC uses the 22 units selected by
-`vuc/config/source_units.tsv` and `vuc/config/units/*.json`; its fixture
+`vuc/config/source_units.tsv` directly from `vuc/src/`; its fixture
 hashes are in `vuc/tests/fixtures/`.
-Reverse-engineering research material and third-party downloads are maintained
-separately rather than redistributed here.
+The VUC reconstruction experiments are preserved in a frozen Git revision
+(see [research archive](vuc/README.md#research-archive)); only the production
+source and current verification tools are in the working tree. Third-party
+downloads remain local.
 
 The [naming progress report](docs/NAMING_PROGRESS.md) tracks unresolved or
 provisional file, class, struct, function, field, parameter and variable names.
