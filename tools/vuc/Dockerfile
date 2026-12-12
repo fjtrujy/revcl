@@ -6,4 +6,7 @@ RUN test "$(dpkg --print-architecture)" = amd64
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates cmake make python3 gcc-12 libc6-dev-i386 lib32stdc++6 \
     && rm -rf /var/lib/apt/lists/*
+# The archived compiler predates multiarch include directories. Match the
+# /usr/include/asm fallback present in the independently verified Linux guest.
+RUN test -e /usr/include/asm || ln -s x86_64-linux-gnu/asm /usr/include/asm
 WORKDIR /work
