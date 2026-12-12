@@ -6,48 +6,7 @@
 #endif
 #include <fstream>
 #include <iostream>
-template <class Key, class Value, class Hasher, int Buckets>
-class MLHashTable {
-public:
-    struct Node {
-        Key key;
-        unsigned hash;
-        Value value;
-        Node *next;
-        Node() {}
-        Node(const Key &k, unsigned h, Value v)
-            : key(k), hash(h), value(v) {}
-        Node(const Key &k, unsigned h, const Value &v, Node **slot)
-            : key(k), hash(h)
-        {
-            value = v;
-            *slot = this;
-            next = 0;
-        }
-    };
-    static inline void CopyList(Node *&dest, Node *head)
-    {
-        if (head) {
-            Node **tail = &dest;
-            Node *node = head;
-            do {
-                Node *copy = new Node(node->key, node->hash, node->value, tail);
-                node = node->next;
-                tail = &copy->next;
-            } while (node);
-        }
-    }
-    Node *heads[Buckets];
-    MLHashTable() {
-        for (int i = 0; i < Buckets; ++i)
-            heads[i] = 0;
-    }
-    MLHashTable(const MLHashTable &other);
-    ~MLHashTable() { clear(); }
-    void clear();
-    Value FindCopy(const Key &key);
-    Value *FindPtr(const Key &key);
-};
+#include "MLHashTable.h"
 #include "MLHashFunGameString.h"
 #include <vector>
 #include "MLGameString.h"
@@ -223,7 +182,7 @@ struct ASTFunctionDecl : ASTDecl {
     ASTStmt *body;
     Type returnType;
 };
-struct InstructionList { static MLGameString GenTmp(const char *); };
+#include "Instruction.h"
 
 static inline __attribute__((always_inline)) SymbolTableEntry *
 FindOrCreate(SymbolTable &symbols, const MLGameString &name)

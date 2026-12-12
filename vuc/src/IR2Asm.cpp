@@ -104,15 +104,7 @@ struct For_Data : Stmt_Data {
 struct Do_Data : Stmt_Data { Ref<Expr_Data> condition; Stmt_Data *body; MLGameString exit; int line; };
 struct If_Data : Stmt_Data { Expr_Data *condition; Stmt_Data *body,*otherwise; int line; };
 }
-class InstructionList {
-public:
-    static MLGameString GenTmp(const char *);
-    static MLGameString GenLabel(const char *);
-    void Add(const char *,...);
-    void AddB(const char *,...);
-    void AddL(const MLGameString &);
-    void AddLineComment(int);
-};
+#include "Instruction.h"
 void GenInlineAsm(MLGameString &,std::vector<AsmVariable> &,InstructionList &);
 static void AssembleAssign(IR::Stmt_Data *,InstructionList &);
 IR::Register Assemble(const IR::Register &,IR::Expr_Data *,InstructionList &);

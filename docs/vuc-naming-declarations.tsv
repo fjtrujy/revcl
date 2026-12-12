@@ -1,0 +1,2081 @@
+enum-review	vuc/src/ScriptParserExactHeader.h:114:17	ASTDecl::Kind	D0	ASTDecl::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:114:23	ASTDecl::Kind	D1	ASTDecl::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:114:29	ASTDecl::Kind	D2	ASTDecl::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:114:35	ASTDecl::Kind	D3	ASTDecl::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:17	ASTStmt::Kind	K0	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:22	ASTStmt::Kind	K1	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:25	ASTStmt::Kind	K2	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:28	ASTStmt::Kind	K3	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:31	ASTStmt::Kind	K4	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:34	ASTStmt::Kind	K5	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:37	ASTStmt::Kind	K6	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:40	ASTStmt::Kind	K7	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:43	ASTStmt::Kind	K8	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:135:46	ASTStmt::Kind	K9	ASTStmt::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:71:24	ASTExpr::Kind	UN	ASTExpr::Kind
+enum-review	vuc/src/ScriptParserExactHeader.h:75:21	ASTBinExpr::Operator	O0	ASTBinExpr::Operator
+enum-review	vuc/src/ScriptParserExactHeader.h:80:21	ASTUnExpr::Operator	O0	ASTUnExpr::Operator
+enum-review	vuc/src/ScriptParserExactHeader.h:92:21	ASTLValExpr::LValKind	L0	ASTLValExpr::LValKind
+enum-review	vuc/src/Translate.cpp:95:38	ASTBinExpr::Operator	Eq	ASTBinExpr::Operator
+enum-review	vuc/src/Translate.cpp:95:47	ASTBinExpr::Operator	Gt	ASTBinExpr::Operator
+enum-review	vuc/src/Translate.cpp:95:51	ASTBinExpr::Operator	Lt	ASTBinExpr::Operator
+enum-review	vuc/src/Translate.cpp:95:70	ASTBinExpr::Operator	Or	ASTBinExpr::Operator
+field	vuc/src/../src/MLGameString.h:10:10	MLGameStringData	temporary	bool
+field	vuc/src/../src/MLGameString.h:15:17	MLTempString	text	const char *
+field	vuc/src/../src/MLGameString.h:42:23	MLGameString	data_	MLGameStringData *
+field	vuc/src/../src/MLGameString.h:7:14	MLGameStringData	hash	unsigned int
+field	vuc/src/../src/MLGameString.h:8:17	MLGameStringData	text	const char *
+field	vuc/src/../src/MLGameString.h:9:14	MLGameStringData	length	unsigned int
+field	vuc/src/AST.cpp:10:9	MatchStack	length	int
+field	vuc/src/AST.cpp:11:9	MatchStack	capacity	int
+field	vuc/src/AST.cpp:12:15	MatchStack	entries	ASTNode **
+field	vuc/src/ASTNode.cpp:13:11	ArenaMem	currentChunk	char *
+field	vuc/src/ASTNodeList.h:11:9	ASTNodeList	length	int
+field	vuc/src/ASTNodeList.h:12:9	ASTNodeList	capacity	int
+field	vuc/src/ASTNodeList.h:13:8	ASTNodeList	entries	T *
+field	vuc/src/Binder.cpp:100:52	ASTLValMemExpr	base	ASTLValExpr *
+field	vuc/src/Binder.cpp:100:59	ASTLValMemExpr	member	ASTLValExpr *
+field	vuc/src/Binder.cpp:105:11	ASTFunCall	vtable	void *
+field	vuc/src/Binder.cpp:105:23	ASTFunCall	line	int
+field	vuc/src/Binder.cpp:110:18	ASTFunCall	callee	ASTLValExpr *
+field	vuc/src/Binder.cpp:111:28	ASTFunCall	arguments	ASTNodeList<ASTExpr *>
+field	vuc/src/Binder.cpp:114:39	ASTIfStmt	condition	ASTExpr *
+field	vuc/src/Binder.cpp:114:59	ASTIfStmt	body	ASTStmt *
+field	vuc/src/Binder.cpp:114:65	ASTIfStmt	otherwise	ASTStmt *
+field	vuc/src/Binder.cpp:115:39	ASTDoStmt	condition	ASTExpr *
+field	vuc/src/Binder.cpp:115:59	ASTDoStmt	body	ASTStmt *
+field	vuc/src/Binder.cpp:115:83	ASTDoStmt	loop	SymbolTableEntry *
+field	vuc/src/Binder.cpp:117:14	ASTForStmt	initial	ASTDecl *
+field	vuc/src/Binder.cpp:117:32	ASTForStmt	condition	ASTExpr *
+field	vuc/src/Binder.cpp:117:52	ASTForStmt	step	ASTStmt *
+field	vuc/src/Binder.cpp:117:58	ASTForStmt	body	ASTStmt *
+field	vuc/src/Binder.cpp:118:23	ASTForStmt	loop	SymbolTableEntry *
+field	vuc/src/Binder.cpp:120:47	ASTAssignStmt	left	ASTLValExpr *
+field	vuc/src/Binder.cpp:120:62	ASTAssignStmt	right	ASTExpr *
+field	vuc/src/Binder.cpp:121:55	ASTBlockStmt	statements	ASTNodeList<ASTStmt *>
+field	vuc/src/Binder.cpp:122:44	ASTCallStmt	call	ASTFunCall *
+field	vuc/src/Binder.cpp:123:41	ASTDeclStmt	decl	ASTDecl *
+field	vuc/src/Binder.cpp:124:43	ASTReturnStmt	value	ASTStmt *
+field	vuc/src/Binder.cpp:124:68	ASTReturnStmt	function	SymbolTableEntry *
+field	vuc/src/Binder.cpp:125:51	ASTBreakStmt	loop	SymbolTableEntry *
+field	vuc/src/Binder.cpp:127:16	MatchStack	capacity	int
+field	vuc/src/Binder.cpp:127:9	MatchStack	length	int
+field	vuc/src/Binder.cpp:128:15	MatchStack	entries	ASTNode **
+field	vuc/src/Binder.cpp:14:42	ASTNode	line	int
+field	vuc/src/Binder.cpp:15:32	ASTStmt	kind	int
+field	vuc/src/Binder.cpp:169:18	ASTVarDecl	name	MLGameString
+field	vuc/src/Binder.cpp:16:32	ASTDecl	kind	int
+field	vuc/src/Binder.cpp:170:10	ASTVarDecl	type	Type
+field	vuc/src/Binder.cpp:171:14	ASTVarDecl	initializer	ASTStmt *
+field	vuc/src/Binder.cpp:172:23	ASTVarDecl	entry	SymbolTableEntry *
+field	vuc/src/Binder.cpp:176:18	ASTFuncDecl	name	MLGameString
+field	vuc/src/Binder.cpp:177:30	ASTFuncDecl	parameters	ASTNodeList<ASTVarDecl *>
+field	vuc/src/Binder.cpp:178:23	ASTFuncDecl	entry	SymbolTableEntry *
+field	vuc/src/Binder.cpp:178:30	ASTFuncDecl	result	SymbolTableEntry *
+field	vuc/src/Binder.cpp:181:18	ASTFunctionDecl	signature	ASTFuncDecl *
+field	vuc/src/Binder.cpp:182:14	ASTFunctionDecl	body	ASTStmt *
+field	vuc/src/Binder.cpp:183:10	ASTFunctionDecl	returnType	Type
+field	vuc/src/Binder.cpp:21:44	ASTNodeList	length	int
+field	vuc/src/Binder.cpp:21:51	ASTNodeList	capacity	int
+field	vuc/src/Binder.cpp:21:64	ASTNodeList	entries	T *
+field	vuc/src/Binder.cpp:24:14	Type	flags	unsigned int
+field	vuc/src/Binder.cpp:24:20	Type	component	unsigned int
+field	vuc/src/Binder.cpp:24:30	Type	width	unsigned int
+field	vuc/src/Binder.cpp:25:10	Type	isParameter	bool
+field	vuc/src/Binder.cpp:25:22	Type	indirect	bool
+field	vuc/src/Binder.cpp:25:31	Type	property2	bool
+field	vuc/src/Binder.cpp:25:41	Type	property3	bool
+field	vuc/src/Binder.cpp:511:11	ASTModule	vtable	void *
+field	vuc/src/Binder.cpp:511:23	ASTModule	line	int
+field	vuc/src/Binder.cpp:515:28	ASTModule	globals	ASTNodeList<MLGameString>
+field	vuc/src/Binder.cpp:515:62	ASTModule	variables	ASTNodeList<ASTVarDecl *>
+field	vuc/src/Binder.cpp:515:95	ASTModule	declarations	ASTNodeList<ASTDecl *>
+field	vuc/src/Binder.cpp:68:10	SymbolTableEntry	type	Type
+field	vuc/src/Binder.cpp:68:15	SymbolTableEntry	returnType	Type
+field	vuc/src/Binder.cpp:69:18	SymbolTableEntry	name	MLGameString
+field	vuc/src/Binder.cpp:70:23	SymbolTableEntry	params	std::vector<Type>
+field	vuc/src/Binder.cpp:71:18	SymbolTableEntry	registerName	MLGameString
+field	vuc/src/Binder.cpp:78:24	SymbolTable	scopes	std::vector<Scope>
+field	vuc/src/Binder.cpp:86:9	ASTExpr	kind	int
+field	vuc/src/Binder.cpp:87:14	ASTExpr	exprFields	unsigned int[4]
+field	vuc/src/Binder.cpp:90:9	ASTLValExpr	lvalueKind	int
+field	vuc/src/Binder.cpp:91:23	ASTLValExpr	entry	SymbolTableEntry *
+field	vuc/src/Binder.cpp:94:40	ASTBinExpr	left	ASTExpr *
+field	vuc/src/Binder.cpp:94:46	ASTBinExpr	right	ASTExpr *
+field	vuc/src/Binder.cpp:95:39	ASTUnExpr	operand	ASTExpr *
+field	vuc/src/Binder.cpp:97:47	ASTFunCallExpr	call	ASTFunCall *
+field	vuc/src/Binder.cpp:98:51	ASTLValIDExpr	name	MLGameString
+field	vuc/src/Binder.cpp:99:54	ASTLValArrayExpr	base	ASTLValExpr *
+field	vuc/src/Binder.cpp:99:69	ASTLValArrayExpr	index	ASTExpr *
+field	vuc/src/Canonize2.cpp:100:18	IR::ConstLit_Data	name	MLGameString
+field	vuc/src/Canonize2.cpp:104:16	IR::ConstExpr_Data	type	IR::Type_Data *
+field	vuc/src/Canonize2.cpp:105:16	IR::ConstExpr_Data	expr	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:110:57	IR::Stmt_Data	kind	int
+field	vuc/src/Canonize2.cpp:111:61	IR::Fragment_Data	kind	int
+field	vuc/src/Canonize2.cpp:112:57	IR::FragConstant_Data	name	MLGameString
+field	vuc/src/Canonize2.cpp:112:63	IR::FragConstant_Data	output	MLGameString
+field	vuc/src/Canonize2.cpp:113:57	IR::FragFunction_Data	name	MLGameString
+field	vuc/src/Canonize2.cpp:115:31	IR::FragFunction_Data	parameters	ASTNodeList<MLGameString>
+field	vuc/src/Canonize2.cpp:119:16	IR::FragFunction_Data	stmt	IR::Stmt_Data *
+field	vuc/src/Canonize2.cpp:11:13	MLHashTable::Node	key	Key
+field	vuc/src/Canonize2.cpp:122:11	IR::Module_Data	tag	void *
+field	vuc/src/Canonize2.cpp:126:9	IR::Module_Data	flag	int
+field	vuc/src/Canonize2.cpp:127:34	IR::Module_Data	fragments	ASTNodeList<IR::Fragment_Data *>
+field	vuc/src/Canonize2.cpp:129:42	IR::Seq_Data	first	IR::Stmt_Data *
+field	vuc/src/Canonize2.cpp:129:50	IR::Seq_Data	second	IR::Stmt_Data *
+field	vuc/src/Canonize2.cpp:12:18	MLHashTable::Node	hash	unsigned int
+field	vuc/src/Canonize2.cpp:131:11	IR::FunCallStmt_Data	call	void *
+field	vuc/src/Canonize2.cpp:132:28	IR::FunCallStmt_Data::Arguments	length	int
+field	vuc/src/Canonize2.cpp:132:36	IR::FunCallStmt_Data::Arguments	capacity	int
+field	vuc/src/Canonize2.cpp:132:58	IR::FunCallStmt_Data::Arguments	entries	IR::Expr_Data **
+field	vuc/src/Canonize2.cpp:132:69	IR::FunCallStmt_Data	args	struct Arguments
+field	vuc/src/Canonize2.cpp:134:45	IR::Assign_Data	lhs	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:134:51	IR::Assign_Data	rhs	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:136:16	IR::For_Data	initial	IR::Stmt_Data *
+field	vuc/src/Canonize2.cpp:136:36	IR::For_Data	condition	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:136:58	IR::For_Data	step	IR::Stmt_Data *
+field	vuc/src/Canonize2.cpp:136:65	IR::For_Data	body	IR::Stmt_Data *
+field	vuc/src/Canonize2.cpp:138:41	IR::Do_Data	condition	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:138:63	IR::Do_Data	body	IR::Stmt_Data *
+field	vuc/src/Canonize2.cpp:139:41	IR::If_Data	condition	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:139:63	IR::If_Data	body	IR::Stmt_Data *
+field	vuc/src/Canonize2.cpp:139:70	IR::If_Data	otherwise	IR::Stmt_Data *
+field	vuc/src/Canonize2.cpp:13:15	MLHashTable::Node	value	Value
+field	vuc/src/Canonize2.cpp:14:15	MLHashTable::Node	next	MLHashTable::Node *
+field	vuc/src/Canonize2.cpp:17:11	MLHashTable	heads	MLHashTable::Node *[Buckets]
+field	vuc/src/Canonize2.cpp:192:20	LiteralCopy	copy	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:37:9	IR::Type_Data	kind	int
+field	vuc/src/Canonize2.cpp:45:9	IR::Operator_Data	kind	int
+field	vuc/src/Canonize2.cpp:49:16	IR::Add_Data	type	IR::Type_Data *
+field	vuc/src/Canonize2.cpp:55:9	IR::UnOperator_Data	kind	int
+field	vuc/src/Canonize2.cpp:60:9	IR::Expr_Data	kind	int
+field	vuc/src/Canonize2.cpp:64:11	IR::FunCall_Data	call	void *
+field	vuc/src/Canonize2.cpp:65:30	IR::FunCall_Data	arguments	ASTNodeList<IR::Expr_Data *>
+field	vuc/src/Canonize2.cpp:68:11	IR::Mem_Data	memory	void *
+field	vuc/src/Canonize2.cpp:69:16	IR::Mem_Data	address	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:79:18	IR::IndReg_Data	name	MLGameString
+field	vuc/src/Canonize2.cpp:80:22	IR::IndReg_Data	channels	IR::RegisterTypeWord
+field	vuc/src/Canonize2.cpp:81:16	IR::IndReg_Data	index	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:84:18	IR::Reg_Data	name	MLGameString
+field	vuc/src/Canonize2.cpp:85:22	IR::Reg_Data	channels	IR::RegisterTypeWord
+field	vuc/src/Canonize2.cpp:90:16	IR::UnOp_Data	expr	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:95:16	IR::BinOp_Data	left	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:95:23	IR::BinOp_Data	right	IR::Expr_Data *
+field	vuc/src/IR2Asm.cpp:100:16	IR::For_Data	step	IR::Stmt_Data *
+field	vuc/src/IR2Asm.cpp:100:22	IR::For_Data	body	IR::Stmt_Data *
+field	vuc/src/IR2Asm.cpp:101:18	IR::For_Data	exit	MLGameString
+field	vuc/src/IR2Asm.cpp:102:9	IR::For_Data	line	int
+field	vuc/src/IR2Asm.cpp:104:45	IR::Do_Data	condition	Ref<IR::Expr_Data>
+field	vuc/src/IR2Asm.cpp:104:67	IR::Do_Data	body	IR::Stmt_Data *
+field	vuc/src/IR2Asm.cpp:104:86	IR::Do_Data	exit	MLGameString
+field	vuc/src/IR2Asm.cpp:104:96	IR::Do_Data	line	int
+field	vuc/src/IR2Asm.cpp:105:41	IR::If_Data	condition	IR::Expr_Data *
+field	vuc/src/IR2Asm.cpp:105:63	IR::If_Data	body	IR::Stmt_Data *
+field	vuc/src/IR2Asm.cpp:105:69	IR::If_Data	otherwise	IR::Stmt_Data *
+field	vuc/src/IR2Asm.cpp:105:84	IR::If_Data	line	int
+field	vuc/src/IR2Asm.cpp:10:16	ASTNodeList	capacity	int
+field	vuc/src/IR2Asm.cpp:10:29	ASTNodeList	entries	T *
+field	vuc/src/IR2Asm.cpp:10:9	ASTNodeList	length	int
+field	vuc/src/IR2Asm.cpp:121:9	IR::Fragment_Data	kind	int
+field	vuc/src/IR2Asm.cpp:122:18	IR::Fragment_Data	name	MLGameString
+field	vuc/src/IR2Asm.cpp:125:18	IR::AssignmentFragment_Data	value	MLGameString
+field	vuc/src/IR2Asm.cpp:128:31	IR::MacroFragment_Data	parameters	ASTNodeList<MLGameString>
+field	vuc/src/IR2Asm.cpp:129:16	IR::MacroFragment_Data	body	IR::Stmt_Data *
+field	vuc/src/IR2Asm.cpp:130:18	IR::MacroFragment_Data	endingLabel	MLGameString
+field	vuc/src/IR2Asm.cpp:34:57	IR::Type_Data	kind	int
+field	vuc/src/IR2Asm.cpp:35:42	IR::Array_Data	inner	IR::Type_Data *
+field	vuc/src/IR2Asm.cpp:35:58	IR::Array_Data	count	unsigned int
+field	vuc/src/IR2Asm.cpp:38:14	IR::Float4_Data	channel	unsigned int
+field	vuc/src/IR2Asm.cpp:38:22	IR::Float4_Data	width	unsigned int
+field	vuc/src/IR2Asm.cpp:46:40	IR::Float_Data	width	unsigned int
+field	vuc/src/IR2Asm.cpp:477:11	IR::Module_Data	tag	void *
+field	vuc/src/IR2Asm.cpp:47:61	IR::Operator_Data	kind	int
+field	vuc/src/IR2Asm.cpp:481:9	IR::Module_Data	error	int
+field	vuc/src/IR2Asm.cpp:482:34	IR::Module_Data	fragments	ASTNodeList<IR::Fragment_Data *>
+field	vuc/src/IR2Asm.cpp:48:44	IR::Sub_Data	type	IR::Type_Data *
+field	vuc/src/IR2Asm.cpp:49:57	IR::Expr_Data	kind	int
+field	vuc/src/IR2Asm.cpp:50:63	IR::UnOperator_Data	kind	int
+field	vuc/src/IR2Asm.cpp:51:46	IR::Neg_Data	type	IR::Type_Data *
+field	vuc/src/IR2Asm.cpp:52:50	IR::IntCast_Data	type	IR::Type_Data *
+field	vuc/src/IR2Asm.cpp:53:62	IR::UnOp_Data	expr	IR::Expr_Data *
+field	vuc/src/IR2Asm.cpp:55:35	IR::BinOp_Data	left	IR::Expr_Data *
+field	vuc/src/IR2Asm.cpp:55:41	IR::BinOp_Data	right	IR::Expr_Data *
+field	vuc/src/IR2Asm.cpp:58:40	IR::Mem_Data	type	IR::Type_Data *
+field	vuc/src/IR2Asm.cpp:58:57	IR::Mem_Data	address	IR::Expr_Data *
+field	vuc/src/IR2Asm.cpp:60:18	IR::Reg_Data	name	MLGameString
+field	vuc/src/IR2Asm.cpp:60:35	IR::Reg_Data	type	IR::Type_Data *
+field	vuc/src/IR2Asm.cpp:64:16	IR::ConstExpr_Data	type	IR::Type_Data *
+field	vuc/src/IR2Asm.cpp:64:33	IR::ConstExpr_Data	expr	IR::Expr_Data *
+field	vuc/src/IR2Asm.cpp:68:47	IR::ConstLit_Data	value	MLGameString
+field	vuc/src/IR2Asm.cpp:69:27	IR::FunCallInfo	registerReturn	bool
+field	vuc/src/IR2Asm.cpp:69:61	IR::FunCallInfo	format	ASTNodeList<bool>
+field	vuc/src/IR2Asm.cpp:69:91	IR::FunCallInfo	parameterFlags	ASTNodeList<unsigned int>
+field	vuc/src/IR2Asm.cpp:70:46	IR::FunCall_Data	name	MLGameString
+field	vuc/src/IR2Asm.cpp:70:77	IR::FunCall_Data	args	ASTNodeList<IR::Expr_Data *>
+field	vuc/src/IR2Asm.cpp:70:95	IR::FunCall_Data	info	IR::FunCallInfo
+field	vuc/src/IR2Asm.cpp:72:18	IR::Register	name	MLGameString
+field	vuc/src/IR2Asm.cpp:72:33	IR::Register	channels	unsigned int
+field	vuc/src/IR2Asm.cpp:86:57	IR::Stmt_Data	kind	int
+field	vuc/src/IR2Asm.cpp:87:44	IR::Asm_Data	text	MLGameString
+field	vuc/src/IR2Asm.cpp:87:75	IR::Asm_Data	variables	std::vector<AsmVariable>
+field	vuc/src/IR2Asm.cpp:87:90	IR::Asm_Data	line	int
+field	vuc/src/IR2Asm.cpp:88:42	IR::Seq_Data	first	IR::Stmt_Data *
+field	vuc/src/IR2Asm.cpp:88:49	IR::Seq_Data	second	IR::Stmt_Data *
+field	vuc/src/IR2Asm.cpp:89:45	IR::Jump_Data	label	MLGameString
+field	vuc/src/IR2Asm.cpp:89:56	IR::Jump_Data	line	int
+field	vuc/src/IR2Asm.cpp:91:18	IR::FunCallStmt_Data	name	MLGameString
+field	vuc/src/IR2Asm.cpp:92:30	IR::FunCallStmt_Data	args	ASTNodeList<IR::Expr_Data *>
+field	vuc/src/IR2Asm.cpp:93:17	IR::FunCallStmt_Data	info	IR::FunCallInfo
+field	vuc/src/IR2Asm.cpp:94:9	IR::FunCallStmt_Data	line	int
+field	vuc/src/IR2Asm.cpp:96:45	IR::Assign_Data	left	IR::Expr_Data *
+field	vuc/src/IR2Asm.cpp:96:51	IR::Assign_Data	right	IR::Expr_Data *
+field	vuc/src/IR2Asm.cpp:96:62	IR::Assign_Data	line	int
+field	vuc/src/IR2Asm.cpp:98:16	IR::For_Data	initial	IR::Stmt_Data *
+field	vuc/src/IR2Asm.cpp:99:16	IR::For_Data	condition	IR::Expr_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:10:57	IR::Type_Data	kind	int
+field	vuc/src/IR2AsmBinExpr.cpp:13:42	IR::Float_Data	width	unsigned int
+field	vuc/src/IR2AsmBinExpr.cpp:14:43	IR::Float4_Data	channels	unsigned int
+field	vuc/src/IR2AsmBinExpr.cpp:14:53	IR::Float4_Data	width	unsigned int
+field	vuc/src/IR2AsmBinExpr.cpp:15:61	IR::Operator_Data	kind	int
+field	vuc/src/IR2AsmBinExpr.cpp:16:56	IR::TypedOperator_Data	type	IR::Type_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:17:46	IR::Sub_Data	type	IR::Type_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:18:57	IR::Expr_Data	kind	int
+field	vuc/src/IR2AsmBinExpr.cpp:19:63	IR::UnOperator_Data	kind	int
+field	vuc/src/IR2AsmBinExpr.cpp:20:48	IR::Neg_Data	type	IR::Type_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:21:52	IR::IntCast_Data	type	IR::Type_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:22:64	IR::UnOp_Data	expr	IR::Expr_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:24:35	IR::BinOp_Data	left	IR::Expr_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:24:42	IR::BinOp_Data	right	IR::Expr_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:27:42	IR::Mem_Data	type	IR::Type_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:27:59	IR::Mem_Data	address	IR::Expr_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:29:18	IR::Reg_Data	name	MLGameString
+field	vuc/src/IR2AsmBinExpr.cpp:29:35	IR::Reg_Data	type	IR::Type_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:33:16	IR::ConstExpr_Data	type	IR::Type_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:33:33	IR::ConstExpr_Data	expr	IR::Expr_Data *
+field	vuc/src/IR2AsmBinExpr.cpp:37:49	IR::ConstLit_Data	value	MLGameString
+field	vuc/src/IR2AsmBinExpr.cpp:38:100	IR::FunCallInfo	parameterFlags	ASTNodeList<unsigned int>
+field	vuc/src/IR2AsmBinExpr.cpp:38:27	IR::FunCallInfo	registerReturn	bool
+field	vuc/src/IR2AsmBinExpr.cpp:38:70	IR::FunCallInfo	format	ASTNodeList<unsigned char>
+field	vuc/src/IR2AsmBinExpr.cpp:39:48	IR::FunCall_Data	name	MLGameString
+field	vuc/src/IR2AsmBinExpr.cpp:39:79	IR::FunCall_Data	args	ASTNodeList<IR::Expr_Data *>
+field	vuc/src/IR2AsmBinExpr.cpp:39:97	IR::FunCall_Data	info	IR::FunCallInfo
+field	vuc/src/IR2AsmBinExpr.cpp:41:18	IR::Register	name	MLGameString
+field	vuc/src/IR2AsmBinExpr.cpp:41:33	IR::Register	channels	unsigned int
+field	vuc/src/IR2AsmBinExpr.cpp:7:44	ASTNodeList	length	int
+field	vuc/src/IR2AsmBinExpr.cpp:7:52	ASTNodeList	capacity	int
+field	vuc/src/IR2AsmBinExpr.cpp:7:65	ASTNodeList	entries	T *
+field	vuc/src/InlineAsm.cpp:11:14	AsmVariable	offset	unsigned int
+field	vuc/src/InlineAsm.cpp:12:23	AsmVariable	symbol	SymbolTableEntry *
+field	vuc/src/InlineAsm.cpp:18:18	ASTAsmStmt	source	MLGameString
+field	vuc/src/InlineAsm.cpp:19:30	ASTAsmStmt	variables	std::vector<AsmVariable>
+field	vuc/src/InlineAsm.cpp:26:10	ScannerBuffer	bytes	char[1024]
+field	vuc/src/InlineAsm.cpp:7:36	SymbolTableEntry	fieldsBeforeRegisterName	unsigned int[12]
+field	vuc/src/InlineAsm.cpp:7:79	SymbolTableEntry	registerName	MLGameString
+field	vuc/src/Instruction.cpp:17:11	InstrArena	currentChunk	char *
+field	vuc/src/Instruction.h:21:18	Instruction	text	MLGameString
+field	vuc/src/Instruction.h:22:9	Instruction	sourceLine	int
+field	vuc/src/Instruction.h:23:9	Instruction	kind	int
+field	vuc/src/Instruction.h:40:32	InstructionList	instructions_	std::vector<Instruction *>
+field	vuc/src/Instruction.h:41:45	InstructionList	sourceLines	MLHashTable<int, int, MLHashFun<int>, 513>
+field	vuc/src/ListFile.h:15:30	ListFile	lines_	std::vector<std::string>
+field	vuc/src/MLGameString.cpp:106:10	MLTempStringData	bytes_	char[12224]
+field	vuc/src/MLGameString.cpp:107:14	MLTempStringData	used_	unsigned int
+field	vuc/src/MLGameString.cpp:112:17	MLTempString	text	const char *
+field	vuc/src/MLGameString.cpp:16:14	MLGameStringData	hash	unsigned int
+field	vuc/src/MLGameString.cpp:17:17	MLGameStringData	text	const char *
+field	vuc/src/MLGameString.cpp:18:14	MLGameStringData	length	unsigned int
+field	vuc/src/MLGameString.cpp:19:10	MLGameStringData	temporary	bool
+field	vuc/src/MLGameString.cpp:31:23	MLGameString	data_	MLGameStringData *
+field	vuc/src/MLGameString.cpp:43:13	MLHashTable::Node	key	Key
+field	vuc/src/MLGameString.cpp:44:18	MLHashTable::Node	hash	unsigned int
+field	vuc/src/MLGameString.cpp:45:15	MLHashTable::Node	value	Value
+field	vuc/src/MLGameString.cpp:46:15	MLHashTable::Node	next	MLHashTable::Node *
+field	vuc/src/MLGameString.cpp:78:11	MLHashTable	heads	MLHashTable::Node *[Buckets]
+field	vuc/src/MLGameString.cpp:89:14	MLGameStringTable	count_	unsigned int
+field	vuc/src/MLGameString.cpp:90:14	MLGameStringTable	used_	unsigned int
+field	vuc/src/MLGameString.h:10:10	MLGameStringData	temporary	bool
+field	vuc/src/MLGameString.h:15:17	MLTempString	text	const char *
+field	vuc/src/MLGameString.h:42:23	MLGameString	data_	MLGameStringData *
+field	vuc/src/MLGameString.h:7:14	MLGameStringData	hash	unsigned int
+field	vuc/src/MLGameString.h:8:17	MLGameStringData	text	const char *
+field	vuc/src/MLGameString.h:9:14	MLGameStringData	length	unsigned int
+field	vuc/src/MLHashTable.h:10:18	MLHashTable::Node	hash	unsigned int
+field	vuc/src/MLHashTable.h:11:15	MLHashTable::Node	value	Value
+field	vuc/src/MLHashTable.h:12:15	MLHashTable::Node	next	MLHashTable::Node *
+field	vuc/src/MLHashTable.h:36:11	MLHashTable	heads	MLHashTable::Node *[Buckets]
+field	vuc/src/MLHashTable.h:9:13	MLHashTable::Node	key	Key
+field	vuc/src/Printer.cpp:10:14	ASTExpr	exprFields	unsigned int[4]
+field	vuc/src/Printer.cpp:13:9	ASTLValExpr	lvalueKind	int
+field	vuc/src/Printer.cpp:14:23	ASTLValExpr	entry	SymbolTableEntry *
+field	vuc/src/Printer.cpp:19:16	MatchStack	capacity	int
+field	vuc/src/Printer.cpp:19:9	MatchStack	length	int
+field	vuc/src/Printer.cpp:20:15	MatchStack	entries	ASTNode **
+field	vuc/src/Printer.cpp:278:10	ASTModule	reserved_	char[32]
+field	vuc/src/Printer.cpp:279:28	ASTModule	declarations_	ASTNodeList<ASTDecl *>
+field	vuc/src/Printer.cpp:40:40	ASTBinExpr	left	ASTExpr *
+field	vuc/src/Printer.cpp:40:46	ASTBinExpr	right	ASTExpr *
+field	vuc/src/Printer.cpp:41:39	ASTUnExpr	operand	ASTExpr *
+field	vuc/src/Printer.cpp:42:49	ASTConstValExpr	value	MLGameString
+field	vuc/src/Printer.cpp:43:44	ASTFunCall	callee	ASTLValExpr *
+field	vuc/src/Printer.cpp:43:75	ASTFunCall	arguments	ASTNodeList<ASTExpr *>
+field	vuc/src/Printer.cpp:44:47	ASTFunCallExpr	call	ASTFunCall *
+field	vuc/src/Printer.cpp:4:44	ASTNodeList	length	int
+field	vuc/src/Printer.cpp:4:51	ASTNodeList	capacity	int
+field	vuc/src/Printer.cpp:4:64	ASTNodeList	entries	T *
+field	vuc/src/Printer.cpp:50:32	ASTStmt	kind	int
+field	vuc/src/Printer.cpp:51:39	ASTIfStmt	condition	ASTExpr *
+field	vuc/src/Printer.cpp:51:59	ASTIfStmt	body	ASTStmt *
+field	vuc/src/Printer.cpp:51:65	ASTIfStmt	alternate	ASTStmt *
+field	vuc/src/Printer.cpp:52:39	ASTDoStmt	condition	ASTExpr *
+field	vuc/src/Printer.cpp:52:59	ASTDoStmt	body	ASTStmt *
+field	vuc/src/Printer.cpp:53:40	ASTForStmt	initial	ASTDecl *
+field	vuc/src/Printer.cpp:53:58	ASTForStmt	condition	ASTExpr *
+field	vuc/src/Printer.cpp:53:78	ASTForStmt	step	ASTStmt *
+field	vuc/src/Printer.cpp:53:84	ASTForStmt	body	ASTStmt *
+field	vuc/src/Printer.cpp:54:47	ASTAssignStmt	target	ASTLValExpr *
+field	vuc/src/Printer.cpp:54:64	ASTAssignStmt	value	ASTExpr *
+field	vuc/src/Printer.cpp:55:56	ASTBlockStmt	statements	ASTNodeList<ASTStmt *>
+field	vuc/src/Printer.cpp:56:47	ASTFunCallStmt	call	ASTFunCall *
+field	vuc/src/Printer.cpp:57:44	ASTVarDeclStmt	declaration	ASTDecl *
+field	vuc/src/Printer.cpp:58:32	ASTDecl	kind	int
+field	vuc/src/Printer.cpp:60:45	ASTFuncDecl	name	MLGameString
+field	vuc/src/Printer.cpp:60:77	ASTFuncDecl	parameters	ASTNodeList<ASTVarDecl *>
+field	vuc/src/Printer.cpp:61:63	ASTFunctionDecl	body	ASTStmt *
+field	vuc/src/Printer.cpp:63:18	ASTLValIDExpr	name	MLGameString
+field	vuc/src/Printer.cpp:66:18	ASTLValMemExpr	base	ASTLValExpr *
+field	vuc/src/Printer.cpp:67:18	ASTLValMemExpr	member	ASTLValExpr *
+field	vuc/src/Printer.cpp:70:18	ASTLValArrayExpr	base	ASTLValExpr *
+field	vuc/src/Printer.cpp:71:14	ASTLValArrayExpr	index	ASTExpr *
+field	vuc/src/Printer.cpp:7:42	ASTNode	line	int
+field	vuc/src/Printer.cpp:9:9	ASTExpr	kind	int
+field	vuc/src/ScriptParserExactHeader.h:101:18	ASTLValArrayExpr	base	ASTLValExpr *
+field	vuc/src/ScriptParserExactHeader.h:101:33	ASTLValArrayExpr	index	ASTExpr *
+field	vuc/src/ScriptParserExactHeader.h:105:18	ASTLValMemExpr	base	ASTLValExpr *
+field	vuc/src/ScriptParserExactHeader.h:105:24	ASTLValMemExpr	member	ASTLValExpr *
+field	vuc/src/ScriptParserExactHeader.h:109:17	ASTFunCallExpr	call	ASTFunCall *
+field	vuc/src/ScriptParserExactHeader.h:114:42	ASTDecl	kind	enum Kind
+field	vuc/src/ScriptParserExactHeader.h:118:18	ASTVarDecl	name	MLGameString
+field	vuc/src/ScriptParserExactHeader.h:118:29	ASTVarDecl	type	Type
+field	vuc/src/ScriptParserExactHeader.h:118:44	ASTVarDecl	initializer	ASTStmt *
+field	vuc/src/ScriptParserExactHeader.h:118:75	ASTVarDecl	entry	SymbolTableEntry *
+field	vuc/src/ScriptParserExactHeader.h:123:18	ASTArrayVarDecl	length	MLGameString
+field	vuc/src/ScriptParserExactHeader.h:127:18	ASTFuncDecl	name	MLGameString
+field	vuc/src/ScriptParserExactHeader.h:127:50	ASTFuncDecl	parameters	ASTNodeList<ASTVarDecl *>
+field	vuc/src/ScriptParserExactHeader.h:127:80	ASTFuncDecl	entry	SymbolTableEntry *
+field	vuc/src/ScriptParserExactHeader.h:127:87	ASTFuncDecl	result	SymbolTableEntry *
+field	vuc/src/ScriptParserExactHeader.h:131:18	ASTFunctionDecl	signature	ASTFuncDecl *
+field	vuc/src/ScriptParserExactHeader.h:131:38	ASTFunctionDecl	body	ASTStmt *
+field	vuc/src/ScriptParserExactHeader.h:131:49	ASTFunctionDecl	returnType	Type
+field	vuc/src/ScriptParserExactHeader.h:135:51	ASTStmt	kind	enum Kind
+field	vuc/src/ScriptParserExactHeader.h:139:14	ASTIfStmt	condition	ASTExpr *
+field	vuc/src/ScriptParserExactHeader.h:139:34	ASTIfStmt	body	ASTStmt *
+field	vuc/src/ScriptParserExactHeader.h:139:40	ASTIfStmt	otherwise	ASTStmt *
+field	vuc/src/ScriptParserExactHeader.h:143:14	ASTDoStmt	condition	ASTExpr *
+field	vuc/src/ScriptParserExactHeader.h:143:34	ASTDoStmt	body	ASTStmt *
+field	vuc/src/ScriptParserExactHeader.h:143:58	ASTDoStmt	loop	SymbolTableEntry *
+field	vuc/src/ScriptParserExactHeader.h:147:14	ASTForStmt	initial	ASTDecl *
+field	vuc/src/ScriptParserExactHeader.h:147:32	ASTForStmt	condition	ASTExpr *
+field	vuc/src/ScriptParserExactHeader.h:147:52	ASTForStmt	step	ASTStmt *
+field	vuc/src/ScriptParserExactHeader.h:147:58	ASTForStmt	body	ASTStmt *
+field	vuc/src/ScriptParserExactHeader.h:147:82	ASTForStmt	loop	SymbolTableEntry *
+field	vuc/src/ScriptParserExactHeader.h:151:18	ASTAssignStmt	left	ASTLValExpr *
+field	vuc/src/ScriptParserExactHeader.h:151:33	ASTAssignStmt	right	ASTExpr *
+field	vuc/src/ScriptParserExactHeader.h:151:45	ASTAssignStmt	type	Type
+field	vuc/src/ScriptParserExactHeader.h:151:56	ASTAssignStmt	allowConstant	bool
+field	vuc/src/ScriptParserExactHeader.h:155:28	ASTBlockStmt	statements	ASTNodeList<ASTStmt *>
+field	vuc/src/ScriptParserExactHeader.h:159:17	ASTFunCallStmt	call	ASTFunCall *
+field	vuc/src/ScriptParserExactHeader.h:163:14	ASTVarDeclStmt	decl	ASTDecl *
+field	vuc/src/ScriptParserExactHeader.h:167:14	ASTReturnStmt	value	ASTStmt *
+field	vuc/src/ScriptParserExactHeader.h:167:39	ASTReturnStmt	function	SymbolTableEntry *
+field	vuc/src/ScriptParserExactHeader.h:16:14	Type	flags	unsigned int
+field	vuc/src/ScriptParserExactHeader.h:16:20	Type	component	unsigned int
+field	vuc/src/ScriptParserExactHeader.h:16:30	Type	width	unsigned int
+field	vuc/src/ScriptParserExactHeader.h:172:23	ASTBreakStmt	loop	SymbolTableEntry *
+field	vuc/src/ScriptParserExactHeader.h:175:31	AsmVariable	offset	unsigned int
+field	vuc/src/ScriptParserExactHeader.h:175:57	AsmVariable	entry	SymbolTableEntry *
+field	vuc/src/ScriptParserExactHeader.h:177:18	ASTAsmStmt	text	MLGameString
+field	vuc/src/ScriptParserExactHeader.h:177:49	ASTAsmStmt	variables	std::vector<AsmVariable>
+field	vuc/src/ScriptParserExactHeader.h:17:10	Type	isParameter	bool
+field	vuc/src/ScriptParserExactHeader.h:17:22	Type	constant	bool
+field	vuc/src/ScriptParserExactHeader.h:17:31	Type	unsized	bool
+field	vuc/src/ScriptParserExactHeader.h:17:39	Type	unsignedValue	bool
+field	vuc/src/ScriptParserExactHeader.h:185:101	ParserValue	stmt	ASTStmt *
+field	vuc/src/ScriptParserExactHeader.h:185:116	ParserValue	decl	ASTDecl *
+field	vuc/src/ScriptParserExactHeader.h:185:134	ParserValue	var	ASTVarDecl *
+field	vuc/src/ScriptParserExactHeader.h:185:152	ParserValue	func	ASTFuncDecl *
+field	vuc/src/ScriptParserExactHeader.h:185:175	ParserValue	function	ASTFunctionDecl *
+field	vuc/src/ScriptParserExactHeader.h:185:197	ParserValue	call	ASTFunCall *
+field	vuc/src/ScriptParserExactHeader.h:185:228	ParserValue	exprs	ASTNodeList<ASTExpr *> *
+field	vuc/src/ScriptParserExactHeader.h:185:260	ParserValue	stmts	ASTNodeList<ASTStmt *> *
+field	vuc/src/ScriptParserExactHeader.h:185:27	ParserValue	value	void *
+field	vuc/src/ScriptParserExactHeader.h:185:295	ParserValue	vars	ASTNodeList<ASTVarDecl *> *
+field	vuc/src/ScriptParserExactHeader.h:185:334	ParserValue	functions	ASTNodeList<ASTFunctionDecl *> *
+field	vuc/src/ScriptParserExactHeader.h:185:373	ParserValue	imports	ASTNodeList<MLGameString> *
+field	vuc/src/ScriptParserExactHeader.h:185:40	ParserValue	text	char *
+field	vuc/src/ScriptParserExactHeader.h:185:52	ParserValue	type	Type *
+field	vuc/src/ScriptParserExactHeader.h:185:67	ParserValue	expr	ASTExpr *
+field	vuc/src/ScriptParserExactHeader.h:185:86	ParserValue	lval	ASTLValExpr *
+field	vuc/src/ScriptParserExactHeader.h:21:16	ASTNodeList	capacity	int
+field	vuc/src/ScriptParserExactHeader.h:21:29	ASTNodeList	entries	T *
+field	vuc/src/ScriptParserExactHeader.h:21:9	ASTNodeList	length	int
+field	vuc/src/ScriptParserExactHeader.h:53:9	ASTNode	line	int
+field	vuc/src/ScriptParserExactHeader.h:61:31	ASTModule	imports	ASTNodeList<MLGameString>
+field	vuc/src/ScriptParserExactHeader.h:62:31	ASTModule	constants	ASTNodeList<ASTVarDecl *>
+field	vuc/src/ScriptParserExactHeader.h:63:36	ASTModule	functions	ASTNodeList<ASTFunctionDecl *>
+field	vuc/src/ScriptParserExactHeader.h:67:18	ASTFunCall	callee	ASTLValExpr *
+field	vuc/src/ScriptParserExactHeader.h:67:49	ASTFunCall	args	ASTNodeList<ASTExpr *>
+field	vuc/src/ScriptParserExactHeader.h:71:56	ASTExpr	kind	enum Kind
+field	vuc/src/ScriptParserExactHeader.h:71:67	ASTExpr	type	Type
+field	vuc/src/ScriptParserExactHeader.h:76:14	ASTBinExpr	left	ASTExpr *
+field	vuc/src/ScriptParserExactHeader.h:76:20	ASTBinExpr	right	ASTExpr *
+field	vuc/src/ScriptParserExactHeader.h:76:45	ASTBinExpr	operandType	Type
+field	vuc/src/ScriptParserExactHeader.h:81:14	ASTUnExpr	operand	ASTExpr *
+field	vuc/src/ScriptParserExactHeader.h:81:41	ASTUnExpr	operandType	Type
+field	vuc/src/ScriptParserExactHeader.h:85:18	ASTConstValExpr	value	MLGameString
+field	vuc/src/ScriptParserExactHeader.h:85:29	ASTConstValExpr	literalIndex	int
+field	vuc/src/ScriptParserExactHeader.h:93:14	ASTLValExpr	lvalKind	ASTLValExpr::LValKind
+field	vuc/src/ScriptParserExactHeader.h:93:42	ASTLValExpr	entry	SymbolTableEntry *
+field	vuc/src/ScriptParserExactHeader.h:97:18	ASTLValIDExpr	name	MLGameString
+field	vuc/src/Semant.cpp:100:15	MatchStack	entries	ASTNode **
+field	vuc/src/Semant.cpp:126:17	ASTNodeList	capacity	int
+field	vuc/src/Semant.cpp:126:9	ASTNodeList	length	int
+field	vuc/src/Semant.cpp:127:8	ASTNodeList	entries	T *
+field	vuc/src/Semant.cpp:146:14	AsmVariable	offset	unsigned int
+field	vuc/src/Semant.cpp:147:23	AsmVariable	symbol	SymbolTableEntry *
+field	vuc/src/Semant.cpp:151:32	ASTDecl	kind	int
+field	vuc/src/Semant.cpp:152:32	ASTStmt	kind	int
+field	vuc/src/Semant.cpp:153:39	ASTIfStmt	condition	ASTExpr *
+field	vuc/src/Semant.cpp:153:59	ASTIfStmt	body	ASTStmt *
+field	vuc/src/Semant.cpp:153:66	ASTIfStmt	otherwise	ASTStmt *
+field	vuc/src/Semant.cpp:154:39	ASTDoStmt	condition	ASTExpr *
+field	vuc/src/Semant.cpp:154:59	ASTDoStmt	body	ASTStmt *
+field	vuc/src/Semant.cpp:154:83	ASTDoStmt	loop	SymbolTableEntry *
+field	vuc/src/Semant.cpp:155:109	ASTForStmt	loop	SymbolTableEntry *
+field	vuc/src/Semant.cpp:155:40	ASTForStmt	initial	ASTDecl *
+field	vuc/src/Semant.cpp:155:58	ASTForStmt	condition	ASTExpr *
+field	vuc/src/Semant.cpp:155:78	ASTForStmt	step	ASTStmt *
+field	vuc/src/Semant.cpp:155:85	ASTForStmt	body	ASTStmt *
+field	vuc/src/Semant.cpp:156:47	ASTAssignStmt	left	ASTLValExpr *
+field	vuc/src/Semant.cpp:156:62	ASTAssignStmt	right	ASTExpr *
+field	vuc/src/Semant.cpp:156:74	ASTAssignStmt	type	Type
+field	vuc/src/Semant.cpp:156:85	ASTAssignStmt	allowConstant	bool
+field	vuc/src/Semant.cpp:157:55	ASTBlockStmt	statements	ASTNodeList<ASTStmt *>
+field	vuc/src/Semant.cpp:160:11	ASTFunCall	vtable	void *
+field	vuc/src/Semant.cpp:160:23	ASTFunCall	line	int
+field	vuc/src/Semant.cpp:164:16	ASTFunCall	callee	ASTNamedLVal *
+field	vuc/src/Semant.cpp:164:46	ASTFunCall	args	ASTNodeList<ASTExpr *>
+field	vuc/src/Semant.cpp:165:47	ASTFunCallExpr	call	ASTFunCall *
+field	vuc/src/Semant.cpp:166:44	ASTCallStmt	call	ASTFunCall *
+field	vuc/src/Semant.cpp:167:41	ASTDeclStmt	decl	ASTDecl *
+field	vuc/src/Semant.cpp:168:43	ASTReturnStmt	value	ASTStmt *
+field	vuc/src/Semant.cpp:168:68	ASTReturnStmt	function	SymbolTableEntry *
+field	vuc/src/Semant.cpp:169:51	ASTBreakStmt	loop	SymbolTableEntry *
+field	vuc/src/Semant.cpp:170:44	ASTAsmStmt	text	MLGameString
+field	vuc/src/Semant.cpp:170:75	ASTAsmStmt	variables	std::vector<AsmVariable>
+field	vuc/src/Semant.cpp:173:18	ASTVarDecl	name	MLGameString
+field	vuc/src/Semant.cpp:174:10	ASTVarDecl	type	Type
+field	vuc/src/Semant.cpp:175:14	ASTVarDecl	initializer	ASTStmt *
+field	vuc/src/Semant.cpp:176:23	ASTVarDecl	entry	SymbolTableEntry *
+field	vuc/src/Semant.cpp:180:18	ASTFuncDecl	name	MLGameString
+field	vuc/src/Semant.cpp:181:30	ASTFuncDecl	parameters	ASTNodeList<ASTVarDecl *>
+field	vuc/src/Semant.cpp:182:23	ASTFuncDecl	entry	SymbolTableEntry *
+field	vuc/src/Semant.cpp:182:31	ASTFuncDecl	result	SymbolTableEntry *
+field	vuc/src/Semant.cpp:185:18	ASTFunctionDecl	signature	ASTFuncDecl *
+field	vuc/src/Semant.cpp:186:14	ASTFunctionDecl	body	ASTStmt *
+field	vuc/src/Semant.cpp:187:10	ASTFunctionDecl	returnType	Type
+field	vuc/src/Semant.cpp:191:11	ASTModule	vtable	void *
+field	vuc/src/Semant.cpp:191:23	ASTModule	line	int
+field	vuc/src/Semant.cpp:191:55	ASTModule	imports	ASTNodeList<MLGameString>
+field	vuc/src/Semant.cpp:195:30	ASTModule	vars	ASTNodeList<ASTVarDecl *>
+field	vuc/src/Semant.cpp:196:27	ASTModule	decls	ASTNodeList<ASTDecl *>
+field	vuc/src/Semant.cpp:71:42	ASTNode	line	int
+field	vuc/src/Semant.cpp:72:32	ASTExpr	kind	int
+field	vuc/src/Semant.cpp:72:43	ASTExpr	type	Type
+field	vuc/src/Semant.cpp:73:40	ASTBinExpr	left	ASTExpr *
+field	vuc/src/Semant.cpp:73:47	ASTBinExpr	right	ASTExpr *
+field	vuc/src/Semant.cpp:73:72	ASTBinExpr	operandType	Type
+field	vuc/src/Semant.cpp:74:39	ASTUnExpr	operand	ASTExpr *
+field	vuc/src/Semant.cpp:74:66	ASTUnExpr	operandType	Type
+field	vuc/src/Semant.cpp:76:10	SymbolTableEntry	type	Type
+field	vuc/src/Semant.cpp:76:16	SymbolTableEntry	returnType	Type
+field	vuc/src/Semant.cpp:77:18	SymbolTableEntry	name	MLGameString
+field	vuc/src/Semant.cpp:78:23	SymbolTableEntry	params	std::vector<Type>
+field	vuc/src/Semant.cpp:79:18	SymbolTableEntry	registerName	MLGameString
+field	vuc/src/Semant.cpp:81:36	ASTLValExpr	lvalKind	int
+field	vuc/src/Semant.cpp:82:55	ASTNamedLVal	entry	SymbolTableEntry *
+field	vuc/src/Semant.cpp:85:23	ASTIndexedLVal	field	SymbolTableEntry *
+field	vuc/src/Semant.cpp:89:18	ASTIndexedLVal	base	ASTLValExpr *
+field	vuc/src/Semant.cpp:89:33	ASTIndexedLVal	index	ASTExpr *
+field	vuc/src/Semant.cpp:8:14	Type	flags	unsigned int
+field	vuc/src/Semant.cpp:8:21	Type	component	unsigned int
+field	vuc/src/Semant.cpp:8:32	Type	width	unsigned int
+field	vuc/src/Semant.cpp:92:23	ASTMemberLVal	field	SymbolTableEntry *
+field	vuc/src/Semant.cpp:96:18	ASTMemberLVal	base	ASTLValExpr *
+field	vuc/src/Semant.cpp:96:38	ASTMemberLVal	member	ASTNamedLVal *
+field	vuc/src/Semant.cpp:99:17	MatchStack	capacity	int
+field	vuc/src/Semant.cpp:99:9	MatchStack	length	int
+field	vuc/src/Semant.cpp:9:10	Type	isParameter	bool
+field	vuc/src/Semant.cpp:9:23	Type	indirect	bool
+field	vuc/src/Semant.cpp:9:33	Type	property2	bool
+field	vuc/src/Semant.cpp:9:44	Type	property3	bool
+field	vuc/src/SymbolTable.cpp:20:30	SymbolTable	scopes_	std::vector<SymbolScope>
+field	vuc/src/Translate.cpp:103:11	ASTFunCall	vtable	void *
+field	vuc/src/Translate.cpp:103:23	ASTFunCall	line	int
+field	vuc/src/Translate.cpp:107:16	ASTFunCall	callee	ASTNamedLVal *
+field	vuc/src/Translate.cpp:107:46	ASTFunCall	args	ASTNodeList<ASTExpr *>
+field	vuc/src/Translate.cpp:108:41	ASTCallExpr	call	ASTFunCall *
+field	vuc/src/Translate.cpp:108:65	ASTCallExpr	entry	SymbolTableEntry *
+field	vuc/src/Translate.cpp:110:42	ASTCallStmt	call	ASTFunCall *
+field	vuc/src/Translate.cpp:111:39	ASTDeclStmt	decl	ASTDecl *
+field	vuc/src/Translate.cpp:112:41	ASTReturnStmt	value	ASTStmt *
+field	vuc/src/Translate.cpp:112:66	ASTReturnStmt	function	SymbolTableEntry *
+field	vuc/src/Translate.cpp:113:49	ASTBreakStmt	loop	SymbolTableEntry *
+field	vuc/src/Translate.cpp:114:42	ASTAsmStmt	text	MLGameString
+field	vuc/src/Translate.cpp:114:73	ASTAsmStmt	variables	std::vector<AsmVariable>
+field	vuc/src/Translate.cpp:118:14	IR::Type_Data	kind	unsigned int
+field	vuc/src/Translate.cpp:11:24	Type	flags	unsigned int
+field	vuc/src/Translate.cpp:11:30	Type	component	unsigned int
+field	vuc/src/Translate.cpp:11:40	Type	width	unsigned int
+field	vuc/src/Translate.cpp:11:52	Type	isParameter	bool
+field	vuc/src/Translate.cpp:11:64	Type	indirect	bool
+field	vuc/src/Translate.cpp:11:73	Type	property2	bool
+field	vuc/src/Translate.cpp:11:83	Type	isUnsigned	bool
+field	vuc/src/Translate.cpp:128:14	IR::Float_Data	width	unsigned int
+field	vuc/src/Translate.cpp:12:42	ASTNode	line	int
+field	vuc/src/Translate.cpp:132:14	IR::Float4_Data	channel	unsigned int
+field	vuc/src/Translate.cpp:132:23	IR::Float4_Data	width	unsigned int
+field	vuc/src/Translate.cpp:136:16	IR::Array_Data	inner	IR::Type_Data *
+field	vuc/src/Translate.cpp:137:14	IR::Array_Data	count	unsigned int
+field	vuc/src/Translate.cpp:13:32	ASTExpr	kind	int
+field	vuc/src/Translate.cpp:13:43	ASTExpr	type	Type
+field	vuc/src/Translate.cpp:141:61	IR::Operator_Data	kind	int
+field	vuc/src/Translate.cpp:144:46	IR::Lte_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:145:46	IR::Gte_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:146:46	IR::Lt_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:147:46	IR::Gt_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:148:46	IR::NEq_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:149:46	IR::Eq_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:152:46	IR::Div_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:153:46	IR::Mul_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:154:46	IR::Sub_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:155:46	IR::Add_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:156:57	IR::Expr_Data	kind	int
+field	vuc/src/Translate.cpp:158:35	IR::BinOp_Data	left	IR::Expr_Data *
+field	vuc/src/Translate.cpp:158:41	IR::BinOp_Data	right	IR::Expr_Data *
+field	vuc/src/Translate.cpp:15:10	SymbolTableEntry	type	Type
+field	vuc/src/Translate.cpp:15:15	SymbolTableEntry	returnType	Type
+field	vuc/src/Translate.cpp:161:63	IR::UnOperator_Data	kind	int
+field	vuc/src/Translate.cpp:164:49	IR::IntCast_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:165:45	IR::Neg_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:167:60	IR::UnOp_Data	expr	IR::Expr_Data *
+field	vuc/src/Translate.cpp:168:26	IR::FunCallInfo	registerReturn	bool
+field	vuc/src/Translate.cpp:168:60	IR::FunCallInfo	format	ASTNodeList<bool>
+field	vuc/src/Translate.cpp:168:90	IR::FunCallInfo	parameterFlags	ASTNodeList<unsigned int>
+field	vuc/src/Translate.cpp:170:15	IR::FunCall_Data	name	MLGameString
+field	vuc/src/Translate.cpp:170:45	IR::FunCall_Data	args	ASTNodeList<IR::Expr_Data *>
+field	vuc/src/Translate.cpp:170:63	IR::FunCall_Data	info	IR::FunCallInfo
+field	vuc/src/Translate.cpp:174:16	IR::Mem_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:174:33	IR::Mem_Data	address	IR::Expr_Data *
+field	vuc/src/Translate.cpp:178:18	IR::IndReg_Data	name	MLGameString
+field	vuc/src/Translate.cpp:178:35	IR::IndReg_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:178:52	IR::IndReg_Data	index	IR::Expr_Data *
+field	vuc/src/Translate.cpp:17:18	SymbolTableEntry	name	MLGameString
+field	vuc/src/Translate.cpp:182:18	IR::Reg_Data	name	MLGameString
+field	vuc/src/Translate.cpp:182:35	IR::Reg_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:186:18	IR::ConstLit_Data	value	MLGameString
+field	vuc/src/Translate.cpp:18:23	SymbolTableEntry	params	std::vector<Type>
+field	vuc/src/Translate.cpp:190:16	IR::ConstExpr_Data	type	IR::Type_Data *
+field	vuc/src/Translate.cpp:190:33	IR::ConstExpr_Data	expr	IR::Expr_Data *
+field	vuc/src/Translate.cpp:196:9	IR::Stmt_Data	kind	int
+field	vuc/src/Translate.cpp:199:61	IR::Fragment_Data	kind	int
+field	vuc/src/Translate.cpp:19:18	SymbolTableEntry	registerName	MLGameString
+field	vuc/src/Translate.cpp:202:9	IR::Module_Data	kind	int
+field	vuc/src/Translate.cpp:206:18	IR::Asm_Data	text	MLGameString
+field	vuc/src/Translate.cpp:206:49	IR::Asm_Data	variables	std::vector<AsmVariable>
+field	vuc/src/Translate.cpp:206:64	IR::Asm_Data	line	int
+field	vuc/src/Translate.cpp:211:16	IR::Seq_Data	first	IR::Stmt_Data *
+field	vuc/src/Translate.cpp:211:23	IR::Seq_Data	second	IR::Stmt_Data *
+field	vuc/src/Translate.cpp:215:18	IR::Jump_Data	label	MLGameString
+field	vuc/src/Translate.cpp:215:29	IR::Jump_Data	line	int
+field	vuc/src/Translate.cpp:219:18	IR::FunCallStmt_Data	name	MLGameString
+field	vuc/src/Translate.cpp:219:48	IR::FunCallStmt_Data	args	ASTNodeList<IR::Expr_Data *>
+field	vuc/src/Translate.cpp:219:66	IR::FunCallStmt_Data	info	IR::FunCallInfo
+field	vuc/src/Translate.cpp:219:76	IR::FunCallStmt_Data	line	int
+field	vuc/src/Translate.cpp:21:36	ASTLValExpr	lvalKind	int
+field	vuc/src/Translate.cpp:224:16	IR::Assign_Data	left	IR::Expr_Data *
+field	vuc/src/Translate.cpp:224:22	IR::Assign_Data	right	IR::Expr_Data *
+field	vuc/src/Translate.cpp:224:33	IR::Assign_Data	line	int
+field	vuc/src/Translate.cpp:228:16	IR::For_Data	initial	IR::Stmt_Data *
+field	vuc/src/Translate.cpp:228:36	IR::For_Data	condition	IR::Expr_Data *
+field	vuc/src/Translate.cpp:228:58	IR::For_Data	step	IR::Stmt_Data *
+field	vuc/src/Translate.cpp:228:64	IR::For_Data	body	IR::Stmt_Data *
+field	vuc/src/Translate.cpp:228:83	IR::For_Data	exit	MLGameString
+field	vuc/src/Translate.cpp:228:93	IR::For_Data	line	int
+field	vuc/src/Translate.cpp:22:55	ASTNamedLVal	entry	SymbolTableEntry *
+field	vuc/src/Translate.cpp:233:16	IR::Do_Data	condition	IR::Expr_Data *
+field	vuc/src/Translate.cpp:233:38	IR::Do_Data	body	IR::Stmt_Data *
+field	vuc/src/Translate.cpp:233:57	IR::Do_Data	exit	MLGameString
+field	vuc/src/Translate.cpp:233:67	IR::Do_Data	line	int
+field	vuc/src/Translate.cpp:237:16	IR::If_Data	condition	IR::Expr_Data *
+field	vuc/src/Translate.cpp:237:38	IR::If_Data	body	IR::Stmt_Data *
+field	vuc/src/Translate.cpp:237:44	IR::If_Data	otherwise	IR::Stmt_Data *
+field	vuc/src/Translate.cpp:237:59	IR::If_Data	line	int
+field	vuc/src/Translate.cpp:25:23	ASTIndexedLVal	field	SymbolTableEntry *
+field	vuc/src/Translate.cpp:29:18	ASTIndexedLVal	base	ASTLValExpr *
+field	vuc/src/Translate.cpp:29:33	ASTIndexedLVal	index	ASTExpr *
+field	vuc/src/Translate.cpp:32:23	ASTMemberLVal	field	SymbolTableEntry *
+field	vuc/src/Translate.cpp:36:18	ASTMemberLVal	base	ASTLValExpr *
+field	vuc/src/Translate.cpp:38:16	MatchStack	capacity	int
+field	vuc/src/Translate.cpp:38:9	MatchStack	length	int
+field	vuc/src/Translate.cpp:39:15	MatchStack	entries	ASTNode **
+field	vuc/src/Translate.cpp:61:16	ASTNodeList	capacity	int
+field	vuc/src/Translate.cpp:61:29	ASTNodeList	entries	T *
+field	vuc/src/Translate.cpp:61:9	ASTNodeList	length	int
+field	vuc/src/Translate.cpp:626:33	ASTLiteralLVal	fields	unsigned int[7]
+field	vuc/src/Translate.cpp:626:56	ASTLiteralLVal	value	MLGameString
+field	vuc/src/Translate.cpp:627:32	ASTAssignment	fields	unsigned int[4]
+field	vuc/src/Translate.cpp:627:58	ASTAssignment	value	ASTLiteralLVal *
+field	vuc/src/Translate.cpp:628:39	ASTGroupDecl	field	unsigned int
+field	vuc/src/Translate.cpp:628:70	ASTGroupDecl	variables	ASTNodeList<ASTVarDecl *>
+field	vuc/src/Translate.cpp:631:11	ASTFunction	vtable	void *
+field	vuc/src/Translate.cpp:631:23	ASTFunction	line	int
+field	vuc/src/Translate.cpp:631:29	ASTFunction	kind	int
+field	vuc/src/Translate.cpp:635:14	ASTFunction	name	MLGameString
+field	vuc/src/Translate.cpp:635:44	ASTFunction	params	ASTNodeList<ASTVarDecl *>
+field	vuc/src/Translate.cpp:635:69	ASTFunction	entry	SymbolTableEntry *
+field	vuc/src/Translate.cpp:635:76	ASTFunction	returnEntry	SymbolTableEntry *
+field	vuc/src/Translate.cpp:636:41	ASTFunDecl	function	ASTFunction *
+field	vuc/src/Translate.cpp:636:59	ASTFunDecl	body	ASTStmt *
+field	vuc/src/Translate.cpp:641:19	IR::FragImport_Data	name	MLGameString
+field	vuc/src/Translate.cpp:645:55	IR::FragConstant_Data	name	MLGameString
+field	vuc/src/Translate.cpp:645:60	IR::FragConstant_Data	value	MLGameString
+field	vuc/src/Translate.cpp:646:104	IR::FragFunction_Data	body	IR::Stmt_Data *
+field	vuc/src/Translate.cpp:646:122	IR::FragFunction_Data	exit	MLGameString
+field	vuc/src/Translate.cpp:646:55	IR::FragFunction_Data	name	MLGameString
+field	vuc/src/Translate.cpp:646:86	IR::FragFunction_Data	params	ASTNodeList<MLGameString>
+field	vuc/src/Translate.cpp:732:11	ASTModule	vtable	void *
+field	vuc/src/Translate.cpp:732:23	ASTModule	line	int
+field	vuc/src/Translate.cpp:737:31	ASTModule	imports	ASTNodeList<MLGameString>
+field	vuc/src/Translate.cpp:738:31	ASTModule	variables	ASTNodeList<ASTVarDecl *>
+field	vuc/src/Translate.cpp:739:28	ASTModule	declarations	ASTNodeList<ASTDecl *>
+field	vuc/src/Translate.cpp:744:34	IR::OrdModule_Data	fragments	ASTNodeList<IR::Fragment_Data *>
+field	vuc/src/Translate.cpp:74:14	AsmVariable	offset	unsigned int
+field	vuc/src/Translate.cpp:75:23	AsmVariable	symbol	SymbolTableEntry *
+field	vuc/src/Translate.cpp:78:32	ASTDecl	kind	int
+field	vuc/src/Translate.cpp:81:18	ASTVarDecl	name	MLGameString
+field	vuc/src/Translate.cpp:82:10	ASTVarDecl	type	Type
+field	vuc/src/Translate.cpp:83:14	ASTVarDecl	initializer	ASTStmt *
+field	vuc/src/Translate.cpp:84:23	ASTVarDecl	entry	SymbolTableEntry *
+field	vuc/src/Translate.cpp:88:30	ASTStmt	kind	int
+field	vuc/src/Translate.cpp:89:37	ASTIfStmt	condition	ASTExpr *
+field	vuc/src/Translate.cpp:89:57	ASTIfStmt	body	ASTStmt *
+field	vuc/src/Translate.cpp:89:63	ASTIfStmt	otherwise	ASTStmt *
+field	vuc/src/Translate.cpp:90:37	ASTDoStmt	condition	ASTExpr *
+field	vuc/src/Translate.cpp:90:57	ASTDoStmt	body	ASTStmt *
+field	vuc/src/Translate.cpp:90:81	ASTDoStmt	loop	SymbolTableEntry *
+field	vuc/src/Translate.cpp:91:106	ASTForStmt	loop	SymbolTableEntry *
+field	vuc/src/Translate.cpp:91:38	ASTForStmt	initial	ASTDecl *
+field	vuc/src/Translate.cpp:91:56	ASTForStmt	condition	ASTExpr *
+field	vuc/src/Translate.cpp:91:76	ASTForStmt	step	ASTStmt *
+field	vuc/src/Translate.cpp:91:82	ASTForStmt	body	ASTStmt *
+field	vuc/src/Translate.cpp:92:45	ASTAssignStmt	left	ASTLValExpr *
+field	vuc/src/Translate.cpp:92:60	ASTAssignStmt	right	ASTExpr *
+field	vuc/src/Translate.cpp:92:72	ASTAssignStmt	type	Type
+field	vuc/src/Translate.cpp:93:53	ASTBlockStmt	statements	ASTNodeList<ASTStmt *>
+field	vuc/src/Translate.cpp:96:11	ASTBinExpr	left	ASTExpr *
+field	vuc/src/Translate.cpp:96:17	ASTBinExpr	right	ASTExpr *
+field	vuc/src/Translate.cpp:96:42	ASTBinExpr	operandType	Type
+field	vuc/src/Translate.cpp:98:36	ASTUnExpr	operand	ASTExpr *
+field	vuc/src/Translate.cpp:98:58	ASTUnExpr	operandType	Type
+field	vuc/src/Translate.cpp:99:41	ASTLiteral	value	MLGameString
+field	vuc/src/Value.cpp:14:9	Type	kind	int
+field	vuc/src/Value.cpp:15:14	Type	component	unsigned int
+field	vuc/src/Value.cpp:15:25	Type	width	unsigned int
+field	vuc/src/Value.cpp:21:14	ASTExpr	kind	unsigned int
+field	vuc/src/Value.cpp:27:19	ASTConstValExpr	original_ast_header	unsigned char[12]
+field	vuc/src/Value.cpp:28:10	ASTConstValExpr	type	Type
+field	vuc/src/Value.cpp:29:18	ASTConstValExpr	source	MLGameString
+field	vuc/src/Value.cpp:33:10	Value	type	Type
+field	vuc/src/Value.cpp:35:13	Value::	bits	int
+field	vuc/src/Value.cpp:36:15	Value::	values	float[4]
+field	vuc/src/script_scanner.cpp:14:19	yy_buffer_state	yy_input_file	std::istream *
+field	vuc/src/script_scanner.cpp:15:11	yy_buffer_state	yy_ch_buf	char *
+field	vuc/src/script_scanner.cpp:16:11	yy_buffer_state	yy_buf_pos	char *
+field	vuc/src/script_scanner.cpp:17:9	yy_buffer_state	yy_buf_size	int
+field	vuc/src/script_scanner.cpp:18:9	yy_buffer_state	yy_n_chars	int
+field	vuc/src/script_scanner.cpp:19:9	yy_buffer_state	yy_is_our_buffer	int
+field	vuc/src/script_scanner.cpp:20:9	yy_buffer_state	yy_is_interactive	int
+field	vuc/src/script_scanner.cpp:21:9	yy_buffer_state	yy_at_bol	int
+field	vuc/src/script_scanner.cpp:22:9	yy_buffer_state	yy_fill_buffer	int
+field	vuc/src/script_scanner.cpp:23:9	yy_buffer_state	yy_buffer_status	int
+field	vuc/src/script_scanner.cpp:36:11	FlexLexer	yytext	char *
+field	vuc/src/script_scanner.cpp:37:9	FlexLexer	yyleng	int
+field	vuc/src/script_scanner.cpp:38:9	FlexLexer	yylineno	int
+field	vuc/src/script_scanner.cpp:39:9	FlexLexer	yy_flex_debug	int
+field	vuc/src/script_scanner.cpp:65:9	yyFlexLexer	yy_start_stack_ptr	int
+field	vuc/src/script_scanner.cpp:66:9	yyFlexLexer	yy_start_stack_depth	int
+field	vuc/src/script_scanner.cpp:67:10	yyFlexLexer	yy_start_stack	int *
+field	vuc/src/script_scanner.cpp:68:19	yyFlexLexer	yyin	std::istream *
+field	vuc/src/script_scanner.cpp:69:19	yyFlexLexer	yyout	std::ostream *
+field	vuc/src/script_scanner.cpp:70:22	yyFlexLexer	yy_current_buffer	yy_buffer_state *
+field	vuc/src/script_scanner.cpp:71:10	yyFlexLexer	yy_hold_char	char
+field	vuc/src/script_scanner.cpp:72:9	yyFlexLexer	yy_n_chars	int
+field	vuc/src/script_scanner.cpp:73:11	yyFlexLexer	yy_c_buf_p	char *
+field	vuc/src/script_scanner.cpp:74:9	yyFlexLexer	yy_init	int
+field	vuc/src/script_scanner.cpp:75:9	yyFlexLexer	yy_start	int
+field	vuc/src/script_scanner.cpp:76:9	yyFlexLexer	yy_did_buffer_switch_on_eof	int
+field	vuc/src/script_scanner.cpp:77:9	yyFlexLexer	yy_last_accepting_state	int
+field	vuc/src/script_scanner.cpp:78:11	yyFlexLexer	yy_last_accepting_cpos	char *
+field	vuc/src/script_scanner.cpp:79:10	yyFlexLexer	yy_state_buf	int *
+field	vuc/src/script_scanner.cpp:80:10	yyFlexLexer	yy_state_ptr	int *
+field	vuc/src/script_scanner.cpp:81:11	yyFlexLexer	yy_full_match	char *
+field	vuc/src/script_scanner.cpp:82:10	yyFlexLexer	yy_full_state	int *
+field	vuc/src/script_scanner.cpp:83:9	yyFlexLexer	yy_full_lp	int
+field	vuc/src/script_scanner.cpp:84:9	yyFlexLexer	yy_lp	int
+field	vuc/src/script_scanner.cpp:85:9	yyFlexLexer	yy_looking_for_trail_begin	int
+field	vuc/src/script_scanner.cpp:86:9	yyFlexLexer	yy_more_flag	int
+field	vuc/src/script_scanner.cpp:87:9	yyFlexLexer	yy_more_len	int
+field	vuc/src/script_scanner.cpp:88:9	yyFlexLexer	yy_more_offset	int
+field	vuc/src/script_scanner.cpp:89:9	yyFlexLexer	yy_prev_more_offset	int
+field	vuc/src/vuc_compiler.cpp:146:24	Type	flags	unsigned int
+field	vuc/src/vuc_compiler.cpp:146:30	Type	component	unsigned int
+field	vuc/src/vuc_compiler.cpp:146:40	Type	width	unsigned int
+field	vuc/src/vuc_compiler.cpp:146:52	Type	isParameter	bool
+field	vuc/src/vuc_compiler.cpp:146:64	Type	indirect	bool
+field	vuc/src/vuc_compiler.cpp:146:73	Type	property2	bool
+field	vuc/src/vuc_compiler.cpp:146:83	Type	property3	bool
+field	vuc/src/vuc_compiler.cpp:147:42	ASTNode	line	int
+field	vuc/src/vuc_compiler.cpp:148:32	ASTExpr	kind	int
+field	vuc/src/vuc_compiler.cpp:148:43	ASTExpr	type	Type
+field	vuc/src/vuc_compiler.cpp:150:10	SymbolTableEntry	type	Type
+field	vuc/src/vuc_compiler.cpp:150:15	SymbolTableEntry	returnType	Type
+field	vuc/src/vuc_compiler.cpp:151:18	SymbolTableEntry	name	MLGameString
+field	vuc/src/vuc_compiler.cpp:152:23	SymbolTableEntry	params	std::vector<Type>
+field	vuc/src/vuc_compiler.cpp:153:18	SymbolTableEntry	registerName	MLGameString
+field	vuc/src/vuc_compiler.cpp:155:36	ASTLValExpr	lvalKind	int
+field	vuc/src/vuc_compiler.cpp:156:55	ASTNamedLVal	entry	SymbolTableEntry *
+field	vuc/src/vuc_compiler.cpp:159:23	ASTIndexedLVal	field	SymbolTableEntry *
+field	vuc/src/vuc_compiler.cpp:163:18	ASTIndexedLVal	base	ASTLValExpr *
+field	vuc/src/vuc_compiler.cpp:163:33	ASTIndexedLVal	index	ASTExpr *
+field	vuc/src/vuc_compiler.cpp:166:23	ASTMemberLVal	field	SymbolTableEntry *
+field	vuc/src/vuc_compiler.cpp:170:18	ASTMemberLVal	base	ASTLValExpr *
+field	vuc/src/vuc_compiler.cpp:172:16	MatchStack	capacity	int
+field	vuc/src/vuc_compiler.cpp:172:9	MatchStack	length	int
+field	vuc/src/vuc_compiler.cpp:173:15	MatchStack	entries	ASTNode **
+field	vuc/src/vuc_compiler.cpp:17:20	FlexLexer	yyleng	int
+field	vuc/src/vuc_compiler.cpp:17:27	FlexLexer	yylineno	int
+field	vuc/src/vuc_compiler.cpp:17:36	FlexLexer	yy_flex_debug	int
+field	vuc/src/vuc_compiler.cpp:17:8	FlexLexer	yytext	char *
+field	vuc/src/vuc_compiler.cpp:195:44	ASTNodeList	length	int
+field	vuc/src/vuc_compiler.cpp:195:51	ASTNodeList	capacity	int
+field	vuc/src/vuc_compiler.cpp:195:64	ASTNodeList	entries	T *
+field	vuc/src/vuc_compiler.cpp:196:30	ASTDecl	kind	int
+field	vuc/src/vuc_compiler.cpp:197:42	ASTVarDecl	name	MLGameString
+field	vuc/src/vuc_compiler.cpp:197:53	ASTVarDecl	type	Type
+field	vuc/src/vuc_compiler.cpp:197:65	ASTVarDecl	initializer	void *
+field	vuc/src/vuc_compiler.cpp:197:96	ASTVarDecl	entry	SymbolTableEntry *
+field	vuc/src/vuc_compiler.cpp:198:104	ASTFuncDecl	entry	SymbolTableEntry *
+field	vuc/src/vuc_compiler.cpp:198:43	ASTFuncDecl	name	MLGameString
+field	vuc/src/vuc_compiler.cpp:198:74	ASTFuncDecl	parameters	ASTNodeList<ASTVarDecl *>
+field	vuc/src/vuc_compiler.cpp:199:47	ASTFunctionDecl	signature	ASTFuncDecl *
+field	vuc/src/vuc_compiler.cpp:203:11	ASTModule	vtable	void *
+field	vuc/src/vuc_compiler.cpp:203:23	ASTModule	line	int
+field	vuc/src/vuc_compiler.cpp:208:31	ASTModule	imports	ASTNodeList<MLGameString>
+field	vuc/src/vuc_compiler.cpp:209:30	ASTModule	variables	ASTNodeList<ASTVarDecl *>
+field	vuc/src/vuc_compiler.cpp:210:27	ASTModule	declarations	ASTNodeList<ASTDecl *>
+field	vuc/src/vuc_compiler.cpp:33:20	yyFlexLexer	startStackDepth	int
+field	vuc/src/vuc_compiler.cpp:33:42	yyFlexLexer	startStack	int *
+field	vuc/src/vuc_compiler.cpp:33:6	yyFlexLexer	startStackPtr	int
+field	vuc/src/vuc_compiler.cpp:34:16	yyFlexLexer	input	std::istream *
+field	vuc/src/vuc_compiler.cpp:34:37	yyFlexLexer	output	std::ostream *
+field	vuc/src/vuc_compiler.cpp:35:19	yyFlexLexer	currentBuffer	yy_buffer_state *
+field	vuc/src/vuc_compiler.cpp:36:7	yyFlexLexer	holdChar	char
+field	vuc/src/vuc_compiler.cpp:37:20	yyFlexLexer	bufferPos	char *
+field	vuc/src/vuc_compiler.cpp:37:35	yyFlexLexer	init	int
+field	vuc/src/vuc_compiler.cpp:37:40	yyFlexLexer	start	int
+field	vuc/src/vuc_compiler.cpp:37:46	yyFlexLexer	didSwitch	int
+field	vuc/src/vuc_compiler.cpp:37:6	yyFlexLexer	nChars	int
+field	vuc/src/vuc_compiler.cpp:38:32	yyFlexLexer	lastAcceptingPos	char *
+field	vuc/src/vuc_compiler.cpp:38:6	yyFlexLexer	lastAcceptingState	int
+field	vuc/src/vuc_compiler.cpp:39:20	yyFlexLexer	statePtr	int *
+field	vuc/src/vuc_compiler.cpp:39:36	yyFlexLexer	fullMatch	char *
+field	vuc/src/vuc_compiler.cpp:39:52	yyFlexLexer	fullState	int *
+field	vuc/src/vuc_compiler.cpp:39:7	yyFlexLexer	stateBuffer	int *
+field	vuc/src/vuc_compiler.cpp:40:16	yyFlexLexer	lookingForTrailBegin	int
+field	vuc/src/vuc_compiler.cpp:40:37	yyFlexLexer	moreFlag	int
+field	vuc/src/vuc_compiler.cpp:40:46	yyFlexLexer	moreLen	int
+field	vuc/src/vuc_compiler.cpp:40:54	yyFlexLexer	moreOffset	int
+field	vuc/src/vuc_compiler.cpp:40:6	yyFlexLexer	fullLp	int
+field	vuc/src/vuc_compiler.cpp:40:65	yyFlexLexer	prevMoreOffset	int
+field-review	vuc/src/Canonize2.cpp:89:22	IR::UnOp_Data	op	IR::UnOperator_Data *
+field-review	vuc/src/Canonize2.cpp:94:20	IR::BinOp_Data	op	IR::Operator_Data *
+field-review	vuc/src/IR2Asm.cpp:53:47	IR::UnOp_Data	op	IR::UnOperator_Data *
+field-review	vuc/src/IR2Asm.cpp:55:20	IR::BinOp_Data	op	IR::Operator_Data *
+field-review	vuc/src/IR2Asm.cpp:78:8	IR::Ref	ptr	T *
+field-review	vuc/src/IR2AsmBinExpr.cpp:22:49	IR::UnOp_Data	op	IR::UnOperator_Data *
+field-review	vuc/src/IR2AsmBinExpr.cpp:24:20	IR::BinOp_Data	op	IR::Operator_Data *
+field-review	vuc/src/InlineAsm.cpp:17:14	ASTAsmStmt	header	unsigned int[3]
+field-review	vuc/src/Printer.cpp:61:45	ASTFunctionDecl	field12	unsigned int
+field-review	vuc/src/ScriptParserExactHeader.h:127:99	ASTFuncDecl	extra	int
+field-review	vuc/src/ScriptParserExactHeader.h:76:36	ASTBinExpr	op	ASTBinExpr::Operator
+field-review	vuc/src/ScriptParserExactHeader.h:81:32	ASTUnExpr	op	ASTUnExpr::Operator
+field-review	vuc/src/Semant.cpp:73:63	ASTBinExpr	op	unsigned int
+field-review	vuc/src/Semant.cpp:74:57	ASTUnExpr	op	unsigned int
+field-review	vuc/src/Translate.cpp:158:20	IR::BinOp_Data	op	IR::Operator_Data *
+field-review	vuc/src/Translate.cpp:167:46	IR::UnOp_Data	op	IR::UnOperator_Data *
+field-review	vuc/src/Translate.cpp:96:33	ASTBinExpr	op	ASTBinExpr::Operator
+field-review	vuc/src/Translate.cpp:98:49	ASTUnExpr	op	int
+field-review	vuc/src/Value.cpp:16:19	Type	flag0	unsigned char
+field-review	vuc/src/Value.cpp:16:26	Type	flag1	unsigned char
+field-review	vuc/src/Value.cpp:16:33	Type	flag2	unsigned char
+field-review	vuc/src/Value.cpp:16:40	Type	flag3	unsigned char
+field-review	vuc/src/Value.cpp:20:14	ASTExpr	field0	unsigned int
+field-review	vuc/src/Value.cpp:20:22	ASTExpr	field1	unsigned int
+field-review	vuc/src/vuc_compiler.cpp:40:13	yyFlexLexer	lp	int
+parameter-review	vuc/src/AST.cpp:17:31	RegNameString::RegNameString	s	const char *
+parameter-review	vuc/src/AST.cpp:17:39	RegNameString::RegNameString	b	bool
+parameter-review	vuc/src/ASTNodeList.h:15:23	ASTNodeList::operator[]	i	int
+parameter-review	vuc/src/AsmOutput.cpp:15:46	AsmOutput_TabConstants		InstructionList &
+parameter-review	vuc/src/AsmOutput.cpp:16:46	AsmOutput_PrintInstruction		Instruction *
+parameter-review	vuc/src/AsmOutput.cpp:16:62	AsmOutput_PrintInstruction		std::ofstream &
+parameter-review	vuc/src/Binder.cpp:142:30	MatchStack::operator[]	i	int
+parameter-review	vuc/src/Binder.cpp:152:20	Bind		ASTDecl *
+parameter-review	vuc/src/Binder.cpp:152:34	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:153:20	Bind		ASTStmt *
+parameter-review	vuc/src/Binder.cpp:153:34	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:154:20	Bind		ASTExpr *
+parameter-review	vuc/src/Binder.cpp:154:34	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:155:37	Bind		ASTLValExpr *
+parameter-review	vuc/src/Binder.cpp:155:51	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:156:23	Bind		ASTFunCall *
+parameter-review	vuc/src/Binder.cpp:156:37	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:157:44	Bind		ASTNodeList<T> &
+parameter-review	vuc/src/Binder.cpp:157:58	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:158:32	BindInlineAsm		ASTAsmStmt *
+parameter-review	vuc/src/Binder.cpp:158:46	BindInlineAsm		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:159:56	ReportDuplicate	id	const MLGameString &
+parameter-review	vuc/src/Binder.cpp:202:33	BuiltinIDString::BuiltinIDString	s	const char *
+parameter-review	vuc/src/Binder.cpp:202:41	BuiltinIDString::BuiltinIDString	b	bool
+parameter-review	vuc/src/Binder.cpp:21:127	ASTNodeList::operator[]	i	int
+parameter-review	vuc/src/Binder.cpp:223:56	ReportUndefined	id	const MLGameString &
+parameter-review	vuc/src/Binder.cpp:27:19	Type::Type	k	unsigned int
+parameter-review	vuc/src/Binder.cpp:443:30	TryOpenFile		const char *
+parameter-review	vuc/src/Binder.cpp:72:34	SymbolTableEntry::SymbolTableEntry	t	const Type &
+parameter-review	vuc/src/Binder.cpp:72:56	SymbolTableEntry::SymbolTableEntry	n	const MLGameString &
+parameter-review	vuc/src/Binder.cpp:74:34	SymbolTableEntry::SymbolTableEntry	t	const Type &
+parameter-review	vuc/src/Binder.cpp:74:56	SymbolTableEntry::SymbolTableEntry	n	const MLGameString &
+parameter-review	vuc/src/Binder.cpp:74:83	SymbolTableEntry::SymbolTableEntry	p	const std::vector<Type> &
+parameter-review	vuc/src/Binder.cpp:82:36	SymbolTable::Enter		const MLGameString &
+parameter-review	vuc/src/Binder.cpp:82:55	SymbolTable::Enter		SymbolTableEntry *
+parameter-review	vuc/src/Binder.cpp:83:48	SymbolTable::Find		const MLGameString &
+parameter-review	vuc/src/Binder.cpp:83:53	SymbolTable::Find		bool
+parameter-review	vuc/src/Canonize2.cpp:101:48	IR::ConstLit_Data::ConstLit_Data	n	const MLGameString &
+parameter-review	vuc/src/Canonize2.cpp:106:31	IR::ConstExpr_Data::ConstExpr_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Canonize2.cpp:106:45	IR::ConstExpr_Data::ConstExpr_Data	e	IR::Expr_Data *
+parameter-review	vuc/src/Canonize2.cpp:107:42	IR::ConstExpr_Data::ConstExpr_Data	c	const IR::ConstExpr_Data &
+parameter-review	vuc/src/Canonize2.cpp:145:49	::__strtod_internal		const char *
+parameter-review	vuc/src/Canonize2.cpp:145:58	::__strtod_internal		char **
+parameter-review	vuc/src/Canonize2.cpp:145:63	::__strtod_internal		int
+parameter-review	vuc/src/Canonize2.cpp:146:47	::__strtol_internal		const char *
+parameter-review	vuc/src/Canonize2.cpp:146:56	::__strtol_internal		char **
+parameter-review	vuc/src/Canonize2.cpp:146:61	::__strtol_internal		int
+parameter-review	vuc/src/Canonize2.cpp:146:66	::__strtol_internal		int
+parameter-review	vuc/src/Canonize2.cpp:151:36	IsFoldable		IR::Operator_Data *
+parameter-review	vuc/src/Canonize2.cpp:152:47	Canonize_Reduce		IR::Expr_Data *
+parameter-review	vuc/src/Canonize2.cpp:153:47	Canonize_Rotate		IR::Expr_Data *
+parameter-review	vuc/src/Canonize2.cpp:154:70	Canonize_TryReduceExpr		IR::Expr_Data *
+parameter-review	vuc/src/Canonize2.cpp:154:75	Canonize_TryReduceExpr		T &
+parameter-review	vuc/src/Canonize2.cpp:155:63	ReduceBinOp		IR::Operator_Data *
+parameter-review	vuc/src/Canonize2.cpp:155:74	ReduceBinOp		const T &
+parameter-review	vuc/src/Canonize2.cpp:155:85	ReduceBinOp		const T &
+parameter-review	vuc/src/Canonize2.cpp:155:90	ReduceBinOp		T &
+parameter-review	vuc/src/Canonize2.cpp:157:46	IsCommutative	op	IR::Operator_Data *
+parameter-review	vuc/src/Canonize2.cpp:15:25	MLHashTable::Node::Node	k	const Key &
+parameter-review	vuc/src/Canonize2.cpp:15:37	MLHashTable::Node::Node	h	unsigned int
+parameter-review	vuc/src/Canonize2.cpp:15:53	MLHashTable::Node::Node	v	const Value &
+parameter-review	vuc/src/Canonize2.cpp:169:57	ConcatenateBinOp	op	IR::Operator_Data *
+parameter-review	vuc/src/Canonize2.cpp:193:37	LiteralCopy::LiteralCopy	n	const MLGameString &
+parameter-review	vuc/src/Canonize2.cpp:241:36	IsFoldable	op	IR::Operator_Data *
+parameter-review	vuc/src/Canonize2.cpp:38:28	IR::Type_Data::Type_Data	k	int
+parameter-review	vuc/src/Canonize2.cpp:46:32	IR::Operator_Data::Operator_Data	k	int
+parameter-review	vuc/src/Canonize2.cpp:50:34	IR::Add_Data::Add_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Canonize2.cpp:528:44	ReduceBinOp	op	IR::Operator_Data *
+parameter-review	vuc/src/Canonize2.cpp:61:28	IR::Expr_Data::Expr_Data	k	int
+parameter-review	vuc/src/Canonize2.cpp:86:34	IR::Reg_Data::Reg_Data	n	const MLGameString &
+parameter-review	vuc/src/Canonize2.cpp:86:61	IR::Reg_Data::Reg_Data	c	const IR::RegisterTypeWord &
+parameter-review	vuc/src/Canonize2.cpp:91:39	IR::UnOp_Data::UnOp_Data	o	IR::UnOperator_Data *const &
+parameter-review	vuc/src/Canonize2.cpp:91:53	IR::UnOp_Data::UnOp_Data	e	IR::Expr_Data *
+parameter-review	vuc/src/Canonize2.cpp:96:31	IR::BinOp_Data::BinOp_Data	o	IR::Operator_Data *
+parameter-review	vuc/src/Canonize2.cpp:96:52	IR::BinOp_Data::BinOp_Data	l	IR::Expr_Data *const &
+parameter-review	vuc/src/Canonize2.cpp:96:73	IR::BinOp_Data::BinOp_Data	r	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:108:33	GenInlineAsm		MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:108:60	GenInlineAsm		std::vector<AsmVariable> &
+parameter-review	vuc/src/IR2Asm.cpp:108:78	GenInlineAsm		InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:109:43	AssembleAssign		IR::Stmt_Data *
+parameter-review	vuc/src/IR2Asm.cpp:109:61	AssembleAssign		InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:110:43	Assemble		const IR::Register &
+parameter-review	vuc/src/IR2Asm.cpp:110:59	Assemble		IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:110:77	Assemble		InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:111:50	AssembleExprReg		const IR::Register &
+parameter-review	vuc/src/IR2Asm.cpp:111:66	AssembleExprReg		IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:111:84	AssembleExprReg		InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:111:88	AssembleExprReg		int
+parameter-review	vuc/src/IR2Asm.cpp:112:102	AssembleFunCall		const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:112:133	AssembleFunCall		ASTNodeList<IR::Expr_Data *> &
+parameter-review	vuc/src/IR2Asm.cpp:112:151	AssembleFunCall		InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:112:60	AssembleFunCall		const IR::FunCallInfo &
+parameter-review	vuc/src/IR2Asm.cpp:112:81	AssembleFunCall		const IR::Register &
+parameter-review	vuc/src/IR2Asm.cpp:114:48	BroadcastMove		const IR::Register &
+parameter-review	vuc/src/IR2Asm.cpp:114:69	BroadcastMove		const IR::Register &
+parameter-review	vuc/src/IR2Asm.cpp:114:87	BroadcastMove		InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:115:48	AssembleBinOp		const IR::Register &
+parameter-review	vuc/src/IR2Asm.cpp:115:64	AssembleBinOp		IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:115:82	AssembleBinOp		InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:11:23	ASTNodeList::operator[]	i	int
+parameter-review	vuc/src/IR2Asm.cpp:12:29	ASTNodeList::operator[]	i	int
+parameter-review	vuc/src/IR2Asm.cpp:134:37	Assemble		IR::Stmt_Data *
+parameter-review	vuc/src/IR2Asm.cpp:134:55	Assemble		InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:148:79	ExprChannels	t	IR::Type_Data *
+parameter-review	vuc/src/IR2Asm.cpp:152:76	Component	t	IR::Type_Data *
+parameter-review	vuc/src/IR2Asm.cpp:15:41	ASTNodeList::Resize	n	int
+parameter-review	vuc/src/IR2Asm.cpp:169:39	IsUnary	e	IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:169:45	IsUnary	op	int
+parameter-review	vuc/src/IR2Asm.cpp:172:40	ConstAdd	e	IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:17:48	ASTNodeList::operator+=	o	const ASTNodeList<T> &
+parameter-review	vuc/src/IR2Asm.cpp:18:47	ASTNodeList::operator=	o	const ASTNodeList<T> &
+parameter-review	vuc/src/IR2Asm.cpp:273:81	MemoryChannels	t	IR::Type_Data *
+parameter-review	vuc/src/IR2Asm.cpp:274:72	MakeTmp	c	unsigned int
+parameter-review	vuc/src/IR2Asm.cpp:276:83	Sub	t	IR::Type_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:277:101	Reg	t	IR::Type_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:277:81	Reg	n	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:278:119	Binary	r	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:278:79	Binary	o	IR::Operator_Data *
+parameter-review	vuc/src/IR2Asm.cpp:278:99	Binary	l	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:279:80	MatchScalarMemory	e	IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:285:109	EmitNeg	d	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:285:131	EmitNeg	z	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:285:153	EmitNeg	v	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:285:76	EmitNeg	o	InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:285:87	EmitNeg	c	unsigned int
+parameter-review	vuc/src/IR2Asm.cpp:286:109	EmitNeg	d	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:286:123	EmitNeg	z	const char *
+parameter-review	vuc/src/IR2Asm.cpp:286:145	EmitNeg	v	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:286:76	EmitNeg	o	InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:286:87	EmitNeg	c	unsigned int
+parameter-review	vuc/src/IR2Asm.cpp:287:78	NegSuffix1	c	unsigned int
+parameter-review	vuc/src/IR2Asm.cpp:288:111	EmitSide1	d	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:288:125	EmitSide1	z	const char *
+parameter-review	vuc/src/IR2Asm.cpp:288:147	EmitSide1	v	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:288:78	EmitSide1	o	InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:288:89	EmitSide1	c	unsigned int
+parameter-review	vuc/src/IR2Asm.cpp:289:119	LateScalar	d	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:289:133	LateScalar	z	const char *
+parameter-review	vuc/src/IR2Asm.cpp:289:155	LateScalar	v	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:289:79	LateScalar	o	InstructionList &
+parameter-review	vuc/src/IR2Asm.cpp:289:97	LateScalar	m	const unsigned int &
+parameter-review	vuc/src/IR2Asm.cpp:290:100	MatchRegFields	n	const MLGameString *&
+parameter-review	vuc/src/IR2Asm.cpp:290:121	MatchRegFields	t	IR::Type_Data *const *&
+parameter-review	vuc/src/IR2Asm.cpp:290:77	MatchRegFields	e	IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:291:100	MatchScalarReg	n	const MLGameString *&
+parameter-review	vuc/src/IR2Asm.cpp:291:119	MatchScalarReg	c	const unsigned int *&
+parameter-review	vuc/src/IR2Asm.cpp:291:77	MatchScalarReg	e	IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:34:86	IR::Type_Data::Type_Data	k	int
+parameter-review	vuc/src/IR2Asm.cpp:39:36	IR::Float4_Data::Float4_Data	o	const IR::Float4_Data &
+parameter-review	vuc/src/IR2Asm.cpp:46:83	IR::Float_Data::Float_Data	w	const unsigned int &
+parameter-review	vuc/src/IR2Asm.cpp:47:94	IR::Operator_Data::Operator_Data	k	int
+parameter-review	vuc/src/IR2Asm.cpp:48:70	IR::Sub_Data::Sub_Data	t	IR::Type_Data *
+parameter-review	vuc/src/IR2Asm.cpp:49:86	IR::Expr_Data::Expr_Data	k	int
+parameter-review	vuc/src/IR2Asm.cpp:546:43	ConstantAdd	e	IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:550:43	IsFloatCast	e	IR::Expr_Data *
+parameter-review	vuc/src/IR2Asm.cpp:553:108	ScalarValue	e	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:553:87	ScalarValue	n	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:554:137	AssembleRegisterTarget	e	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:554:94	AssembleRegisterTarget	n	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:555:85	CopyReg	n	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:555:98	CopyReg	t	IR::Type_Data *
+parameter-review	vuc/src/IR2Asm.cpp:558:112	CopyVectorReg	t	const IR::Float4_Data &
+parameter-review	vuc/src/IR2Asm.cpp:558:91	CopyVectorReg	n	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:563:79	TypeChannels	o	IR::Type_Data &
+parameter-review	vuc/src/IR2Asm.cpp:569:15	MatchInteger	l	IR::Mem_Data *
+parameter-review	vuc/src/IR2Asm.cpp:569:30	MatchInteger	s	IR::Assign_Data *
+parameter-review	vuc/src/IR2Asm.cpp:569:51	MatchInteger	t	IR::Type_Data *const *&
+parameter-review	vuc/src/IR2Asm.cpp:56:31	IR::BinOp_Data::BinOp_Data	o	IR::Operator_Data *
+parameter-review	vuc/src/IR2Asm.cpp:56:51	IR::BinOp_Data::BinOp_Data	l	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:56:71	IR::BinOp_Data::BinOp_Data	r	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:570:24	MatchInteger	b	IR::Expr_Data *const *&
+parameter-review	vuc/src/IR2Asm.cpp:570:45	MatchInteger	o	IR::Expr_Data *const *&
+parameter-review	vuc/src/IR2Asm.cpp:61:34	IR::Reg_Data::Reg_Data	n	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:61:54	IR::Reg_Data::Reg_Data	t	IR::Type_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:65:38	IR::ConstExpr_Data::ConstExpr_Data	t	IR::Type_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:65:58	IR::ConstExpr_Data::ConstExpr_Data	e	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2Asm.cpp:66:42	IR::ConstExpr_Data::ConstExpr_Data	o	const IR::ConstExpr_Data &
+parameter-review	vuc/src/IR2Asm.cpp:73:34	IR::Register::Register	n	const MLGameString &
+parameter-review	vuc/src/IR2Asm.cpp:73:45	IR::Register::Register	c	unsigned int
+parameter-review	vuc/src/IR2Asm.cpp:74:34	IR::Register::Register	n	const MLTempString &
+parameter-review	vuc/src/IR2Asm.cpp:74:45	IR::Register::Register	c	unsigned int
+parameter-review	vuc/src/IR2Asm.cpp:75:26	IR::Register::Register	n	const char *
+parameter-review	vuc/src/IR2Asm.cpp:75:37	IR::Register::Register	c	unsigned int
+parameter-review	vuc/src/IR2Asm.cpp:79:12	IR::Ref::Ref<T>	p	T *
+parameter-review	vuc/src/IR2Asm.cpp:83:23	IR::Ref::operator=	p	T *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:104:46	EqLit	v	const MLGameString &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:10:86	IR::Type_Data::Type_Data	k	int
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:131:135	EmitAccumulator	t	IR::Float4_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:13:69	IR::Float_Data::Float_Data	w	unsigned int
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:15:94	IR::Operator_Data::Operator_Data	k	int
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:16:108	IR::TypedOperator_Data::TypedOperator_Data	t	IR::Type_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:16:94	IR::TypedOperator_Data::TypedOperator_Data	k	int
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:17:88	IR::Sub_Data::Sub_Data	t	IR::Type_Data *const &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:18:86	IR::Expr_Data::Expr_Data	k	int
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:25:38	IR::BinOp_Data::BinOp_Data	o	IR::Operator_Data *const &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:25:59	IR::BinOp_Data::BinOp_Data	l	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:25:80	IR::BinOp_Data::BinOp_Data	r	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:272:109	Arithmetic	r	IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:272:152	Arithmetic	op	const MLTempString &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:272:96	Arithmetic	l	IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:282:112	ArithmeticImm	r	IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:282:155	ArithmeticImm	op	const MLTempString &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:282:99	ArithmeticImm	l	IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:291:106	Compare	r	IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:291:149	Compare	op	const MLTempString &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:291:93	Compare	l	IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:305:107	Equality	r	IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:305:150	Equality	op	const MLTempString &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:305:94	Equality	l	IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:30:34	IR::Reg_Data::Reg_Data	n	const MLGameString &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:30:48	IR::Reg_Data::Reg_Data	t	IR::Type_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:34:38	IR::ConstExpr_Data::ConstExpr_Data	t	IR::Type_Data *const &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:34:59	IR::ConstExpr_Data::ConstExpr_Data	e	IR::Expr_Data *const &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:35:42	IR::ConstExpr_Data::ConstExpr_Data	o	const IR::ConstExpr_Data &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:42:34	IR::Register::Register	n	const MLGameString &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:42:53	IR::Register::Register	c	const unsigned int &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:43:26	IR::Register::Register	n	const char *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:43:38	IR::Register::Register	c	unsigned int
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:49:43	Assemble		const IR::Register &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:49:60	Assemble		IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:49:79	Assemble		InstructionList &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:50:50	AssembleExprReg		const IR::Register &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:50:67	AssembleExprReg		IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:50:86	AssembleExprReg		InstructionList &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:50:91	AssembleExprReg		int
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:51:48	AssembleBinOp		const IR::Register &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:51:65	AssembleBinOp		IR::Expr_Data *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:51:84	AssembleBinOp		InstructionList &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:52:129	AssembleFunCall		ASTNodeList<IR::Expr_Data *> &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:52:148	AssembleFunCall		InstructionList &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:52:53	AssembleFunCall		const IR::FunCallInfo &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:52:75	AssembleFunCall		const IR::Register &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:52:97	AssembleFunCall		const MLGameString &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:53:48	BroadcastMove		const IR::Register &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:53:70	BroadcastMove		const IR::Register &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:53:89	BroadcastMove		InstructionList &
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:55:47	::__strtol_internal		const char *
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:55:56	::__strtol_internal		char **
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:55:61	::__strtol_internal		int
+parameter-review	vuc/src/IR2AsmBinExpr.cpp:55:66	::__strtol_internal		int
+parameter-review	vuc/src/InlineAsm.cpp:111:85	SkipDelimiters	p	const char *
+parameter-review	vuc/src/InlineAsm.cpp:14:26	AsmVariable::AsmVariable	o	unsigned int
+parameter-review	vuc/src/InlineAsm.cpp:14:47	AsmVariable::AsmVariable	s	SymbolTableEntry *
+parameter-review	vuc/src/InlineAsm.cpp:181:54	GetNextLineGen	p	const char *
+parameter-review	vuc/src/InlineAsm.cpp:23:65	SymbolTable::Find		const MLGameString &
+parameter-review	vuc/src/InlineAsm.cpp:23:71	SymbolTable::Find		bool
+parameter-review	vuc/src/InlineAsm.cpp:70:80	SkipSpace	p	const char *
+parameter-review	vuc/src/InlineAsm.cpp:80:82	GetNextLine	p	const char *
+parameter-review	vuc/src/InlineAsm.cpp:95:83	SkipMnemonic	p	const char *
+parameter-review	vuc/src/Instruction.cpp:84:52	InstructionList::GenerateImage		unsigned char *
+parameter-review	vuc/src/Instruction.h:26:42	Instruction::operator new		std::size_t
+parameter-review	vuc/src/Instruction.h:35:39	InstructionList::GenerateImage		unsigned char *
+parameter-review	vuc/src/ListFile.h:11:34	ListFile::WriteToFile		const char *
+parameter-review	vuc/src/MLGameString.cpp:47:25	MLHashTable::Node::Node	k	const Key &
+parameter-review	vuc/src/MLGameString.cpp:47:41	MLHashTable::Node::Node	v	const Value &
+parameter-review	vuc/src/MLHashTable.h:14:25	MLHashTable::Node::Node	k	const Key &
+parameter-review	vuc/src/MLHashTable.h:14:37	MLHashTable::Node::Node	h	unsigned int
+parameter-review	vuc/src/MLHashTable.h:14:46	MLHashTable::Node::Node	v	Value
+parameter-review	vuc/src/MLHashTable.h:16:25	MLHashTable::Node::Node	k	const Key &
+parameter-review	vuc/src/MLHashTable.h:16:37	MLHashTable::Node::Node	h	unsigned int
+parameter-review	vuc/src/MLHashTable.h:16:53	MLHashTable::Node::Node	v	const Value &
+parameter-review	vuc/src/NativeCompatibility.cpp:5:108	::__strtod_internal		int
+parameter-review	vuc/src/NativeCompatibility.cpp:9:116	::__strtol_internal		int
+parameter-review	vuc/src/Printer.cpp:45:21	Print		ASTExpr *
+parameter-review	vuc/src/Printer.cpp:45:36	Print		std::ostream &
+parameter-review	vuc/src/Printer.cpp:46:25	Print		ASTLValExpr *
+parameter-review	vuc/src/Printer.cpp:46:40	Print		std::ostream &
+parameter-review	vuc/src/Printer.cpp:47:47	Print		ASTNodeList<T> &
+parameter-review	vuc/src/Printer.cpp:47:62	Print		std::ostream &
+parameter-review	vuc/src/Printer.cpp:47:75	Print		const char *
+parameter-review	vuc/src/Printer.cpp:49:24	Print		ASTFunCall *
+parameter-review	vuc/src/Printer.cpp:49:39	Print		std::ostream &
+parameter-review	vuc/src/Printer.cpp:4:91	ASTNodeList::operator[]	i	int
+parameter-review	vuc/src/Printer.cpp:74:21	Print		ASTStmt *
+parameter-review	vuc/src/Printer.cpp:74:36	Print		std::ostream &
+parameter-review	vuc/src/Printer.cpp:74:59	Print		ASTDecl *
+parameter-review	vuc/src/Printer.cpp:74:74	Print		std::ostream &
+parameter-review	vuc/src/ScriptParserExactHeader.h:102:35	ASTLValArrayExpr::ASTLValArrayExpr	b	ASTLValExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:102:46	ASTLValArrayExpr::ASTLValArrayExpr	i	ASTExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:106:33	ASTLValMemExpr::ASTLValMemExpr	b	ASTLValExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:106:48	ASTLValMemExpr::ASTLValMemExpr	m	ASTLValExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:110:32	ASTFunCallExpr::ASTFunCallExpr	c	ASTFunCall *
+parameter-review	vuc/src/ScriptParserExactHeader.h:115:17	ASTDecl::ASTDecl	k	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:115:23	ASTDecl::ASTDecl	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:119:20	ASTVarDecl::ASTVarDecl	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:119:34	ASTVarDecl::ASTVarDecl	t	const Type *
+parameter-review	vuc/src/ScriptParserExactHeader.h:119:56	ASTVarDecl::ASTVarDecl	n	const MLGameString &
+parameter-review	vuc/src/ScriptParserExactHeader.h:11:38	script_error		const char *
+parameter-review	vuc/src/ScriptParserExactHeader.h:120:20	ASTVarDecl::ASTVarDecl	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:120:34	ASTVarDecl::ASTVarDecl	t	const Type *
+parameter-review	vuc/src/ScriptParserExactHeader.h:120:56	ASTVarDecl::ASTVarDecl	n	const MLGameString &
+parameter-review	vuc/src/ScriptParserExactHeader.h:124:25	ASTArrayVarDecl::ASTArrayVarDecl	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:124:39	ASTArrayVarDecl::ASTArrayVarDecl	t	const Type *
+parameter-review	vuc/src/ScriptParserExactHeader.h:124:61	ASTArrayVarDecl::ASTArrayVarDecl	n	const MLGameString &
+parameter-review	vuc/src/ScriptParserExactHeader.h:128:21	ASTFuncDecl::ASTFuncDecl	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:128:43	ASTFuncDecl::ASTFuncDecl	n	const MLGameString &
+parameter-review	vuc/src/ScriptParserExactHeader.h:128:78	ASTFuncDecl::ASTFuncDecl	p	const ASTNodeList<ASTVarDecl *> &
+parameter-review	vuc/src/ScriptParserExactHeader.h:132:33	ASTFunctionDecl::ASTFunctionDecl	t	const Type *
+parameter-review	vuc/src/ScriptParserExactHeader.h:132:48	ASTFunctionDecl::ASTFunctionDecl	s	ASTFuncDecl *
+parameter-review	vuc/src/ScriptParserExactHeader.h:132:59	ASTFunctionDecl::ASTFunctionDecl	b	ASTStmt *
+parameter-review	vuc/src/ScriptParserExactHeader.h:136:17	ASTStmt::ASTStmt	k	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:136:23	ASTStmt::ASTStmt	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:13:47	::__strtol_internal		const char *
+parameter-review	vuc/src/ScriptParserExactHeader.h:13:55	::__strtol_internal		char **
+parameter-review	vuc/src/ScriptParserExactHeader.h:13:59	::__strtol_internal		int
+parameter-review	vuc/src/ScriptParserExactHeader.h:13:63	::__strtol_internal		int
+parameter-review	vuc/src/ScriptParserExactHeader.h:140:24	ASTIfStmt::ASTIfStmt	c	ASTExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:140:35	ASTIfStmt::ASTIfStmt	b	ASTStmt *
+parameter-review	vuc/src/ScriptParserExactHeader.h:140:46	ASTIfStmt::ASTIfStmt	o	ASTStmt *
+parameter-review	vuc/src/ScriptParserExactHeader.h:144:24	ASTDoStmt::ASTDoStmt	c	ASTExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:144:35	ASTDoStmt::ASTDoStmt	b	ASTStmt *
+parameter-review	vuc/src/ScriptParserExactHeader.h:148:25	ASTForStmt::ASTForStmt	i	ASTDecl *
+parameter-review	vuc/src/ScriptParserExactHeader.h:148:36	ASTForStmt::ASTForStmt	c	ASTExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:148:47	ASTForStmt::ASTForStmt	s	ASTStmt *
+parameter-review	vuc/src/ScriptParserExactHeader.h:148:58	ASTForStmt::ASTForStmt	b	ASTStmt *
+parameter-review	vuc/src/ScriptParserExactHeader.h:14:54	ParserArrayLength	s	const char *
+parameter-review	vuc/src/ScriptParserExactHeader.h:152:32	ASTAssignStmt::ASTAssignStmt	a	ASTLValExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:152:43	ASTAssignStmt::ASTAssignStmt	b	ASTExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:156:48	ASTBlockStmt::ASTBlockStmt	s	const ASTNodeList<ASTStmt *> &
+parameter-review	vuc/src/ScriptParserExactHeader.h:156:54	ASTBlockStmt::ASTBlockStmt	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:160:32	ASTFunCallStmt::ASTFunCallStmt	c	ASTFunCall *
+parameter-review	vuc/src/ScriptParserExactHeader.h:164:29	ASTVarDeclStmt::ASTVarDeclStmt	d	ASTDecl *
+parameter-review	vuc/src/ScriptParserExactHeader.h:169:23	ASTReturnStmt::ASTReturnStmt	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:169:34	ASTReturnStmt::ASTReturnStmt	v	ASTStmt *
+parameter-review	vuc/src/ScriptParserExactHeader.h:173:22	ASTBreakStmt::ASTBreakStmt	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:178:20	ASTAsmStmt::ASTAsmStmt	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:178:34	ASTAsmStmt::ASTAsmStmt	s	const char *
+parameter-review	vuc/src/ScriptParserExactHeader.h:180:40	ASTForStmt::ASTForStmt	i	ASTDecl *
+parameter-review	vuc/src/ScriptParserExactHeader.h:180:51	ASTForStmt::ASTForStmt	c	ASTExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:180:62	ASTForStmt::ASTForStmt	s	ASTStmt *
+parameter-review	vuc/src/ScriptParserExactHeader.h:180:73	ASTForStmt::ASTForStmt	b	ASTStmt *
+parameter-review	vuc/src/ScriptParserExactHeader.h:181:48	ASTVarDeclStmt::ASTVarDeclStmt	d	ASTDecl *
+parameter-review	vuc/src/ScriptParserExactHeader.h:183:47	node	p	void *
+parameter-review	vuc/src/ScriptParserExactHeader.h:18:19	Type::Type	k	unsigned int
+parameter-review	vuc/src/ScriptParserExactHeader.h:18:28	Type::Type	u	bool
+parameter-review	vuc/src/ScriptParserExactHeader.h:22:43	ASTNodeList::operator new	n	std::size_t
+parameter-review	vuc/src/ScriptParserExactHeader.h:24:36	ASTNodeList::ASTNodeList<T>	o	const ASTNodeList<T> &
+parameter-review	vuc/src/ScriptParserExactHeader.h:26:23	ASTNodeList::Add	x	const T &
+parameter-review	vuc/src/ScriptParserExactHeader.h:28:73	ASTNodeList::ASTNodeList<T>	o	const ASTNodeList<T> &
+parameter-review	vuc/src/ScriptParserExactHeader.h:42:60	ASTNodeList::Add	x	const T &
+parameter-review	vuc/src/ScriptParserExactHeader.h:52:42	ASTNode::operator new		std::size_t
+parameter-review	vuc/src/ScriptParserExactHeader.h:54:17	ASTNode::ASTNode	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:64:123	ASTModule::ASTModule	f	const ASTNodeList<ASTFunctionDecl *> &
+parameter-review	vuc/src/ScriptParserExactHeader.h:64:48	ASTModule::ASTModule	i	const ASTNodeList<MLGameString> &
+parameter-review	vuc/src/ScriptParserExactHeader.h:64:83	ASTModule::ASTModule	c	const ASTNodeList<ASTVarDecl *> &
+parameter-review	vuc/src/ScriptParserExactHeader.h:68:20	ASTFunCall::ASTFunCall	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:68:35	ASTFunCall::ASTFunCall	c	ASTLValExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:68:67	ASTFunCall::ASTFunCall	a	const ASTNodeList<ASTExpr *> &
+parameter-review	vuc/src/ScriptParserExactHeader.h:72:17	ASTExpr::ASTExpr	k	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:72:23	ASTExpr::ASTExpr	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:77:25	ASTBinExpr::ASTBinExpr	a	ASTExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:77:36	ASTBinExpr::ASTBinExpr	b	ASTExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:77:42	ASTBinExpr::ASTBinExpr	k	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:82:24	ASTUnExpr::ASTUnExpr	a	ASTExpr *
+parameter-review	vuc/src/ScriptParserExactHeader.h:82:30	ASTUnExpr::ASTUnExpr	k	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:86:25	ASTConstValExpr::ASTConstValExpr	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:86:39	ASTConstValExpr::ASTConstValExpr	t	const Type &
+parameter-review	vuc/src/ScriptParserExactHeader.h:86:61	ASTConstValExpr::ASTConstValExpr	s	const MLGameString &
+parameter-review	vuc/src/ScriptParserExactHeader.h:94:21	ASTLValExpr::ASTLValExpr	k	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:94:27	ASTLValExpr::ASTLValExpr	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:98:23	ASTLValIDExpr::ASTLValIDExpr	l	int
+parameter-review	vuc/src/ScriptParserExactHeader.h:98:45	ASTLValIDExpr::ASTLValIDExpr	n	const MLGameString &
+parameter-review	vuc/src/Semant.cpp:141:23	ASTNodeList::operator[]	i	int
+parameter-review	vuc/src/Semant.cpp:142:29	ASTNodeList::operator[]	i	int
+parameter-review	vuc/src/Semant.cpp:203:21	Check		ASTExpr *
+parameter-review	vuc/src/Semant.cpp:204:25	Check		ASTLValExpr *
+parameter-review	vuc/src/Semant.cpp:205:21	Check		ASTStmt *
+parameter-review	vuc/src/Semant.cpp:206:21	Check		ASTDecl *
+parameter-review	vuc/src/Semant.cpp:207:46	Check		ASTNodeList<T> &
+parameter-review	vuc/src/Semant.cpp:23:19	Type::Type	k	unsigned int
+parameter-review	vuc/src/Semant.cpp:248:86	BinaryOperatorName	op	unsigned int
+parameter-review	vuc/src/Semant.cpp:253:79	BinaryOperatorClass	op	unsigned int
+parameter-review	vuc/src/Semant.cpp:257:74	InvalidBinary	op	unsigned int
+parameter-review	vuc/src/Semant.cpp:263:34	Min	a	T
+parameter-review	vuc/src/Semant.cpp:263:38	Min	b	T
+parameter-review	vuc/src/Semant.cpp:30:14	Type::Type	k	int
+parameter-review	vuc/src/Semant.cpp:37:19	Type::Type	f	unsigned int
+parameter-review	vuc/src/Semant.cpp:37:31	Type::Type	c	unsigned int
+parameter-review	vuc/src/Semant.cpp:37:43	Type::Type	w	unsigned int
+parameter-review	vuc/src/Semant.cpp:37:51	Type::Type	p	bool
+parameter-review	vuc/src/Semant.cpp:37:59	Type::Type	i	bool
+parameter-review	vuc/src/Semant.cpp:37:67	Type::Type	q	bool
+parameter-review	vuc/src/Semant.cpp:37:75	Type::Type	r	bool
+parameter-review	vuc/src/Translate.cpp:119:33	IR::Type_Data::Type_Data	k	unsigned int
+parameter-review	vuc/src/Translate.cpp:129:34	IR::Float_Data::Float_Data	n	unsigned int
+parameter-review	vuc/src/Translate.cpp:133:26	IR::Float4_Data::Float4_Data	c	unsigned int
+parameter-review	vuc/src/Translate.cpp:133:37	IR::Float4_Data::Float4_Data	w	unsigned int
+parameter-review	vuc/src/Translate.cpp:138:27	IR::Array_Data::Array_Data	i	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:138:45	IR::Array_Data::Array_Data	n	const unsigned int &
+parameter-review	vuc/src/Translate.cpp:141:94	IR::Operator_Data::Operator_Data	k	int
+parameter-review	vuc/src/Translate.cpp:144:81	IR::Lte_Data::Lte_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:145:81	IR::Gte_Data::Gte_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:146:80	IR::Lt_Data::Lt_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:147:80	IR::Gt_Data::Gt_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:148:81	IR::NEq_Data::NEq_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:149:80	IR::Eq_Data::Eq_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:152:81	IR::Div_Data::Div_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:153:81	IR::Mul_Data::Mul_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:154:81	IR::Sub_Data::Sub_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:155:81	IR::Add_Data::Add_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:156:86	IR::Expr_Data::Expr_Data	k	int
+parameter-review	vuc/src/Translate.cpp:159:31	IR::BinOp_Data::BinOp_Data	o	IR::Operator_Data *
+parameter-review	vuc/src/Translate.cpp:159:51	IR::BinOp_Data::BinOp_Data	a	IR::Expr_Data *const &
+parameter-review	vuc/src/Translate.cpp:159:71	IR::BinOp_Data::BinOp_Data	b	IR::Expr_Data *const &
+parameter-review	vuc/src/Translate.cpp:161:97	IR::UnOperator_Data::UnOperator_Data	k	int
+parameter-review	vuc/src/Translate.cpp:164:78	IR::IntCast_Data::IntCast_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:165:70	IR::Neg_Data::Neg_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:167:112	IR::UnOp_Data::UnOp_Data	e	IR::Expr_Data *
+parameter-review	vuc/src/Translate.cpp:167:99	IR::UnOp_Data::UnOp_Data	o	IR::UnOperator_Data *const &
+parameter-review	vuc/src/Translate.cpp:168:123	IR::FunCallInfo::FunCallInfo	r	bool
+parameter-review	vuc/src/Translate.cpp:168:150	IR::FunCallInfo::FunCallInfo	f	const ASTNodeList<bool> &
+parameter-review	vuc/src/Translate.cpp:168:181	IR::FunCallInfo::FunCallInfo	p	const ASTNodeList<unsigned int> &
+parameter-review	vuc/src/Translate.cpp:171:35	IR::FunCall_Data::FunCall_Data	n	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:171:68	IR::FunCall_Data::FunCall_Data	a	const ASTNodeList<IR::Expr_Data *> &
+parameter-review	vuc/src/Translate.cpp:171:89	IR::FunCall_Data::FunCall_Data	i	const IR::FunCallInfo &
+parameter-review	vuc/src/Translate.cpp:175:32	IR::Mem_Data::Mem_Data	t	IR::Type_Data *const &
+parameter-review	vuc/src/Translate.cpp:175:52	IR::Mem_Data::Mem_Data	e	IR::Expr_Data *const &
+parameter-review	vuc/src/Translate.cpp:179:37	IR::IndReg_Data::IndReg_Data	n	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:179:57	IR::IndReg_Data::IndReg_Data	t	IR::Type_Data *const &
+parameter-review	vuc/src/Translate.cpp:179:77	IR::IndReg_Data::IndReg_Data	e	IR::Expr_Data *const &
+parameter-review	vuc/src/Translate.cpp:183:34	IR::Reg_Data::Reg_Data	n	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:183:54	IR::Reg_Data::Reg_Data	t	IR::Type_Data *const &
+parameter-review	vuc/src/Translate.cpp:187:39	IR::ConstLit_Data::ConstLit_Data	n	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:191:38	IR::ConstExpr_Data::ConstExpr_Data	t	IR::Type_Data *const &
+parameter-review	vuc/src/Translate.cpp:191:58	IR::ConstExpr_Data::ConstExpr_Data	e	IR::Expr_Data *const &
+parameter-review	vuc/src/Translate.cpp:197:28	IR::Stmt_Data::Stmt_Data	k	int
+parameter-review	vuc/src/Translate.cpp:199:93	IR::Fragment_Data::Fragment_Data	k	int
+parameter-review	vuc/src/Translate.cpp:207:34	IR::Asm_Data::Asm_Data	t	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:207:68	IR::Asm_Data::Asm_Data	v	const std::vector<AsmVariable> &
+parameter-review	vuc/src/Translate.cpp:207:81	IR::Asm_Data::Asm_Data	l	const int &
+parameter-review	vuc/src/Translate.cpp:212:32	IR::Seq_Data::Seq_Data	a	IR::Stmt_Data *const &
+parameter-review	vuc/src/Translate.cpp:212:52	IR::Seq_Data::Seq_Data	b	IR::Stmt_Data *const &
+parameter-review	vuc/src/Translate.cpp:216:26	IR::Jump_Data::Jump_Data	l	const int &
+parameter-review	vuc/src/Translate.cpp:216:48	IR::Jump_Data::Jump_Data	n	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:220:109	IR::FunCallStmt_Data::FunCallStmt_Data	l	const int &
+parameter-review	vuc/src/Translate.cpp:220:42	IR::FunCallStmt_Data::FunCallStmt_Data	n	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:220:75	IR::FunCallStmt_Data::FunCallStmt_Data	a	const ASTNodeList<IR::Expr_Data *> &
+parameter-review	vuc/src/Translate.cpp:220:96	IR::FunCallStmt_Data::FunCallStmt_Data	i	const IR::FunCallInfo &
+parameter-review	vuc/src/Translate.cpp:225:28	IR::Assign_Data::Assign_Data	a	IR::Expr_Data *
+parameter-review	vuc/src/Translate.cpp:225:41	IR::Assign_Data::Assign_Data	b	IR::Expr_Data *
+parameter-review	vuc/src/Translate.cpp:225:54	IR::Assign_Data::Assign_Data	l	const int &
+parameter-review	vuc/src/Translate.cpp:229:25	IR::For_Data::For_Data	i	IR::Stmt_Data *
+parameter-review	vuc/src/Translate.cpp:229:38	IR::For_Data::For_Data	c	IR::Expr_Data *
+parameter-review	vuc/src/Translate.cpp:229:51	IR::For_Data::For_Data	s	IR::Stmt_Data *
+parameter-review	vuc/src/Translate.cpp:229:64	IR::For_Data::For_Data	b	IR::Stmt_Data *
+parameter-review	vuc/src/Translate.cpp:229:86	IR::For_Data::For_Data	e	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:229:99	IR::For_Data::For_Data	l	const int &
+parameter-review	vuc/src/Translate.cpp:234:24	IR::Do_Data::Do_Data	c	IR::Expr_Data *
+parameter-review	vuc/src/Translate.cpp:234:37	IR::Do_Data::Do_Data	b	IR::Stmt_Data *
+parameter-review	vuc/src/Translate.cpp:234:59	IR::Do_Data::Do_Data	e	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:234:72	IR::Do_Data::Do_Data	l	const int &
+parameter-review	vuc/src/Translate.cpp:238:24	IR::If_Data::If_Data	c	IR::Expr_Data *
+parameter-review	vuc/src/Translate.cpp:238:37	IR::If_Data::If_Data	b	IR::Stmt_Data *
+parameter-review	vuc/src/Translate.cpp:238:50	IR::If_Data::If_Data	o	IR::Stmt_Data *
+parameter-review	vuc/src/Translate.cpp:238:63	IR::If_Data::If_Data	l	const int &
+parameter-review	vuc/src/Translate.cpp:252:116	InstructionList::GenTmp		const char *
+parameter-review	vuc/src/Translate.cpp:252:74	InstructionList::GenLabel		const char *
+parameter-review	vuc/src/Translate.cpp:253:35	Translate		ASTStmt *
+parameter-review	vuc/src/Translate.cpp:254:35	Translate		ASTDecl *
+parameter-review	vuc/src/Translate.cpp:255:49	Translate		ASTNodeList<ASTStmt *> &
+parameter-review	vuc/src/Translate.cpp:256:35	Translate		ASTExpr *
+parameter-review	vuc/src/Translate.cpp:256:44	Translate		unsigned int
+parameter-review	vuc/src/Translate.cpp:256:55	Translate		int
+parameter-review	vuc/src/Translate.cpp:257:39	Translate		ASTLValExpr *
+parameter-review	vuc/src/Translate.cpp:257:48	Translate		unsigned int
+parameter-review	vuc/src/Translate.cpp:257:52	Translate		int
+parameter-review	vuc/src/Translate.cpp:257:65	Translate		const Type *
+parameter-review	vuc/src/Translate.cpp:258:62	Translate		ASTNodeList<ASTExpr *> &
+parameter-review	vuc/src/Translate.cpp:259:47	TranslateCallInfo		ASTFunCall *
+parameter-review	vuc/src/Translate.cpp:261:38	Translate		const Type &
+parameter-review	vuc/src/Translate.cpp:261:47	Translate		unsigned int
+parameter-review	vuc/src/Translate.cpp:261:51	Translate		int
+parameter-review	vuc/src/Translate.cpp:262:58	Translate	op	ASTBinExpr::Operator
+parameter-review	vuc/src/Translate.cpp:283:51	TranslateConst		const MLGameString &
+parameter-review	vuc/src/Translate.cpp:283:64	TranslateConst		const Type &
+parameter-review	vuc/src/Translate.cpp:314:49	RegisterMask	t	const Type &
+parameter-review	vuc/src/Translate.cpp:535:108	IR::MakeReg_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:536:111	IR::MakeIndReg_Data	t	IR::Type_Data *
+parameter-review	vuc/src/Translate.cpp:62:23	ASTNodeList::operator[]	i	int
+parameter-review	vuc/src/Translate.cpp:63:29	ASTNodeList::operator[]	i	int
+parameter-review	vuc/src/Translate.cpp:645:104	IR::FragConstant_Data::FragConstant_Data	n	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:645:126	IR::FragConstant_Data::FragConstant_Data	v	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:646:165	IR::FragFunction_Data::FragFunction_Data	n	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:646:200	IR::FragFunction_Data::FragFunction_Data	p	const ASTNodeList<MLGameString> &
+parameter-review	vuc/src/Translate.cpp:646:220	IR::FragFunction_Data::FragFunction_Data	b	IR::Stmt_Data *const &
+parameter-review	vuc/src/Translate.cpp:646:242	IR::FragFunction_Data::FragFunction_Data	e	const MLGameString &
+parameter-review	vuc/src/Translate.cpp:648:35	Translate		ASTStmt *
+parameter-review	vuc/src/Translate.cpp:66:41	ASTNodeList::Resize	n	int
+parameter-review	vuc/src/Translate.cpp:68:48	ASTNodeList::operator+=	o	const ASTNodeList<T> &
+parameter-review	vuc/src/Translate.cpp:7:48	::__strtod_internal		const char *
+parameter-review	vuc/src/Translate.cpp:7:55	::__strtod_internal		char **
+parameter-review	vuc/src/Translate.cpp:7:59	::__strtod_internal		int
+parameter-review	vuc/src/Value.cpp:105:36	Value::Set		const ASTLValExpr *
+parameter-review	vuc/src/Value.cpp:41:33	Value::Set		const ASTLValExpr *
+parameter-review	vuc/src/Value.cpp:7:47	::__strtol_internal		const char *
+parameter-review	vuc/src/Value.cpp:7:56	::__strtol_internal		char **
+parameter-review	vuc/src/Value.cpp:7:61	::__strtol_internal		int
+parameter-review	vuc/src/Value.cpp:7:66	::__strtol_internal		int
+parameter-review	vuc/src/Value.cpp:8:49	::__strtod_internal		const char *
+parameter-review	vuc/src/Value.cpp:8:58	::__strtod_internal		char **
+parameter-review	vuc/src/Value.cpp:8:63	::__strtod_internal		int
+parameter-review	vuc/src/script_scanner.cpp:29:55	FlexLexer::yy_switch_to_buffer		yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:30:61	FlexLexer::yy_create_buffer		std::istream *
+parameter-review	vuc/src/script_scanner.cpp:30:66	FlexLexer::yy_create_buffer		int
+parameter-review	vuc/src/script_scanner.cpp:31:52	FlexLexer::yy_delete_buffer		yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:32:42	FlexLexer::yyrestart		std::istream *
+parameter-review	vuc/src/script_scanner.cpp:34:47	FlexLexer::switch_streams		std::istream *
+parameter-review	vuc/src/script_scanner.cpp:34:63	FlexLexer::switch_streams		std::ostream *
+parameter-review	vuc/src/script_scanner.cpp:47:61	yyFlexLexer::yy_create_buffer	s	std::istream *
+parameter-review	vuc/src/script_scanner.cpp:48:52	yyFlexLexer::yy_delete_buffer	b	yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:491:43	yy_flex_realloc	p	void *
+parameter-review	vuc/src/script_scanner.cpp:49:42	yyFlexLexer::yyrestart	s	std::istream *
+parameter-review	vuc/src/script_scanner.cpp:56:22	yyFlexLexer::yyunput	c	int
+parameter-review	vuc/src/script_scanner.cpp:597:31	yyFlexLexer::yyunput	c	int
+parameter-review	vuc/src/script_scanner.cpp:59:42	yyFlexLexer::yy_init_buffer	b	yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:59:59	yyFlexLexer::yy_init_buffer	s	std::istream *
+parameter-review	vuc/src/script_scanner.cpp:60:43	yyFlexLexer::yy_flush_buffer	b	yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:691:53	yyFlexLexer::yy_delete_buffer	b	yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:702:51	yyFlexLexer::yy_init_buffer	b	yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:710:52	yyFlexLexer::yy_flush_buffer	b	yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:731:32	yy_flex_free	ptr	void *
+parameter-review	vuc/src/script_scanner.cpp:9:32	yy_flex_free		void *
+parameter-review	vuc/src/vuc_compiler.cpp:10:57	FlexLexer::yy_create_buffer		std::istream *
+parameter-review	vuc/src/vuc_compiler.cpp:10:61	FlexLexer::yy_create_buffer		int
+parameter-review	vuc/src/vuc_compiler.cpp:11:48	FlexLexer::yy_delete_buffer		yy_buffer_state *
+parameter-review	vuc/src/vuc_compiler.cpp:12:38	FlexLexer::yyrestart		std::istream *
+parameter-review	vuc/src/vuc_compiler.cpp:14:43	FlexLexer::switch_streams		std::istream *
+parameter-review	vuc/src/vuc_compiler.cpp:14:57	FlexLexer::switch_streams		std::ostream *
+parameter-review	vuc/src/vuc_compiler.cpp:195:123	ASTNodeList::At	i	int
+parameter-review	vuc/src/vuc_compiler.cpp:195:83	ASTNodeList::At	i	int
+parameter-review	vuc/src/vuc_compiler.cpp:21:27	yyFlexLexer::yyFlexLexer		std::istream *
+parameter-review	vuc/src/vuc_compiler.cpp:21:41	yyFlexLexer::yyFlexLexer		std::ostream *
+parameter-review	vuc/src/vuc_compiler.cpp:225:91	WriteInt	n	int
+parameter-review	vuc/src/vuc_compiler.cpp:23:43	yyFlexLexer::yy_switch_to_buffer		yy_buffer_state *
+parameter-review	vuc/src/vuc_compiler.cpp:24:49	yyFlexLexer::yy_create_buffer		std::istream *
+parameter-review	vuc/src/vuc_compiler.cpp:24:53	yyFlexLexer::yy_create_buffer		int
+parameter-review	vuc/src/vuc_compiler.cpp:25:40	yyFlexLexer::yy_delete_buffer		yy_buffer_state *
+parameter-review	vuc/src/vuc_compiler.cpp:26:30	yyFlexLexer::yyrestart		std::istream *
+parameter-review	vuc/src/vuc_compiler.cpp:28:35	yyFlexLexer::switch_streams		std::istream *
+parameter-review	vuc/src/vuc_compiler.cpp:28:49	yyFlexLexer::switch_streams		std::ostream *
+parameter-review	vuc/src/vuc_compiler.cpp:30:30	yyFlexLexer::LexerInput		char *
+parameter-review	vuc/src/vuc_compiler.cpp:30:34	yyFlexLexer::LexerInput		int
+parameter-review	vuc/src/vuc_compiler.cpp:31:38	yyFlexLexer::LexerOutput		const char *
+parameter-review	vuc/src/vuc_compiler.cpp:31:42	yyFlexLexer::LexerOutput		int
+parameter-review	vuc/src/vuc_compiler.cpp:32:37	yyFlexLexer::LexerError		const char *
+parameter-review	vuc/src/vuc_compiler.cpp:77:29	Binder_Bind		ASTModule *
+parameter-review	vuc/src/vuc_compiler.cpp:78:30	Semant_Check		ASTModule *
+parameter-review	vuc/src/vuc_compiler.cpp:79:49	Translate_Translate		ASTModule *
+parameter-review	vuc/src/vuc_compiler.cpp:80:40	Canonize2_Reduce		IR::Module_Data *
+parameter-review	vuc/src/vuc_compiler.cpp:81:31	ExportSymbols		ASTModule *
+parameter-review	vuc/src/vuc_compiler.cpp:82:38	AssembleModule		IR::Module_Data *
+parameter-review	vuc/src/vuc_compiler.cpp:82:56	AssembleModule		InstructionList &
+parameter-review	vuc/src/vuc_compiler.cpp:83:38	AsmOutput_Emit		InstructionList &
+parameter-review	vuc/src/vuc_compiler.cpp:9:51	FlexLexer::yy_switch_to_buffer		yy_buffer_state *
+record	vuc/src/../src/MLGameString.h:14:8		MLTempString	MLTempString
+record	vuc/src/../src/MLGameString.h:24:19		MLHashFun	MLHashFun<const char *>
+record	vuc/src/../src/MLGameString.h:30:7		MLGameString	MLGameString
+record	vuc/src/../src/MLGameString.h:6:8		MLGameStringData	MLGameStringData
+record	vuc/src/AST.cpp:16:8		RegNameString	RegNameString
+record	vuc/src/AST.cpp:19:8		ASTReturnStmt	ASTReturnStmt
+record	vuc/src/AST.cpp:9:8		MatchStack	MatchStack
+record	vuc/src/ASTNode.cpp:12:8		ArenaMem	ArenaMem
+record	vuc/src/ASTNode.cpp:30:7		ASTNode	ASTNode
+record	vuc/src/ASTNodeList.h:10:27		ASTNodeList	
+record	vuc/src/ASTNodeList.h:6:8		ASTDecl	ASTDecl
+record	vuc/src/ASTNodeList.h:7:8		ASTVarDecl	ASTVarDecl
+record	vuc/src/ASTNodeList.h:8:8		ASTStmt	ASTStmt
+record	vuc/src/Binder.cpp:100:8		ASTLValMemExpr	ASTLValMemExpr
+record	vuc/src/Binder.cpp:102:8		ASTFunCall	ASTFunCall
+record	vuc/src/Binder.cpp:114:8		ASTIfStmt	ASTIfStmt
+record	vuc/src/Binder.cpp:115:8		ASTDoStmt	ASTDoStmt
+record	vuc/src/Binder.cpp:116:8		ASTForStmt	ASTForStmt
+record	vuc/src/Binder.cpp:120:8		ASTAssignStmt	ASTAssignStmt
+record	vuc/src/Binder.cpp:121:8		ASTBlockStmt	ASTBlockStmt
+record	vuc/src/Binder.cpp:122:8		ASTCallStmt	ASTCallStmt
+record	vuc/src/Binder.cpp:123:8		ASTDeclStmt	ASTDeclStmt
+record	vuc/src/Binder.cpp:124:8		ASTReturnStmt	ASTReturnStmt
+record	vuc/src/Binder.cpp:125:8		ASTBreakStmt	ASTBreakStmt
+record	vuc/src/Binder.cpp:126:8		MatchStack	MatchStack
+record	vuc/src/Binder.cpp:146:8		ScopedNode	ScopedNode
+record	vuc/src/Binder.cpp:14:8		ASTNode	ASTNode
+record	vuc/src/Binder.cpp:15:8		ASTStmt	ASTStmt
+record	vuc/src/Binder.cpp:168:8		ASTVarDecl	ASTVarDecl
+record	vuc/src/Binder.cpp:16:8		ASTDecl	ASTDecl
+record	vuc/src/Binder.cpp:174:8		ASTArrayDecl	ASTArrayDecl
+record	vuc/src/Binder.cpp:175:8		ASTFuncDecl	ASTFuncDecl
+record	vuc/src/Binder.cpp:180:8		ASTFunctionDecl	ASTFunctionDecl
+record	vuc/src/Binder.cpp:201:8		BuiltinIDString	BuiltinIDString
+record	vuc/src/Binder.cpp:20:8		ASTAsmStmt	ASTAsmStmt
+record	vuc/src/Binder.cpp:21:26		ASTNodeList	
+record	vuc/src/Binder.cpp:23:8		Type	Type
+record	vuc/src/Binder.cpp:509:8		ASTModule	ASTModule
+record	vuc/src/Binder.cpp:67:8		SymbolTableEntry	SymbolTableEntry
+record	vuc/src/Binder.cpp:77:8		SymbolTable	SymbolTable
+record	vuc/src/Binder.cpp:85:8		ASTExpr	ASTExpr
+record	vuc/src/Binder.cpp:89:8		ASTLValExpr	ASTLValExpr
+record	vuc/src/Binder.cpp:94:8		ASTBinExpr	ASTBinExpr
+record	vuc/src/Binder.cpp:95:8		ASTUnExpr	ASTUnExpr
+record	vuc/src/Binder.cpp:97:8		ASTFunCallExpr	ASTFunCallExpr
+record	vuc/src/Binder.cpp:98:8		ASTLValIDExpr	ASTLValIDExpr
+record	vuc/src/Binder.cpp:99:8		ASTLValArrayExpr	ASTLValArrayExpr
+record	vuc/src/Canonize2.cpp:103:8	IR	ConstExpr_Data	IR::ConstExpr_Data
+record	vuc/src/Canonize2.cpp:10:12	MLHashTable	Node	MLHashTable::Node
+record	vuc/src/Canonize2.cpp:110:8	IR	Stmt_Data	IR::Stmt_Data
+record	vuc/src/Canonize2.cpp:111:8	IR	Fragment_Data	IR::Fragment_Data
+record	vuc/src/Canonize2.cpp:112:8	IR	FragConstant_Data	IR::FragConstant_Data
+record	vuc/src/Canonize2.cpp:113:8	IR	FragFunction_Data	IR::FragFunction_Data
+record	vuc/src/Canonize2.cpp:120:8	IR	Module_Data	IR::Module_Data
+record	vuc/src/Canonize2.cpp:129:8	IR	Seq_Data	IR::Seq_Data
+record	vuc/src/Canonize2.cpp:130:8	IR	FunCallStmt_Data	IR::FunCallStmt_Data
+record	vuc/src/Canonize2.cpp:132:12	IR::FunCallStmt_Data	Arguments	IR::FunCallStmt_Data::Arguments
+record	vuc/src/Canonize2.cpp:134:8	IR	Assign_Data	IR::Assign_Data
+record	vuc/src/Canonize2.cpp:135:8	IR	For_Data	IR::For_Data
+record	vuc/src/Canonize2.cpp:138:8	IR	Do_Data	IR::Do_Data
+record	vuc/src/Canonize2.cpp:139:8	IR	If_Data	IR::If_Data
+record	vuc/src/Canonize2.cpp:191:8		LiteralCopy	LiteralCopy
+record	vuc/src/Canonize2.cpp:35:8	IR	Type_Data	IR::Type_Data
+record	vuc/src/Canonize2.cpp:40:8	IR	UInt_Data	IR::UInt_Data
+record	vuc/src/Canonize2.cpp:41:8	IR	Int_Data	IR::Int_Data
+record	vuc/src/Canonize2.cpp:43:8	IR	Operator_Data	IR::Operator_Data
+record	vuc/src/Canonize2.cpp:48:8	IR	Add_Data	IR::Add_Data
+record	vuc/src/Canonize2.cpp:53:8	IR	UnOperator_Data	IR::UnOperator_Data
+record	vuc/src/Canonize2.cpp:58:8	IR	Expr_Data	IR::Expr_Data
+record	vuc/src/Canonize2.cpp:63:8	IR	FunCall_Data	IR::FunCall_Data
+record	vuc/src/Canonize2.cpp:67:8	IR	Mem_Data	IR::Mem_Data
+record	vuc/src/Canonize2.cpp:78:8	IR	IndReg_Data	IR::IndReg_Data
+record	vuc/src/Canonize2.cpp:83:8	IR	Reg_Data	IR::Reg_Data
+record	vuc/src/Canonize2.cpp:88:8	IR	UnOp_Data	IR::UnOp_Data
+record	vuc/src/Canonize2.cpp:93:8	IR	BinOp_Data	IR::BinOp_Data
+record	vuc/src/Canonize2.cpp:99:8	IR	ConstLit_Data	IR::ConstLit_Data
+record	vuc/src/Canonize2.cpp:9:8		MLHashTable	
+record	vuc/src/IR2Asm.cpp:104:8	IR	Do_Data	IR::Do_Data
+record	vuc/src/IR2Asm.cpp:105:8	IR	If_Data	IR::If_Data
+record	vuc/src/IR2Asm.cpp:119:8	IR	Fragment_Data	IR::Fragment_Data
+record	vuc/src/IR2Asm.cpp:124:8	IR	AssignmentFragment_Data	IR::AssignmentFragment_Data
+record	vuc/src/IR2Asm.cpp:127:8	IR	MacroFragment_Data	IR::MacroFragment_Data
+record	vuc/src/IR2Asm.cpp:34:8	IR	Type_Data	IR::Type_Data
+record	vuc/src/IR2Asm.cpp:35:8	IR	Array_Data	IR::Array_Data
+record	vuc/src/IR2Asm.cpp:36:8	IR	Int_Data	IR::Int_Data
+record	vuc/src/IR2Asm.cpp:37:8	IR	Float4_Data	IR::Float4_Data
+record	vuc/src/IR2Asm.cpp:46:8	IR	Float_Data	IR::Float_Data
+record	vuc/src/IR2Asm.cpp:475:8	IR	Module_Data	IR::Module_Data
+record	vuc/src/IR2Asm.cpp:47:8	IR	Operator_Data	IR::Operator_Data
+record	vuc/src/IR2Asm.cpp:48:8	IR	Sub_Data	IR::Sub_Data
+record	vuc/src/IR2Asm.cpp:49:8	IR	Expr_Data	IR::Expr_Data
+record	vuc/src/IR2Asm.cpp:50:8	IR	UnOperator_Data	IR::UnOperator_Data
+record	vuc/src/IR2Asm.cpp:51:8	IR	Neg_Data	IR::Neg_Data
+record	vuc/src/IR2Asm.cpp:52:8	IR	IntCast_Data	IR::IntCast_Data
+record	vuc/src/IR2Asm.cpp:53:8	IR	UnOp_Data	IR::UnOp_Data
+record	vuc/src/IR2Asm.cpp:54:8	IR	BinOp_Data	IR::BinOp_Data
+record	vuc/src/IR2Asm.cpp:58:8	IR	Mem_Data	IR::Mem_Data
+record	vuc/src/IR2Asm.cpp:59:8	IR	Reg_Data	IR::Reg_Data
+record	vuc/src/IR2Asm.cpp:63:8	IR	ConstExpr_Data	IR::ConstExpr_Data
+record	vuc/src/IR2Asm.cpp:68:8	IR	ConstLit_Data	IR::ConstLit_Data
+record	vuc/src/IR2Asm.cpp:69:8	IR	FunCallInfo	IR::FunCallInfo
+record	vuc/src/IR2Asm.cpp:70:8	IR	FunCall_Data	IR::FunCall_Data
+record	vuc/src/IR2Asm.cpp:71:8	IR	Register	IR::Register
+record	vuc/src/IR2Asm.cpp:77:26	IR	Ref	
+record	vuc/src/IR2Asm.cpp:86:8	IR	Stmt_Data	IR::Stmt_Data
+record	vuc/src/IR2Asm.cpp:87:8	IR	Asm_Data	IR::Asm_Data
+record	vuc/src/IR2Asm.cpp:88:8	IR	Seq_Data	IR::Seq_Data
+record	vuc/src/IR2Asm.cpp:89:8	IR	Jump_Data	IR::Jump_Data
+record	vuc/src/IR2Asm.cpp:90:8	IR	FunCallStmt_Data	IR::FunCallStmt_Data
+record	vuc/src/IR2Asm.cpp:96:8	IR	Assign_Data	IR::Assign_Data
+record	vuc/src/IR2Asm.cpp:97:8	IR	For_Data	IR::For_Data
+record	vuc/src/IR2Asm.cpp:9:26		ASTNodeList	
+record	vuc/src/IR2AsmBinExpr.cpp:10:8	IR	Type_Data	IR::Type_Data
+record	vuc/src/IR2AsmBinExpr.cpp:11:8	IR	UInt_Data	IR::UInt_Data
+record	vuc/src/IR2AsmBinExpr.cpp:12:8	IR	Int_Data	IR::Int_Data
+record	vuc/src/IR2AsmBinExpr.cpp:13:8	IR	Float_Data	IR::Float_Data
+record	vuc/src/IR2AsmBinExpr.cpp:14:8	IR	Float4_Data	IR::Float4_Data
+record	vuc/src/IR2AsmBinExpr.cpp:15:8	IR	Operator_Data	IR::Operator_Data
+record	vuc/src/IR2AsmBinExpr.cpp:16:8	IR	TypedOperator_Data	IR::TypedOperator_Data
+record	vuc/src/IR2AsmBinExpr.cpp:17:8	IR	Sub_Data	IR::Sub_Data
+record	vuc/src/IR2AsmBinExpr.cpp:18:8	IR	Expr_Data	IR::Expr_Data
+record	vuc/src/IR2AsmBinExpr.cpp:19:8	IR	UnOperator_Data	IR::UnOperator_Data
+record	vuc/src/IR2AsmBinExpr.cpp:20:8	IR	Neg_Data	IR::Neg_Data
+record	vuc/src/IR2AsmBinExpr.cpp:21:8	IR	IntCast_Data	IR::IntCast_Data
+record	vuc/src/IR2AsmBinExpr.cpp:22:8	IR	UnOp_Data	IR::UnOp_Data
+record	vuc/src/IR2AsmBinExpr.cpp:23:8	IR	BinOp_Data	IR::BinOp_Data
+record	vuc/src/IR2AsmBinExpr.cpp:27:8	IR	Mem_Data	IR::Mem_Data
+record	vuc/src/IR2AsmBinExpr.cpp:28:8	IR	Reg_Data	IR::Reg_Data
+record	vuc/src/IR2AsmBinExpr.cpp:32:8	IR	ConstExpr_Data	IR::ConstExpr_Data
+record	vuc/src/IR2AsmBinExpr.cpp:37:8	IR	ConstLit_Data	IR::ConstLit_Data
+record	vuc/src/IR2AsmBinExpr.cpp:38:8	IR	FunCallInfo	IR::FunCallInfo
+record	vuc/src/IR2AsmBinExpr.cpp:39:8	IR	FunCall_Data	IR::FunCall_Data
+record	vuc/src/IR2AsmBinExpr.cpp:40:8	IR	Register	IR::Register
+record	vuc/src/IR2AsmBinExpr.cpp:7:26		ASTNodeList	
+record	vuc/src/InlineAsm.cpp:10:8		AsmVariable	AsmVariable
+record	vuc/src/InlineAsm.cpp:16:8		ASTAsmStmt	ASTAsmStmt
+record	vuc/src/InlineAsm.cpp:23:8		SymbolTable	SymbolTable
+record	vuc/src/InlineAsm.cpp:25:8		ScannerBuffer	ScannerBuffer
+record	vuc/src/InlineAsm.cpp:7:8		SymbolTableEntry	SymbolTableEntry
+record	vuc/src/Instruction.cpp:16:8		InstrArena	InstrArena
+record	vuc/src/Instruction.h:20:8		Instruction	Instruction
+record	vuc/src/Instruction.h:29:7		InstructionList	InstructionList
+record	vuc/src/ListFile.h:7:7		ListFile	ListFile
+record	vuc/src/MLGameString.cpp:10:20		MLHashFun	MLHashFun<const char *>
+record	vuc/src/MLGameString.cpp:110:7		MLTempString	MLTempString
+record	vuc/src/MLGameString.cpp:15:8		MLGameStringData	MLGameStringData
+record	vuc/src/MLGameString.cpp:23:7		MLGameString	MLGameString
+record	vuc/src/MLGameString.cpp:34:20		MLHashFun	MLHashFun<MLGameString>
+record	vuc/src/MLGameString.cpp:40:7		MLHashTable	
+record	vuc/src/MLGameString.cpp:42:12	MLHashTable	Node	MLHashTable::Node
+record	vuc/src/MLGameString.cpp:81:7		MLGameStringTable	MLGameStringTable
+record	vuc/src/MLGameString.cpp:93:7		MLTempStringData	MLTempStringData
+record	vuc/src/MLGameString.h:14:8		MLTempString	MLTempString
+record	vuc/src/MLGameString.h:24:19		MLHashFun	MLHashFun<const char *>
+record	vuc/src/MLGameString.h:30:7		MLGameString	MLGameString
+record	vuc/src/MLGameString.h:6:8		MLGameStringData	MLGameStringData
+record	vuc/src/MLHashFunGameString.h:5:19		MLHashFun	MLHashFun<MLGameString>
+record	vuc/src/MLHashTable.h:6:7		MLHashTable	
+record	vuc/src/MLHashTable.h:8:12	MLHashTable	Node	MLHashTable::Node
+record	vuc/src/Printer.cpp:12:8		ASTLValExpr	ASTLValExpr
+record	vuc/src/Printer.cpp:18:8		MatchStack	MatchStack
+record	vuc/src/Printer.cpp:277:8		ASTModule	ASTModule
+record	vuc/src/Printer.cpp:36:8		ScopedNode	ScopedNode
+record	vuc/src/Printer.cpp:40:8		ASTBinExpr	ASTBinExpr
+record	vuc/src/Printer.cpp:41:8		ASTUnExpr	ASTUnExpr
+record	vuc/src/Printer.cpp:42:8		ASTConstValExpr	ASTConstValExpr
+record	vuc/src/Printer.cpp:43:8		ASTFunCall	ASTFunCall
+record	vuc/src/Printer.cpp:44:8		ASTFunCallExpr	ASTFunCallExpr
+record	vuc/src/Printer.cpp:4:26		ASTNodeList	
+record	vuc/src/Printer.cpp:50:8		ASTStmt	ASTStmt
+record	vuc/src/Printer.cpp:51:8		ASTIfStmt	ASTIfStmt
+record	vuc/src/Printer.cpp:52:8		ASTDoStmt	ASTDoStmt
+record	vuc/src/Printer.cpp:53:8		ASTForStmt	ASTForStmt
+record	vuc/src/Printer.cpp:54:8		ASTAssignStmt	ASTAssignStmt
+record	vuc/src/Printer.cpp:55:8		ASTBlockStmt	ASTBlockStmt
+record	vuc/src/Printer.cpp:56:8		ASTFunCallStmt	ASTFunCallStmt
+record	vuc/src/Printer.cpp:57:8		ASTVarDeclStmt	ASTVarDeclStmt
+record	vuc/src/Printer.cpp:58:8		ASTDecl	ASTDecl
+record	vuc/src/Printer.cpp:59:8		ASTVarDecl	ASTVarDecl
+record	vuc/src/Printer.cpp:60:8		ASTFuncDecl	ASTFuncDecl
+record	vuc/src/Printer.cpp:61:8		ASTFunctionDecl	ASTFunctionDecl
+record	vuc/src/Printer.cpp:62:8		ASTLValIDExpr	ASTLValIDExpr
+record	vuc/src/Printer.cpp:65:8		ASTLValMemExpr	ASTLValMemExpr
+record	vuc/src/Printer.cpp:69:8		ASTLValArrayExpr	ASTLValArrayExpr
+record	vuc/src/Printer.cpp:7:8		ASTNode	ASTNode
+record	vuc/src/Printer.cpp:8:8		ASTExpr	ASTExpr
+record	vuc/src/ScriptParserExactHeader.h:100:8		ASTLValArrayExpr	ASTLValArrayExpr
+record	vuc/src/ScriptParserExactHeader.h:104:8		ASTLValMemExpr	ASTLValMemExpr
+record	vuc/src/ScriptParserExactHeader.h:108:8		ASTFunCallExpr	ASTFunCallExpr
+record	vuc/src/ScriptParserExactHeader.h:113:8		ASTDecl	ASTDecl
+record	vuc/src/ScriptParserExactHeader.h:117:8		ASTVarDecl	ASTVarDecl
+record	vuc/src/ScriptParserExactHeader.h:122:8		ASTArrayVarDecl	ASTArrayVarDecl
+record	vuc/src/ScriptParserExactHeader.h:126:8		ASTFuncDecl	ASTFuncDecl
+record	vuc/src/ScriptParserExactHeader.h:130:8		ASTFunctionDecl	ASTFunctionDecl
+record	vuc/src/ScriptParserExactHeader.h:134:8		ASTStmt	ASTStmt
+record	vuc/src/ScriptParserExactHeader.h:138:8		ASTIfStmt	ASTIfStmt
+record	vuc/src/ScriptParserExactHeader.h:142:8		ASTDoStmt	ASTDoStmt
+record	vuc/src/ScriptParserExactHeader.h:146:8		ASTForStmt	ASTForStmt
+record	vuc/src/ScriptParserExactHeader.h:150:8		ASTAssignStmt	ASTAssignStmt
+record	vuc/src/ScriptParserExactHeader.h:154:8		ASTBlockStmt	ASTBlockStmt
+record	vuc/src/ScriptParserExactHeader.h:158:8		ASTFunCallStmt	ASTFunCallStmt
+record	vuc/src/ScriptParserExactHeader.h:15:8		Type	Type
+record	vuc/src/ScriptParserExactHeader.h:162:8		ASTVarDeclStmt	ASTVarDeclStmt
+record	vuc/src/ScriptParserExactHeader.h:166:8		ASTReturnStmt	ASTReturnStmt
+record	vuc/src/ScriptParserExactHeader.h:171:8		ASTBreakStmt	ASTBreakStmt
+record	vuc/src/ScriptParserExactHeader.h:175:8		AsmVariable	AsmVariable
+record	vuc/src/ScriptParserExactHeader.h:176:8		ASTAsmStmt	ASTAsmStmt
+record	vuc/src/ScriptParserExactHeader.h:20:26		ASTNodeList	
+record	vuc/src/ScriptParserExactHeader.h:46:8		ASTNode	ASTNode
+record	vuc/src/ScriptParserExactHeader.h:60:8		ASTModule	ASTModule
+record	vuc/src/ScriptParserExactHeader.h:66:8		ASTFunCall	ASTFunCall
+record	vuc/src/ScriptParserExactHeader.h:70:8		ASTExpr	ASTExpr
+record	vuc/src/ScriptParserExactHeader.h:74:8		ASTBinExpr	ASTBinExpr
+record	vuc/src/ScriptParserExactHeader.h:79:8		ASTUnExpr	ASTUnExpr
+record	vuc/src/ScriptParserExactHeader.h:84:8		ASTConstValExpr	ASTConstValExpr
+record	vuc/src/ScriptParserExactHeader.h:91:8		ASTLValExpr	ASTLValExpr
+record	vuc/src/ScriptParserExactHeader.h:96:8		ASTLValIDExpr	ASTLValIDExpr
+record	vuc/src/Semant.cpp:120:8		ScopedNode	ScopedNode
+record	vuc/src/Semant.cpp:125:26		ASTNodeList	
+record	vuc/src/Semant.cpp:145:8		AsmVariable	AsmVariable
+record	vuc/src/Semant.cpp:151:8		ASTDecl	ASTDecl
+record	vuc/src/Semant.cpp:152:8		ASTStmt	ASTStmt
+record	vuc/src/Semant.cpp:153:8		ASTIfStmt	ASTIfStmt
+record	vuc/src/Semant.cpp:154:8		ASTDoStmt	ASTDoStmt
+record	vuc/src/Semant.cpp:155:8		ASTForStmt	ASTForStmt
+record	vuc/src/Semant.cpp:156:8		ASTAssignStmt	ASTAssignStmt
+record	vuc/src/Semant.cpp:157:8		ASTBlockStmt	ASTBlockStmt
+record	vuc/src/Semant.cpp:158:8		ASTFunCall	ASTFunCall
+record	vuc/src/Semant.cpp:165:8		ASTFunCallExpr	ASTFunCallExpr
+record	vuc/src/Semant.cpp:166:8		ASTCallStmt	ASTCallStmt
+record	vuc/src/Semant.cpp:167:8		ASTDeclStmt	ASTDeclStmt
+record	vuc/src/Semant.cpp:168:8		ASTReturnStmt	ASTReturnStmt
+record	vuc/src/Semant.cpp:169:8		ASTBreakStmt	ASTBreakStmt
+record	vuc/src/Semant.cpp:170:8		ASTAsmStmt	ASTAsmStmt
+record	vuc/src/Semant.cpp:172:8		ASTVarDecl	ASTVarDecl
+record	vuc/src/Semant.cpp:178:8		ASTArrayDecl	ASTArrayDecl
+record	vuc/src/Semant.cpp:179:8		ASTFuncDecl	ASTFuncDecl
+record	vuc/src/Semant.cpp:184:8		ASTFunctionDecl	ASTFunctionDecl
+record	vuc/src/Semant.cpp:189:8		ASTModule	ASTModule
+record	vuc/src/Semant.cpp:71:8		ASTNode	ASTNode
+record	vuc/src/Semant.cpp:72:8		ASTExpr	ASTExpr
+record	vuc/src/Semant.cpp:73:8		ASTBinExpr	ASTBinExpr
+record	vuc/src/Semant.cpp:74:8		ASTUnExpr	ASTUnExpr
+record	vuc/src/Semant.cpp:75:8		SymbolTableEntry	SymbolTableEntry
+record	vuc/src/Semant.cpp:7:8		Type	Type
+record	vuc/src/Semant.cpp:81:8		ASTLValExpr	ASTLValExpr
+record	vuc/src/Semant.cpp:82:8		ASTNamedLVal	ASTNamedLVal
+record	vuc/src/Semant.cpp:83:8		ASTIndexedLVal	ASTIndexedLVal
+record	vuc/src/Semant.cpp:90:8		ASTMemberLVal	ASTMemberLVal
+record	vuc/src/Semant.cpp:98:8		MatchStack	MatchStack
+record	vuc/src/SymbolTable.cpp:13:7		SymbolTable	SymbolTable
+record	vuc/src/Translate.cpp:101:8		ASTFunCall	ASTFunCall
+record	vuc/src/Translate.cpp:108:8		ASTCallExpr	ASTCallExpr
+record	vuc/src/Translate.cpp:110:8		ASTCallStmt	ASTCallStmt
+record	vuc/src/Translate.cpp:111:8		ASTDeclStmt	ASTDeclStmt
+record	vuc/src/Translate.cpp:112:8		ASTReturnStmt	ASTReturnStmt
+record	vuc/src/Translate.cpp:113:8		ASTBreakStmt	ASTBreakStmt
+record	vuc/src/Translate.cpp:114:8		ASTAsmStmt	ASTAsmStmt
+record	vuc/src/Translate.cpp:116:8	IR	Type_Data	IR::Type_Data
+record	vuc/src/Translate.cpp:11:8		Type	Type
+record	vuc/src/Translate.cpp:121:8	IR	UInt_Data	IR::UInt_Data
+record	vuc/src/Translate.cpp:124:8	IR	Int_Data	IR::Int_Data
+record	vuc/src/Translate.cpp:127:8	IR	Float_Data	IR::Float_Data
+record	vuc/src/Translate.cpp:12:8		ASTNode	ASTNode
+record	vuc/src/Translate.cpp:131:8	IR	Float4_Data	IR::Float4_Data
+record	vuc/src/Translate.cpp:135:8	IR	Array_Data	IR::Array_Data
+record	vuc/src/Translate.cpp:13:8		ASTExpr	ASTExpr
+record	vuc/src/Translate.cpp:141:8	IR	Operator_Data	IR::Operator_Data
+record	vuc/src/Translate.cpp:142:8	IR	Or_Data	IR::Or_Data
+record	vuc/src/Translate.cpp:143:8	IR	And_Data	IR::And_Data
+record	vuc/src/Translate.cpp:144:8	IR	Lte_Data	IR::Lte_Data
+record	vuc/src/Translate.cpp:145:8	IR	Gte_Data	IR::Gte_Data
+record	vuc/src/Translate.cpp:146:8	IR	Lt_Data	IR::Lt_Data
+record	vuc/src/Translate.cpp:147:8	IR	Gt_Data	IR::Gt_Data
+record	vuc/src/Translate.cpp:148:8	IR	NEq_Data	IR::NEq_Data
+record	vuc/src/Translate.cpp:149:8	IR	Eq_Data	IR::Eq_Data
+record	vuc/src/Translate.cpp:14:8		SymbolTableEntry	SymbolTableEntry
+record	vuc/src/Translate.cpp:150:8	IR	BitwiseOr_Data	IR::BitwiseOr_Data
+record	vuc/src/Translate.cpp:151:8	IR	BitwiseAnd_Data	IR::BitwiseAnd_Data
+record	vuc/src/Translate.cpp:152:8	IR	Div_Data	IR::Div_Data
+record	vuc/src/Translate.cpp:153:8	IR	Mul_Data	IR::Mul_Data
+record	vuc/src/Translate.cpp:154:8	IR	Sub_Data	IR::Sub_Data
+record	vuc/src/Translate.cpp:155:8	IR	Add_Data	IR::Add_Data
+record	vuc/src/Translate.cpp:156:8	IR	Expr_Data	IR::Expr_Data
+record	vuc/src/Translate.cpp:157:8	IR	BinOp_Data	IR::BinOp_Data
+record	vuc/src/Translate.cpp:161:8	IR	UnOperator_Data	IR::UnOperator_Data
+record	vuc/src/Translate.cpp:162:8	IR	FloatCast_Data	IR::FloatCast_Data
+record	vuc/src/Translate.cpp:163:8	IR	Float4Cast_Data	IR::Float4Cast_Data
+record	vuc/src/Translate.cpp:164:8	IR	IntCast_Data	IR::IntCast_Data
+record	vuc/src/Translate.cpp:165:8	IR	Neg_Data	IR::Neg_Data
+record	vuc/src/Translate.cpp:166:8	IR	Not_Data	IR::Not_Data
+record	vuc/src/Translate.cpp:167:8	IR	UnOp_Data	IR::UnOp_Data
+record	vuc/src/Translate.cpp:168:8	IR	FunCallInfo	IR::FunCallInfo
+record	vuc/src/Translate.cpp:169:8	IR	FunCall_Data	IR::FunCall_Data
+record	vuc/src/Translate.cpp:173:8	IR	Mem_Data	IR::Mem_Data
+record	vuc/src/Translate.cpp:177:8	IR	IndReg_Data	IR::IndReg_Data
+record	vuc/src/Translate.cpp:181:8	IR	Reg_Data	IR::Reg_Data
+record	vuc/src/Translate.cpp:185:8	IR	ConstLit_Data	IR::ConstLit_Data
+record	vuc/src/Translate.cpp:189:8	IR	ConstExpr_Data	IR::ConstExpr_Data
+record	vuc/src/Translate.cpp:194:8	IR	Stmt_Data	IR::Stmt_Data
+record	vuc/src/Translate.cpp:199:8	IR	Fragment_Data	IR::Fragment_Data
+record	vuc/src/Translate.cpp:200:8	IR	Module_Data	IR::Module_Data
+record	vuc/src/Translate.cpp:205:8	IR	Asm_Data	IR::Asm_Data
+record	vuc/src/Translate.cpp:210:8	IR	Seq_Data	IR::Seq_Data
+record	vuc/src/Translate.cpp:214:8	IR	Jump_Data	IR::Jump_Data
+record	vuc/src/Translate.cpp:218:8	IR	FunCallStmt_Data	IR::FunCallStmt_Data
+record	vuc/src/Translate.cpp:21:8		ASTLValExpr	ASTLValExpr
+record	vuc/src/Translate.cpp:223:8	IR	Assign_Data	IR::Assign_Data
+record	vuc/src/Translate.cpp:227:8	IR	For_Data	IR::For_Data
+record	vuc/src/Translate.cpp:22:8		ASTNamedLVal	ASTNamedLVal
+record	vuc/src/Translate.cpp:232:8	IR	Do_Data	IR::Do_Data
+record	vuc/src/Translate.cpp:236:8	IR	If_Data	IR::If_Data
+record	vuc/src/Translate.cpp:23:8		ASTIndexedLVal	ASTIndexedLVal
+record	vuc/src/Translate.cpp:252:7		InstructionList	InstructionList
+record	vuc/src/Translate.cpp:30:8		ASTMemberLVal	ASTMemberLVal
+record	vuc/src/Translate.cpp:37:8		MatchStack	MatchStack
+record	vuc/src/Translate.cpp:55:8		ScopedNode	ScopedNode
+record	vuc/src/Translate.cpp:60:26		ASTNodeList	
+record	vuc/src/Translate.cpp:626:8		ASTLiteralLVal	ASTLiteralLVal
+record	vuc/src/Translate.cpp:627:8		ASTAssignment	ASTAssignment
+record	vuc/src/Translate.cpp:628:8		ASTGroupDecl	ASTGroupDecl
+record	vuc/src/Translate.cpp:629:8		ASTFunction	ASTFunction
+record	vuc/src/Translate.cpp:636:8		ASTFunDecl	ASTFunDecl
+record	vuc/src/Translate.cpp:639:8	IR	FragImport_Data	IR::FragImport_Data
+record	vuc/src/Translate.cpp:645:9	IR	FragConstant_Data	IR::FragConstant_Data
+record	vuc/src/Translate.cpp:646:9	IR	FragFunction_Data	IR::FragFunction_Data
+record	vuc/src/Translate.cpp:729:8		ASTModule	ASTModule
+record	vuc/src/Translate.cpp:73:8		AsmVariable	AsmVariable
+record	vuc/src/Translate.cpp:743:8	IR	OrdModule_Data	IR::OrdModule_Data
+record	vuc/src/Translate.cpp:78:8		ASTDecl	ASTDecl
+record	vuc/src/Translate.cpp:80:8		ASTVarDecl	ASTVarDecl
+record	vuc/src/Translate.cpp:86:8		ASTArrayVarDecl	ASTArrayVarDecl
+record	vuc/src/Translate.cpp:88:8		ASTStmt	ASTStmt
+record	vuc/src/Translate.cpp:89:8		ASTIfStmt	ASTIfStmt
+record	vuc/src/Translate.cpp:90:8		ASTDoStmt	ASTDoStmt
+record	vuc/src/Translate.cpp:91:8		ASTForStmt	ASTForStmt
+record	vuc/src/Translate.cpp:92:8		ASTAssignStmt	ASTAssignStmt
+record	vuc/src/Translate.cpp:93:8		ASTBlockStmt	ASTBlockStmt
+record	vuc/src/Translate.cpp:94:8		ASTBinExpr	ASTBinExpr
+record	vuc/src/Translate.cpp:98:8		ASTUnExpr	ASTUnExpr
+record	vuc/src/Translate.cpp:99:8		ASTLiteral	ASTLiteral
+record	vuc/src/Value.cpp:12:8		Type	Type
+record	vuc/src/Value.cpp:19:8		ASTExpr	ASTExpr
+record	vuc/src/Value.cpp:26:8		ASTConstValExpr	ASTConstValExpr
+record	vuc/src/Value.cpp:32:8		Value	Value
+record	vuc/src/script_scanner.cpp:13:8		yy_buffer_state	yy_buffer_state
+record	vuc/src/script_scanner.cpp:26:7		FlexLexer	FlexLexer
+record	vuc/src/script_scanner.cpp:42:7		yyFlexLexer	yyFlexLexer
+record	vuc/src/vuc_compiler.cpp:146:8		Type	Type
+record	vuc/src/vuc_compiler.cpp:147:8		ASTNode	ASTNode
+record	vuc/src/vuc_compiler.cpp:148:8		ASTExpr	ASTExpr
+record	vuc/src/vuc_compiler.cpp:149:8		SymbolTableEntry	SymbolTableEntry
+record	vuc/src/vuc_compiler.cpp:155:8		ASTLValExpr	ASTLValExpr
+record	vuc/src/vuc_compiler.cpp:156:8		ASTNamedLVal	ASTNamedLVal
+record	vuc/src/vuc_compiler.cpp:157:8		ASTIndexedLVal	ASTIndexedLVal
+record	vuc/src/vuc_compiler.cpp:164:8		ASTMemberLVal	ASTMemberLVal
+record	vuc/src/vuc_compiler.cpp:171:8		MatchStack	MatchStack
+record	vuc/src/vuc_compiler.cpp:189:8		ScopedNode	ScopedNode
+record	vuc/src/vuc_compiler.cpp:195:26		ASTNodeList	
+record	vuc/src/vuc_compiler.cpp:196:8		ASTDecl	ASTDecl
+record	vuc/src/vuc_compiler.cpp:197:8		ASTVarDecl	ASTVarDecl
+record	vuc/src/vuc_compiler.cpp:198:8		ASTFuncDecl	ASTFuncDecl
+record	vuc/src/vuc_compiler.cpp:199:8		ASTFunctionDecl	ASTFunctionDecl
+record	vuc/src/vuc_compiler.cpp:19:7		yyFlexLexer	yyFlexLexer
+record	vuc/src/vuc_compiler.cpp:200:8		ASTModule	ASTModule
+record	vuc/src/vuc_compiler.cpp:6:7		FlexLexer	FlexLexer
+variable-review	vuc/src/AsmOutput.cpp:131:13	AsmOutput_Emit	i	int
+variable-review	vuc/src/AsmOutput.cpp:38:17	AlignString	i	int
+variable-review	vuc/src/AsmOutput.cpp:86:14	AsmOutput_TabConstants	i	int
+variable-review	vuc/src/Binder.cpp:238:20	Bind	s	ASTIfStmt *
+variable-review	vuc/src/Binder.cpp:246:20	Bind	s	ASTDoStmt *
+variable-review	vuc/src/Binder.cpp:257:21	Bind	s	ASTForStmt *
+variable-review	vuc/src/Binder.cpp:270:24	Bind	s	ASTAssignStmt *
+variable-review	vuc/src/Binder.cpp:294:24	Bind	s	ASTReturnStmt *
+variable-review	vuc/src/Binder.cpp:358:28	Bind	id	ASTLValIDExpr *
+variable-review	vuc/src/Binder.cpp:36:24	operator>>	tn	const char *[7]
+variable-review	vuc/src/Binder.cpp:398:21	Bind	d	ASTVarDecl *
+variable-review	vuc/src/Binder.cpp:401:29	Bind	id	const MLGameString &
+variable-review	vuc/src/Binder.cpp:408:23	Bind	d	ASTArrayDecl *
+variable-review	vuc/src/Binder.cpp:416:22	Bind	d	ASTFuncDecl *
+variable-review	vuc/src/Binder.cpp:426:26	Bind	d	ASTFunctionDecl *
+variable-review	vuc/src/Binder.cpp:478:22	Bind	i	int
+variable-review	vuc/src/Binder.cpp:47:19	operator>>	i	unsigned int
+variable-review	vuc/src/Binder.cpp:532:81	Bind	i	int
+variable-review	vuc/src/Binder.cpp:550:14	MLHashTable::MLHashTable<Key, Value, Hasher, Buckets>	i	int
+variable-review	vuc/src/Canonize2.cpp:19:18	MLHashTable::MLHashTable<Key, Value, Hasher, Buckets>	i	int
+variable-review	vuc/src/Canonize2.cpp:212:36	Canonize_FoldExpr	lc	IR::Expr_Data *
+variable-review	vuc/src/Canonize2.cpp:214:45	Canonize_FoldExpr	ln	const MLGameString &
+variable-review	vuc/src/Canonize2.cpp:216:44	Canonize_FoldExpr	rc	IR::Expr_Data *
+variable-review	vuc/src/Canonize2.cpp:218:53	Canonize_FoldExpr	rn	const MLGameString &
+variable-review	vuc/src/Canonize2.cpp:271:25	Canonize_Reduce	c	IR::ConstExpr_Data *
+variable-review	vuc/src/Canonize2.cpp:273:24	Canonize_Reduce	u	IR::UnOp_Data *
+variable-review	vuc/src/Canonize2.cpp:279:21	Canonize_Reduce	b	IR::BinOp_Data *
+variable-review	vuc/src/Canonize2.cpp:289:20	Canonize_Reduce	u	IR::UnOp_Data *
+variable-review	vuc/src/Canonize2.cpp:293:19	Canonize_Reduce	m	IR::Mem_Data *
+variable-review	vuc/src/Canonize2.cpp:296:23	Canonize_Reduce	f	IR::FunCall_Data *
+variable-review	vuc/src/Canonize2.cpp:298:18	Canonize_Reduce	i	int
+variable-review	vuc/src/Canonize2.cpp:301:22	Canonize_Reduce	r	IR::IndReg_Data *
+variable-review	vuc/src/Canonize2.cpp:303:29	Canonize_Reduce	c	IR::ConstExpr_Data *
+variable-review	vuc/src/Canonize2.cpp:321:25	Canonize_Reduce	n	const char *
+variable-review	vuc/src/Canonize2.cpp:336:21	Canonize_Rotate	b	IR::BinOp_Data *
+variable-review	vuc/src/Canonize2.cpp:394:20	Canonize_Rotate	u	IR::UnOp_Data *
+variable-review	vuc/src/Canonize2.cpp:398:19	Canonize_Rotate	m	IR::Mem_Data *
+variable-review	vuc/src/Canonize2.cpp:401:23	Canonize_Rotate	f	IR::FunCall_Data *
+variable-review	vuc/src/Canonize2.cpp:403:18	Canonize_Rotate	i	int
+variable-review	vuc/src/Canonize2.cpp:412:18	Canonize_Reduce	s	IR::If_Data *
+variable-review	vuc/src/Canonize2.cpp:417:18	Canonize_Reduce	s	IR::Do_Data *
+variable-review	vuc/src/Canonize2.cpp:421:19	Canonize_Reduce	s	IR::For_Data *
+variable-review	vuc/src/Canonize2.cpp:427:22	Canonize_Reduce	s	IR::Assign_Data *
+variable-review	vuc/src/Canonize2.cpp:447:27	Canonize_Reduce	s	IR::FunCallStmt_Data *
+variable-review	vuc/src/Canonize2.cpp:449:18	Canonize_Reduce	i	int
+variable-review	vuc/src/Canonize2.cpp:456:19	Canonize_Reduce	s	IR::Seq_Data *
+variable-review	vuc/src/Canonize2.cpp:465:32	Canonize_Reduce	f	IR::FragFunction_Data *
+variable-review	vuc/src/Canonize2.cpp:471:32	Canonize_Reduce	f	IR::FragConstant_Data *
+variable-review	vuc/src/Canonize2.cpp:486:14	Canonize2_Reduce	i	int
+variable-review	vuc/src/IR2Asm.cpp:136:17	Suffix	r	const char *
+variable-review	vuc/src/IR2Asm.cpp:158:18	ComponentSuffix	s	MLTempString
+variable-review	vuc/src/IR2Asm.cpp:17:59	ASTNodeList::operator+=	i	int
+variable-review	vuc/src/IR2Asm.cpp:18:69	ASTNodeList::operator=	n	int
+variable-review	vuc/src/IR2Asm.cpp:195:25	AssembleExprReg	c	IR::ConstExpr_Data *
+variable-review	vuc/src/IR2Asm.cpp:211:20	AssembleExprReg	arg	IR::Expr_Data *
+variable-review	vuc/src/IR2Asm.cpp:224:20	AssembleExprReg	arg	IR::Expr_Data *
+variable-review	vuc/src/IR2Asm.cpp:244:29	AssembleExprReg	v	const IR::Register &
+variable-review	vuc/src/IR2Asm.cpp:25:17	ASTNodeList::ASTNodeList<T>	n	int
+variable-review	vuc/src/IR2Asm.cpp:262:29	AssembleExprReg	v	const IR::Register &
+variable-review	vuc/src/IR2Asm.cpp:281:15	MatchScalarMemory	m	IR::Mem_Data *
+variable-review	vuc/src/IR2Asm.cpp:287:123	NegSuffix1	s	MLTempString
+variable-review	vuc/src/IR2Asm.cpp:287:140	NegSuffix1	bx	unsigned int
+variable-review	vuc/src/IR2Asm.cpp:287:186	NegSuffix1	by	unsigned int
+variable-review	vuc/src/IR2Asm.cpp:287:232	NegSuffix1	bz	unsigned int
+variable-review	vuc/src/IR2Asm.cpp:287:278	NegSuffix1	bw	unsigned int
+variable-review	vuc/src/IR2Asm.cpp:290:162	MatchRegFields	r	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:291:160	MatchScalarReg	r	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:292:104	ScalarSuffix0	c	const unsigned int
+variable-review	vuc/src/IR2Asm.cpp:298:14	AssembleFunCall	i	int
+variable-review	vuc/src/IR2Asm.cpp:315:14	AssembleFunCall	i	int
+variable-review	vuc/src/IR2Asm.cpp:326:20	Assemble	u	IR::UnOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:339:20	Assemble	u	IR::UnOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:352:148	Assemble	z	IR::Expr_Data *
+variable-review	vuc/src/IR2Asm.cpp:352:20	Assemble	u	IR::UnOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:352:69	Assemble	op	IR::Operator_Data *
+variable-review	vuc/src/IR2Asm.cpp:364:19	Assemble	m	IR::Mem_Data *
+variable-review	vuc/src/IR2Asm.cpp:365:21	Assemble	t	IR::Float_Data *
+variable-review	vuc/src/IR2Asm.cpp:366:21	Assemble	a	IR::BinOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:367:25	Assemble	c	IR::ConstExpr_Data *
+variable-review	vuc/src/IR2Asm.cpp:375:19	Assemble	m	IR::Mem_Data *
+variable-review	vuc/src/IR2Asm.cpp:376:21	Assemble	t	IR::Float_Data *
+variable-review	vuc/src/IR2Asm.cpp:382:20	Assemble	u	IR::UnOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:383:21	Assemble	f	IR::Float_Data *
+variable-review	vuc/src/IR2Asm.cpp:399:25	Assemble	c	IR::ConstExpr_Data *
+variable-review	vuc/src/IR2Asm.cpp:404:25	Assemble	c	IR::ConstExpr_Data *
+variable-review	vuc/src/IR2Asm.cpp:40:25	IR::Float4_Data::Float4_Data	c	const unsigned int &
+variable-review	vuc/src/IR2Asm.cpp:411:25	Assemble	c	IR::ConstExpr_Data *
+variable-review	vuc/src/IR2Asm.cpp:412:21	Assemble	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:415:21	Assemble	op	const char *
+variable-review	vuc/src/IR2Asm.cpp:41:25	IR::Float4_Data::Float4_Data	w	const unsigned int &
+variable-review	vuc/src/IR2Asm.cpp:428:19	Assemble	r	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:434:19	Assemble	r	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:439:19	Assemble	m	IR::Mem_Data *
+variable-review	vuc/src/IR2Asm.cpp:441:21	Assemble	a	IR::BinOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:444:27	Assemble	ct	IR::Type_Data *const &
+variable-review	vuc/src/IR2Asm.cpp:445:27	Assemble	ce	IR::Expr_Data *const &
+variable-review	vuc/src/IR2Asm.cpp:454:19	Assemble	m	IR::Mem_Data *
+variable-review	vuc/src/IR2Asm.cpp:463:23	Assemble	f	IR::FunCall_Data *
+variable-review	vuc/src/IR2Asm.cpp:464:29	Assemble	n	const MLGameString &
+variable-review	vuc/src/IR2Asm.cpp:502:18	Assemble	i	int
+variable-review	vuc/src/IR2Asm.cpp:560:18	CopyVectorReg	t2	IR::Float4_Data *
+variable-review	vuc/src/IR2Asm.cpp:572:16	MatchInteger	r	IR::Expr_Data *
+variable-review	vuc/src/IR2Asm.cpp:574:16	MatchInteger	u	IR::UnOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:583:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:584:19	AssembleAssign	l	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:588:23	AssembleAssign	r	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:596:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:597:19	AssembleAssign	l	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:601:25	AssembleAssign	r	IR::BinOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:612:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:613:19	AssembleAssign	l	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:624:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:625:19	AssembleAssign	l	IR::Mem_Data *
+variable-review	vuc/src/IR2Asm.cpp:627:25	AssembleAssign	a	IR::BinOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:631:29	AssembleAssign	c	IR::ConstExpr_Data *
+variable-review	vuc/src/IR2Asm.cpp:643:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:644:19	AssembleAssign	l	IR::Mem_Data *
+variable-review	vuc/src/IR2Asm.cpp:645:27	AssembleAssign	bt	IR::Type_Data *const *
+variable-review	vuc/src/IR2Asm.cpp:645:49	AssembleAssign	bb	IR::Expr_Data *const *
+variable-review	vuc/src/IR2Asm.cpp:645:71	AssembleAssign	bo	IR::Expr_Data *const *
+variable-review	vuc/src/IR2Asm.cpp:657:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:658:19	AssembleAssign	l	IR::Mem_Data *
+variable-review	vuc/src/IR2Asm.cpp:661:25	AssembleAssign	a	IR::BinOp_Data *
+variable-review	vuc/src/IR2Asm.cpp:677:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:679:23	AssembleAssign	l	IR::Mem_Data *
+variable-review	vuc/src/IR2Asm.cpp:692:23	AssembleAssign	l	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:692:59	AssembleAssign	r	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:693:26	AssembleAssign	lt	IR::Float4_Data *
+variable-review	vuc/src/IR2Asm.cpp:695:33	AssembleAssign	ln	const MLGameString &
+variable-review	vuc/src/IR2Asm.cpp:696:33	AssembleAssign	rn	const MLGameString &
+variable-review	vuc/src/IR2Asm.cpp:705:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:706:19	AssembleAssign	l	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:709:23	AssembleAssign	r	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:710:25	AssembleAssign	rt	IR::Float_Data *
+variable-review	vuc/src/IR2Asm.cpp:711:33	AssembleAssign	ln	const MLGameString &
+variable-review	vuc/src/IR2Asm.cpp:712:33	AssembleAssign	rn	const MLGameString &
+variable-review	vuc/src/IR2Asm.cpp:713:25	AssembleAssign	lt	IR::Float_Data *
+variable-review	vuc/src/IR2Asm.cpp:722:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:723:19	AssembleAssign	l	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:725:33	AssembleAssign	ln	const MLGameString &
+variable-review	vuc/src/IR2Asm.cpp:725:46	AssembleAssign	rn	const MLGameString &
+variable-review	vuc/src/IR2Asm.cpp:731:22	AssembleAssign	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:733:23	AssembleAssign	l	IR::Reg_Data *
+variable-review	vuc/src/IR2Asm.cpp:734:33	AssembleAssign	ln	const MLGameString &
+variable-review	vuc/src/IR2Asm.cpp:737:27	AssembleAssign	l	IR::Literal_Data *
+variable-review	vuc/src/IR2Asm.cpp:762:18	Assemble	s	IR::If_Data *
+variable-review	vuc/src/IR2Asm.cpp:794:18	Assemble	s	IR::Do_Data *
+variable-review	vuc/src/IR2Asm.cpp:805:19	Assemble	s	IR::For_Data *
+variable-review	vuc/src/IR2Asm.cpp:824:22	Assemble	s	IR::Assign_Data *
+variable-review	vuc/src/IR2Asm.cpp:828:27	Assemble	s	IR::FunCallStmt_Data *
+variable-review	vuc/src/IR2Asm.cpp:835:20	Assemble	s	IR::Jump_Data *
+variable-review	vuc/src/IR2Asm.cpp:840:19	Assemble	s	IR::Seq_Data *
+variable-review	vuc/src/IR2Asm.cpp:844:19	Assemble	s	IR::Asm_Data *
+variable-review	vuc/src/IR2Asm.cpp:857:14	AssembleModule	i	int
+variable-review	vuc/src/IR2AsmBinExpr.cpp:111:16	EmitCompare	t	IR::Type_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:112:20	EmitCompare	op	IR::Operator_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:127:50	EmitOrdinary	l	IR::Register
+variable-review	vuc/src/IR2AsmBinExpr.cpp:128:50	EmitOrdinary	r	IR::Register
+variable-review	vuc/src/IR2AsmBinExpr.cpp:132:50	EmitAccumulator	l	IR::Register
+variable-review	vuc/src/IR2AsmBinExpr.cpp:133:50	EmitAccumulator	r	IR::Register
+variable-review	vuc/src/IR2AsmBinExpr.cpp:141:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:143:24	AssembleBinOpFloat4	t	IR::Type_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:163:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:165:24	AssembleBinOpFloat4	t	IR::Type_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:185:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:192:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:199:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:206:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:213:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:220:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:227:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:238:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:249:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:259:21	AssembleBinOpFloat4	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:318:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:320:29	AssembleBinOpInt	c	IR::ConstExpr_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:332:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:333:20	AssembleBinOpInt	r	IR::Expr_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:335:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:344:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:345:20	AssembleBinOpInt	r	IR::Expr_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:347:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:349:29	AssembleBinOpInt	c	IR::ConstExpr_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:356:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:357:22	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:362:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:363:20	AssembleBinOpInt	r	IR::Expr_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:365:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:367:29	AssembleBinOpInt	c	IR::ConstExpr_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:374:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:375:22	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:380:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:394:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:409:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:410:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:413:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:414:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:417:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:418:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:421:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:422:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:425:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:426:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:429:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:430:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:433:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:448:21	AssembleBinOpInt	b	IR::BinOp_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:449:13	AssembleBinOpInt	op	int
+variable-review	vuc/src/IR2AsmBinExpr.cpp:453:26	AssembleBinOpInt	no	MLGameString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:464:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:466:26	AssembleBinOpInt	op	MLTempString
+variable-review	vuc/src/IR2AsmBinExpr.cpp:60:33	GetOpType	op	IR::TypedOperator_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:77:29	IsAccumulatorable	op	IR::TypedOperator_Data *
+variable-review	vuc/src/IR2AsmBinExpr.cpp:78:9	IsAccumulatorable	k	int
+variable-review	vuc/src/IR2AsmBinExpr.cpp:97:18	Suffix	s	MLTempString
+variable-review	vuc/src/InlineAsm.cpp:101:14	SkipMnemonic	c	char
+variable-review	vuc/src/InlineAsm.cpp:113:14	SkipDelimiters	c	char
+variable-review	vuc/src/InlineAsm.cpp:170:14	SkipWhitespace	c	char
+variable-review	vuc/src/InlineAsm.cpp:186:14	GetNextLineGen	c	char
+variable-review	vuc/src/InlineAsm.cpp:200:49	GenInlineAsm	it	std::vector<AsmVariable>::iterator
+variable-review	vuc/src/InlineAsm.cpp:38:14	GetNextWord	c	char
+variable-review	vuc/src/InlineAsm.cpp:53:14	GetNextWord	c	char
+variable-review	vuc/src/InlineAsm.cpp:72:14	SkipSpace	c	char
+variable-review	vuc/src/InlineAsm.cpp:85:14	GetNextLine	c	char
+variable-review	vuc/src/Instruction.cpp:102:47	InstructionList::Print	it	std::vector<Instruction *>::iterator
+variable-review	vuc/src/Instruction.cpp:88:16	InstructionList::GenLabel	id	int
+variable-review	vuc/src/Instruction.cpp:95:16	InstructionList::GenTmp	id	int
+variable-review	vuc/src/ListFile.cpp:37:14	ListFile::Print	i	int
+variable-review	vuc/src/ListFile.cpp:46:9	ListFile::WriteToFile	n	int
+variable-review	vuc/src/ListFile.cpp:47:14	ListFile::WriteToFile	i	int
+variable-review	vuc/src/MLGameString.cpp:54:18	MLHashTable::MLHashTable<Key, Value, Hasher, Buckets>	i	int
+variable-review	vuc/src/MLHashTable.cpp:12:18	MLHashFun::Hash	n	int
+variable-review	vuc/src/MLHashTable.h:38:18	MLHashTable::MLHashTable<Key, Value, Hasher, Buckets>	i	int
+variable-review	vuc/src/ParseArguments.cpp:21:9	ParseArguments	i	int
+variable-review	vuc/src/ParseArguments.cpp:24:15	ParseArguments	arg	char *
+variable-review	vuc/src/Printer.cpp:80:14	Print	i	int
+variable-review	vuc/src/ScriptParserExactHeader.h:32:35	ASTNodeList::ASTNodeList<T>	n	int
+variable-review	vuc/src/ScriptParserExactHeader.h:38:33	ASTNodeList::Resize	n	int
+variable-review	vuc/src/Semant.cpp:113:33	MatchStack::Last	n	int
+variable-review	vuc/src/Semant.cpp:114:32	MatchStack::Top	n	int
+variable-review	vuc/src/Semant.cpp:115:36	MatchStack::GetLast	n	int
+variable-review	vuc/src/Semant.cpp:132:17	ASTNodeList::ASTNodeList<T>	n	int
+variable-review	vuc/src/Semant.cpp:223:24	operator<<	tn	const char *[7]
+variable-review	vuc/src/Semant.cpp:24:14	Type::Type	p2	bool
+variable-review	vuc/src/Semant.cpp:270:13	CheckActualParamList	i	int
+variable-review	vuc/src/Semant.cpp:303:20	Check	s	ASTIfStmt *
+variable-review	vuc/src/Semant.cpp:311:20	Check	s	ASTDoStmt *
+variable-review	vuc/src/Semant.cpp:318:21	Check	s	ASTForStmt *
+variable-review	vuc/src/Semant.cpp:31:14	Type::Type	p2	bool
+variable-review	vuc/src/Semant.cpp:327:24	Check	s	ASTAssignStmt *
+variable-review	vuc/src/Semant.cpp:359:21	Check	s	ASTBinExpr *
+variable-review	vuc/src/Semant.cpp:391:20	Check	s	ASTUnExpr *
+variable-review	vuc/src/Semant.cpp:430:25	Check	s	ASTFunCallExpr *
+variable-review	vuc/src/Semant.cpp:449:25	Check	n	ASTIndexedLVal *
+variable-review	vuc/src/Semant.cpp:461:24	Check	n	ASTMemberLVal *
+variable-review	vuc/src/Semant.cpp:481:14	AddFormalTypes	i	int
+variable-review	vuc/src/Semant.cpp:488:14	Check	i	int
+variable-review	vuc/src/Semant.cpp:518:18	Check	i	int
+variable-review	vuc/src/SymbolTable.cpp:50:14	SymbolTable::Find	i	int
+variable-review	vuc/src/SymbolTable.cpp:72:14	MLHashTable::MLHashTable<Key, Value, Hasher, Buckets>	i	int
+variable-review	vuc/src/SymbolTable.cpp:83:14	MLHashTable::clear	i	int
+variable-review	vuc/src/Translate.cpp:266:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:267:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:268:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:269:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:270:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:271:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:272:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:273:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:274:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:275:44	Translate	o	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:294:13	Translate	w	int
+variable-review	vuc/src/Translate.cpp:307:18	Translate	c	unsigned int
+variable-review	vuc/src/Translate.cpp:327:13	TranslateCallInfo	i	int
+variable-review	vuc/src/Translate.cpp:338:14	Translate	i	int
+variable-review	vuc/src/Translate.cpp:353:14	Translate	i	int
+variable-review	vuc/src/Translate.cpp:368:20	Translate	s	ASTIfStmt *
+variable-review	vuc/src/Translate.cpp:376:20	Translate	s	ASTDoStmt *
+variable-review	vuc/src/Translate.cpp:385:21	Translate	s	ASTForStmt *
+variable-review	vuc/src/Translate.cpp:396:24	Translate	s	ASTAssignStmt *
+variable-review	vuc/src/Translate.cpp:409:22	Translate	s	ASTCallStmt *
+variable-review	vuc/src/Translate.cpp:421:24	Translate	s	ASTReturnStmt *
+variable-review	vuc/src/Translate.cpp:430:23	Translate	s	ASTBreakStmt *
+variable-review	vuc/src/Translate.cpp:437:21	Translate	s	ASTAsmStmt *
+variable-review	vuc/src/Translate.cpp:473:26	TranslateUnary	t	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:475:26	TranslateUnary	t	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:488:15	Translate	n	ASTBinExpr *
+variable-review	vuc/src/Translate.cpp:489:18	Translate	op	IR::Operator_Data *
+variable-review	vuc/src/Translate.cpp:493:39	Translate	t	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:498:14	Translate	n	ASTUnExpr *
+variable-review	vuc/src/Translate.cpp:499:20	Translate	op	IR::UnOperator_Data *
+variable-review	vuc/src/Translate.cpp:502:39	Translate	t	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:507:15	Translate	n	ASTLiteral *
+variable-review	vuc/src/Translate.cpp:508:14	Translate	t	IR::Type_Data *
+variable-review	vuc/src/Translate.cpp:509:14	Translate	e	IR::Expr_Data *
+variable-review	vuc/src/Translate.cpp:518:16	Translate	n	ASTCallExpr *
+variable-review	vuc/src/Translate.cpp:546:27	Translate	n	ASTNamedLVal *
+variable-review	vuc/src/Translate.cpp:548:35	Translate	t	IR::Type_Data *const &
+variable-review	vuc/src/Translate.cpp:559:29	Translate	n	ASTIndexedLVal *
+variable-review	vuc/src/Translate.cpp:561:35	Translate	t	IR::Type_Data *const &
+variable-review	vuc/src/Translate.cpp:563:32	Translate	op	IR::Operator_Data *
+variable-review	vuc/src/Translate.cpp:570:31	Translate	t	IR::Type_Data *const &
+variable-review	vuc/src/Translate.cpp:576:28	Translate	n	ASTMemberLVal *
+variable-review	vuc/src/Translate.cpp:650:14	Translate	i	int
+variable-review	vuc/src/Translate.cpp:664:9	ParameterNames	i	int
+variable-review	vuc/src/Translate.cpp:669:27	ParameterNames	r	SymbolTableEntry *
+variable-review	vuc/src/Translate.cpp:683:15	TranslateFrag	d	ASTVarDecl *
+variable-review	vuc/src/Translate.cpp:688:24	TranslateFrag	n	const MLGameString &
+variable-review	vuc/src/Translate.cpp:689:24	TranslateFrag	v	const MLGameString &
+variable-review	vuc/src/Translate.cpp:68:59	ASTNodeList::operator+=	i	int
+variable-review	vuc/src/Translate.cpp:701:15	TranslateFrag	d	ASTFunDecl *
+variable-review	vuc/src/Translate.cpp:709:22	TranslateFrag	r	SymbolTableEntry *
+variable-review	vuc/src/Translate.cpp:754:14	TranslateFragList	i	int
+variable-review	vuc/src/Value.cpp:92:18	Value::Set	i	int
+variable-review	vuc/src/script_scanner.cpp:322:17	yyFlexLexer::yylex	c	int
+variable-review	vuc/src/script_scanner.cpp:366:17	yyFlexLexer::yylex	c	int
+variable-review	vuc/src/script_scanner.cpp:500:25	yyFlexLexer::yy_get_next_buffer	i	int
+variable-review	vuc/src/script_scanner.cpp:518:30	yyFlexLexer::yy_get_next_buffer	b	yy_buffer_state *
+variable-review	vuc/src/script_scanner.cpp:622:9	yyFlexLexer::yyinput	c	int
+variable-review	vuc/src/script_scanner.cpp:679:22	yyFlexLexer::yy_create_buffer	b	yy_buffer_state *
+variable-review	vuc/src/vuc_compiler.cpp:228:24	operator<<	tn	const char *[7]
+variable-review	vuc/src/vuc_compiler.cpp:239:17	WriteSymbols	i	int
+variable-review	vuc/src/vuc_compiler.cpp:240:25	WriteSymbols	v	ASTVarDecl *
+variable-review	vuc/src/vuc_compiler.cpp:248:17	WriteSymbols	i	int
+variable-review	vuc/src/vuc_compiler.cpp:249:29	WriteSymbols	d	ASTDecl *const &
+variable-review	vuc/src/vuc_compiler.cpp:251:34	WriteSymbols	f	ASTFunctionDecl *
+variable-review	vuc/src/vuc_compiler.cpp:256:30	WriteSymbols	j	unsigned int

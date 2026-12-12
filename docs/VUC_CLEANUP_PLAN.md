@@ -152,6 +152,25 @@ production build drivers now select the 22 original basenames directly from
 `vuc/config/source_units.tsv`. No historical research files were rewritten
 to repair their prior checksums. Native CMake uses exactly 23 `.cpp` files.
 
+## Third completed batch: shared instruction and list declarations
+
+The active-source Clang audit uses the optional C tool `tools/vuc-ast-audit.c`
+with libclang 14. Its initial fixed baseline records 376 record definitions,
+823 field declarations (28 generic candidates), 576 parameter and 328 variable
+review candidates, and 22 generic enumerators. See `VUC_NAMING_PROGRESS.md`.
+The counts include separate per-unit definitions and unnamed declarations;
+short conventional identifiers are review candidates, not errors.
+
+`Instruction.h` now owns the canonical `Instruction` and `InstructionList`
+declarations used by seven translation units. The compiler's actual
+InstructionList contains both the vector and source-line hash table; formerly
+several users declared only the vector or methods. `ListFile.h` replaces its
+two partial views. Binder uses the existing identical `MLHashTable.h` instead
+of its own copy. The arena owner fields now read `currentChunk`, and the
+instruction comment field is `sourceLine`. `InstructionKind` enumerators
+identify the four existing instruction discriminants without widening storage.
+Both historical ELF comparison and the 24 native macOS tests passed.
+
 ## Next implementation batch
 
 Start the active-owner AST naming census and inventory shared declarations.

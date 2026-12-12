@@ -44,14 +44,7 @@ struct Register {
 };
 }
 
-class InstructionList {
-public:
-    void Add(const char *, ...);
-    void AddB(const char *, ...);
-    void AddL(const MLGameString &);
-    static MLGameString GenTmp(const char *);
-    static MLGameString GenLabel(const char *);
-};
+#include "Instruction.h"
 
 IR::Register Assemble(const IR::Register &, IR::Expr_Data *, InstructionList &);
 IR::Register AssembleExprReg(const IR::Register &, IR::Expr_Data *, InstructionList &, int);

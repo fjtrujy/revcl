@@ -10,19 +10,19 @@ static const std::size_t arenaHeader = sizeof(void *) * 2;
 static const std::size_t arenaHeader = 4;
 #endif
 struct ArenaMem {
-    char *p;
+    char *currentChunk;
     ArenaMem() {
         char *chunk = (char *)::operator new((0x10000 + arenaHeader + sizeof(char *)));
         *(char **)chunk = chunk + arenaHeader;
         *(char **)(chunk + (0x10000 + arenaHeader)) = 0;
-        p = chunk;
+        currentChunk = chunk;
     }
     ~ArenaMem() {
-        while (p) {
-            char *current = p;
+        while (currentChunk) {
+            char *current = currentChunk;
             char *next = *(char **)(current + (0x10000 + arenaHeader));
             ::operator delete(current);
-            p = next;
+            currentChunk = next;
         }
     }
 };
@@ -42,13 +42,13 @@ void *ASTNode::operator new(std::size_t size)
     size = (size + alignment - 1) & ~(alignment - 1);
     if (size > 0x10000) throw std::bad_alloc();
 #endif
-    if (*(char **)mem.p + size > mem.p + (0x10000 + arenaHeader)) {
+    if (*(char **)mem.currentChunk + size > mem.currentChunk + (0x10000 + arenaHeader)) {
         char *chunk = (char *)::operator new((0x10000 + arenaHeader + sizeof(char *)));
         *(char **)chunk = chunk + arenaHeader;
-        *(char **)(chunk + (0x10000 + arenaHeader)) = mem.p;
-        mem.p = chunk;
+        *(char **)(chunk + (0x10000 + arenaHeader)) = mem.currentChunk;
+        mem.currentChunk = chunk;
     }
-    char *result = *(char **)mem.p;
-    *(char **)mem.p = result + size;
+    char *result = *(char **)mem.currentChunk;
+    *(char **)mem.currentChunk = result + size;
     return result;
 }

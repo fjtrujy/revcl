@@ -62,10 +62,7 @@ template<class T> class MLHashFun;
 struct ASTModule;
 namespace IR { struct Module_Data; }
 struct Instruction;
-class InstructionList {
-    std::vector<Instruction *> instructions;
-    MLHashTable<int,int,MLHashFun<int>,513> sourceLines;
-};
+#include "Instruction.h"
 extern char inputFileName[256],outputFileName[256];
 char *currFileName=(char *)"";
 static yyFlexLexer *lexer;

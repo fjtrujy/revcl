@@ -1,0 +1,5 @@
+file_or_owner	old_name	new_name	evidence
+ArenaMem	p	currentChunk	Arena construction, teardown and bump-allocation accesses
+InstrArena	p	currentChunk	Instruction arena construction, teardown and allocation
+Instruction	reserved	sourceLine	AddLineComment writes and AsmOutput_Emit reads matching field
+Instruction	0-3	InstructionKind	Add, AddB, AddL and AddLineComment construct distinct kind values

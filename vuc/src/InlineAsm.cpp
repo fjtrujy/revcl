@@ -5,7 +5,7 @@
 #include "MLGameString.h"
 
 struct SymbolTableEntry { unsigned fieldsBeforeRegisterName[12]; MLGameString registerName; };
-struct InstructionList { void Add(const char *, ...); };
+#include "Instruction.h"
 
 struct AsmVariable {
     unsigned offset;

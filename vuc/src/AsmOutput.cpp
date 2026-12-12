@@ -7,23 +7,8 @@
 #include <string>
 #include <cstring>
 #include "MLGameString.h"
-class ListFile {
-public:
-    bool Generate(const char *);
-    bool PrintLine(int,std::ofstream &);
-private:
-    std::vector<std::string> lines_;
-};
-struct Instruction {
-    MLGameString text;
-    int line;
-    int kind;
-    const char *ToString();
-};
-class InstructionList {
-public:
-    std::vector<Instruction *> instructions_;
-};
+#include "ListFile.h"
+#include "Instruction.h"
 int constantsTabStop;
 extern bool addSourceComments,exportModule,error;
 extern char inputFileName[256],outputFileName[256];
@@ -77,7 +62,7 @@ char *AlignConstant(const char *text)
 void AsmOutput_PrintInstruction(Instruction *instruction,std::ofstream &output)
 {
     const char *text=instruction->ToString();
-    bool isLabel=instruction->kind==2;
+    bool isLabel=instruction->kind==InstructionLabel;
     bool hasInclude=std::strstr(text,".include")!=0;
     bool hasMacro=std::strstr(text,".macro")!=0;
     bool hasEndMacro=std::strstr(text,".endm")!=0;
@@ -145,8 +130,8 @@ bool AsmOutput_Emit(InstructionList &list)
     count=list.instructions_.size();
     for(int i=0;i<count;++i) {
         Instruction *inst=list.instructions_[i];
-        if(inst->kind==3) {
-            if(addSourceComments) source.PrintLine(inst->line,out);
+        if(inst->kind==InstructionSourceComment) {
+            if(addSourceComments) source.PrintLine(inst->sourceLine,out);
         } else AsmOutput_PrintInstruction(inst,out);
     }
     if(!exportModule) {
