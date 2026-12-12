@@ -20,7 +20,15 @@ struct MLHashTable {
     }
     ~MLHashTable() { clear(); }
     Value *FindPtr(const Key &key);
-    void clear();
+    void clear() {
+        for (int index = 0; index < Buckets; ++index) {
+            while (heads[index]) {
+                Node *node = heads[index];
+                heads[index] = node->next;
+                ::operator delete(node);
+            }
+        }
+    }
 };
 
 namespace IR {
@@ -176,10 +184,7 @@ static IR::Expr_Data *Canonize_FoldExpr(IR::Expr_Data *expr)
         IR::Expr_Data *child = wrapper->expr;
         if (!__builtin_expect(child->kind == 5 || child->kind == 7, 0))
             goto illegal;
-        switch (child->kind) {
-        default:
-            break;
-        case 5: {
+        if (child->kind == 5) {
             IR::BinOp_Data *binary = (IR::BinOp_Data *)child;
             binary->left = Canonize_FoldExpr(binary->left);
             IR::Expr_Data *right = Canonize_FoldExpr(binary->right);
@@ -203,13 +208,11 @@ static IR::Expr_Data *Canonize_FoldExpr(IR::Expr_Data *expr)
                 }
             }
             return expr;
-        }
-        case 7: {
+        } else {
             const MLGameString &name = ((IR::ConstLit_Data *)child)->name;
             LiteralCopy lit(name);
             child = lit;
             return new IR::ConstExpr_Data(wrapper->type, child);
-        }
         }
     }
 illegal:
@@ -537,16 +540,4 @@ Value *MLHashTable<Key, Value, Hasher, Buckets>::FindPtr(const Key &key)
         node = node->next;
     }
     return 0;
-}
-
-template <class Key, class Value, class Hasher, int Buckets>
-void MLHashTable<Key, Value, Hasher, Buckets>::clear()
-{
-    for (int index = 0; index < Buckets; ++index) {
-        while (heads[index]) {
-            Node *node = heads[index];
-            heads[index] = node->next;
-            ::operator delete(node);
-        }
-    }
 }

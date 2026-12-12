@@ -131,6 +131,76 @@
     }
   },
   "plain_text_base": "0x0804f4d0",
+  "code_sections": [
+    {
+      "name": ".text",
+      "base": "0x0804f4d0",
+      "members": [
+        "0x0804f4d0",
+        "0x0804f5a0",
+        "0x0804f5d0",
+        "0x0804f610",
+        "0x0804f650",
+        "0x0804f690",
+        "0x0804fa50",
+        "0x0804ff50",
+        "0x0804ffb0",
+        "0x08050120",
+        "0x08050290",
+        "0x080502a0",
+        "0x080502b0",
+        "0x080502c0",
+        "0x08050460",
+        "0x08050540",
+        "0x08050680",
+        "0x080507c0",
+        "0x08050920",
+        "0x08050b80"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN11MLHashTableI12MLGameStringS0_9MLHashFunIS0_ELi513EE7FindPtrERKS0_",
+      "base": "0x08050ba0",
+      "members": [
+        "0x08050ba0"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN2IR9Type_Data16zzzzMakeRTTIWorkEv",
+      "base": "0x08050c20",
+      "members": [
+        "0x08050c20"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN2IR13Operator_Data16zzzzMakeRTTIWorkEv",
+      "base": "0x08050c30",
+      "members": [
+        "0x08050c30"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN2IR9Expr_Data16zzzzMakeRTTIWorkEv",
+      "base": "0x08050c40",
+      "members": [
+        "0x08050c40"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._Z13IsCommutativePN2IR13Operator_DataE",
+      "base": "0x08050c50",
+      "members": [
+        "0x08050c50"
+      ]
+    },
+    {
+      "name": ".gnu.linkonce.t._ZN11MLHashTableI12MLGameStringS0_9MLHashFunIS0_ELi513EE5clearEv",
+      "base": "0x08050ca0",
+      "members": [
+        "0x08050ca0"
+      ]
+    }
+  ],
   "members": [
     {
       "manifest": "vuc/config/iostream_static_is_foldable_probe.json",
