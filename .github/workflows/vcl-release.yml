@@ -18,6 +18,10 @@ on:
       - 'scripts/ci/bootstrap_vuc.sh'
       - 'scripts/ci/verify-vuc.sh'
       - 'vuc/scripts/build_byte_exact_vuc.py'
+      - 'vuc/src/**'
+      - 'vuc/config/build.json'
+      - 'vuc/tests/**'
+      - 'cmake/**'
   # Manual runs validate and upload packages as CI artifacts; they NEVER publish.
   workflow_dispatch:
 

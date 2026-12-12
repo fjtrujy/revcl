@@ -20,8 +20,9 @@ This creates `build/vcl` and `build/vuc`. To compile only VUC, add
 it with a relative source-file path to generate a `.vcl` file. VUC preserves
 the original CLI, including its option parsing and exit codes.
 Native CTest fixtures compare generated output hashes with the original
-compiler. Native portability fixes are guarded by `REVCL_VUC_NATIVE_ABI`;
-the historical compiler does not see those changes.
+compiler. Native-specific portability changes are guarded by `REVCL_VUC_NATIVE_ABI`;
+shared structural corrections are accepted only after the historical ELF
+comparison passes.
 
 ## Historical reproduction
 

@@ -208,8 +208,43 @@ consumers. `Instruction::kind` is now enum-typed, with a compile-time width
 check against its former int representation. Both the shared-header trial and
 combined type-flag trial passed native 35/35 and historical VUC 3/3 tests.
 
-## Next implementation batch
+## Sixth completed batch: readability and sanitizer diagnostics
 
-Complete readability improvements and continue canonical AST/IR layout work.
-The separate Linux sanitizer runs are diagnostic gates, not replacements for
-original-output and complete ELF comparisons.
+Six handwritten source units/headers were formatted using clang-format 14
+and the C++03 configuration in `vuc/src/.clang-format`. Generated parser and
+scanner source and historical string assertion-line metadata were not
+reformatted. The formatted version passed 35 native and 3 historical tests.
+Obsolete match-only comments were replaced with current source descriptions.
+The VUC naming snapshot check is now part of the CI naming job, and refactor
+branches trigger the native and historical workflows.
+
+The Linux x86_64 Clang 14 sanitizer run at e28e8339 produced these independent
+results:
+
+- AddressSanitizer: all 22 VUC tests passed, with leak detection disabled.
+- AddressSanitizer plus UndefinedBehaviorSanitizer (halt on first report):
+  1/22 passed. Reported downcasts include `ASTDeclStmt` versus actual
+  `ASTVarDeclStmt` in Binder, `ASTNamedLVal` versus actual `ASTLValIDExpr` in
+  Semant, and `ASTFunDecl` versus actual `ASTFunctionDecl` in Translate.
+  These are real inconsistent reconstructed type views; matching layout and
+  output do not establish C++ dynamic-type correctness. No vptr checks were
+  disabled to make UBSan green. The count of failed tests is not a count of
+  independent defects, and the halted run does not establish that these are
+  the only UB issues.
+
+Use `CXX=clang++-14 sh scripts/ci/sanitize-vuc.sh address` or `undefined`
+for the two native diagnostic modes on a Linux host. The second mode remains
+an investigation tool, not a passing acceptance gate. Leak detection is not
+claimed to pass. Work on canonical AST/IR types should remove the actual
+incompatible declarations rather than suppress sanitizer checks.
+
+## Remaining structural work
+
+All roadmap phases have now been exercised, but the cleanup is not finished.
+In particular, consolidate the complete AST and IR type definitions, their
+list and type constructors, and matching stack declarations where evidence
+and whole-ELF tests allow. Resolve remaining naming review candidates by
+ownership, not their spelling. Preserve historical symbol names and code
+generation; the two necessary compiler exceptions remain. The full UBSan
+run must eventually pass. Continue expanding the original-output oracle
+coverage when new paths are recovered.

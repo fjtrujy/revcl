@@ -6,6 +6,7 @@ on:
       - main
       - vuc
       - 'feature/**'
+      - 'refactor/**'
       - 'ci/**'
   pull_request:
   workflow_dispatch:

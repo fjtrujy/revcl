@@ -1,5 +1,4 @@
-// Historical byte-exact argument parser, original 0x0805b3e0.
-// Match-only until the full ParseArguments compilation unit is consolidated.
+// Command-line argument parsing (original function at 0x0805b3e0).
 #include <iostream>
 #include <cstring>
 char inputFileName[256] __attribute__((aligned(32))) = {};

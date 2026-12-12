@@ -1,6 +1,5 @@
-// Recovered historical AsmOutput.cpp unit.
-// The real out-of-line AlignConstant is automatically inlined by GCC 3.3
-// with -finline-functions. Match-only until complete unit ABI is reconciled.
+// Assembly output. GCC 3.3 automatically inlines AlignConstant
+// with -finline-functions, while retaining the out-of-line function.
 #include <fstream>
 #include <iostream>
 #include <vector>
