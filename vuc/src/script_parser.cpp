@@ -1377,11 +1377,11 @@ case 69:
     break;}
 case 70:
 #line 200 "/work/vuc/src/ScriptParserExact.y"
-{ yyvsp[-4].type->component=ParserArrayLength(yyvsp[-1].text); yyvsp[-4].type->unsizedArray=false; yyvsp[-4].type->flags|=0x100; yyval.var=new ASTArrayVarDecl(script_line,yyvsp[-4].type,MLGameString(yyvsp[-3].text,false),MLGameString(yyvsp[-1].text,false)); ;
+{ yyvsp[-4].type->component=ParserArrayLength(yyvsp[-1].text); yyvsp[-4].type->unsizedArray=false; yyvsp[-4].type->flags|=TypeArrayFlag; yyval.var=new ASTArrayVarDecl(script_line,yyvsp[-4].type,MLGameString(yyvsp[-3].text,false),MLGameString(yyvsp[-1].text,false)); ;
     break;}
 case 71:
 #line 201 "/work/vuc/src/ScriptParserExact.y"
-{ yyvsp[-3].type->component=0; yyvsp[-3].type->unsizedArray=true; yyvsp[-3].type->flags|=0x100; yyval.var=new ASTArrayVarDecl(script_line,yyvsp[-3].type,MLGameString(yyvsp[-2].text,false),MLGameString("",false)); ;
+{ yyvsp[-3].type->component=0; yyvsp[-3].type->unsizedArray=true; yyvsp[-3].type->flags|=TypeArrayFlag; yyval.var=new ASTArrayVarDecl(script_line,yyvsp[-3].type,MLGameString(yyvsp[-2].text,false),MLGameString("",false)); ;
     break;}
 case 72:
 #line 204 "/work/vuc/src/ScriptParserExact.y"

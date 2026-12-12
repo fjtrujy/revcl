@@ -3,9 +3,9 @@
 #ifndef VUC_AST_NODE_LIST_H
 #define VUC_AST_NODE_LIST_H
 
-struct ASTDecl {};
-struct ASTVarDecl : ASTDecl {};
-struct ASTStmt {};
+struct ASTDecl;
+struct ASTVarDecl;
+struct ASTStmt;
 
 template <class T> struct ASTNodeList {
     int length;

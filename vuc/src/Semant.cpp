@@ -1,3 +1,4 @@
+#include "TypeFlags.h"
 // Consolidated VUC Semant.cpp translation unit.
 #include "MLGameString.h"
 #include <vector>
@@ -9,7 +10,7 @@ struct Type {
     bool isParameter, isConstant, unsizedArray, isUnsigned;
     Type() {}
     Type(const Type &left, const Type &right) {
-        if ((left.flags & ~0x3c00u) == (right.flags & ~0x3c00u))
+        if ((left.flags & ~static_cast<unsigned>(TypeComponents)) == (right.flags & ~static_cast<unsigned>(TypeComponents)))
             flags = left.flags & right.flags;
         else
             flags = left.flags;
@@ -22,22 +23,22 @@ struct Type {
     }
     Type(unsigned k) : flags(k), component(0), width(0), isParameter(false), isConstant(false) {
         bool p2 = false;
-        if (flags & 0x100) p2 = true;
+        if (flags & TypeArrayFlag) p2 = true;
         unsizedArray = p2;
         isUnsigned = false;
-        if (flags == 4) flags |= 0x3c00;
+        if (flags == 4) flags |= TypeComponents;
     }
     Type(int k) : flags(k), component(0), width(0), isParameter(false), isConstant(false) {
         bool p2;
-        if (flags & 0x100) p2 = true; else p2 = false;
+        if (flags & TypeArrayFlag) p2 = true; else p2 = false;
         unsizedArray = p2;
         isUnsigned = false;
-        if (flags == 4) flags |= 0x3c00;
+        if (flags == 4) flags |= TypeComponents;
     }
     Type(unsigned f, unsigned c, unsigned w, bool p, bool i, bool q, bool r)
         : flags(f), component(c), width(w), isParameter(p), isConstant(i), unsizedArray(q), isUnsigned(r) {}
     inline void Merge(const Type &left, const Type &right) {
-        if ((left.flags & ~0x3c00u) == (right.flags & ~0x3c00u))
+        if ((left.flags & ~static_cast<unsigned>(TypeComponents)) == (right.flags & ~static_cast<unsigned>(TypeComponents)))
             flags = left.flags & right.flags;
         else
             flags = left.flags;
@@ -61,7 +62,7 @@ inline bool Type::IsAssignable(const Type &other, bool allow) const
         }
         return false;
     }
-    if ((flags & 0x100u) && !component && other.component)
+    if ((flags & static_cast<unsigned>(TypeArrayFlag)) && !component && other.component)
         return false;
     if (isConstant && (!other.isConstant || !allow))
         return false;
@@ -208,13 +209,13 @@ template<class T> void Check(ASTNodeList<T> &);
 
 static inline const char *ChannelSuffix(const Type &type)
 {
-    unsigned mask = type.flags & 0x3c00;
-    if (mask == 0x3c00) return "";
+    unsigned mask = type.flags & TypeComponents;
+    if (mask == TypeComponents) return "";
     MLTempString suffix(mask ? "." : "");
-    suffix += MLTempString(type.flags & 0x400 ? "x" : "");
-    suffix += MLTempString(type.flags & 0x800 ? "y" : "");
-    suffix += MLTempString(type.flags & 0x1000 ? "z" : "");
-    suffix += MLTempString(type.flags & 0x2000 ? "w" : "");
+    suffix += MLTempString(type.flags & TypeComponentX ? "x" : "");
+    suffix += MLTempString(type.flags & TypeComponentY ? "y" : "");
+    suffix += MLTempString(type.flags & TypeComponentZ ? "z" : "");
+    suffix += MLTempString(type.flags & TypeComponentW ? "w" : "");
     return suffix.text;
 }
 
@@ -359,25 +360,25 @@ Type Check(ASTExpr *node)
         ASTBinExpr *s=static_cast<ASTBinExpr *>(node);
         Type left=Check(s->left);
         Type right=Check(s->right);
-        if(s->operatorKind<=1 && (left.flags&0x100) && right.flags==1) {
+        if(s->operatorKind<=1 && (left.flags&TypeArrayFlag) && right.flags==1) {
             s->operandType=left;
             return node->type=left;
         }
         CheckEqual(left,right);
         switch(BinaryOperatorClass(s->operatorKind)) {
         case 1:
-            if(left.flags&4) if(!(left.flags&0x100)) InvalidBinary(s->operatorKind,left);
+            if(left.flags&4) if(!(left.flags&TypeArrayFlag)) InvalidBinary(s->operatorKind,left);
             s->operandType=left;
             node->type=Type(2);
             node->type.isConstant=left.isConstant && right.isConstant;
             return node->type;
         case 2:
-            if((left.flags&0x100) || (right.flags&0x100)) InvalidBinary(s->operatorKind,left);
+            if((left.flags&TypeArrayFlag) || (right.flags&TypeArrayFlag)) InvalidBinary(s->operatorKind,left);
             CheckEqual(left,Type(2));
             s->operandType=Type(2);
             return node->type=Type(2);
         case 0:
-            if((left.flags&0x100) || (right.flags&0x100)) InvalidBinary(s->operatorKind,left);
+            if((left.flags&TypeArrayFlag) || (right.flags&TypeArrayFlag)) InvalidBinary(s->operatorKind,left);
             if(left.flags==2) InvalidBinary(s->operatorKind,left);
             if(s->operatorKind==3 && (left.flags&4))
                 ErrorPrefix() << "): the operator '/' is not defined for operands of type 'float4'." << std::endl;
@@ -411,7 +412,7 @@ Type Check(ASTExpr *node)
             return node->type=Type(4);
         case 3:
             s->operandType=Type(3);
-            s->operandType.width=0x400;
+            s->operandType.width=TypeComponentX;
             CheckEqual(operand,Type(1));
             return node->type=s->operandType;
         }
@@ -448,12 +449,12 @@ Type Check(ASTLValExpr *node)
         ScopedNode scope(node);
         ASTIndexedLVal *n = static_cast<ASTIndexedLVal *>(node);
         Type base = Check(n->base);
-        CheckEqual(base, Type(base.flags | 0x100));
+        CheckEqual(base, Type(base.flags | TypeArrayFlag));
         CheckEqual(Check(n->index), Type(1));
         if (base.component && !n->index->type.isConstant)
             ErrorPrefix() << "): the indexing expression of a fixed length array must be a compile time constant (all terms constants)" << std::endl;
         node->type = base;
-        node->type.flags &= ~0x100u;
+        node->type.flags &= ~static_cast<unsigned>(TypeArrayFlag);
         return node->type;
     }
     case 2: {
@@ -497,7 +498,7 @@ void Check(ASTDecl *node)
     case 0: {
         ScopedNode scope(node);
         ASTVarDecl *decl=static_cast<ASTVarDecl *>(node);
-        if (__builtin_expect((decl->type.flags&3)==3,1)) decl->type.width=0x400;
+        if (__builtin_expect((decl->type.flags&3)==3,1)) decl->type.width=TypeComponentX;
         decl->entry->type=decl->type;
         if (decl->initializer) Check(decl->initializer);
         break;

@@ -1,3 +1,4 @@
+#include "TypeFlags.h"
 // Byte-exact ExportSymbols(ASTModule*) at 0x08070340.
 // Historical compiler-unit context; only ExportSymbols is selected here.
 // Preserve separate ParseFile and other accepted owners until reconciled.
@@ -213,13 +214,13 @@ extern char *currFileName;
 extern bool error;
 static inline __attribute__((always_inline)) const char *ChannelSuffix(const Type &type)
 {
-    unsigned mask=type.flags&0x3c00;
-    if(mask==0x3c00) return "";
+    unsigned mask=type.flags&TypeComponents;
+    if(mask==TypeComponents) return "";
     MLTempString suffix(mask?".":"");
-    suffix+=MLTempString(type.flags&0x400?"x":"");
-    suffix+=MLTempString(type.flags&0x800?"y":"");
-    suffix+=MLTempString(type.flags&0x1000?"z":"");
-    suffix+=MLTempString(type.flags&0x2000?"w":"");
+    suffix+=MLTempString(type.flags&TypeComponentX?"x":"");
+    suffix+=MLTempString(type.flags&TypeComponentY?"y":"");
+    suffix+=MLTempString(type.flags&TypeComponentZ?"z":"");
+    suffix+=MLTempString(type.flags&TypeComponentW?"w":"");
     return suffix.text;
 }
 static inline __attribute__((always_inline)) std::ostream &WriteInt(std::ostream &out,int n){std::ios_base::fmtflags fmt=out.flags() & std::ios_base::basefield; if((fmt & std::ios_base::oct) || (fmt & std::ios_base::hex)) return out << static_cast<unsigned long>(static_cast<unsigned int>(n)); return out << static_cast<long>(n);}

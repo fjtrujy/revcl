@@ -1,3 +1,4 @@
+#include "TypeFlags.h"
 // Provisional parser AST constructor model. Layouts from original reduction
 // actions; kept isolated from accepted reconstruction translation units.
 #include "../src/MLGameString.h"
@@ -15,7 +16,7 @@ static inline unsigned ParserArrayLength(const char *s) { return __strtol_intern
 struct Type {
     unsigned flags,component,width;
     bool isParameter,isConstant,unsizedArray,isUnsigned;
-    Type(unsigned k=0,bool u=false):flags(k),component(0),width(0),isParameter(false),isConstant(false),unsizedArray(false),isUnsigned(u) { if(flags==4) flags=0x3c04; }
+    Type(unsigned k=0,bool u=false):flags(k),component(0),width(0),isParameter(false),isConstant(false),unsizedArray(false),isUnsigned(u) { if(flags==4) flags=TypeFloat4WithComponents; }
 };
 template<class T> struct ASTNodeList {
     int length,capacity; T *entries;

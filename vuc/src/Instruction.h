@@ -17,10 +17,12 @@ enum InstructionKind {
     InstructionSourceComment = 3
 };
 
+typedef char InstructionKindWidthCheck[sizeof(InstructionKind) == sizeof(int) ? 1 : -1];
+
 struct Instruction {
     MLGameString text;
     int sourceLine;
-    int kind;
+    InstructionKind kind;
     Instruction(const MLGameString &name) : text(name), kind(InstructionLabel) {}
     static InstrArena instrData;
     static void *operator new(std::size_t);

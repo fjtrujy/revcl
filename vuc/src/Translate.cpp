@@ -1,3 +1,4 @@
+#include "TypeFlags.h"
 #include "IRKinds.h"
 #include <iostream>
 // Recovered fragment translator: 2659/2659 original instruction bytes.
@@ -254,7 +255,7 @@ class InstructionList { public: static MLGameString GenLabel(const char *); stat
 IR::Stmt_Data *Translate(ASTStmt *);
 IR::Stmt_Data *Translate(ASTDecl *);
 IR::Stmt_Data *Translate(ASTNodeList<ASTStmt*> &);
-IR::Expr_Data *Translate(ASTExpr *,unsigned=0x3c00,int=0);
+IR::Expr_Data *Translate(ASTExpr *,unsigned=TypeComponents,int=0);
 IR::Expr_Data *Translate(ASTLValExpr *,unsigned,int,const Type *);
 ASTNodeList<IR::Expr_Data*> Translate(ASTNodeList<ASTExpr*> &);
 IR::FunCallInfo TranslateCallInfo(ASTFunCall *);
@@ -284,7 +285,7 @@ inline IR::Operator_Data *Translate(ASTBinExpr::Operator op, Type type,
 IR::Expr_Data *TranslateConst(const MLGameString &,const Type &);
 IR::Type_Data *Translate(const Type &type,unsigned options,int allocation)
 {
-    int kind=type.flags & ~0x3c00u;
+    int kind=type.flags & ~static_cast<unsigned>(TypeComponents);
     switch (kind) {
     case 1:
         if (!type.isUnsigned) return new IR::Int_Data;
@@ -296,7 +297,7 @@ IR::Type_Data *Translate(const Type &type,unsigned options,int allocation)
         return new IR::Float_Data(w>>10);
     }
     }
-    if (type.flags & 0x100) {
+    if (type.flags & TypeArrayFlag) {
         if (!type.component) return new IR::UInt_Data;
         else {
             unsigned width=((int)(type.width | allocation)) >> 10;
@@ -305,7 +306,7 @@ IR::Type_Data *Translate(const Type &type,unsigned options,int allocation)
         }
     }
     if (type.flags & 4) {
-        unsigned c=(type.flags & options & 0x3c00u) >> 10;
+        unsigned c=(type.flags & options & static_cast<unsigned>(TypeComponents)) >> 10;
         unsigned width=((int)(type.width | allocation)) >> 10;
         return new IR::Float4_Data(c,width);
     }
@@ -353,7 +354,7 @@ ASTNodeList<IR::Expr_Data *> Translate(ASTNodeList<ASTExpr *> &input)
     ASTNodeList<IR::Expr_Data *> result;
     for (int i = 0; i < input.length; ++i) {
         ASTExpr *const &expr = input.entries[i];
-        result.Add(Translate(expr, 0x3c00, 0));
+        result.Add(Translate(expr, TypeComponents, 0));
     }
     return result;
 }
@@ -395,8 +396,8 @@ IR::Stmt_Data *Translate(ASTStmt *node)
     case 3: {
         ScopedNode scope(node);
         ASTAssignStmt *s=static_cast<ASTAssignStmt*>(node);
-        Expr_Data *left=Translate(s->left,0x3c00,0,0);
-        unsigned mask=s->type.flags&0x3c00;
+        Expr_Data *left=Translate(s->left,TypeComponents,0,0);
+        unsigned mask=s->type.flags&TypeComponents;
         int width=s->type.width;
         Expr_Data *right=Translate(s->right,mask,width);
         return MakeAssign(s->line,left,right);
@@ -562,20 +563,20 @@ IR::Expr_Data *Translate(ASTLValExpr *node,unsigned channels,int width,const Typ
                 Type_Data *const &t=Translate(overrideType ? *overrideType : n->type,channels,width);
                 Type_Data *integer=new UInt_Data;
                 Operator_Data *op=new Add_Data(integer);
-                Expr_Data *left=Translate(n->base,0x3c00,0,0);
-                Expr_Data *right=Translate(n->index,0x3c00,0);
+                Expr_Data *left=Translate(n->base,TypeComponents,0,0);
+                Expr_Data *right=Translate(n->index,TypeComponents,0);
                 Expr_Data *address=new BinOp_Data(op,left,right);
                 return new Mem_Data(t,address);
             }
             const MLGameString &name=static_cast<ASTNamedLVal *>(n->base)->entry->registerName;
             Type_Data *const &t=Translate(overrideType ? *overrideType : n->type,channels,width);
-            return MakeIndReg_Data(name,t,Translate(n->index,0x3c00,0));
+            return MakeIndReg_Data(name,t,Translate(n->index,TypeComponents,0));
         }
 
         case 2: {
             ScopedNode scope(node);
             ASTMemberLVal *n=static_cast<ASTMemberLVal *>(node);
-            return Translate(n->base,n->type.flags & 0x3c00,n->type.width,&n->type);
+            return Translate(n->base,n->type.flags & TypeComponents,n->type.width,&n->type);
         }
 
         case -1:

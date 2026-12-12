@@ -1,3 +1,4 @@
+#include "TypeFlags.h"
 // Historical match-only Binder.cpp unit: shared recovered binder functions, globals,
 // stream reader, and genuine template instantiations. Not a complete or
 // link-ready reconstruction; only individually verified symbols are credited.
@@ -25,9 +26,9 @@ struct Type {
     bool isParameter,isConstant,unsizedArray,isUnsigned;
     Type():flags(6),component(0),width(0),isParameter(false),isConstant(false),unsizedArray(false),isUnsigned(false) {}
     Type(unsigned k):flags(k),component(0),width(0),isParameter(false),isConstant(false) {
-        if (flags&0x100) unsizedArray=true; else unsizedArray=false;
+        if (flags&TypeArrayFlag) unsizedArray=true; else unsizedArray=false;
         isUnsigned=false;
-        if (flags==4) flags=0x3c04;
+        if (flags==4) flags=TypeFloat4WithComponents;
     }
 };
 #include <cstdlib>
@@ -48,10 +49,10 @@ inline std::istream &operator>>(std::istream &input, Type &type)
         if (std::strstr(text, tn[i]))
             type.flags = i;
     if (type.flags == 4)
-        type.flags = 0x3c04;
+        type.flags = TypeFloat4WithComponents;
     char *left = std::strchr(text, '[');
     if (left) {
-        type.flags |= 0x100;
+        type.flags |= TypeArrayFlag;
         char *right = std::strchr(text, ']');
         *right = 0;
         type.component = std::atoi(left + 1);
@@ -489,10 +490,10 @@ void Bind(MLGameString &name,SymbolTable &symbols)
 void AddFloat4Members(SymbolTable &table)
 {
     SymbolTableEntry *entry;
-    entry = new SymbolTableEntry(Type(3), MLGameString("x", false)); entry->type.width = 0x400; table.Enter(MLGameString("x", false), entry);
-    entry = new SymbolTableEntry(Type(3), MLGameString("y", false)); entry->type.width = 0x800; table.Enter(MLGameString("y", false), entry);
-    entry = new SymbolTableEntry(Type(3), MLGameString("z", false)); entry->type.width = 0x1000; table.Enter(MLGameString("z", false), entry);
-    entry = new SymbolTableEntry(Type(3), MLGameString("w", false)); entry->type.width = 0x2000; table.Enter(MLGameString("w", false), entry);
+    entry = new SymbolTableEntry(Type(3), MLGameString("x", false)); entry->type.width = TypeComponentX; table.Enter(MLGameString("x", false), entry);
+    entry = new SymbolTableEntry(Type(3), MLGameString("y", false)); entry->type.width = TypeComponentY; table.Enter(MLGameString("y", false), entry);
+    entry = new SymbolTableEntry(Type(3), MLGameString("z", false)); entry->type.width = TypeComponentZ; table.Enter(MLGameString("z", false), entry);
+    entry = new SymbolTableEntry(Type(3), MLGameString("w", false)); entry->type.width = TypeComponentW; table.Enter(MLGameString("w", false), entry);
     entry = new SymbolTableEntry(Type(0xc04), MLGameString("xy", false)); table.Enter(MLGameString("xy", false), entry);
     entry = new SymbolTableEntry(Type(0x1404), MLGameString("xz", false)); table.Enter(MLGameString("xz", false), entry);
     entry = new SymbolTableEntry(Type(0x2404), MLGameString("xw", false)); table.Enter(MLGameString("xw", false), entry);
@@ -503,7 +504,7 @@ void AddFloat4Members(SymbolTable &table)
     entry = new SymbolTableEntry(Type(0x2c04), MLGameString("xyw", false)); table.Enter(MLGameString("xyw", false), entry);
     entry = new SymbolTableEntry(Type(0x3404), MLGameString("xzw", false)); table.Enter(MLGameString("xzw", false), entry);
     entry = new SymbolTableEntry(Type(0x3804), MLGameString("yzw", false)); table.Enter(MLGameString("yzw", false), entry);
-    entry = new SymbolTableEntry(Type(0x3c04), MLGameString("xyzw", false)); table.Enter(MLGameString("xyzw", false), entry);
+    entry = new SymbolTableEntry(Type(TypeFloat4WithComponents), MLGameString("xyzw", false)); table.Enter(MLGameString("xyzw", false), entry);
 }
 
 struct ASTModule {

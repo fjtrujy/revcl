@@ -197,9 +197,19 @@ loops, casts, source comments and module symbols. All 35 native macOS CTests
 and all three historical VUC CTests passed, including full unstripped ELF
 comparison and independent compiler-override necessity checks.
 
+## Fifth completed batch: shared strings and type flag storage
+
+MLGameString.cpp now uses the shared string and hash-specialization declarations.
+The header declares the actual `MLTempString *Set` return type and default
+constructor. ASTNodeList.h no longer defines empty AST classes as if they were
+complete definitions. TypeFlags.h names the array and component-bit encoding
+from grammar actions, binder component registration and semantic/translation
+consumers. `Instruction::kind` is now enum-typed, with a compile-time width
+check against its former int representation. Both the shared-header trial and
+combined type-flag trial passed native 35/35 and historical VUC 3/3 tests.
+
 ## Next implementation batch
 
-Consolidate remaining compatible shared declarations, name additional
-verified constant domains, test enum-typed storage and improve source
-readability. Run native sanitizers independently of byte-identity checks.
-Keep unresolved review entries visible rather than renaming blindly.
+Complete readability improvements and continue canonical AST/IR layout work.
+The separate Linux sanitizer runs are diagnostic gates, not replacements for
+original-output and complete ELF comparisons.

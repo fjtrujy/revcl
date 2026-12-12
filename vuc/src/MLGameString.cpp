@@ -4,37 +4,7 @@
 #include <cstdarg>
 #include <new>
 
-class MLTempString;
-
-template <class T> struct MLHashFun;
-template <> struct MLHashFun<const char *> {
-    unsigned Hash(const char *const &value);
-    bool IsEqual(const char *const &lhs, const char *const &rhs);
-};
-
-struct MLGameStringData {
-    unsigned hash;
-    const char *text;
-    unsigned length;
-    bool temporary;
-    MLGameStringData(const char *value, bool is_temporary);
-};
-
-class MLGameString {
-public:
-    MLGameString();
-    MLGameString(const char *text, bool temporary = false);
-    MLGameString(const MLGameString &other);
-    MLGameString(const MLTempString &temporary);
-    const char *c_str() const;
-    bool operator==(const MLGameString &other) const { return data_ == other.data_; }
-    MLGameStringData *data_;
-};
-
-template <> struct MLHashFun<MLGameString> {
-    unsigned Hash(const MLGameString &key);
-    bool IsEqual(const MLGameString &lhs, const MLGameString &rhs);
-};
+#include "MLHashFunGameString.h"
 
 template <class Key, class Value, class Hasher, int Buckets>
 class MLHashTable {
@@ -105,16 +75,6 @@ public:
 private:
     char bytes_[0x2fc0];
     unsigned used_;
-};
-
-class MLTempString {
-public:
-    const char *text;
-    MLTempString(const char *format, ...);
-    MLTempString();
-    MLTempString *Set(const char *format, ...);
-    MLTempString &operator+=(const MLTempString &other);
-    MLTempString operator+(const MLTempString &other);
 };
 
 MLGameStringData::MLGameStringData(const char *value, bool is_temporary)
