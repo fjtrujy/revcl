@@ -44,7 +44,11 @@ template<class T> inline void ASTNodeList<T>::Add(const T &x) {
         entries[length++]=x;
     }
 struct ASTNode {
+#ifdef VUC_SCRIPT_PARSER_FULL_UNIT
+    virtual void apa() {}
+#else
     virtual void apa();
+#endif
     static void *operator new(std::size_t);
     int line;
     ASTNode(int l):line(l){}
@@ -178,8 +182,10 @@ union ParserValue { void *value; char *text; Type *type; ASTExpr *expr; ASTLValE
 
 // GCC 3.2's peep2_find_free_register keeps a TU-static search_ofs counter across functions.
 // Two prior peep2 register splits align search_ofs with the original ScriptParser TU.
+#ifndef VUC_SCRIPT_PARSER_FULL_UNIT
 extern volatile int g_script_parser_peep2_0, g_script_parser_peep2_1;
 void ScriptParserPeephole2PhaseAnchor() {
     g_script_parser_peep2_0 = 10;
     g_script_parser_peep2_1 = 11;
 }
+#endif
