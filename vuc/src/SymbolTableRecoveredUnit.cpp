@@ -65,3 +65,13 @@ void SymbolTable::EndScope()
 {
     scopes_.pop_back();
 }
+
+template <class Key, class Value, class Hasher, int Buckets>
+MLHashTable<Key, Value, Hasher, Buckets>::MLHashTable(const MLHashTable &other)
+{
+    for (int i = 0; i < Buckets; ++i) {
+        heads[i] = 0;
+        Node *head = other.heads[i];
+        if (head) CopyList(heads[i], head);
+    }
+}

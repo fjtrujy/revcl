@@ -4,42 +4,41 @@
 #include <new>
 #include <cstddef>
 
-class ASTNode {
-public:
-    static char *mem;
-    static void *operator new(std::size_t size);
-};
-
-char *ASTNode::mem;
-
-void *ASTNode::operator new(std::size_t size)
-{
-    if (*(char **)mem + size > mem + 0x10004) {
-        char *chunk = (char *)::operator new(0x10008);
-        *(char **)chunk = chunk + 4;
-        *(char **)(chunk + 0x10004) = mem;
-        mem = chunk;
-    }
-    char *result = *(char **)mem;
-    *(char **)mem = result + size;
-    return result;
-}
-
-struct ArenaCleanup {
-    ArenaCleanup() {
+struct ArenaMem {
+    char *p;
+    ArenaMem() {
         char *chunk = (char *)::operator new(0x10008);
         *(char **)chunk = chunk + 4;
         *(char **)(chunk + 0x10004) = 0;
-        ASTNode::mem = chunk;
+        p = chunk;
     }
-    ~ArenaCleanup() {
-        while (ASTNode::mem) {
-            char *current = ASTNode::mem;
+    ~ArenaMem() {
+        while (p) {
+            char *current = p;
             char *next = *(char **)(current + 0x10004);
             ::operator delete(current);
-            ASTNode::mem = next;
+            p = next;
         }
     }
 };
 
-static ArenaCleanup cleanup;
+class ASTNode {
+public:
+    static ArenaMem mem;
+    static void *operator new(std::size_t size);
+};
+
+ArenaMem ASTNode::mem;
+
+void *ASTNode::operator new(std::size_t size)
+{
+    if (*(char **)mem.p + size > mem.p + 0x10004) {
+        char *chunk = (char *)::operator new(0x10008);
+        *(char **)chunk = chunk + 4;
+        *(char **)(chunk + 0x10004) = mem.p;
+        mem.p = chunk;
+    }
+    char *result = *(char **)mem.p;
+    *(char **)mem.p = result + size;
+    return result;
+}

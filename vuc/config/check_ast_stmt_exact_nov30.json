@@ -148,7 +148,7 @@
     ]
   },
   "relocation_objects": {
-    ".data": {
+    ".gnu.linkonce.d._ZZlsRSo4TypeE2tn": {
       "_ZZlsRSo4TypeE2tn": "0x08077b60"
     }
   },

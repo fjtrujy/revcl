@@ -55,7 +55,7 @@ public:
             heads[i] = 0;
     }
     ~MLHashTable() { clear(); }
-    void clear() {
+    void clear() throw() {
         for (int index = 0; index < Buckets; ++index) {
             while (heads[index]) {
                 Node *node = heads[index];

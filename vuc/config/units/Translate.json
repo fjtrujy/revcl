@@ -1,5 +1,8 @@
 {
   "source": "vuc/src/TranslateUnit.cpp",
+  "deduplicated_linkonce_sections": [
+    ".gnu.linkonce.t._ZN2IR9Type_Data16zzzzMakeRTTIWorkEv"
+  ],
   "flags": [
     "-O2",
     "-frename-registers",

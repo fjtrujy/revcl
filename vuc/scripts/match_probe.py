@@ -120,9 +120,10 @@ def verify_original_objects(raw, target, object_map):
             continue
         records.setdefault(decomp.cstr(names, name), []).append((address, size, shndx))
     for section, objects in object_map.items():
-        if section not in by_name or not isinstance(objects, dict):
+        orig_section = ".data" if section.startswith(".gnu.linkonce.d.") else section
+        if orig_section not in by_name or not isinstance(objects, dict):
             raise ValueError("invalid original relocation section")
-        secindex, metadata = by_name[section]
+        secindex, metadata = by_name[orig_section]
         for label, original_address in objects.items():
             address = int(original_address, 0)
             if not metadata["address"] <= address < metadata["address"] + metadata["size"]:

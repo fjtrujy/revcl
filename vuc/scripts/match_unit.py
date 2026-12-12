@@ -108,14 +108,15 @@ def verify_plain_text_layout(obj, configs, base, section_name=".text"):
                 all_function_offsets_exact=True)
 
 
-def verify_code_sections(obj, configs, groups):
+def verify_code_sections(obj, configs, groups, deduplicated=()):
     """Verify all emitted executable sections, before final linker placement.
 
     Cross-section alignment and COMDAT selection remain final-link checks.
     """
     sections, headers = matcher.elf_sections(obj.read_bytes())
+    dedup = set(deduplicated)
     emitted = [name for name, (_, header) in sorted(sections.items(), key=lambda item: item[1][0])
-               if header[2] & 4 and header[5]]
+               if header[2] & 4 and header[5] and name not in dedup]
     if emitted != [group["name"] for group in groups]:
         raise ValueError("unit executable section inventory/order differs")
     by_address = {int(c["address"], 0): (c, floor) for c, floor in configs}
@@ -188,7 +189,9 @@ def run(compiler, unit_path, out):
         else:
             try:
                 if "code_sections" in unit:
-                    report["code_layout"] = verify_code_sections(obj, configs, unit["code_sections"])
+                    report["code_layout"] = verify_code_sections(
+                        obj, configs, unit["code_sections"],
+                        unit.get("deduplicated_linkonce_sections", ()))
                     report["text_layout"] = dict(
                         text_bytes=sum(row["text_bytes"] for row in report["code_layout"]),
                         inter_function_bytes=sum(row["inter_function_bytes"] for row in report["code_layout"]),

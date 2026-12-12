@@ -68,6 +68,40 @@ struct Type {
         if (flags==4) flags=0x3c04;
     }
 };
+#include <cstdlib>
+inline std::istream &operator>>(std::istream &input, Type &type)
+{
+    static const char *tn[] = {
+        "error", "int", "bool", "float", "float4", "function", "void"
+    };
+    Type temporary(0);
+    char text[1024];
+    type = temporary;
+    input >> text;
+    if (std::strcmp(text, "const") == 0) {
+        type.indirect = 1;
+        input >> text;
+    }
+    for (unsigned i = 0; i <= 6; ++i)
+        if (std::strstr(text, tn[i]))
+            type.flags = i;
+    if (type.flags == 4)
+        type.flags = 0x3c04;
+    char *left = std::strchr(text, '[');
+    if (left) {
+        type.flags |= 0x100;
+        char *right = std::strchr(text, ']');
+        *right = 0;
+        type.component = std::atoi(left + 1);
+        if (type.component == 0)
+            type.property2 = 1;
+    }
+    type.isParameter = 1;
+    if (std::strstr(text, "const"))
+        type.indirect = 0;
+    type.width = 0;
+    return input;
+}
 struct SymbolTableEntry {
     Type type,returnType;
     MLGameString name;
@@ -145,7 +179,6 @@ struct ScopedNode {
     explicit ScopedNode(ASTNode *node) { matchStack.Add(node); }
     ~ScopedNode() { matchStack.Pop(); }
 };
-extern MLGameString enclosingFunID,enclosingLoopID;
 extern char *currFileName;
 extern bool error;
 void Bind(ASTDecl *,SymbolTable &);
@@ -198,7 +231,7 @@ FindOrCreate(SymbolTable &symbols, const MLGameString &name)
 
 
 bool exportModule;
-MLGameString enclosingFunID("@@enclosing_function",true),enclosingLoopID("@@enclosing_loop",true);
+static MLGameString enclosingFunID("@@enclosing_function",true),enclosingLoopID("@@enclosing_loop",true);
 SymbolTable float4MemSymbols;
 
 void Bind(ASTFunCall *call, SymbolTable &symbols)
@@ -437,7 +470,6 @@ bool TryOpenFile(const char *path) {std::ifstream input(path); if(!input.fail())
 extern char inputPath[];
 extern bool error;
 bool TryOpenFile(const char *);
-std::istream &operator>>(std::istream &,Type &);
 void Bind(MLGameString &name,SymbolTable &symbols)
 {
     std::ifstream input;
@@ -523,43 +555,6 @@ void Binder_Bind(ASTModule *module)
 template<class T> void Bind(ASTNodeList<T> &list,SymbolTable &symbols) {for(int i=0;i<list.Size();++i) Bind(list[i],symbols);}
 
 #include <cstring>
-#include <cstdlib>
-
-inline std::istream &operator>>(std::istream &input, Type &type)
-{
-    static const char *tn[] = {
-        "error", "int", "bool", "float", "float4", "function", "void"
-    };
-    Type temporary(0);
-    char text[1024];
-    type = temporary;
-    input >> text;
-    if (std::strcmp(text, "const") == 0) {
-        type.indirect = 1;
-        input >> text;
-    }
-    for (unsigned i = 0; i <= 6; ++i)
-        if (std::strstr(text, tn[i]))
-            type.flags = i;
-    if (type.flags == 4)
-        type.flags = 0x3c04;
-    char *left = std::strchr(text, '[');
-    if (left) {
-        type.flags |= 0x100;
-        char *right = std::strchr(text, ']');
-        *right = 0;
-        type.component = std::atoi(left + 1);
-        if (type.component == 0)
-            type.property2 = 1;
-    }
-    type.isParameter = 1;
-    if (std::strstr(text, "const"))
-        type.indirect = 0;
-    type.width = 0;
-    return input;
-}
-
-
 template <class Key, class Value, class Hasher, int Buckets>
 void MLHashTable<Key, Value, Hasher, Buckets>::clear()
 {

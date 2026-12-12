@@ -145,11 +145,16 @@
   },
   "relocation_objects": {
     ".data": {
-      "currFileName": "0x08077b80"
+      "currFileName": "0x08077b80",
+      "asmBuffer": "0x08077ba0"
     },
     ".bss": {
       "_ZSt8__ioinit": "0x0808bcbc",
-      "error": "0x0808bccc"
+      "lexer": "0x0808bcc0",
+      "script_line": "0x0808bcc4",
+      "asmBufferIndex": "0x0808bcc8",
+      "error": "0x0808bccc",
+      "result": "0x0808bcd0"
     }
   },
   "plain_text_base": "0x0806f9f0",

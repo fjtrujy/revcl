@@ -160,48 +160,48 @@
       },
       {
         "offset": 210,
+        "size": 16,
+        "address": "0x08072306"
+      },
+      {
+        "offset": 226,
         "size": 6,
         "address": "0x0807308a"
       },
       {
-        "offset": 216,
+        "offset": 232,
         "size": 4,
         "address": "0x08072316"
       },
       {
-        "offset": 220,
+        "offset": 236,
         "size": 5,
         "address": "0x0807231a"
       },
       {
-        "offset": 225,
+        "offset": 241,
         "size": 6,
         "address": "0x0807231f"
       },
       {
-        "offset": 231,
+        "offset": 247,
         "size": 7,
         "address": "0x08072325"
       },
       {
-        "offset": 238,
+        "offset": 254,
         "size": 9,
         "address": "0x0807225e"
       },
       {
-        "offset": 247,
+        "offset": 263,
         "size": 5,
         "address": "0x0807232c"
       },
       {
-        "offset": 252,
+        "offset": 268,
         "size": 6,
         "address": "0x08072331"
-      },
-      {
-        "offset": 258,
-        "size": 16,
-        "address": "0x08072306"
       }
     ],
     ".rodata.str1.32": [

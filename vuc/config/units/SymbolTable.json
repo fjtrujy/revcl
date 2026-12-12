@@ -6,6 +6,9 @@
     "-finline-functions"
   ],
   "plain_text_base": "0x0806a2e0",
+  "deduplicated_linkonce_sections": [
+    ".gnu.linkonce.t._ZN11MLHashTableI12MLGameStringP16SymbolTableEntry9MLHashFunIS0_ELi513EEC1ERKS5_"
+  ],
   "members": [
     {
       "manifest": "vuc/config/iostream_static_0806a2e0_probe.json",

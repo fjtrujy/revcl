@@ -13,7 +13,26 @@ public:
         Node() {}
         Node(const Key &k, unsigned h, Value v)
             : key(k), hash(h), value(v) {}
+        Node(const Key &k, unsigned h, const Value &v, Node **slot)
+            : key(k), hash(h)
+        {
+            value = v;
+            *slot = this;
+            next = 0;
+        }
     };
+    static inline void CopyList(Node *&dest, Node *head)
+    {
+        if (head) {
+            Node **tail = &dest;
+            Node *node = head;
+            do {
+                Node *copy = new Node(node->key, node->hash, node->value, tail);
+                node = node->next;
+                tail = &copy->next;
+            } while (node);
+        }
+    }
     Node *heads[Buckets];
     MLHashTable() {
         for (int i = 0; i < Buckets; ++i)

@@ -179,7 +179,7 @@ static inline const char *ChannelSuffix(const Type &type)
     return suffix.text;
 }
 
-static inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out, Type type)
+inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out, Type type)
 {
     static const char *tn[] = {"error", "int", "bool", "float", "float4", "function", "void"};
     bool array = (type.flags >> 8) & 1;

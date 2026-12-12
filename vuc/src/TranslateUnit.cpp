@@ -96,7 +96,7 @@ struct ASTBreakStmt:ASTStmt { SymbolTableEntry *loop; };
 struct ASTAsmStmt:ASTStmt { MLGameString text; std::vector<AsmVariable> variables; };
 namespace IR {
 struct Type_Data {
-    virtual void typeInfo();
+    virtual void zzzzMakeRTTIWork() {}
     unsigned kind;
     explicit Type_Data(unsigned k):kind(k) {}
 };
@@ -710,14 +710,10 @@ struct ASTModule {
 
 namespace IR {
 struct Fragment_Data;
-struct Data {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-    Data() : kind(0) {}
-};
-struct Module_Data : Data {
+struct Module_Data {
     virtual void zzzzMakeRTTIWork() {}
-    Module_Data() : Data() {}
+    int kind;
+    Module_Data() : kind(0) {}
 };
 struct OrdModule_Data : Module_Data {
     ASTNodeList<Fragment_Data *> fragments;

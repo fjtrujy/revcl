@@ -68,10 +68,14 @@ class InstructionList {
 };
 extern char inputFileName[256],outputFileName[256];
 char *currFileName=(char *)"";
-extern ASTModule *result;
-extern yyFlexLexer *lexer;
-extern int script_debug,script_line;
-bool error; struct ErrorReset { ErrorReset(){error=false;} }; static ErrorReset resetError; extern bool exportModule;
+static yyFlexLexer *lexer;
+int script_line;
+int asmBufferIndex;
+char asmBuffer[65536] = {0};
+inline bool init_error() { return false; }
+bool error = init_error(); extern bool exportModule;
+ASTModule *result;
+extern int script_debug;
 int script_parse();
 void Binder_Bind(ASTModule *);
 void Semant_Check(ASTModule *);

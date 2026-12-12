@@ -8,12 +8,29 @@
 #include <cstdio>
 #include <cstdarg>
 #include "MLGameString.h"
+struct InstrArena {
+    char *p;
+    InstrArena() {
+        char *chunk = (char *)::operator new(0x2008);
+        *(char **)chunk = chunk + 4;
+        *(char **)(chunk + 0x2004) = 0;
+        p = chunk;
+    }
+    ~InstrArena() {
+        while (p) {
+            char *current = p;
+            char *next = *(char **)(current + 0x2004);
+            ::operator delete(current);
+            p = next;
+        }
+    }
+};
 struct Instruction {
     MLGameString text;
     int reserved;
     int kind;
     Instruction(const MLGameString &name) : text(name), kind(2) {}
-    static char *instrData;
+    static InstrArena instrData;
     static void *operator new(std::size_t);
     const char *ToString();
 };
@@ -31,7 +48,7 @@ public:
     std::vector<Instruction *> instructions_;
 };
 
-char *Instruction::instrData;
+InstrArena Instruction::instrData;
 void InstructionList::Add(Instruction *instruction)
 {
     instructions_.push_back(instruction);
@@ -109,30 +126,13 @@ const char *Instruction::ToString()
 
 void *Instruction::operator new(std::size_t size)
 {
-    if (*(char **)instrData + size > instrData + 0x2004) {
+    if (*(char **)instrData.p + size > instrData.p + 0x2004) {
         char *chunk = (char *)::operator new(0x2008);
         *(char **)chunk = chunk + 4;
-        *(char **)(chunk + 0x2004) = instrData;
-        instrData = chunk;
+        *(char **)(chunk + 0x2004) = instrData.p;
+        instrData.p = chunk;
     }
-    char *result = *(char **)instrData;
-    *(char **)instrData = result + size;
+    char *result = *(char **)instrData.p;
+    *(char **)instrData.p = result + size;
     return result;
 }
-struct InstructionArenaCleanup {
-    InstructionArenaCleanup() {
-        char *chunk = (char *)::operator new(0x2008);
-        *(char **)chunk = chunk + 4;
-        *(char **)(chunk + 0x2004) = 0;
-        Instruction::instrData = chunk;
-    }
-    ~InstructionArenaCleanup() {
-        while (Instruction::instrData) {
-            char *current = Instruction::instrData;
-            char *next = *(char **)(current + 0x2004);
-            ::operator delete(current);
-            Instruction::instrData = next;
-        }
-    }
-};
-static InstructionArenaCleanup cleanup;

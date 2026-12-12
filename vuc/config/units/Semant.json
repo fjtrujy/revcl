@@ -11,7 +11,7 @@
     ".bss": {
       "_ZSt8__ioinit": "0x0808bca8"
     },
-    ".data": {
+    ".gnu.linkonce.d._ZZlsRSo4TypeE2tn": {
       "_ZZlsRSo4TypeE2tn": "0x08077b60"
     }
   },
