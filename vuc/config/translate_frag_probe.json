@@ -13,6 +13,7 @@
     "_ZN12MLGameStringC1ERKS_": "0x08071770",
     "_ZdlPv": "0x0804973c",
     "_Unwind_Resume": "0x0804998c",
-    "_ZTVN2IR13Fragment_DataE": "0x08076068"
+    "_ZTVN2IR13Fragment_DataE": "0x08076068",
+    "_ZTVN2IR15FragImport_DataE": "0x08076068"
   }
 }
