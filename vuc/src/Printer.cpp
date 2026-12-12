@@ -1,3 +1,4 @@
+#include "AST.h"
 // Exact statement printer (0x0805b7e0), with genuine lvalue and call printer predecessors.
 #include "MLGameString.h"
 #include <iostream>
@@ -6,51 +7,15 @@
 struct ASTDecl; struct ASTStmt;
 struct SymbolTableEntry;
 #include "ASTNode.h"
-struct ASTExpr : ASTNode {
-    int kind;
-    unsigned exprFields[4];
-};
-struct ASTLValExpr : ASTExpr {
-    int lvalueKind;
-    SymbolTableEntry *entry;
-};
 
 // Original diagnostic stack layout; storage growth retains its previous size.
 #include "MatchStack.h"
 
-struct ASTBinExpr : ASTExpr { ASTExpr *left,*right; };
-struct ASTUnExpr : ASTExpr { ASTExpr *operand; };
-struct ASTConstValExpr : ASTExpr { MLGameString value; };
-struct ASTFunCall : ASTNode { ASTLValExpr *callee; ASTNodeList<ASTExpr *> arguments; ASTNodeList<ASTExpr *> &GetArguments() { return arguments; } };
-struct ASTFunCallExpr : ASTExpr { ASTFunCall *call; };
 void Print(ASTExpr *,std::ostream &);
 void Print(ASTLValExpr *,std::ostream &);
 template <class T> void Print(ASTNodeList<T> &,std::ostream &,const char *);
 
 void Print(ASTFunCall *,std::ostream &);
-struct ASTStmt : ASTNode { int kind; };
-struct ASTIfStmt : ASTStmt { ASTExpr *condition; ASTStmt *body,*alternate; };
-struct ASTDoStmt : ASTStmt { ASTExpr *condition; ASTStmt *body; };
-struct ASTForStmt : ASTStmt { ASTDecl *initial; ASTExpr *condition; ASTStmt *step,*body; };
-struct ASTAssignStmt : ASTStmt { ASTLValExpr *target; ASTExpr *value; };
-struct ASTBlockStmt : ASTStmt { ASTNodeList<ASTStmt *> statements; };
-struct ASTFunCallStmt : ASTStmt { ASTFunCall *call; };
-struct ASTVarDeclStmt : ASTStmt { ASTDecl *declaration; };
-struct ASTDecl : ASTNode { int kind; };
-struct ASTVarDecl : ASTDecl {};
-struct ASTFuncDecl : ASTDecl { MLGameString name; ASTNodeList<ASTVarDecl *> parameters; };
-struct ASTFunctionDecl : ASTDecl { ASTFuncDecl *signature; ASTStmt *body; };
-struct ASTLValIDExpr : ASTLValExpr {
-    MLGameString name;
-};
-struct ASTLValMemExpr : ASTLValExpr {
-    ASTLValExpr *base;
-    ASTLValExpr *member;
-};
-struct ASTLValArrayExpr : ASTLValExpr {
-    ASTLValExpr *base;
-    ASTExpr *index;
-};
 
 void Print(ASTStmt *,std::ostream &); void Print(ASTDecl *,std::ostream &);
 
@@ -68,7 +33,7 @@ void Print(ASTNodeList<T> &list, std::ostream &output, const char *separator)
 void Print(ASTFunCall *call,std::ostream &output) {
     Print(call->callee,output);
     output << "(";
-    Print(call->arguments,output,", ");
+    Print(call->args,output,", ");
     output << ")";
 }
 
@@ -84,9 +49,9 @@ void Print(ASTStmt *node,std::ostream &output)
         Print(stmt->condition,output);
         output << ") " << std::endl;
         Print(stmt->body,output);
-        if (stmt->alternate) {
+        if (stmt->otherwise) {
             output << " else ";
-            Print(stmt->alternate,output);
+            Print(stmt->otherwise,output);
         }
         break;
     }
@@ -115,9 +80,9 @@ void Print(ASTStmt *node,std::ostream &output)
     case 3: {
         ScopedNode scope(node);
         ASTAssignStmt *stmt=static_cast<ASTAssignStmt *>(node);
-        Print(stmt->target,output);
+        Print(stmt->left,output);
         output << " = ";
-        Print(stmt->value,output);
+        Print(stmt->right,output);
         output << ";";
         break;
     }
@@ -137,7 +102,7 @@ void Print(ASTStmt *node,std::ostream &output)
     }
     case 6: {
         ScopedNode scope(node);
-        Print(static_cast<ASTVarDeclStmt *>(node)->declaration,output);
+        Print(static_cast<ASTVarDeclStmt *>(node)->decl,output);
         output << ";";
         break;
     }
@@ -195,7 +160,7 @@ void Print(ASTExpr *node,std::ostream &output)
 void Print(ASTLValExpr *node, std::ostream &output)
 {
     if (!node) return;
-    switch (node->lvalueKind) {
+    switch (node->lvalKind) {
     case -1: return;
     case 0: {
         ScopedNode entry(node);
@@ -254,13 +219,7 @@ void Print(ASTDecl *node,std::ostream &output)
     }
 }
 
-
-struct ASTModule : ASTNode {
-    ASTNodeList<MLGameString> imports;
-    ASTNodeList<ASTVarDecl *> constants;
-    ASTNodeList<ASTDecl *> declarations_;
-};
 void Printer_UglyPrint(ASTModule *module, std::ostream &output)
 {
-    Print(module->declarations_, output, "\n");
+    Print(module->functions, output, "\n");
 }

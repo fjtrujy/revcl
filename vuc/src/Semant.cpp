@@ -1,3 +1,4 @@
+#include "AST.h"
 #include "TypeFlags.h"
 // Consolidated VUC Semant.cpp translation unit.
 #include "MLGameString.h"
@@ -7,184 +8,12 @@
 
 #include "Type.h"
 #include "ASTNode.h"
-struct ASTExpr : ASTNode
-{
-    int kind;
-    Type type;
-};
-struct ASTBinExpr : ASTExpr
-{
-    ASTExpr *left, *right;
-    unsigned operatorKind;
-    Type operandType;
-};
-struct ASTUnExpr : ASTExpr
-{
-    ASTExpr *operand;
-    unsigned operatorKind;
-    Type operandType;
-};
-struct SymbolTableEntry
-{
-    Type type, returnType;
-    MLGameString name;
-    std::vector<Type> params;
-    MLGameString registerName;
-};
-struct ASTLValExpr : ASTExpr
-{
-    int lvalKind;
-};
-struct ASTNamedLVal : ASTLValExpr
-{
-    SymbolTableEntry *entry;
-};
-struct ASTIndexedLVal : ASTLValExpr
-{
-#ifdef REVCL_VUC_NATIVE_ABI
-    SymbolTableEntry *field;
-#else
-    unsigned field;
-#endif
-    ASTLValExpr *base;
-    ASTExpr *index;
-};
-struct ASTMemberLVal : ASTLValExpr
-{
-#ifdef REVCL_VUC_NATIVE_ABI
-    SymbolTableEntry *field;
-#else
-    unsigned field;
-#endif
-    ASTLValExpr *base;
-    ASTNamedLVal *member;
-};
+
+#include "SymbolTableEntry.h"
 
 #include "MatchStack.h"
 
-
-
 #include "ASTNodeList.h"
-
-
-struct AsmVariable
-{
-    unsigned offset;
-    SymbolTableEntry *symbol;
-    AsmVariable() : offset(0), symbol(0)
-    {
-    }
-};
-
-struct ASTDecl : ASTNode
-{
-    int kind;
-};
-struct ASTStmt : ASTNode
-{
-    int kind;
-};
-struct ASTIfStmt : ASTStmt
-{
-    ASTExpr *condition;
-    ASTStmt *body, *otherwise;
-};
-struct ASTDoStmt : ASTStmt
-{
-    ASTExpr *condition;
-    ASTStmt *body;
-    SymbolTableEntry *loop;
-};
-struct ASTForStmt : ASTStmt
-{
-    ASTDecl *initial;
-    ASTExpr *condition;
-    ASTStmt *step, *body;
-    SymbolTableEntry *loop;
-};
-struct ASTAssignStmt : ASTStmt
-{
-    ASTLValExpr *left;
-    ASTExpr *right;
-    Type type;
-    bool allowConstant;
-};
-struct ASTBlockStmt : ASTStmt
-{
-    ASTNodeList<ASTStmt *> statements;
-};
-struct ASTFunCall
-{
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *vtable;
-    int line;
-#else
-    unsigned header[2];
-#endif
-    ASTNamedLVal *callee;
-    ASTNodeList<ASTExpr *> args;
-};
-struct ASTFunCallExpr : ASTExpr
-{
-    ASTFunCall *call;
-};
-struct ASTCallStmt : ASTStmt
-{
-    ASTFunCall *call;
-};
-struct ASTDeclStmt : ASTStmt
-{
-    ASTDecl *decl;
-};
-struct ASTReturnStmt : ASTStmt
-{
-    ASTStmt *value;
-    SymbolTableEntry *function;
-};
-struct ASTBreakStmt : ASTStmt
-{
-    SymbolTableEntry *loop;
-};
-struct ASTAsmStmt : ASTStmt
-{
-    MLGameString text;
-    std::vector<AsmVariable> variables;
-};
-
-struct ASTVarDecl : ASTDecl
-{
-    MLGameString name;
-    Type type;
-    ASTStmt *initializer;
-    SymbolTableEntry *entry;
-};
-struct ASTArrayDecl : ASTVarDecl
-{
-};
-struct ASTFuncDecl : ASTDecl
-{
-    MLGameString name;
-    ASTNodeList<ASTVarDecl *> parameters;
-    SymbolTableEntry *entry, *result;
-};
-struct ASTFunctionDecl : ASTDecl
-{
-    ASTFuncDecl *signature;
-    ASTStmt *body;
-    Type returnType;
-};
-struct ASTModule
-{
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *vtable;
-    int line;
-    ASTNodeList<MLGameString> imports;
-#else
-    char header_[0x14];
-#endif
-    ASTNodeList<ASTVarDecl *> vars;
-    ASTNodeList<ASTDecl *> decls;
-};
 
 extern bool error;
 extern char *currFileName;
@@ -356,14 +185,14 @@ void Check(ASTStmt *node)
     case 5:
     {
         ScopedNode scope(node);
-        ASTFunCall *call = static_cast<ASTCallStmt *>(node)->call;
+        ASTFunCall *call = static_cast<ASTFunCallStmt *>(node)->call;
         CheckEqual(Check(call), Type(5));
         break;
     }
     case 6:
     {
         ScopedNode scope(node);
-        Check(static_cast<ASTDeclStmt *>(node)->decl);
+        Check(static_cast<ASTVarDeclStmt *>(node)->decl);
         break;
     }
     case 7:
@@ -388,7 +217,7 @@ Type Check(ASTExpr *node)
             ASTBinExpr *s = static_cast<ASTBinExpr *>(node);
             Type left = Check(s->left);
             Type right = Check(s->right);
-            if (s->operatorKind <= 1 && (left.flags & TypeArrayFlag) && right.flags == 1)
+            if (static_cast<unsigned>(s->operatorKind) <= 1u && (left.flags & TypeArrayFlag) && right.flags == 1)
             {
                 s->operandType = left;
                 return node->type = left;
@@ -488,13 +317,13 @@ Type Check(ASTLValExpr *node)
         case 0:
         {
             ScopedNode scope(node);
-            node->type = static_cast<ASTNamedLVal *>(node)->entry->type;
+            node->type = node->entry->type;
             return node->type;
         }
         case 1:
         {
             ScopedNode scope(node);
-            ASTIndexedLVal *n = static_cast<ASTIndexedLVal *>(node);
+            ASTLValArrayExpr *n = static_cast<ASTLValArrayExpr *>(node);
             Type base = Check(n->base);
             CheckEqual(base, Type(base.flags | TypeArrayFlag));
             CheckEqual(Check(n->index), Type(1));
@@ -509,7 +338,7 @@ Type Check(ASTLValExpr *node)
         case 2:
         {
             ScopedNode scope(node);
-            ASTMemberLVal *n = static_cast<ASTMemberLVal *>(node);
+            ASTLValMemExpr *n = static_cast<ASTLValMemExpr *>(node);
             Type base = Check(n->base);
             if (base.flags & 4)
             {
@@ -561,7 +390,7 @@ void Check(ASTDecl *node)
     case 1:
     {
         ScopedNode scope(node);
-        ASTArrayDecl *decl = static_cast<ASTArrayDecl *>(node);
+        ASTArrayVarDecl *decl = static_cast<ASTArrayVarDecl *>(node);
         decl->entry->type = decl->type;
         if (decl->initializer)
             Check(decl->initializer);
@@ -596,6 +425,6 @@ void Check(ASTDecl *node)
 
 void Semant_Check(ASTModule *module)
 {
-    Check(module->vars);
-    Check(module->decls);
+    Check(module->constants);
+    Check(module->functions);
 }

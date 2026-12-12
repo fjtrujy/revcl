@@ -1,3 +1,4 @@
+#include "AST.h"
 #include "TypeFlags.h"
 // Symbol binding, stream reader, globals and template instantiations.
 #ifdef REVCL_VUC_NATIVE_ABI
@@ -11,20 +12,12 @@
 #include "MLGameString.h"
 
 #include "ASTNode.h"
-struct ASTStmt : ASTNode
-{
-    int kind;
-};
-struct ASTDecl : ASTNode
-{
-    int kind;
-};
+
+
 struct ASTExpr;
 struct ASTLValExpr;
 struct ASTFunCall;
-struct ASTAsmStmt : ASTStmt
-{
-};
+
 #include "ASTNodeList.h"
 
 
@@ -64,21 +57,8 @@ inline std::istream &operator>>(std::istream &input, Type &type)
     type.width = 0;
     return input;
 }
-struct SymbolTableEntry
-{
-    Type type, returnType;
-    MLGameString name;
-    std::vector<Type> params;
-    MLGameString registerName;
-    SymbolTableEntry(const Type &t, const MLGameString &n)
-        : type(t), returnType(), name(n), registerName("", false)
-    {
-    }
-    SymbolTableEntry(const Type &t, const MLGameString &n, const std::vector<Type> &p)
-        : type(t), returnType(), name(n), params(p), registerName("", false)
-    {
-    }
-};
+#include "SymbolTableEntry.h"
+
 typedef MLHashTable<MLGameString, SymbolTableEntry *, MLHashFun<MLGameString>, 513> Scope;
 struct SymbolTable
 {
@@ -92,103 +72,11 @@ struct SymbolTable
     void Enter(const MLGameString &, SymbolTableEntry *);
     SymbolTableEntry *Find(const MLGameString &, bool);
 };
-struct ASTExpr : ASTNode
-{
-    int kind;
-    unsigned exprFields[4];
-};
-struct ASTLValExpr : ASTExpr
-{
-    int lvalueKind;
-    SymbolTableEntry *entry;
-};
 
-struct ASTBinExpr : ASTExpr
-{
-    ASTExpr *left, *right;
-};
-struct ASTUnExpr : ASTExpr
-{
-    ASTExpr *operand;
-};
 struct ASTFunCall;
-struct ASTFunCallExpr : ASTExpr
-{
-    ASTFunCall *call;
-};
-struct ASTLValIDExpr : ASTLValExpr
-{
-    MLGameString name;
-};
-struct ASTLValArrayExpr : ASTLValExpr
-{
-    ASTLValExpr *base;
-    ASTExpr *index;
-};
-struct ASTLValMemExpr : ASTLValExpr
-{
-    ASTLValExpr *base, *member;
-};
 
-struct ASTFunCall
-{
-
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *vtable;
-    int line;
-#else
-    unsigned header[2];
-#endif
-
-    ASTLValExpr *callee;
-    ASTNodeList<ASTExpr *> arguments;
-};
 extern SymbolTable float4MemSymbols;
-struct ASTIfStmt : ASTStmt
-{
-    ASTExpr *condition;
-    ASTStmt *body, *otherwise;
-};
-struct ASTDoStmt : ASTStmt
-{
-    ASTExpr *condition;
-    ASTStmt *body;
-    SymbolTableEntry *loop;
-};
-struct ASTForStmt : ASTStmt
-{
-    ASTDecl *initial;
-    ASTExpr *condition;
-    ASTStmt *step, *body;
-    SymbolTableEntry *loop;
-};
-struct ASTAssignStmt : ASTStmt
-{
-    ASTLValExpr *left;
-    ASTExpr *right;
-};
-struct ASTBlockStmt : ASTStmt
-{
-    ASTNodeList<ASTStmt *> statements;
-};
-struct ASTCallStmt : ASTStmt
-{
-    ASTFunCall *call;
-};
-struct ASTDeclStmt : ASTStmt
-{
-    ASTDecl *decl;
-};
-struct ASTReturnStmt : ASTStmt
-{
-    ASTStmt *value;
-    SymbolTableEntry *function;
-    static MLGameString regName;
-};
-struct ASTBreakStmt : ASTStmt
-{
-    SymbolTableEntry *loop;
-};
+
 #include "MatchStack.h"
 
 extern char *currFileName;
@@ -209,28 +97,6 @@ static inline void ReportDuplicate(const MLGameString &id)
               << "' already defined in scope" << std::endl;
 }
 
-struct ASTVarDecl : ASTDecl
-{
-    MLGameString name;
-    Type type;
-    ASTStmt *initializer;
-    SymbolTableEntry *entry;
-};
-struct ASTArrayDecl : ASTVarDecl
-{
-};
-struct ASTFuncDecl : ASTDecl
-{
-    MLGameString name;
-    ASTNodeList<ASTVarDecl *> parameters;
-    SymbolTableEntry *entry, *result;
-};
-struct ASTFunctionDecl : ASTDecl
-{
-    ASTFuncDecl *signature;
-    ASTStmt *body;
-    Type returnType;
-};
 #include "Instruction.h"
 
 static inline __attribute__((always_inline)) SymbolTableEntry *
@@ -261,7 +127,7 @@ SymbolTable float4MemSymbols;
 void Bind(ASTFunCall *call, SymbolTable &symbols)
 {
     Bind(call->callee, symbols);
-    Bind(call->arguments, symbols);
+    Bind(call->args, symbols);
     if (call->callee->entry != symbols.Find(enclosingFunID, false))
         return;
     const char *functionName = call->callee->entry->name.c_str();
@@ -343,13 +209,13 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
     case 5:
     {
         ScopedNode scope(node);
-        Bind(static_cast<ASTCallStmt *>(node)->call, symbols);
+        Bind(static_cast<ASTFunCallStmt *>(node)->call, symbols);
         break;
     }
     case 6:
     {
         ScopedNode scope(node);
-        Bind(static_cast<ASTDeclStmt *>(node)->decl, symbols);
+        Bind(static_cast<ASTVarDeclStmt *>(node)->decl, symbols);
         break;
     }
     case 7:
@@ -427,7 +293,7 @@ SymbolTableEntry *Bind(ASTLValExpr *node, SymbolTable &symbols)
 {
     if (node)
     {
-        int kind = node->lvalueKind;
+        int kind = node->lvalKind;
         switch (kind)
         {
         case 0:
@@ -492,7 +358,7 @@ void Bind(ASTDecl *node, SymbolTable &symbols)
     case 1:
     {
         ScopedNode scope(node);
-        ASTArrayDecl *d = static_cast<ASTArrayDecl *>(node);
+        ASTArrayVarDecl *d = static_cast<ASTArrayVarDecl *>(node);
         SymbolTableEntry *entry = FindOrCreate(symbols, d->name);
         d->entry = entry;
         if (d->initializer)
@@ -633,18 +499,7 @@ void AddFloat4Members(SymbolTable &table)
     table.Enter(MLGameString("xyzw", false), entry);
 }
 
-struct ASTModule
-{
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *vtable;
-    int line;
-#else
-    unsigned header[2];
-#endif
-    ASTNodeList<MLGameString> globals;
-    ASTNodeList<ASTVarDecl *> variables;
-    ASTNodeList<ASTDecl *> declarations;
-};
+
 extern bool exportModule;
 void Binder_Bind(ASTModule *module)
 {
@@ -652,9 +507,9 @@ void Binder_Bind(ASTModule *module)
     AddFloat4Members(float4MemSymbols);
     SymbolTable table;
     table.BeginScope();
-    Bind(module->globals, table);
-    Bind(module->variables, table);
-    Bind(module->declarations, table);
+    Bind(module->imports, table);
+    Bind(module->constants, table);
+    Bind(module->functions, table);
     MLGameString mainName("main", false);
     if (!table.Find(mainName, false))
         exportModule = true;

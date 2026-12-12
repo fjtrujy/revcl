@@ -226,7 +226,7 @@ function_decl : type fun_header_decl block { $$.function=new ASTFunctionDecl($1.
 
 
 fn_decl_list : fn_decl_list function_decl { $1.functions->Append($2.function); $$.functions=$1.functions; }
-  | { $$.functions=new ASTNodeList<ASTFunctionDecl *>; } ;
+  | { $$.functions=new ASTNodeList<ASTDecl *>; } ;
 
 
 import_list : import_list T_IMPORT T_ID ';' { $1.imports->Append(MLGameString($3.text,false)); $$.imports=$1.imports; }

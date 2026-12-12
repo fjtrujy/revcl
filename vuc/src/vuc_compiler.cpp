@@ -1,3 +1,4 @@
+#include "AST.h"
 #include "TypeFlags.h"
 // Byte-exact ExportSymbols(ASTModule*) at 0x08070340.
 // Historical compiler-unit context; only ExportSymbols is selected here.
@@ -147,51 +148,13 @@ int ParseFile()
 #include "Type.h"
 
 #include "ASTNode.h"
-struct ASTExpr : ASTNode { int kind; Type type; };
-struct SymbolTableEntry {
-    Type type,returnType;
-    MLGameString name;
-    std::vector<Type> params;
-    MLGameString registerName;
-};
-struct ASTLValExpr : ASTExpr { int lvalKind; };
-struct ASTNamedLVal : ASTLValExpr { SymbolTableEntry *entry; };
-struct ASTIndexedLVal : ASTLValExpr {
-#ifdef REVCL_VUC_NATIVE_ABI
-    SymbolTableEntry *field;
-#else
-    unsigned field;
-#endif
-    ASTLValExpr *base; ASTExpr *index; };
-struct ASTMemberLVal : ASTLValExpr {
-#ifdef REVCL_VUC_NATIVE_ABI
-    SymbolTableEntry *field;
-#else
-    unsigned field;
-#endif
-    ASTLValExpr *base; };
+
+#include "SymbolTableEntry.h"
+
 #include "MatchStack.h"
-
-
 
 #include "ASTNodeList.h"
 
-struct ASTDecl:ASTNode { int kind; };
-struct ASTVarDecl:ASTDecl { MLGameString name; Type type; void *initializer; SymbolTableEntry *entry; };
-struct ASTFuncDecl:ASTDecl { MLGameString name; ASTNodeList<ASTVarDecl*> parameters; SymbolTableEntry *entry; };
-struct ASTFunctionDecl:ASTDecl { ASTFuncDecl *signature; };
-struct ASTModule {
-
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *vtable; int line;
-#else
-    unsigned header[2];
-#endif
-
-    ASTNodeList<MLGameString> imports;
-    ASTNodeList<ASTVarDecl*> variables;
-    ASTNodeList<ASTDecl*> declarations;
-};
 extern char *currFileName;
 extern bool error;
 static inline __attribute__((always_inline)) const char *ChannelSuffix(const Type &type)
@@ -219,8 +182,8 @@ inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out
     return out << (type.isConstant?"const ":"") << tn[base] << suffix;
 }
 static inline __attribute__((always_inline)) void WriteSymbols(ASTModule &obj,std::ofstream *stream){std::ofstream &out=*stream;ASTModule *module=&obj;
-        for(int i=0;i<module->variables.Length();++i) {
-            ASTVarDecl *v=module->variables.At(i);
+        for(int i=0;i<module->constants.Length();++i) {
+            ASTVarDecl *v=module->constants.At(i);
             if(v) switch(v->kind) { case -1: break; case 0: {
                 { ScopedNode scope(v);
                 out << "$" << v->name.c_str() << std::endl;
@@ -228,8 +191,8 @@ static inline __attribute__((always_inline)) void WriteSymbols(ASTModule &obj,st
                 out << v->entry->registerName.c_str() << std::endl; }
             break; } }
         }
-        for(int i=0;i<module->declarations.Length();++i) {
-            ASTDecl *const &d=module->declarations.At(i);
+        for(int i=0;i<module->functions.Length();++i) {
+            ASTDecl *const &d=module->functions.At(i);
             if(d) switch(d->kind) { case -1: break; case 3: {
                 ASTFunctionDecl *f=static_cast<ASTFunctionDecl*>(d);
                 { ScopedNode scope(f);

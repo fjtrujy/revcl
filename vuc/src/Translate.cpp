@@ -1,3 +1,4 @@
+#include "AST.h"
 #include "TypeFlags.h"
 #include "IRKinds.h"
 #include <iostream>
@@ -10,183 +11,16 @@ extern "C" double __strtod_internal(const char *, char **, int);
 #include "Type.h"
 
 #include "ASTNode.h"
-struct ASTExpr : ASTNode
-{
-    int kind;
-    Type type;
-};
-struct SymbolTableEntry
-{
-    Type type, returnType;
-    Type GetType() const
-    {
-        return type;
-    }
-    MLGameString name;
-    std::vector<Type> params;
-    MLGameString registerName;
-};
-struct ASTLValExpr : ASTExpr
-{
-    int lvalKind;
-};
-struct ASTNamedLVal : ASTLValExpr
-{
-    SymbolTableEntry *entry;
-};
-struct ASTIndexedLVal : ASTLValExpr
-{
-#ifdef REVCL_VUC_NATIVE_ABI
-    SymbolTableEntry *field;
-#else
-    unsigned field;
-#endif
-    ASTLValExpr *base;
-    ASTExpr *index;
-};
-struct ASTMemberLVal : ASTLValExpr
-{
-#ifdef REVCL_VUC_NATIVE_ABI
-    SymbolTableEntry *field;
-#else
-    unsigned field;
-#endif
-    ASTLValExpr *base;
-};
+
+#include "SymbolTableEntry.h"
+
 #include "MatchStack.h"
 
 
 #include "ASTNodeList.h"
 
-struct AsmVariable
-{
-    unsigned offset;
-    SymbolTableEntry *symbol;
-    AsmVariable() : offset(0), symbol(0)
-    {
-    }
-};
-struct ASTDecl : ASTNode
-{
-    int kind;
-};
 struct ASTStmt;
-struct ASTVarDecl : ASTDecl
-{
-    MLGameString name;
-    Type type;
-    ASTStmt *initializer;
-    SymbolTableEntry *entry;
-};
-struct ASTArrayVarDecl : ASTVarDecl
-{
-};
 
-struct ASTStmt : ASTNode
-{
-    int kind;
-};
-struct ASTIfStmt : ASTStmt
-{
-    ASTExpr *condition;
-    ASTStmt *body, *otherwise;
-};
-struct ASTDoStmt : ASTStmt
-{
-    ASTExpr *condition;
-    ASTStmt *body;
-    SymbolTableEntry *loop;
-};
-struct ASTForStmt : ASTStmt
-{
-    ASTDecl *initial;
-    ASTExpr *condition;
-    ASTStmt *step, *body;
-    SymbolTableEntry *loop;
-};
-struct ASTAssignStmt : ASTStmt
-{
-    ASTLValExpr *left;
-    ASTExpr *right;
-    Type type;
-};
-struct ASTBlockStmt : ASTStmt
-{
-    ASTNodeList<ASTStmt *> statements;
-};
-struct ASTBinExpr : ASTExpr
-{
-    enum Operator
-    {
-        Add,
-        Sub,
-        Mul,
-        Div,
-        Eq,
-        NEq,
-        Gt,
-        Lt,
-        Gte,
-        Lte,
-        And,
-        Or,
-        BitwiseAnd,
-        BitwiseOr
-    };
-    ASTExpr *left, *right;
-    Operator operatorKind;
-    Type operandType;
-};
-struct ASTUnExpr : ASTExpr
-{
-    ASTExpr *operand;
-    int operatorKind;
-    Type operandType;
-};
-struct ASTLiteral : ASTExpr
-{
-    MLGameString value;
-};
-
-struct ASTFunCall
-{
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *vtable;
-    int line;
-#else
-    unsigned header[2];
-#endif
-    ASTNamedLVal *callee;
-    ASTNodeList<ASTExpr *> args;
-};
-struct ASTCallExpr : ASTExpr
-{
-    ASTFunCall *call;
-    SymbolTableEntry *entry;
-};
-
-struct ASTCallStmt : ASTStmt
-{
-    ASTFunCall *call;
-};
-struct ASTDeclStmt : ASTStmt
-{
-    ASTDecl *decl;
-};
-struct ASTReturnStmt : ASTStmt
-{
-    ASTStmt *value;
-    SymbolTableEntry *function;
-};
-struct ASTBreakStmt : ASTStmt
-{
-    SymbolTableEntry *loop;
-};
-struct ASTAsmStmt : ASTStmt
-{
-    MLGameString text;
-    std::vector<AsmVariable> variables;
-};
 namespace IR
 {
 struct Type_Data
@@ -852,7 +686,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
         case 5:
         {
             ScopedNode scope(node);
-            ASTCallStmt *s = static_cast<ASTCallStmt *>(node);
+            ASTFunCallStmt *s = static_cast<ASTFunCallStmt *>(node);
             MLGameString name(MLTempString("_") +
                               MLTempString(s->call->callee->entry->name.c_str()));
             ASTNodeList<Expr_Data *> args = Translate(s->call->args);
@@ -862,7 +696,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
         case 6:
         {
             ScopedNode scope(node);
-            return Translate(static_cast<ASTDeclStmt *>(node)->decl);
+            return Translate(static_cast<ASTVarDeclStmt *>(node)->decl);
         }
         case 7:
         {
@@ -985,7 +819,7 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
         case 2:
         {
             ScopedNode scope(node);
-            ASTLiteral *n = static_cast<ASTLiteral *>(node);
+            ASTConstValExpr *n = static_cast<ASTConstValExpr *>(node);
             Type_Data *t = Translate(n->type, channels, width);
             Expr_Data *e = TranslateConst(n->value, n->type);
             return new ConstExpr_Data(t, e);
@@ -998,7 +832,7 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
         case 4:
         {
             ScopedNode scope(node);
-            ASTCallExpr *n = static_cast<ASTCallExpr *>(node);
+            ASTFunCallExpr *n = static_cast<ASTFunCallExpr *>(node);
             MLGameString name(MLTempString("_") +
                               MLTempString(n->call->callee->entry->name.c_str()));
             ASTNodeList<Expr_Data *> args = Translate(n->call->args);
@@ -1040,7 +874,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
         case 0:
         {
             ScopedNode scope(node);
-            ASTNamedLVal *n = static_cast<ASTNamedLVal *>(node);
+            ASTLValIDExpr *n = static_cast<ASTLValIDExpr *>(node);
             if (n->type.isConstant)
             {
                 Type_Data *const &t = Translate(n->type, channels, width);
@@ -1056,7 +890,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
         case 1:
         {
             ScopedNode scope(node);
-            ASTIndexedLVal *n = static_cast<ASTIndexedLVal *>(node);
+            ASTLValArrayExpr *n = static_cast<ASTLValArrayExpr *>(node);
             if (!n->type.component)
             {
                 Type_Data *const &t =
@@ -1068,7 +902,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
                 Expr_Data *address = new BinOp_Data(op, left, right);
                 return new Mem_Data(t, address);
             }
-            const MLGameString &name = static_cast<ASTNamedLVal *>(n->base)->entry->registerName;
+            const MLGameString &name = n->base->entry->registerName;
             Type_Data *const &t =
                 Translate(overrideType ? *overrideType : n->type, channels, width);
             return MakeIndReg_Data(name, t, Translate(n->index, TypeComponents, 0));
@@ -1077,7 +911,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
         case 2:
         {
             ScopedNode scope(node);
-            ASTMemberLVal *n = static_cast<ASTMemberLVal *>(node);
+            ASTLValMemExpr *n = static_cast<ASTLValMemExpr *>(node);
             return Translate(n->base, n->type.flags & TypeComponents, n->type.width, &n->type);
         }
 
@@ -1138,37 +972,7 @@ IR::Stmt_Data *Translate(ASTDecl *node)
 }
 
 // These views follow the actual parser AST layout, including native pointer widths.
-struct ASTLiteralLVal : ASTExpr
-{
-    MLGameString value;
-};
-struct ASTAssignment : ASTStmt
-{
-    ASTLValExpr *destination;
-    ASTLiteralLVal *value;
-};
-struct ASTGroupDecl : ASTDecl
-{
-    unsigned field;
-    ASTNodeList<ASTVarDecl *> variables;
-};
-struct ASTFunction
-{
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *vtable;
-    int line, kind;
-#else
-    unsigned header[3];
-#endif
-    MLGameString name;
-    ASTNodeList<ASTVarDecl *> params;
-    SymbolTableEntry *entry, *returnEntry;
-};
-struct ASTFunDecl : ASTDecl
-{
-    ASTFunction *function;
-    ASTStmt *body;
-};
+
 namespace IR
 {
 struct Stmt_Data;
@@ -1176,8 +980,6 @@ struct Stmt_Data;
 #include "IRFragments.h"
 namespace IR
 {
-
-
 
 } // namespace IR
 IR::Stmt_Data *Translate(ASTStmt *);
@@ -1230,9 +1032,9 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
                 FragmentRegister(InstructionList::GenTmp(entry->name.c_str()), d->type);
             if (__builtin_expect(d->initializer != 0, 0))
             {
-                ASTAssignment *init = reinterpret_cast<ASTAssignment *>(d->initializer);
+                ASTAssignStmt *init = static_cast<ASTAssignStmt *>(d->initializer);
                 const MLGameString &n = d->entry->registerName;
-                const MLGameString &v = init->value->value;
+                const MLGameString &v = static_cast<ASTConstValExpr *>(init->right)->value;
                 return new FragConstant_Data(n, v);
             }
             return 0;
@@ -1245,31 +1047,31 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
         case 2:
         {
             ScopedNode scope(node);
-            Translate(static_cast<ASTGroupDecl *>(node)->variables);
+            Translate(static_cast<ASTFuncDecl *>(node)->parameters);
         }
         break;
         case 3:
         {
             ScopedNode scope(node);
-            ASTFunDecl *d = static_cast<ASTFunDecl *>(node);
+            ASTFunctionDecl *d = static_cast<ASTFunctionDecl *>(node);
             ASTNodeList<MLGameString> params;
             MLGameString exit = InstructionList::GenLabel("RETURN");
-            d->function->entry->registerName = exit;
-            if ((d->function->entry->returnType.flags & 6) != 6)
+            d->signature->entry->registerName = exit;
+            if ((d->signature->entry->returnType.flags & 6) != 6)
             {
-                SymbolTableEntry *entry = d->function->returnEntry;
+                SymbolTableEntry *entry = d->signature->result;
                 entry->registerName = entry->name;
                 params.Add(entry->registerName);
-                SymbolTableEntry *r = d->function->returnEntry;
+                SymbolTableEntry *r = d->signature->result;
                 MLGameString &name = r->registerName;
                 Type type = r->type;
                 r->registerName =
                     type.isParameter ? MLGameString(MLTempString("\\") + MLTempString(name.c_str()))
                                      : name;
             }
-            ASTNodeList<MLGameString> args = ParameterNames(d->function->params);
+            ASTNodeList<MLGameString> args = ParameterNames(d->signature->parameters);
             params += args;
-            const MLGameString &functionName = d->function->name;
+            const MLGameString &functionName = d->signature->name;
             MLGameString name(MLTempString("_") + MLTempString(functionName.c_str()));
             Stmt_Data *body = Translate(d->body);
             FragFunction_Data *result = new FragFunction_Data(name, params, body, exit);
@@ -1283,21 +1085,6 @@ IR::Fragment_Data *TranslateFrag(const MLGameString &name)
 {
     return new IR::FragImport_Data(name);
 }
-
-struct ASTModule
-{
-
-#ifdef REVCL_VUC_NATIVE_ABI
-    void *vtable;
-    int line;
-#else
-    unsigned header[2];
-#endif
-
-    ASTNodeList<MLGameString> imports;
-    ASTNodeList<ASTVarDecl *> variables;
-    ASTNodeList<ASTDecl *> declarations;
-};
 
 namespace IR
 {
@@ -1322,7 +1109,7 @@ template <class T> ASTNodeList<IR::Fragment_Data *> TranslateFragList(ASTNodeLis
 IR::Module_Data *Translate_Translate(ASTModule *module)
 {
     ASTNodeList<IR::Fragment_Data *> fragments = TranslateFragList(module->imports);
-    fragments += TranslateFragList(module->variables);
-    fragments += TranslateFragList(module->declarations);
+    fragments += TranslateFragList(module->constants);
+    fragments += TranslateFragList(module->functions);
     return new IR::OrdModule_Data(fragments);
 }

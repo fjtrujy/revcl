@@ -1,3 +1,4 @@
+#include "AST.h"
 #include <iostream>
 #include <cstdio>
 #include <cstdlib>
@@ -13,14 +14,9 @@ enum TypeID { ValueUnknown = 0, ValueInteger = 1 };
 
 
 #include "ASTNode.h"
-struct ASTExpr : ASTNode { unsigned kind; };
+
 
 struct ASTLValExpr;
-
-struct ASTConstValExpr : ASTExpr {
-    Type type;
-    MLGameString source;
-};
 
 struct Value {
     Type type;
@@ -67,20 +63,20 @@ void Value::Set(const ASTConstValExpr *expression)
     type = expression->type;
     switch (static_cast<int>(type.flags)) {
     case 1:
-        bits = __strtol_internal(expression->source.c_str(), 0, 10, 0);
+        bits = __strtol_internal(expression->value.c_str(), 0, 10, 0);
         break;
     case 2: {
-        const char *first = expression->source.c_str();
+        const char *first = expression->value.c_str();
         if (std::strcmp(first, "true") == 0) bits = 1;
-        else if (std::strcmp(expression->source.c_str(), "false") == 0) bits = 0;
-        else bits = __strtol_internal(expression->source.c_str(), 0, 10, 0);
+        else if (std::strcmp(expression->value.c_str(), "false") == 0) bits = 0;
+        else bits = __strtol_internal(expression->value.c_str(), 0, 10, 0);
         break;
     }
     case 3:
-        values[0] = (float)__strtod_internal(expression->source.c_str(), 0, 0);
+        values[0] = (float)__strtod_internal(expression->value.c_str(), 0, 0);
         break;
     case 4: {
-        const char *text = expression->source.c_str();
+        const char *text = expression->value.c_str();
         char scratch[64];
         for (int i = 0; i < 3; ++i) {
             int length = std::strrchr(text, ',') - text;

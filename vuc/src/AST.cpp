@@ -1,3 +1,4 @@
+#include "AST.h"
 // Reconstructed VUC AST.cpp global initialization and return-name symbol.
 // The original 12-byte BSS match stack was initially modeled as three
 // pointers. Four AST printers identify the actual source-level semantics:
@@ -8,8 +9,6 @@
 struct ASTNode;
 #include "MatchStack.h"
 MatchStack matchStack;
-struct RegNameString : MLGameString {
-    RegNameString(const char *s, bool b) : MLGameString(s, b) {}
-};
-struct ASTReturnStmt { static RegNameString regName; };
+
+
 RegNameString ASTReturnStmt::regName("_return_value", true);

@@ -1437,7 +1437,7 @@ case 84:
     break;}
 case 85:
 #line 229 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.functions=new ASTNodeList<ASTFunctionDecl *>; ;
+{ yyval.functions=new ASTNodeList<ASTDecl *>; ;
     break;}
 case 86:
 #line 232 "/work/vuc/src/ScriptParserExact.y"

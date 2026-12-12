@@ -1,3 +1,4 @@
+#include "AST.h"
 // Reconstructed VUC InlineAsm.cpp translation unit.
 #include <iostream>
 #include <vector>
@@ -8,28 +9,14 @@
 // name and the parameter vector (not a fixed 48-byte prefix on LP64).
 #include "Type.h"
 
-struct SymbolTableEntry {
-    Type type, returnType;
-    MLGameString name;
-    std::vector<Type> params;
-    MLGameString registerName;
-};
+#include "SymbolTableEntry.h"
+
 #include "Instruction.h"
 
-struct AsmVariable {
-    unsigned offset;
-    SymbolTableEntry *symbol;
-    AsmVariable() : offset(0), symbol(0) {}
-    AsmVariable(unsigned o, SymbolTableEntry *s) : offset(o), symbol(s) {}
-};
+
 #include "ASTNode.h"
-struct ASTStmt : ASTNode { int kind; };
-struct ASTAsmStmt : ASTStmt {
-    MLGameString source;
-    std::vector<AsmVariable> variables;
-    const char *Text() const { return source.c_str(); }
-    std::vector<AsmVariable> &Variables() { return variables; }
-};
+
+
 struct SymbolTable { SymbolTableEntry *Find(const MLGameString &, bool); };
 
 struct ScannerBuffer {
