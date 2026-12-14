@@ -6,47 +6,8 @@
 
 #include "MLHashFunGameString.h"
 
-template <class Key, class Value, class Hasher, int Buckets>
-class MLHashTable {
-public:
-    struct Node {
-        Key key;
-        unsigned hash;
-        Value value;
-        Node *next;
-        Node(const Key &k, const Value &v) {
-            hash = Hasher().Hash(k);
-            key = k;
-            value = v;
-        }
-    };
-    MLHashTable() {
-        for (int i = 0; i < Buckets; ++i)
-            heads[i] = 0;
-    }
-    ~MLHashTable() { clear(); }
-    void clear() throw() {
-        for (int index = 0; index < Buckets; ++index) {
-            while (heads[index]) {
-                Node *node = heads[index];
-                heads[index] = node->next;
-                ::operator delete(node);
-            }
-        }
-    }
-    Value FindCopy(const Key &key) {
-        unsigned hash = Hasher().Hash(key);
-        Node *node = heads[hash % Buckets];
-        while (node) {
-            if (node->hash == hash && Hasher().IsEqual(node->key, key))
-                return node->value;
-            node = node->next;
-        }
-        return Value();
-    }
-protected:
-    Node *heads[Buckets];
-};
+#include "MLStringHashTable.h"
+
 
 class MLGameStringTable :
     public MLHashTable<const char *, MLGameStringData *,

@@ -11,17 +11,7 @@
 #include <cstring>
 #include "MLHashTable.h"
 
-template <class Key, class Value, class Hasher, int Buckets>
-void MLHashTable<Key, Value, Hasher, Buckets>::clear()
-{
-    for (int index = 0; index < Buckets; ++index) {
-        while (heads[index]) {
-            Node *node = heads[index];
-            heads[index] = node->next;
-            ::operator delete(node);
-        }
-    }
-}
+
 template<class T> class MLHashFun;
 struct ASTModule;
 namespace IR { struct Module_Data; }

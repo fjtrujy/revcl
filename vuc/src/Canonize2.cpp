@@ -6,31 +6,8 @@
 #include "MLHashFunGameString.h"
 #include "ASTNodeList.h"
 
-template <class Key, class Value, class Hasher, int Buckets>
-struct MLHashTable {
-    struct Node {
-        Key key;
-        unsigned hash;
-        Value value;
-        Node *next;
-        Node(const Key &k, unsigned h, const Value &v) : key(k), hash(h), value(v) {}
-    };
-    Node *heads[Buckets];
-    MLHashTable() {
-        for (int i = 0; i < Buckets; ++i) heads[i] = 0;
-    }
-    ~MLHashTable() { clear(); }
-    Value *FindPtr(const Key &key);
-    void clear() {
-        for (int index = 0; index < Buckets; ++index) {
-            while (heads[index]) {
-                Node *node = heads[index];
-                heads[index] = node->next;
-                ::operator delete(node);
-            }
-        }
-    }
-};
+#include "MLHashTable.h"
+
 
 #include "IRFragments.h"
 #include "IRTypes.h"

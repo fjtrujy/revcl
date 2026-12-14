@@ -11,7 +11,12 @@ public:
         Value value;
         Node *next;
         Node() {}
-        Node(const Key &k, unsigned h, Value v)
+        Node(const Key &k, const Value &v) {
+            hash = Hasher().Hash(k);
+            key = k;
+            value = v;
+        }
+        Node(const Key &k, unsigned h, const Value &v)
             : key(k), hash(h), value(v) {}
         Node(const Key &k, unsigned h, const Value &v, Node **slot)
             : key(k), hash(h)
@@ -45,4 +50,43 @@ public:
     Value FindCopy(const Key &key);
     Value *FindPtr(const Key &key);
 };
+
+template <class Key, class Value, class Hasher, int Buckets>
+void MLHashTable<Key, Value, Hasher, Buckets>::clear()
+{
+    for (int index = 0; index < Buckets; ++index) {
+        while (heads[index]) {
+            Node *node = heads[index];
+            heads[index] = node->next;
+#ifdef REVCL_VUC_NATIVE_ABI
+            delete node;
+#else
+            ::operator delete(node);
+#endif
+        }
+    }
+}
+
+template <class Key, class Value, class Hasher, int Buckets>
+MLHashTable<Key, Value, Hasher, Buckets>::MLHashTable(const MLHashTable &other)
+{
+    for (int i = 0; i < Buckets; ++i) {
+        heads[i] = 0;
+        Node *head = other.heads[i];
+        if (head) CopyList(heads[i], head);
+    }
+}
+
+template <class Key, class Value, class Hasher, int Buckets>
+Value MLHashTable<Key, Value, Hasher, Buckets>::FindCopy(const Key &key)
+{
+    unsigned hash = Hasher().Hash(key);
+    Node *node = heads[hash % Buckets];
+    while (node) {
+        if (node->hash == hash && Hasher().IsEqual(node->key, key))
+            return node->value;
+        node = node->next;
+    }
+    return Value();
+}
 #endif

@@ -513,28 +513,3 @@ template <class T> void Bind(ASTNodeList<T> &list, SymbolTable &symbols)
 }
 
 #include <cstring>
-template <class Key, class Value, class Hasher, int Buckets>
-void MLHashTable<Key, Value, Hasher, Buckets>::clear()
-{
-    for (int index = 0; index < Buckets; ++index)
-    {
-        while (heads[index])
-        {
-            Node *node = heads[index];
-            heads[index] = node->next;
-            ::operator delete(node);
-        }
-    }
-}
-
-template <class Key, class Value, class Hasher, int Buckets>
-MLHashTable<Key, Value, Hasher, Buckets>::MLHashTable(const MLHashTable &other)
-{
-    for (int i = 0; i < Buckets; ++i)
-    {
-        heads[i] = 0;
-        Node *head = other.heads[i];
-        if (head)
-            CopyList(heads[i], head);
-    }
-}
