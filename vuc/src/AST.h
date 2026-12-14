@@ -44,7 +44,7 @@ struct ASTExpr : ASTNode
     } kind;
     Type type;
     ASTExpr(int expressionKind, int sourceLine)
-        : ASTNode(sourceLine), kind((Kind)expressionKind), type(0, false)
+        : ASTNode(sourceLine), kind((Kind)expressionKind), type(ASTTypeError, false)
     {
     }
 };
@@ -72,7 +72,7 @@ struct ASTBinExpr : ASTExpr
     Type operandType;
     ASTBinExpr(ASTExpr *lhs, ASTExpr *rhs, int operatorKind)
         : ASTExpr(Binary, lhs->line), left(lhs), right(rhs), operatorKind((Operator)operatorKind),
-          operandType(0, false)
+          operandType(ASTTypeError, false)
     {
     }
 };
@@ -91,7 +91,7 @@ struct ASTUnExpr : ASTExpr
     Type operandType;
     ASTUnExpr(ASTExpr *expression, int operatorKind)
         : ASTExpr(Unary, expression->line), operand(expression),
-          operatorKind((Operator)operatorKind), operandType(0, false)
+          operatorKind((Operator)operatorKind), operandType(ASTTypeError, false)
     {
     }
 };
@@ -104,7 +104,7 @@ struct ASTConstValExpr : ASTExpr
     {
         type = valueType;
         type.isConstant = true;
-        if (type.flags == 1)
+        if (type.flags == ASTTypeInt)
             type.isUnsigned = true;
     }
 };
@@ -177,13 +177,13 @@ struct ASTVarDecl : ASTDecl
     SymbolTableEntry *entry;
     ASTVarDecl(int sourceLine, const Type *declaredType, const MLGameString &identifier,
                ASTStmt *initialization)
-        : ASTDecl(Variable, sourceLine), name(identifier), type(0, false), initializer(initialization)
+        : ASTDecl(Variable, sourceLine), name(identifier), type(ASTTypeError, false), initializer(initialization)
     {
         if (declaredType)
             type = *declaredType;
     }
     ASTVarDecl(int sourceLine, const Type *declaredType, const MLGameString &identifier)
-        : ASTDecl(Variable, sourceLine), name(identifier), type(0, false), initializer(0)
+        : ASTDecl(Variable, sourceLine), name(identifier), type(ASTTypeError, false), initializer(0)
     {
         if (declaredType)
             type = *declaredType;
@@ -219,7 +219,7 @@ struct ASTFunctionDecl : ASTDecl
     Type returnType;
     ASTFunctionDecl(const Type *resultType, ASTFuncDecl *functionSignature, ASTStmt *functionBody)
         : ASTDecl(Function, functionSignature->line), signature(functionSignature),
-          body(functionBody), returnType(0, false)
+          body(functionBody), returnType(ASTTypeError, false)
     {
         if (resultType)
             returnType = *resultType;
@@ -278,7 +278,7 @@ struct ASTAssignStmt : ASTStmt
     Type type;
     bool allowConstant;
     ASTAssignStmt(ASTLValExpr *destination, ASTExpr *expression, bool allow = false)
-        : ASTStmt(Assign, destination->line), left(destination), right(expression), type(0, false),
+        : ASTStmt(Assign, destination->line), left(destination), right(expression), type(ASTTypeError, false),
           allowConstant(allow)
     {
     }

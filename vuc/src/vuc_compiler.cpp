@@ -128,8 +128,8 @@ static inline __attribute__((always_inline)) std::ostream &WriteInt(std::ostream
 inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out,Type type)
 {
     static const char *tn[]={"error","int","bool","float","float4","function","void"};
-    const bool array=(type.flags>>8)&1;
-    unsigned base=type.flags&~0x3d00u;
+    const bool array=(type.flags>>TypeArrayShift)&1;
+    unsigned base=type.flags&~static_cast<unsigned>(TypeComponents | TypeArrayFlag);
     if(array) {
         const char *suffix=ChannelSuffix(type);
         return WriteInt(out << (type.isConstant?"const ":"") << tn[base] << "[",(int)type.component) << "]" << suffix;
@@ -140,7 +140,7 @@ inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out
 static inline __attribute__((always_inline)) void WriteSymbols(ASTModule &obj,std::ofstream *stream){std::ofstream &out=*stream;ASTModule *module=&obj;
         for(int i=0;i<module->constants.Length();++i) {
             ASTVarDecl *v=module->constants.At(i);
-            if(v) switch(v->kind) { case -1: break; case 0: {
+            if(v) switch(v->kind) { case -1: break; case ASTDecl::Variable: {
                 { ScopedNode scope(v);
                 out << "$" << v->name.c_str() << std::endl;
                 out << v->type << std::endl;
@@ -149,7 +149,7 @@ static inline __attribute__((always_inline)) void WriteSymbols(ASTModule &obj,st
         }
         for(int i=0;i<module->functions.Length();++i) {
             ASTDecl *const &d=module->functions.At(i);
-            if(d) switch(d->kind) { case -1: break; case 3: {
+            if(d) switch(d->kind) { case -1: break; case ASTDecl::Function: {
                 ASTFunctionDecl *f=static_cast<ASTFunctionDecl*>(d);
                 { ScopedNode scope(f);
                 out << f->signature->entry->name.c_str() << std::endl;

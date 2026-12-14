@@ -9,7 +9,7 @@ struct Type
     enum Initialization { Uninitialized };
     explicit Type(Initialization) {}
     Type()
-        : flags(6), component(0), width(0), isParameter(false), isConstant(false),
+        : flags(ASTTypeVoid), component(0), width(0), isParameter(false), isConstant(false),
           unsizedArray(false), isUnsigned(false)
     {
     }
@@ -17,7 +17,7 @@ struct Type
         : flags(k), component(0), width(0), isParameter(false), isConstant(false),
           unsizedArray(false), isUnsigned(unsignedValue)
     {
-        if (flags == 4)
+        if (flags == ASTTypeFloat4)
             flags = TypeFloat4WithComponents;
     }
     Type(const Type &left, const Type &right)
@@ -42,7 +42,7 @@ struct Type
         else
             unsizedArray = false;
         isUnsigned = false;
-        if (flags == 4)
+        if (flags == ASTTypeFloat4)
             flags = TypeFloat4WithComponents;
     }
     Type(unsigned k) : flags(k), component(0), width(0), isParameter(false), isConstant(false)
@@ -52,7 +52,7 @@ struct Type
             p2 = true;
         unsizedArray = p2;
         isUnsigned = false;
-        if (flags == 4)
+        if (flags == ASTTypeFloat4)
             flags |= TypeComponents;
     }
     Type(int k) : flags(k), component(0), width(0), isParameter(false), isConstant(false)
@@ -64,7 +64,7 @@ struct Type
             p2 = false;
         unsizedArray = p2;
         isUnsigned = false;
-        if (flags == 4)
+        if (flags == ASTTypeFloat4)
             flags |= TypeComponents;
     }
     Type(unsigned f, unsigned c, unsigned w, bool p, bool i, bool q, bool r)
@@ -93,7 +93,7 @@ inline bool Type::IsAssignable(const Type &other, bool allow) const
 {
     if (flags != other.flags)
     {
-        if ((flags & 0xffffc3ffu) == 4 && (other.flags & 0xffffc3ffu) == 4)
+        if ((flags & ~static_cast<unsigned>(TypeComponents)) == 4 && (other.flags & ~static_cast<unsigned>(TypeComponents)) == ASTTypeFloat4)
         {
             if ((other.flags & flags) == flags)
                 return true;

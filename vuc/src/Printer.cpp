@@ -42,7 +42,7 @@ void Print(ASTStmt *node,std::ostream &output)
     if (!node) return;
     switch (node->kind) {
     case -1: return;
-    case 0: {
+    case ASTStmt::If: {
         ScopedNode scope(node);
         ASTIfStmt *stmt=static_cast<ASTIfStmt *>(node);
         output << "if(";
@@ -55,7 +55,7 @@ void Print(ASTStmt *node,std::ostream &output)
         }
         break;
     }
-    case 1: {
+    case ASTStmt::Do: {
         ScopedNode scope(node);
         ASTDoStmt *stmt=static_cast<ASTDoStmt *>(node);
         output << "while ";
@@ -64,7 +64,7 @@ void Print(ASTStmt *node,std::ostream &output)
         Print(stmt->body,output);
         break;
     }
-    case 2: {
+    case ASTStmt::For: {
         ScopedNode scope(node);
         ASTForStmt *stmt=static_cast<ASTForStmt *>(node);
         output << "for(";
@@ -77,7 +77,7 @@ void Print(ASTStmt *node,std::ostream &output)
         Print(stmt->body,output);
         break;
     }
-    case 3: {
+    case ASTStmt::Assign: {
         ScopedNode scope(node);
         ASTAssignStmt *stmt=static_cast<ASTAssignStmt *>(node);
         Print(stmt->left,output);
@@ -86,7 +86,7 @@ void Print(ASTStmt *node,std::ostream &output)
         output << ";";
         break;
     }
-    case 4: {
+    case ASTStmt::Block: {
         ScopedNode scope(node);
         ASTBlockStmt *stmt=static_cast<ASTBlockStmt *>(node);
         output << std::endl << "{" << std::endl;
@@ -94,24 +94,24 @@ void Print(ASTStmt *node,std::ostream &output)
         output << "}" << std::endl;
         break;
     }
-    case 5: {
+    case ASTStmt::Call: {
         ScopedNode scope(node);
         ASTFunCall *call=static_cast<ASTFunCallStmt *>(node)->call; Print(call,output);
         output << ";";
         break;
     }
-    case 6: {
+    case ASTStmt::Declaration: {
         ScopedNode scope(node);
         Print(static_cast<ASTVarDeclStmt *>(node)->decl,output);
         output << ";";
         break;
     }
-    case 7: {
+    case ASTStmt::Return: {
         ScopedNode scope(node);
         output << ";";
         break;
     }
-    case 8: {
+    case ASTStmt::Break: {
         ScopedNode scope(node);
         break;
     }
@@ -123,7 +123,7 @@ void Print(ASTExpr *node,std::ostream &output)
     if (!node) return;
     switch (node->kind) {
     case -1: return;
-    case 0: {
+    case ASTExpr::Binary: {
         ScopedNode scope(node);
         ASTBinExpr *binary=static_cast<ASTBinExpr *>(node);
         Print(binary->left,output);
@@ -131,23 +131,23 @@ void Print(ASTExpr *node,std::ostream &output)
         Print(binary->right,output);
         break;
     }
-    case 1: {
+    case ASTExpr::Unary: {
         ScopedNode scope(node);
         output << " #";
         Print(static_cast<ASTUnExpr *>(node)->operand,output);
         break;
     }
-    case 2: {
+    case ASTExpr::Constant: {
         ScopedNode scope(node);
         output << static_cast<ASTConstValExpr *>(node)->value.c_str();
         break;
     }
-    case 3: {
+    case ASTExpr::LValue: {
         ScopedNode scope(node);
         Print(static_cast<ASTLValExpr *>(node),output);
         break;
     }
-    case 4:
+    case ASTExpr::Call:
         {
             ScopedNode scope(node);
             ASTFunCall *call=static_cast<ASTFunCallExpr *>(node)->call;
@@ -162,12 +162,12 @@ void Print(ASTLValExpr *node, std::ostream &output)
     if (!node) return;
     switch (node->lvalKind) {
     case -1: return;
-    case 0: {
+    case ASTLValExpr::Identifier: {
         ScopedNode entry(node);
         output << static_cast<ASTLValIDExpr *>(node)->name.c_str();
     }
         return;
-    case 1: {
+    case ASTLValExpr::Array: {
         ScopedNode entry(node);
         ASTLValArrayExpr *array = static_cast<ASTLValArrayExpr *>(node);
         Print(array->base, output);
@@ -176,7 +176,7 @@ void Print(ASTLValExpr *node, std::ostream &output)
         output << "]";
     }
         break;
-    case 2: {
+    case ASTLValExpr::Member: {
         ScopedNode entry(node);
         ASTLValMemExpr *member = static_cast<ASTLValMemExpr *>(node);
         Print(member->base, output);
@@ -192,15 +192,15 @@ void Print(ASTDecl *node,std::ostream &output)
     if (!node) return;
     switch (node->kind) {
     case -1: return;
-    case 0: {
+    case ASTDecl::Variable: {
         ScopedNode scope(node);
         break;
     }
-    case 1: {
+    case ASTDecl::ArrayVariable: {
         ScopedNode scope(node);
         break;
     }
-    case 2: {
+    case ASTDecl::FunctionSignature: {
         ScopedNode scope(node);
         ASTFuncDecl *decl=static_cast<ASTFuncDecl *>(node);
         output << decl->name.c_str() << "(";
@@ -208,7 +208,7 @@ void Print(ASTDecl *node,std::ostream &output)
         output << ")";
         break;
     }
-    case 3:
+    case ASTDecl::Function:
         {
             ScopedNode scope(node);
             ASTFunctionDecl *decl=static_cast<ASTFunctionDecl *>(node);

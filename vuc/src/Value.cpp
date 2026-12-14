@@ -8,7 +8,7 @@
 extern "C" long __strtol_internal(const char *, char **, int, int);
 extern "C" double __strtod_internal(const char *, char **, int);
 
-enum TypeID { ValueUnknown = 0, ValueInteger = 1 };
+enum TypeID { ValueTypeError = ASTTypeError, ValueInteger = ASTTypeInt };
 
 #include "Type.h"
 
@@ -52,9 +52,9 @@ Value::Value() : type(0, false) {}
 
 void Value::Set(const ASTExpr *expr)
 {
-    if (expr->kind == 2)
+    if (expr->kind == ASTExpr::Constant)
         Set((const ASTConstValExpr *)expr);
-    else if (expr->kind == 3)
+    else if (expr->kind == ASTExpr::LValue)
         Set((const ASTLValExpr *)expr);
 }
 
@@ -62,20 +62,20 @@ void Value::Set(const ASTConstValExpr *expression)
 {
     type = expression->type;
     switch (static_cast<int>(type.flags)) {
-    case 1:
+    case ASTTypeInt:
         bits = __strtol_internal(expression->value.c_str(), 0, 10, 0);
         break;
-    case 2: {
+    case ASTTypeBool: {
         const char *first = expression->value.c_str();
         if (std::strcmp(first, "true") == 0) bits = 1;
         else if (std::strcmp(expression->value.c_str(), "false") == 0) bits = 0;
         else bits = __strtol_internal(expression->value.c_str(), 0, 10, 0);
         break;
     }
-    case 3:
+    case ASTTypeFloat:
         values[0] = (float)__strtod_internal(expression->value.c_str(), 0, 0);
         break;
-    case 4: {
+    case ASTTypeFloat4: {
         const char *text = expression->value.c_str();
         char scratch[64];
         for (int i = 0; i < 3; ++i) {
@@ -99,9 +99,9 @@ Value Value::operator+(const Value &other) const
     Value temporary;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: result.bits += temporary.bits; break;
-        case 3: result.values[0] += temporary.values[0]; break;
-        case 4:
+        case ASTTypeInt: result.bits += temporary.bits; break;
+        case ASTTypeFloat: result.values[0] += temporary.values[0]; break;
+        case ASTTypeFloat4:
             result.values[0] += temporary.values[0];
             result.values[1] += temporary.values[1];
             result.values[2] += temporary.values[2];
@@ -118,9 +118,9 @@ Value Value::operator-(const Value &other) const
     Value temporary;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: result.bits -= temporary.bits; break;
-        case 3: result.values[0] -= temporary.values[0]; break;
-        case 4:
+        case ASTTypeInt: result.bits -= temporary.bits; break;
+        case ASTTypeFloat: result.values[0] -= temporary.values[0]; break;
+        case ASTTypeFloat4:
             result.values[0] -= temporary.values[0];
             result.values[1] -= temporary.values[1];
             result.values[2] -= temporary.values[2];
@@ -137,9 +137,9 @@ Value Value::operator*(const Value &other) const
     Value temporary;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: result.bits *= temporary.bits; break;
-        case 3: result.values[0] *= temporary.values[0]; break;
-        case 4:
+        case ASTTypeInt: result.bits *= temporary.bits; break;
+        case ASTTypeFloat: result.values[0] *= temporary.values[0]; break;
+        case ASTTypeFloat4:
             result.values[0] *= temporary.values[0];
             result.values[1] *= temporary.values[1];
             result.values[2] *= temporary.values[2];
@@ -156,9 +156,9 @@ Value Value::operator/(const Value &other) const
     Value temporary;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: result.bits = (int)result.bits / (int)temporary.bits; break;
-        case 3: { float divisor = temporary.values[0]; result.values[0] /= divisor; break; }
-        case 4:
+        case ASTTypeInt: result.bits = (int)result.bits / (int)temporary.bits; break;
+        case ASTTypeFloat: { float divisor = temporary.values[0]; result.values[0] /= divisor; break; }
+        case ASTTypeFloat4:
             result.values[0] *= 1.0f / temporary.values[0];
             result.values[1] *= 1.0f / temporary.values[1];
             result.values[2] *= 1.0f / temporary.values[2];
@@ -173,12 +173,12 @@ Value Value::operator==(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 2;
+    result.type.flags = ASTTypeBool;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: case 2: result.bits = (result.bits == temporary.bits); break;
-        case 3: result.bits = (result.values[0] == temporary.values[0]); break;
-        case 4:
+        case ASTTypeInt: case ASTTypeBool: result.bits = (result.bits == temporary.bits); break;
+        case ASTTypeFloat: result.bits = (result.values[0] == temporary.values[0]); break;
+        case ASTTypeFloat4:
             result.bits = (result.values[0] == temporary.values[0] &&
                            result.values[1] == temporary.values[1] &&
                            result.values[2] == temporary.values[2] &&
@@ -193,12 +193,12 @@ Value Value::operator!=(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 2;
+    result.type.flags = ASTTypeBool;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: case 2: result.bits = (result.bits != temporary.bits); break;
-        case 3: result.bits = (result.values[0] != temporary.values[0]); break;
-        case 4:
+        case ASTTypeInt: case ASTTypeBool: result.bits = (result.bits != temporary.bits); break;
+        case ASTTypeFloat: result.bits = (result.values[0] != temporary.values[0]); break;
+        case ASTTypeFloat4:
             result.bits = (result.values[0] != temporary.values[0] &&
                            result.values[1] != temporary.values[1] &&
                            result.values[2] != temporary.values[2] &&
@@ -213,12 +213,12 @@ Value Value::operator>(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 2;
+    result.type.flags = ASTTypeBool;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: case 2: result.bits = (result.bits > temporary.bits); break;
-        case 3: result.bits = (result.values[0] > temporary.values[0]); break;
-        case 4:
+        case ASTTypeInt: case ASTTypeBool: result.bits = (result.bits > temporary.bits); break;
+        case ASTTypeFloat: result.bits = (result.values[0] > temporary.values[0]); break;
+        case ASTTypeFloat4:
             result.bits = (result.values[0] > temporary.values[0] &&
                            result.values[1] > temporary.values[1] &&
                            result.values[2] > temporary.values[2] &&
@@ -233,12 +233,12 @@ Value Value::operator<(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 2;
+    result.type.flags = ASTTypeBool;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: case 2: result.bits = (result.bits < temporary.bits); break;
-        case 3: result.bits = (result.values[0] < temporary.values[0]); break;
-        case 4:
+        case ASTTypeInt: case ASTTypeBool: result.bits = (result.bits < temporary.bits); break;
+        case ASTTypeFloat: result.bits = (result.values[0] < temporary.values[0]); break;
+        case ASTTypeFloat4:
             result.bits = (result.values[0] < temporary.values[0] &&
                            result.values[1] < temporary.values[1] &&
                            result.values[2] < temporary.values[2] &&
@@ -253,12 +253,12 @@ Value Value::operator>=(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 2;
+    result.type.flags = ASTTypeBool;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: case 2: result.bits = (result.bits >= temporary.bits); break;
-        case 3: result.bits = (result.values[0] >= temporary.values[0]); break;
-        case 4:
+        case ASTTypeInt: case ASTTypeBool: result.bits = (result.bits >= temporary.bits); break;
+        case ASTTypeFloat: result.bits = (result.values[0] >= temporary.values[0]); break;
+        case ASTTypeFloat4:
             result.bits = (result.values[0] >= temporary.values[0] &&
                            result.values[1] >= temporary.values[1] &&
                            result.values[2] >= temporary.values[2] &&
@@ -273,12 +273,12 @@ Value Value::operator<=(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 2;
+    result.type.flags = ASTTypeBool;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: case 2: result.bits = (result.bits <= temporary.bits); break;
-        case 3: result.bits = (result.values[0] <= temporary.values[0]); break;
-        case 4:
+        case ASTTypeInt: case ASTTypeBool: result.bits = (result.bits <= temporary.bits); break;
+        case ASTTypeFloat: result.bits = (result.values[0] <= temporary.values[0]); break;
+        case ASTTypeFloat4:
             result.bits = (result.values[0] <= temporary.values[0] &&
                            result.values[1] <= temporary.values[1] &&
                            result.values[2] <= temporary.values[2] &&
@@ -293,12 +293,12 @@ Value Value::operator&&(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 2;
+    result.type.flags = ASTTypeBool;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: case 2: result.bits = (result.bits && temporary.bits); break;
-        case 3: result.bits = (result.values[0] && temporary.values[0]); break;
-        case 4:
+        case ASTTypeInt: case ASTTypeBool: result.bits = (result.bits && temporary.bits); break;
+        case ASTTypeFloat: result.bits = (result.values[0] && temporary.values[0]); break;
+        case ASTTypeFloat4:
             result.bits = ((result.values[0] && temporary.values[0]) &&
                            (result.values[1] && temporary.values[1]) &&
                            (result.values[2] && temporary.values[2]) &&
@@ -313,12 +313,12 @@ Value Value::operator||(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 2;
+    result.type.flags = ASTTypeBool;
     if (TypeConvert(*this, other, result, temporary)) {
         switch (static_cast<int>(result.type.flags)) {
-        case 1: case 2: result.bits = (result.bits || temporary.bits); break;
-        case 3: result.bits = (result.values[0] != 0.0f || temporary.values[0] != 0.0f); break;
-        case 4:
+        case ASTTypeInt: case ASTTypeBool: result.bits = (result.bits || temporary.bits); break;
+        case ASTTypeFloat: result.bits = (result.values[0] != 0.0f || temporary.values[0] != 0.0f); break;
+        case ASTTypeFloat4:
             result.bits = ((result.values[0] != 0.0f || temporary.values[0] != 0.0f)) &&
                           ((result.values[1] != 0.0f || temporary.values[1] != 0.0f)) &&
                           ((result.values[2] != 0.0f || temporary.values[2] != 0.0f)) &&
@@ -333,7 +333,7 @@ Value Value::operator&(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 1;
+    result.type.flags = ASTTypeInt;
     if (TypeConvertForce(ValueInteger, *this, other, result, temporary))
         result.bits &= temporary.bits;
     return result;
@@ -343,7 +343,7 @@ Value Value::operator|(const Value &other) const
 {
     Value result;
     Value temporary;
-    result.type.flags = 1;
+    result.type.flags = ASTTypeInt;
     if (TypeConvertForce(ValueInteger, *this, other, result, temporary))
         result.bits |= temporary.bits;
     return result;
@@ -353,14 +353,14 @@ MLGameString Value::ToString() const
 {
     char buffer[64] = "";
     switch (static_cast<int>(type.flags)) {
-    case 1:
-    case 2:
+    case ASTTypeInt:
+    case ASTTypeBool:
         std::sprintf(buffer, "%d", bits);
         break;
-    case 3:
+    case ASTTypeFloat:
         std::sprintf(buffer, "%f", values[0]);
         break;
-    case 4:
+    case ASTTypeFloat4:
         std::sprintf(buffer, "%f,%f,%f,%f",
                      values[0], values[1], values[2], values[3]);
         break;
@@ -377,22 +377,22 @@ bool Value::TypeConvert(const Value &first, const Value &second,
         return true;
 
     switch (static_cast<int>(left.type.flags)) {
-    case 1: case 2:
+    case ASTTypeInt: case ASTTypeBool:
         switch (static_cast<int>(right.type.flags)) {
-        case 1: case 2:
-            right.type.flags = 1;
+        case ASTTypeInt: case ASTTypeBool:
+            right.type.flags = ASTTypeInt;
             return true;
-        case 3:
+        case ASTTypeFloat:
             left.values[0] = (float)left.bits;
-            left.type.flags = 3;
+            left.type.flags = ASTTypeFloat;
             return true;
         }
         break;
-    case 3:
+    case ASTTypeFloat:
         switch (static_cast<int>(right.type.flags)) {
-        case 1: case 2:
+        case ASTTypeInt: case ASTTypeBool:
             right.values[0] = (float)right.bits;
-            right.type.flags = 3;
+            right.type.flags = ASTTypeFloat;
             return true;
         }
         break;
@@ -409,13 +409,13 @@ bool Value::TypeConvertForce(const TypeID desired, const Value &first,
         return true;
     if (desired == ValueInteger) {
         switch (static_cast<int>(left.type.flags)) {
-        case 2: left.type.flags = 2; break;
-        case 3: left.type.flags = 3; left.bits = (int)left.values[0]; break;
+        case ASTTypeBool: left.type.flags = ASTTypeBool; break;
+        case ASTTypeFloat: left.type.flags = ASTTypeFloat; left.bits = (int)left.values[0]; break;
         default: goto failure;
         }
         switch (static_cast<int>(right.type.flags)) {
-        case 2: right.type.flags = 2; break;
-        case 3: right.type.flags = 3; right.bits = (int)right.values[0]; break;
+        case ASTTypeBool: right.type.flags = ASTTypeBool; break;
+        case ASTTypeFloat: right.type.flags = ASTTypeFloat; right.bits = (int)right.values[0]; break;
         default: goto failure;
         }
         return true;

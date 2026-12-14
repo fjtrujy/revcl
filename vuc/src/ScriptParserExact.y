@@ -105,17 +105,17 @@
 program : import_list const_decl_list fn_decl_list { result = VUC_OWN_AST(new ASTModule(*$1.imports, *$2.vars, *$3.functions)); } ;
 
 
-type : T_INT { $$.type=VUC_OWN(new Type(1, false)); }
-  | T_UINT { $$.type=VUC_OWN(new Type(1, false)); $$.type->isUnsigned=true; }
-  | T_BOOL { $$.type=VUC_OWN(new Type(2, false)); }
-  | T_VOID { $$.type=VUC_OWN(new Type(6, false)); }
-  | T_FLOAT { $$.type=VUC_OWN(new Type(3, false)); }
-  | T_FLOAT4 { $$.type=VUC_OWN(new Type(4, false)); } ;
+type : T_INT { $$.type=VUC_OWN(new Type(ASTTypeInt, false)); }
+  | T_UINT { $$.type=VUC_OWN(new Type(ASTTypeInt, false)); $$.type->isUnsigned=true; }
+  | T_BOOL { $$.type=VUC_OWN(new Type(ASTTypeBool, false)); }
+  | T_VOID { $$.type=VUC_OWN(new Type(ASTTypeVoid, false)); }
+  | T_FLOAT { $$.type=VUC_OWN(new Type(ASTTypeFloat, false)); }
+  | T_FLOAT4 { $$.type=VUC_OWN(new Type(ASTTypeFloat4, false)); } ;
 
 
-expr : T_FNUM { $$.expr=VUC_OWN_AST(new ASTConstValExpr(script_line,Type(3, false),MLGameString($1.text,false))); }
-  | T_BNUM { $$.expr=VUC_OWN_AST(new ASTConstValExpr(script_line,Type(2, false),MLGameString($1.text,false))); }
-  | T_INUM { $$.expr=VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString($1.text,false))); }
+expr : T_FNUM { $$.expr=VUC_OWN_AST(new ASTConstValExpr(script_line,Type(ASTTypeFloat, false),MLGameString($1.text,false))); }
+  | T_BNUM { $$.expr=VUC_OWN_AST(new ASTConstValExpr(script_line,Type(ASTTypeBool, false),MLGameString($1.text,false))); }
+  | T_INUM { $$.expr=VUC_OWN_AST(new ASTConstValExpr(script_line,Type(ASTTypeInt, false),MLGameString($1.text,false))); }
   | lvalue { $$.expr=$1.lval; }
   | expr T_EQ expr { $$.expr=VUC_OWN_AST(new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::Eq)); }
   | expr T_NEQ expr { $$.expr=VUC_OWN_AST(new ASTBinExpr($1.expr,$3.expr,ASTBinExpr::NEq)); }
@@ -164,10 +164,10 @@ assign_stmt : lvalue T_ASSIGN expr { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($1.lv
   | lvalue T_ADD_ASSIGN expr { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($1.lval,VUC_OWN_AST(new ASTBinExpr($1.lval,$3.expr,ASTBinExpr::Add)))); }
   | lvalue T_SUB_ASSIGN expr { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($1.lval,VUC_OWN_AST(new ASTBinExpr($1.lval,$3.expr,ASTBinExpr::Sub)))); }
   | lvalue T_MUL_ASSIGN expr { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($1.lval,VUC_OWN_AST(new ASTBinExpr($1.lval,$3.expr,ASTBinExpr::Mul)))); }
-  | lvalue T_PLUSPLUS { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($1.lval,VUC_OWN_AST(new ASTBinExpr($1.lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false))),ASTBinExpr::Add)))); }
-  | T_PLUSPLUS lvalue { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($2.lval,VUC_OWN_AST(new ASTBinExpr($2.lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false))),ASTBinExpr::Add)))); }
-  | lvalue T_MINUSMINUS { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($1.lval,VUC_OWN_AST(new ASTBinExpr($1.lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false))),ASTBinExpr::Sub)))); }
-  | T_MINUSMINUS lvalue { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($2.lval,VUC_OWN_AST(new ASTBinExpr($2.lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false))),ASTBinExpr::Sub)))); } ;
+  | lvalue T_PLUSPLUS { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($1.lval,VUC_OWN_AST(new ASTBinExpr($1.lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(ASTTypeInt, false),MLGameString("1",false))),ASTBinExpr::Add)))); }
+  | T_PLUSPLUS lvalue { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($2.lval,VUC_OWN_AST(new ASTBinExpr($2.lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(ASTTypeInt, false),MLGameString("1",false))),ASTBinExpr::Add)))); }
+  | lvalue T_MINUSMINUS { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($1.lval,VUC_OWN_AST(new ASTBinExpr($1.lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(ASTTypeInt, false),MLGameString("1",false))),ASTBinExpr::Sub)))); }
+  | T_MINUSMINUS lvalue { $$.stmt=VUC_OWN_AST(new ASTAssignStmt($2.lval,VUC_OWN_AST(new ASTBinExpr($2.lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(ASTTypeInt, false),MLGameString("1",false))),ASTBinExpr::Sub)))); } ;
 
 
 for_init_stmt : { $$.var=0; }
@@ -233,6 +233,6 @@ import_list : import_list T_IMPORT T_ID ';' { $1.imports->Append(MLGameString($3
   | { $$.imports=VUC_OWN(new ASTNodeList<MLGameString>); } ;
 
 
-const_decl_list : const_decl_list T_CONST type T_ID T_ASSIGN T_INUM ';' { $3.type->isConstant=true; $1.vars->Append(VUC_OWN_AST(new ASTVarDecl(script_line,$3.type,MLGameString($4.text,false),VUC_OWN_AST(new ASTAssignStmt(VUC_OWN_AST(new ASTLValIDExpr(script_line,MLGameString($4.text,false))),VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString($6.text,false))),true))))); $$.vars=$1.vars; }
+const_decl_list : const_decl_list T_CONST type T_ID T_ASSIGN T_INUM ';' { $3.type->isConstant=true; $1.vars->Append(VUC_OWN_AST(new ASTVarDecl(script_line,$3.type,MLGameString($4.text,false),VUC_OWN_AST(new ASTAssignStmt(VUC_OWN_AST(new ASTLValIDExpr(script_line,MLGameString($4.text,false))),VUC_OWN_AST(new ASTConstValExpr(script_line,Type(ASTTypeInt, false),MLGameString($6.text,false))),true))))); $$.vars=$1.vars; }
   | { $$.vars=VUC_OWN(new ASTNodeList<ASTVarDecl *>); } ;
 %%

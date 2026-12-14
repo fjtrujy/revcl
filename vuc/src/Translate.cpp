@@ -164,17 +164,17 @@ IR::Type_Data *Translate(const Type &type, unsigned options, int allocation)
     int kind = type.flags & ~static_cast<unsigned>(TypeComponents);
     switch (kind)
     {
-    case 1:
+    case ASTTypeInt:
         if (!type.isUnsigned)
             return VUC_OWN(new IR::Int_Data);
         // Fall through to unsigned integer construction.
-    case 2:
+    case ASTTypeBool:
     make_uint:
         return VUC_OWN(new IR::UInt_Data);
-    case 3:
+    case ASTTypeFloat:
     {
         int w = type.width;
-        return VUC_OWN(new IR::Float_Data(w >> 10));
+        return VUC_OWN(new IR::Float_Data(w >> TypeComponentShift));
     }
     }
     if (type.flags & TypeArrayFlag)
@@ -183,15 +183,15 @@ IR::Type_Data *Translate(const Type &type, unsigned options, int allocation)
             return VUC_OWN(new IR::UInt_Data);
         else
         {
-            unsigned width = ((int)(type.width | allocation)) >> 10;
+            unsigned width = ((int)(type.width | allocation)) >> TypeComponentShift;
             IR::Type_Data *element = VUC_OWN(new IR::Float4_Data(0, width));
             return VUC_OWN(new IR::Array_Data(element, type.component));
         }
     }
-    if (type.flags & 4)
+    if (type.flags & ASTTypeFloat4)
     {
-        unsigned c = (type.flags & options & static_cast<unsigned>(TypeComponents)) >> 10;
-        unsigned width = ((int)(type.width | allocation)) >> 10;
+        unsigned c = (type.flags & options & static_cast<unsigned>(TypeComponents)) >> TypeComponentShift;
+        unsigned width = ((int)(type.width | allocation)) >> TypeComponentShift;
         return VUC_OWN(new IR::Float4_Data(c, width));
     }
     return 0;
@@ -199,11 +199,11 @@ IR::Type_Data *Translate(const Type &type, unsigned options, int allocation)
 
 static inline unsigned RegisterMask(const Type &t)
 {
-    if (t.flags == 3)
+    if (t.flags == ASTTypeFloat)
         return 1;
-    if (t.flags & 4)
+    if (t.flags & ASTTypeFloat4)
     {
-        if (!(t.flags & 256))
+        if (!(t.flags & TypeArrayFlag))
             return 15;
     }
     return 0;
@@ -218,7 +218,7 @@ IR::FunCallInfo TranslateCallInfo(ASTFunCall *call)
         format.Add(types[i].isConstant);
         flags.Add(RegisterMask(types[i]));
     }
-    return IR::FunCallInfo((call->callee->entry->returnType.flags & 6) != 6, format, flags);
+    return IR::FunCallInfo((call->callee->entry->returnType.flags & ASTTypeVoid) != ASTTypeVoid, format, flags);
 }
 
 IR::Stmt_Data *Translate(ASTNodeList<ASTStmt *> &statements)
@@ -257,7 +257,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
         {
         case -1:
             return 0;
-        case 0:
+        case ASTStmt::If:
         {
             ScopedNode scope(node);
             ASTIfStmt *s = static_cast<ASTIfStmt *>(node);
@@ -266,7 +266,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             Stmt_Data *otherwise = Translate(s->otherwise);
             return MakeIf(s->line, condition, body, otherwise);
         }
-        case 1:
+        case ASTStmt::Do:
         {
             ScopedNode scope(node);
             ASTDoStmt *s = static_cast<ASTDoStmt *>(node);
@@ -276,7 +276,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             Stmt_Data *body = Translate(s->body);
             return MakeDo(s->line, condition, body, label);
         }
-        case 2:
+        case ASTStmt::For:
         {
             ScopedNode scope(node);
             ASTForStmt *s = static_cast<ASTForStmt *>(node);
@@ -288,7 +288,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             Stmt_Data *body = Translate(s->body);
             return MakeFor(s->line, initial, condition, step, body, label);
         }
-        case 3:
+        case ASTStmt::Assign:
         {
             ScopedNode scope(node);
             ASTAssignStmt *s = static_cast<ASTAssignStmt *>(node);
@@ -298,12 +298,12 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             Expr_Data *right = Translate(s->right, mask, width);
             return MakeAssign(s->line, left, right);
         }
-        case 4:
+        case ASTStmt::Block:
         {
             ScopedNode scope(node);
             return Translate(static_cast<ASTBlockStmt *>(node)->statements);
         }
-        case 5:
+        case ASTStmt::Call:
         {
             ScopedNode scope(node);
             ASTFunCallStmt *s = static_cast<ASTFunCallStmt *>(node);
@@ -313,12 +313,12 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             FunCallInfo info = TranslateCallInfo(s->call);
             return MakeFunCallStmt(s->line, name, args, info);
         }
-        case 6:
+        case ASTStmt::Declaration:
         {
             ScopedNode scope(node);
             return Translate(static_cast<ASTVarDeclStmt *>(node)->decl);
         }
-        case 7:
+        case ASTStmt::Return:
         {
             ScopedNode scope(node);
             ASTReturnStmt *s = static_cast<ASTReturnStmt *>(node);
@@ -329,7 +329,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             const int &line = s->line;
             return MakeJump(line, label);
         }
-        case 8:
+        case ASTStmt::Break:
         {
             ScopedNode scope(node);
             ASTBreakStmt *s = static_cast<ASTBreakStmt *>(node);
@@ -337,7 +337,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             const int &line = s->line;
             return MakeJump(line, label);
         }
-        case 9:
+        case ASTStmt::InlineAsm:
         {
             ScopedNode scope(node);
             ASTAsmStmt *s = static_cast<ASTAsmStmt *>(node);
@@ -352,12 +352,12 @@ IR::Expr_Data *TranslateConst(const MLGameString &value, const Type &type)
     MLGameString text("", false);
     switch (type.flags)
     {
-    case 2:
+    case ASTTypeBool:
     {
         text = MLGameString(value == MLGameString("true", false) ? "1" : "0", false);
         break;
     }
-    case 3:
+    case ASTTypeFloat:
     {
 #if defined(__GNUC__) && __GNUC__ == 3 && defined(__linux__)
         float scalar = (float)__strtod_internal(value.c_str(), 0, 0);
@@ -380,21 +380,21 @@ TranslateUnary(int operation, Type type, unsigned channels, int width)
     using namespace IR;
     switch (operation)
     {
-    case 1:
+    case ASTUnExpr::Negate:
     {
         Type_Data *t = Translate(type, channels, width);
         return VUC_OWN(new Neg_Data(t));
     }
-    case 0:
+    case ASTUnExpr::Not:
         return VUC_OWN(new Not_Data);
-    case 2:
+    case ASTUnExpr::ToInt:
     {
         Type_Data *t = Translate(type, channels, width);
         return VUC_OWN(new IntCast_Data(t));
     }
-    case 3:
+    case ASTUnExpr::ToFloat:
         return VUC_OWN(new FloatCast_Data);
-    case 4:
+    case ASTUnExpr::ToFloat4:
         return VUC_OWN(new Float4Cast_Data);
     }
     return 0;
@@ -407,7 +407,7 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
         {
         case -1:
             return 0;
-        case 0:
+        case ASTExpr::Binary:
         {
             ScopedNode scope(node);
             ASTBinExpr *n = static_cast<ASTBinExpr *>(node);
@@ -422,7 +422,7 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
             }
             return result;
         }
-        case 1:
+        case ASTExpr::Unary:
         {
             ScopedNode scope(node);
             ASTUnExpr *n = static_cast<ASTUnExpr *>(node);
@@ -436,7 +436,7 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
             }
             return result;
         }
-        case 2:
+        case ASTExpr::Constant:
         {
             ScopedNode scope(node);
             ASTConstValExpr *n = static_cast<ASTConstValExpr *>(node);
@@ -444,12 +444,12 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
             Expr_Data *e = TranslateConst(n->value, n->type);
             return VUC_OWN(new ConstExpr_Data(t, e));
         }
-        case 3:
+        case ASTExpr::LValue:
         {
             ScopedNode scope(node);
             return Translate(static_cast<ASTLValExpr *>(node), channels, width, 0);
         }
-        case 4:
+        case ASTExpr::Call:
         {
             ScopedNode scope(node);
             ASTFunCallExpr *n = static_cast<ASTFunCallExpr *>(node);
@@ -491,7 +491,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
         int kind = node->lvalKind;
         switch (kind)
         {
-        case 0:
+        case ASTLValExpr::Identifier:
         {
             ScopedNode scope(node);
             ASTLValIDExpr *n = static_cast<ASTLValIDExpr *>(node);
@@ -507,7 +507,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
                                 Translate(overrideType ? *overrideType : n->type, channels, width));
         }
 
-        case 1:
+        case ASTLValExpr::Array:
         {
             ScopedNode scope(node);
             ASTLValArrayExpr *n = static_cast<ASTLValArrayExpr *>(node);
@@ -528,7 +528,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
             return MakeIndReg_Data(name, t, Translate(n->index, TypeComponents, 0));
         }
 
-        case 2:
+        case ASTLValExpr::Member:
         {
             ScopedNode scope(node);
             ASTLValMemExpr *n = static_cast<ASTLValMemExpr *>(node);
@@ -551,7 +551,7 @@ IR::Stmt_Data *Translate(ASTDecl *node)
         {
         case -1:
             return 0;
-        case 0:
+        case ASTDecl::Variable:
         {
             ScopedNode scope(node);
             ASTVarDecl *decl = static_cast<ASTVarDecl *>(node);
@@ -565,7 +565,7 @@ IR::Stmt_Data *Translate(ASTDecl *node)
                 return Translate(decl->initializer);
             return 0;
         }
-        case 1:
+        case ASTDecl::ArrayVariable:
         {
             ScopedNode scope(node);
             ASTArrayVarDecl *decl = static_cast<ASTArrayVarDecl *>(node);
@@ -576,12 +576,12 @@ IR::Stmt_Data *Translate(ASTDecl *node)
                 return Translate(decl->initializer);
         }
         break;
-        case 2:
+        case ASTDecl::FunctionSignature:
         {
             ScopedNode scope(node);
             break;
         }
-        case 3:
+        case ASTDecl::Function:
         {
             ScopedNode scope(node);
         }
@@ -639,7 +639,7 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
         {
         case -1:
             return 0;
-        case 0:
+        case ASTDecl::Variable:
         {
             ScopedNode scope(node);
             ASTVarDecl *d = static_cast<ASTVarDecl *>(node);
@@ -655,25 +655,25 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
             }
             return 0;
         }
-        case 1:
+        case ASTDecl::ArrayVariable:
         {
             ScopedNode scope(node);
             return 0;
         }
-        case 2:
+        case ASTDecl::FunctionSignature:
         {
             ScopedNode scope(node);
             Translate(static_cast<ASTFuncDecl *>(node)->parameters);
         }
         break;
-        case 3:
+        case ASTDecl::Function:
         {
             ScopedNode scope(node);
             ASTFunctionDecl *d = static_cast<ASTFunctionDecl *>(node);
             ASTNodeList<MLGameString> params;
             MLGameString exit = InstructionList::GenLabel("RETURN");
             d->signature->entry->registerName = exit;
-            if ((d->signature->entry->returnType.flags & 6) != 6)
+            if ((d->signature->entry->returnType.flags & ASTTypeVoid) != ASTTypeVoid)
             {
                 SymbolTableEntry *entry = d->signature->result;
                 entry->registerName = entry->name;
