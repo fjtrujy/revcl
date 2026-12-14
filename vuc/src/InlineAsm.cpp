@@ -17,7 +17,7 @@
 #include "ASTNode.h"
 
 
-struct SymbolTable { SymbolTableEntry *Find(const MLGameString &, bool); };
+#include "SymbolTable.h"
 
 struct ScannerBuffer {
     char bytes[1024];

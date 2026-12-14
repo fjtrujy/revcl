@@ -1,6 +1,6 @@
 #include "IRKinds.h"
 // Lower intermediate representation to vector-unit assembly.
-// Shared AST/IR declarations still need structural consolidation.
+// Shared IR declarations preserve the historical class and RTTI order.
 #include <iostream>
 #include <vector>
 #include <cstring>
@@ -8,74 +8,21 @@
 struct AsmVariable;
 #include "ASTNodeList.h"
 #include "IRFragments.h"
-namespace IR
-{
-} // namespace IR
 #include "IRTypes.h"
-namespace IR
-{
-} // namespace IR
 #include "IROperators.h"
-namespace IR
-{
-} // namespace IR
 #include "IRExpression.h"
-namespace IR
-{
-
-} // namespace IR
 #include "IRUnaryOperators.h"
-namespace IR
-{
-
-
-
-} // namespace IR
 #include "IRExpressions.h"
-namespace IR
-{
-
-} // namespace IR
 #include "IRBinaryExpression.h"
 namespace IR
 {
 
-
-
-
-
 typedef ConstLit_Data Literal_Data;
 } // namespace IR
 #include "IRCallInfo.h"
-namespace IR
-{
-
-
-} // namespace IR
 #include "IRRegister.h"
-namespace IR
-{
-
-
-
-} // namespace IR
 #include "IRStatement.h"
-namespace IR
-{
-
-} // namespace IR
 #include "IRStatements.h"
-namespace IR
-{
-
-
-
-
-
-
-
-
-} // namespace IR
 #include "Instruction.h"
 void GenInlineAsm(MLGameString &, std::vector<AsmVariable> &, InstructionList &);
 static void AssembleAssign(IR::Stmt_Data *, InstructionList &);
@@ -91,8 +38,6 @@ using namespace IR;
 namespace IR
 {
 struct Stmt_Data;
-
-
 
 } // namespace IR
 
@@ -676,9 +621,6 @@ namespace IR
 struct Fragment_Data;
 } // namespace IR
 #include "IRModules.h"
-namespace IR
-{
-} // namespace IR
 static void Assemble(IR::Fragment_Data *frag, InstructionList &instructions);
 
 static void Assemble(IR::Fragment_Data *fragment, InstructionList &instructions)

@@ -33,70 +33,18 @@ struct MLHashTable {
 };
 
 #include "IRFragments.h"
-namespace IR {
-} // namespace IR
 #include "IRTypes.h"
-namespace IR
-{
-} // namespace IR
 #include "IROperators.h"
-namespace IR
-{
-} // namespace IR
 #include "IRUnaryOperators.h"
-namespace IR
-{
-
-
-} // namespace IR
 #include "IRExpression.h"
 #include "IRValueExpressions.h"
 #include "IRUnaryExpression.h"
 #include "IRBinaryExpression.h"
 #include "IRConstantExpressions.h"
-namespace IR
-{
 
-} // namespace IR
-
-namespace IR
-{
-
-
-
-
-
-} // namespace IR
-
-namespace IR
-{
-
-
-
-
-} // namespace IR
 #include "IRStatement.h"
-namespace IR
-{
-
-
-
-
-} // namespace IR
 #include "IRModules.h"
-namespace IR
-{
-} // namespace IR
 #include "IRStatements.h"
-namespace IR
-{
-
-
-
-
-
-
-}
 
 typedef MLHashTable<MLGameString, MLGameString, MLHashFun<MLGameString>, 513> Env;
 
@@ -487,20 +435,20 @@ template <class T>
 static bool ReduceBinOp(IR::Operator_Data *op, const T &lhs, const T &rhs, T &out)
 {
     unsigned operation = op->kind;
-    if (operation == 13) out = lhs + rhs;
-    else if (operation == 12) out = lhs - rhs;
-    else if (operation == 11) out = lhs * rhs;
-    else if (__builtin_expect(operation == 10, 0)) out = lhs / rhs;
-    else if (operation == 7) out = lhs == rhs;
-    else if (operation == 6) out = lhs != rhs;
-    else if (operation == 5) out = lhs > rhs;
-    else if (operation == 4) out = lhs < rhs;
-    else if (operation == 3) out = lhs >= rhs;
-    else if (operation == 2) out = lhs <= rhs;
-    else if (operation == 1) out = lhs && rhs;
-    else if (operation == 0) out = lhs || rhs;
-    else if (operation == 9) out = lhs & rhs;
-    else if (operation == 8) out = lhs | rhs;
+    if (operation == IR::OpAdd) out = lhs + rhs;
+    else if (operation == IR::OpSubtract) out = lhs - rhs;
+    else if (operation == IR::OpMultiply) out = lhs * rhs;
+    else if (__builtin_expect(operation == IR::OpDivide, 0)) out = lhs / rhs;
+    else if (operation == IR::OpEqual) out = lhs == rhs;
+    else if (operation == IR::OpNotEqual) out = lhs != rhs;
+    else if (operation == IR::OpGreater) out = lhs > rhs;
+    else if (operation == IR::OpLess) out = lhs < rhs;
+    else if (operation == IR::OpGreaterEqual) out = lhs >= rhs;
+    else if (operation == IR::OpLessEqual) out = lhs <= rhs;
+    else if (operation == IR::OpLogicalAnd) out = lhs && rhs;
+    else if (operation == IR::OpLogicalOr) out = lhs || rhs;
+    else if (operation == IR::OpBitwiseAnd) out = lhs & rhs;
+    else if (operation == IR::OpBitwiseOr) out = lhs | rhs;
     else return true;
     return true;
 }

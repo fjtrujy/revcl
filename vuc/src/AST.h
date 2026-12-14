@@ -204,7 +204,7 @@ struct ASTFuncDecl : ASTDecl
     MLGameString name;
     ASTNodeList<ASTVarDecl *> parameters;
     SymbolTableEntry *entry, *result;
-    int extra;
+    int reservedWord; // Unreferenced original layout word; meaning not established.
     ASTFuncDecl(int sourceLine, const MLGameString &identifier,
                 const ASTNodeList<ASTVarDecl *> &formalParameters)
         : ASTDecl(FunctionSignature, sourceLine), name(identifier), parameters(formalParameters, true),

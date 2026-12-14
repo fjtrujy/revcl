@@ -59,19 +59,8 @@ inline std::istream &operator>>(std::istream &input, Type &type)
 }
 #include "SymbolTableEntry.h"
 
-typedef MLHashTable<MLGameString, SymbolTableEntry *, MLHashFun<MLGameString>, 513> Scope;
-struct SymbolTable
-{
-    std::vector<Scope> scopes;
-    SymbolTable()
-    {
-        scopes.reserve(100);
-    }
-    void BeginScope();
-    void EndScope();
-    void Enter(const MLGameString &, SymbolTableEntry *);
-    SymbolTableEntry *Find(const MLGameString &, bool);
-};
+#include "SymbolTable.h"
+typedef SymbolScope Scope;
 
 struct ASTFunCall;
 

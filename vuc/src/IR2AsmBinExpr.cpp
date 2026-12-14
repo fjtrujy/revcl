@@ -7,55 +7,14 @@
 
 #include "ASTNodeList.h"
 
-
-namespace IR
-{
-} // namespace IR
 #include "IRTypes.h"
-namespace IR
-{
-} // namespace IR
 #include "IROperators.h"
-namespace IR
-{
-} // namespace IR
 #include "IRExpression.h"
-namespace IR
-{
-
-} // namespace IR
 #include "IRUnaryOperators.h"
-namespace IR
-{
-
-
-
-} // namespace IR
 #include "IRExpressions.h"
-namespace IR
-{
-
-} // namespace IR
 #include "IRBinaryExpression.h"
-namespace IR
-{
-
-
-
-
-
-} // namespace IR
 #include "IRCallInfo.h"
-namespace IR
-{
-
-
-} // namespace IR
 #include "IRRegister.h"
-namespace IR
-{
-
-} // namespace IR
 
 #include "Instruction.h"
 
@@ -101,19 +60,19 @@ inline __attribute__((noinline)) bool IsAccumulatorable(IR::Operator_Data *op_ba
 {
     IR::Operator_Data *op = op_base;
     int k = op->kind;
-    if (__builtin_expect(k == 11, 0))
+    if (__builtin_expect(k == IR::OpMultiply, 0))
     {
         if (static_cast<IR::Mul_Data *>(op)->type->kind != IR::TypeFloat4)
             goto next_case11;
         return true;
     }
 next_case11:
-    if (__builtin_expect(k == 13, 0))
+    if (__builtin_expect(k == IR::OpAdd, 0))
     {
         if (static_cast<IR::Add_Data *>(op)->type->kind == IR::TypeFloat4)
             return true;
     }
-    if (k == 12)
+    if (k == IR::OpSubtract)
     {
         if (__builtin_expect(static_cast<IR::Sub_Data *>(op)->type->kind == IR::TypeFloat4, 0))
             return true;

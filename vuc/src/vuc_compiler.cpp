@@ -1,48 +1,10 @@
 #include "AST.h"
 #include "TypeFlags.h"
-// Byte-exact ExportSymbols(ASTModule*) at 0x08070340.
-// Historical compiler-unit context; only ExportSymbols is selected here.
-// Preserve separate ParseFile and other accepted owners until reconciled.
+// Compiler driver, module symbol export and source-file compilation.
 #include <iostream>
-struct yy_buffer_state;
-class FlexLexer {
-public:
- virtual ~FlexLexer() {}
- virtual void yy_switch_to_buffer(yy_buffer_state*)=0;
- virtual yy_buffer_state *yy_create_buffer(std::istream*,int)=0;
- virtual void yy_delete_buffer(yy_buffer_state*)=0;
- virtual void yyrestart(std::istream*)=0;
- virtual int yylex()=0;
- virtual void switch_streams(std::istream*,std::ostream*)=0;
- int lineno() const {return yylineno;}
-protected:
- char *yytext; int yyleng,yylineno,yy_flex_debug;
-};
-class yyFlexLexer:public FlexLexer {
-public:
- yyFlexLexer(std::istream*,std::ostream*);
- virtual ~yyFlexLexer();
- void yy_switch_to_buffer(yy_buffer_state*);
- yy_buffer_state *yy_create_buffer(std::istream*,int);
- void yy_delete_buffer(yy_buffer_state*);
- void yyrestart(std::istream*);
- int yylex();
- void switch_streams(std::istream*,std::ostream*);
-protected:
- virtual int LexerInput(char*,int);
- virtual void LexerOutput(const char*,int);
- virtual void LexerError(const char*);
- int startStackPtr,startStackDepth; int *startStack;
- std::istream *input; std::ostream *output;
- yy_buffer_state *currentBuffer;
- char holdChar;
- int nChars; char *bufferPos; int init,start,didSwitch;
- int lastAcceptingState; char *lastAcceptingPos;
- int *stateBuffer,*statePtr; char *fullMatch; int *fullState;
- int fullLp,lp,lookingForTrailBegin,moreFlag,moreLen,moreOffset,prevMoreOffset;
-};
+#include "FlexLexer.h"
 
-// Provisional original file compilation pipeline (0x0806fb30).
+// Source-file compilation pipeline.
 #include <fstream>
 #include <iostream>
 #include <vector>

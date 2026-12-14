@@ -16,84 +16,23 @@ extern "C" double __strtod_internal(const char *, char **, int);
 
 #include "MatchStack.h"
 
-
 #include "ASTNodeList.h"
 
 struct ASTStmt;
 
-namespace IR
-{
-} // namespace IR
 #include "IRTypes.h"
-namespace IR
-{
-} // namespace IR
 #include "IROperators.h"
-namespace IR
-{
-} // namespace IR
 #include "IRExpression.h"
-namespace IR
-{
-
-} // namespace IR
 #include "IRBinaryExpression.h"
-namespace IR
-{
-
-} // namespace IR
 #include "IRUnaryOperators.h"
-namespace IR
-{
-
-
-
-
-
-
-} // namespace IR
 #include "IRExpressions.h"
-namespace IR
-{
-
-} // namespace IR
 #include "IRCallInfo.h"
-namespace IR
-{
-
-
-
-
-
-
-
-
-} // namespace IR
 #include "IRStatement.h"
-namespace IR
-{
-
-
-} // namespace IR
 #include "IRFragment.h"
-namespace IR
-{
-} // namespace IR
 #include "IRModule.h"
-namespace IR
-{
-} // namespace IR
 #include "IRStatements.h"
 namespace IR
 {
-
-
-
-
-
-
-
-
 
 static inline __attribute__((always_inline)) Stmt_Data *
 MakeDo(const int &line, Expr_Data *condition, Stmt_Data *body, const MLGameString &label)
@@ -663,10 +602,6 @@ namespace IR
 struct Stmt_Data;
 } // namespace IR
 #include "IRFragments.h"
-namespace IR
-{
-
-} // namespace IR
 IR::Stmt_Data *Translate(ASTStmt *);
 template <class T> void Translate(ASTNodeList<T> &list)
 {
@@ -771,13 +706,7 @@ IR::Fragment_Data *TranslateFrag(const MLGameString &name)
     return new IR::FragImport_Data(name);
 }
 
-namespace IR
-{
-} // namespace IR
 #include "IRModules.h"
-namespace IR
-{
-} // namespace IR
 
 template <class T> ASTNodeList<IR::Fragment_Data *> TranslateFragList(ASTNodeList<T> &input)
 {
