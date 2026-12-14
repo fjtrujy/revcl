@@ -1,3 +1,4 @@
+#include "CompilationStorage.h"
 #include "IRKinds.h"
 // Lower intermediate representation to vector-unit assembly.
 // Shared IR declarations preserve the historical class and RTTI order.
@@ -237,21 +238,21 @@ static inline __attribute__((always_inline)) Register MakeTmp(unsigned c = 0)
 }
 static inline __attribute__((always_inline)) Type_Data *Int()
 {
-    return new Int_Data;
+    return VUC_OWN(new Int_Data);
 }
 static inline __attribute__((always_inline)) Operator_Data *Sub(Type_Data *const &t)
 {
-    return new Sub_Data(t);
+    return VUC_OWN(new Sub_Data(t));
 }
 static inline __attribute__((always_inline)) Expr_Data *Reg(const MLGameString &n,
                                                             Type_Data *const &t)
 {
-    return new Reg_Data(n, t);
+    return VUC_OWN(new Reg_Data(n, t));
 }
 static inline __attribute__((always_inline)) Expr_Data *
 Binary(Operator_Data *o, Expr_Data *const &l, Expr_Data *const &r)
 {
-    return new BinOp_Data(o, l, r);
+    return VUC_OWN(new BinOp_Data(o, l, r));
 }
 static inline __attribute__((always_inline)) bool MatchScalarMemory(Expr_Data *e, Float_Data *&type,
                                                                     Expr_Data *const *&address)
@@ -467,7 +468,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Float_Data *t = static_cast<Float_Data *>(m->type);
         BinOp_Data *a = static_cast<BinOp_Data *>(m->address);
         ConstExpr_Data *c = static_cast<ConstExpr_Data *>(a->right);
-        Expr_Data *copy = new ConstExpr_Data(c->type, c->expr);
+        Expr_Data *copy = VUC_OWN(new ConstExpr_Data(c->type, c->expr));
         Register offset = Assemble(Register(InstructionList::GenTmp("tmp"), 0), copy, out);
         Register base =
             AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), a->left, out, 15);
@@ -585,7 +586,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Expr_Data *const &ce = rhs->expr;
         Register base = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), lhs, out,
                                         MemoryChannels(type));
-        Expr_Data *copy = new ConstExpr_Data(ct, ce);
+        Expr_Data *copy = VUC_OWN(new ConstExpr_Data(ct, ce));
         Register offset = Assemble(Register(InstructionList::GenTmp("tmp"), 0), copy, out);
         out.Add("lq%s %s, %s(%s)", Suffix(MemoryChannels(type)), target.name.c_str(),
                 offset.name.c_str(), base.name.c_str());
@@ -716,13 +717,13 @@ static inline __attribute__((always_inline)) void AssembleRegisterTarget(const M
 }
 static inline __attribute__((always_inline)) Expr_Data *CopyReg(const MLGameString &n, Type_Data *t)
 {
-    return new Reg_Data(n, t);
+    return VUC_OWN(new Reg_Data(n, t));
 }
 static inline __attribute__((always_inline)) Expr_Data *CopyVectorReg(const MLGameString &n,
                                                                       const Float4_Data &t)
 {
     const Float4_Data &type = t;
-    Float4_Data *t2 = new Float4_Data(type);
+    Float4_Data *t2 = VUC_OWN(new Float4_Data(type));
     return CopyReg(n, t2);
 }
 static inline __attribute__((always_inline)) unsigned TypeChannels(Type_Data &o)
@@ -781,7 +782,7 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             const MLGameString &destName = l->name;
             BinOp_Data *r = static_cast<BinOp_Data *>(s->right);
             ConstExpr_Data *constant = static_cast<ConstExpr_Data *>(r->right);
-            Expr_Data *offset = new ConstExpr_Data(*constant);
+            Expr_Data *offset = VUC_OWN(new ConstExpr_Data(*constant));
             Register offs = Assemble(Register(InstructionList::GenTmp("tmp"), 0), offset, out);
             Register base =
                 AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), r->left, out, 15);
@@ -823,7 +824,7 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             Expr_Data *const &baseExpr = a->left;
             Expr_Data *const &operand = static_cast<UnOp_Data *>(s->right)->expr;
             ConstExpr_Data *c = static_cast<ConstExpr_Data *>(a->right);
-            Expr_Data *offset = new ConstExpr_Data(*c);
+            Expr_Data *offset = VUC_OWN(new ConstExpr_Data(*c));
             const Register &offs =
                 Assemble(Register(InstructionList::GenTmp("tmp"), 0), offset, out);
 
@@ -875,7 +876,7 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             Type_Data *const &type = l->type;
             Expr_Data *const &baseExpr = a->left;
             Expr_Data *const &right = s->right;
-            Expr_Data *offset = new ConstExpr_Data(*constant);
+            Expr_Data *offset = VUC_OWN(new ConstExpr_Data(*constant));
             const Register &offs =
                 Assemble(Register(InstructionList::GenTmp("tmp"), 0), offset, out);
             unsigned mask = Channels(l->type);
@@ -943,9 +944,9 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             Float_Data *rt = static_cast<Float_Data *>(r->type);
             const MLGameString &ln = l->name;
             const MLGameString &rn = r->name;
-            Float_Data *lt = new Float_Data(static_cast<Float_Data *>(leftType)->width);
+            Float_Data *lt = VUC_OWN(new Float_Data(static_cast<Float_Data *>(leftType)->width));
             const Register &dst = Register(ln, lt->width);
-            Float_Data *copyType = new Float_Data(rt->width);
+            Float_Data *copyType = VUC_OWN(new Float_Data(rt->width));
             const Register &value = Assemble(Register(rn, 0), CopyReg(rn, copyType), out);
             BroadcastMove(dst, value, out);
             return;
@@ -991,7 +992,7 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
 static inline __attribute__((always_inline)) IR::ConstExpr_Data *CloneConstant(IR::Expr_Data *expr)
 {
     using namespace IR;
-    return new ConstExpr_Data(*static_cast<ConstExpr_Data *>(expr));
+    return VUC_OWN(new ConstExpr_Data(*static_cast<ConstExpr_Data *>(expr)));
 }
 static inline __attribute__((always_inline)) IR::Register
 AssembleDoCondition(IR::Expr_Data *const &expr, InstructionList &out)

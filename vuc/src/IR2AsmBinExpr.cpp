@@ -1,3 +1,4 @@
+#include "CompilationStorage.h"
 #include "IRKinds.h"
 #include "MLGameString.h"
 #include <iostream>
@@ -53,7 +54,7 @@ inline __attribute__((noinline)) IR::Type_Data *GetOpType(IR::Expr_Data *expr)
         if (op->kind == IR::OpLessEqual)
             return static_cast<IR::Lte_Data *>(op)->type;
     }
-    return new IR::UInt_Data();
+    return VUC_OWN(new IR::UInt_Data());
 }
 
 inline __attribute__((noinline)) bool IsAccumulatorable(IR::Operator_Data *op_base)
@@ -104,9 +105,9 @@ EmitCompare(const Register &target, Expr_Data *&leftArg, Expr_Data *&rightArg, I
     MLTempString branch(opcode);
     Expr_Data *left = leftArg;
     Expr_Data *right = rightArg;
-    Type_Data *t = new Float_Data(1);
-    Operator_Data *op = new Sub_Data(t);
-    Expr_Data *diff = new BinOp_Data(op, left, right);
+    Type_Data *t = VUC_OWN(new Float_Data(1));
+    Operator_Data *op = VUC_OWN(new Sub_Data(t));
+    Expr_Data *diff = VUC_OWN(new BinOp_Data(op, left, right));
     Assemble(Register(InstructionList::GenTmp("cmp"), 1), diff, out);
     MLGameString yes = InstructionList::GenLabel("CMP_TRUE");
     MLGameString end = InstructionList::GenLabel("CMP_END");
@@ -140,7 +141,7 @@ EmitAccumulator(const Register &target, BinOp_Data *acc, BinOp_Data *mul, Float4
     Register l = Assemble(Register(InstructionList::GenTmp("tmp"), lChannels), mul->left, out);
     unsigned rChannels = target.channels;
     Register r = Assemble(Register(InstructionList::GenTmp("tmp"), rChannels), mul->right, out);
-    Expr_Data *copy = new BinOp_Data(acc->operation, acc->left, acc->right);
+    Expr_Data *copy = VUC_OWN(new BinOp_Data(acc->operation, acc->left, acc->right));
     AssembleExprReg(Register("acc", t->channel), copy, out, 15);
     out.Add(format, Suffix(t->channel), target.name.c_str(), l.name.c_str(), r.name.c_str());
 }
@@ -396,9 +397,9 @@ static inline __attribute__((always_inline)) void Compare(const Register &target
                                                           Expr_Data *r, InstructionList &out,
                                                           const MLTempString &op)
 {
-    Type_Data *type = new UInt_Data;
-    Operator_Data *sub = new Sub_Data(type);
-    Expr_Data *difference = new BinOp_Data(sub, l, r);
+    Type_Data *type = VUC_OWN(new UInt_Data);
+    Operator_Data *sub = VUC_OWN(new Sub_Data(type));
+    Expr_Data *difference = VUC_OWN(new BinOp_Data(sub, l, r));
     Register cmp = Assemble(Register(InstructionList::GenTmp("cmp"), 0), difference, out);
     MLGameString yes = InstructionList::GenLabel("CMP_TRUE");
     MLGameString end = InstructionList::GenLabel("CMP_END");
@@ -456,8 +457,8 @@ IR::Register AssembleBinOpInt(const IR::Register &target, IR::Expr_Data *expr, I
         {
             MLTempString op("iaddiu");
             Expr_Data *left = b->left;
-            Type_Data *type = new UInt_Data;
-            Expr_Data *imm = new ConstExpr_Data(type, static_cast<ConstExpr_Data *>(r)->expr);
+            Type_Data *type = VUC_OWN(new UInt_Data);
+            Expr_Data *imm = VUC_OWN(new ConstExpr_Data(type, static_cast<ConstExpr_Data *>(r)->expr));
             ArithmeticImm(target, left, imm, out, op);
             return target;
         }
@@ -472,7 +473,7 @@ IR::Register AssembleBinOpInt(const IR::Register &target, IR::Expr_Data *expr, I
             MLTempString op("iaddi");
             Expr_Data *left = b->left;
             ConstExpr_Data *c = static_cast<ConstExpr_Data *>(r);
-            Expr_Data *imm = new ConstExpr_Data(c->type, c->expr);
+            Expr_Data *imm = VUC_OWN(new ConstExpr_Data(c->type, c->expr));
             Arithmetic(target, left, imm, out, op, false);
             return target;
         }
@@ -495,7 +496,7 @@ IR::Register AssembleBinOpInt(const IR::Register &target, IR::Expr_Data *expr, I
             MLTempString op("isubiu");
             Expr_Data *left = b->left;
             ConstExpr_Data *c = static_cast<ConstExpr_Data *>(r);
-            Expr_Data *imm = new ConstExpr_Data(c->type, c->expr);
+            Expr_Data *imm = VUC_OWN(new ConstExpr_Data(c->type, c->expr));
             Arithmetic(target, left, imm, out, op, false);
             return target;
         }

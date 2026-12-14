@@ -7,6 +7,9 @@ struct MatchStack
     int length, capacity;
     ASTNode **entries;
     MatchStack() : length(0), capacity(0), entries(0) {}
+#ifdef REVCL_VUC_NATIVE_ABI
+    ~MatchStack() { delete[] entries; }
+#endif
     int Size() const { return length; }
     ASTNode *&operator[](int i) { return entries[i]; }
     void Resize(int expanded)
@@ -16,6 +19,9 @@ struct MatchStack
         entries = new ASTNode *[expanded];
         if (old)
             __builtin_memcpy(entries, old, previous * sizeof(ASTNode *));
+#ifdef REVCL_VUC_NATIVE_ABI
+        delete[] old;
+#endif
         capacity = expanded;
         length = previous;
     }

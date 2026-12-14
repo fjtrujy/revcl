@@ -1,3 +1,4 @@
+#include "CompilationStorage.h"
 #include "IRKinds.h"
 #include <iostream>
 #include <cctype>
@@ -74,7 +75,7 @@ static MLGameString ConcatenateBinOp(IR::Operator_Data *op, const MLGameString &
 
 struct LiteralCopy {
     IR::Expr_Data *copy;
-    LiteralCopy(const MLGameString &n) : copy(new IR::ConstLit_Data(n)) {}
+    LiteralCopy(const MLGameString &n) : copy(VUC_OWN(new IR::ConstLit_Data(n))) {}
     operator IR::Expr_Data *() const { return copy; }
 };
 
@@ -101,8 +102,8 @@ static IR::Expr_Data *Canonize_FoldExpr(IR::Expr_Data *expr)
                             if (rc->kind == IR::ExprLiteral) {
                                 const MLGameString &rn = ((IR::ConstLit_Data *)rc)->value;
                                 MLGameString text = ConcatenateBinOp(binary->operation, ln, rn);
-                                IR::ConstLit_Data *copy = new IR::ConstLit_Data(text);
-                                return new IR::ConstExpr_Data(((IR::ConstExpr_Data *)right)->type, copy);
+                                IR::ConstLit_Data *copy = VUC_OWN(new IR::ConstLit_Data(text));
+                                return VUC_OWN(new IR::ConstExpr_Data(((IR::ConstExpr_Data *)right)->type, copy));
                             }
                         }
                     }
@@ -113,7 +114,7 @@ static IR::Expr_Data *Canonize_FoldExpr(IR::Expr_Data *expr)
             const MLGameString &name = ((IR::ConstLit_Data *)child)->value;
             LiteralCopy lit(name);
             child = lit;
-            return new IR::ConstExpr_Data(wrapper->type, child);
+            return VUC_OWN(new IR::ConstExpr_Data(wrapper->type, child));
         }
     }
 illegal:
@@ -156,7 +157,7 @@ IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
         if (c->expr->kind == IR::ExprUnary) {
             UnOp_Data *u = static_cast<UnOp_Data *>(c->expr);
             Expr_Data *child = Canonize_FoldExpr(u->expr);
-            return new UnOp_Data(u->operation, child);
+            return VUC_OWN(new UnOp_Data(u->operation, child));
         }
         return Canonize_FoldExpr(expr);
     } else if (expr->kind == IR::ExprBinary) {
@@ -172,7 +173,7 @@ IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
     } else if (expr->kind == IR::ExprUnary) {
         UnOp_Data *u = static_cast<UnOp_Data *>(expr);
         Expr_Data *child = Canonize_Reduce(u->expr);
-        return new UnOp_Data(u->operation, child);
+        return VUC_OWN(new UnOp_Data(u->operation, child));
     } else if (expr->kind == IR::ExprMemory) {
         Mem_Data *m = static_cast<Mem_Data *>(expr);
         m->address = Canonize_Reduce(m->address);
@@ -189,17 +190,17 @@ IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
             Type_Data *const &channels = r->type;
             if (c->type->kind == IR::TypeUInt) {
                 unsigned index;
-                ConstExpr_Data *copy = new ConstExpr_Data(*c);
+                ConstExpr_Data *copy = VUC_OWN(new ConstExpr_Data(*c));
                 if (Canonize_TryReduceExpr(copy, index)) {
                     MLGameString text(MLTempString("%s[%d]", name.c_str(), index));
-                    return new Reg_Data(text, r->type);
+                    return VUC_OWN(new Reg_Data(text, r->type));
                 }
             } else if (c->type->kind == IR::TypeInt) {
                 int index;
-                ConstExpr_Data *copy = new ConstExpr_Data(*c);
+                ConstExpr_Data *copy = VUC_OWN(new ConstExpr_Data(*c));
                 if (Canonize_TryReduceExpr(copy, index)) {
                     MLGameString text(MLTempString("%s[%d]", name.c_str(), index));
-                    return new Reg_Data(text, r->type);
+                    return VUC_OWN(new Reg_Data(text, r->type));
                 }
             }
             const char *n = name.c_str();
@@ -207,7 +208,7 @@ IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
             std::cout << "Unable to determine register index for var \x27";
             std::cout << n << "\x27 are you using a param or imported global as index?\n";
             MLGameString text(MLTempString("%s[???]", name.c_str()));
-            return new Reg_Data(text, channels);
+            return VUC_OWN(new Reg_Data(text, channels));
         }
     }
     return expr;
@@ -226,58 +227,58 @@ IR::Expr_Data *Canonize_Rotate(IR::Expr_Data *expr)
             BinOp_Data *child = static_cast<BinOp_Data *>(left);
             if (child->operation->kind == IR::OpAdd && static_cast<Add_Data *>(child->operation)->type->kind == IR::TypeInt && child->right->kind == IR::ExprConstant) {
                 ConstExpr_Data *constant = static_cast<ConstExpr_Data *>(child->right);
-                Type_Data *outerType = new Int_Data;
-                Add_Data *outer = new Add_Data(outerType);
-                Type_Data *innerType = new Int_Data;
-                Add_Data *inner = new Add_Data(innerType);
-                Expr_Data *combined = new BinOp_Data(inner, child->left, right);
-                Expr_Data *copy = new ConstExpr_Data(*constant);
-                return new BinOp_Data(outer, combined, copy);
+                Type_Data *outerType = VUC_OWN(new Int_Data);
+                Add_Data *outer = VUC_OWN(new Add_Data(outerType));
+                Type_Data *innerType = VUC_OWN(new Int_Data);
+                Add_Data *inner = VUC_OWN(new Add_Data(innerType));
+                Expr_Data *combined = VUC_OWN(new BinOp_Data(inner, child->left, right));
+                Expr_Data *copy = VUC_OWN(new ConstExpr_Data(*constant));
+                return VUC_OWN(new BinOp_Data(outer, combined, copy));
             }
         }
         if (left->kind == IR::ExprBinary) {
             BinOp_Data *child = static_cast<BinOp_Data *>(left);
             if (child->operation->kind == IR::OpAdd && static_cast<Add_Data *>(child->operation)->type->kind == IR::TypeUInt && child->right->kind == IR::ExprConstant) {
                 ConstExpr_Data *constant = static_cast<ConstExpr_Data *>(child->right);
-                Type_Data *outerType = new UInt_Data;
-                Add_Data *outer = new Add_Data(outerType);
-                Type_Data *innerType = new UInt_Data;
-                Add_Data *inner = new Add_Data(innerType);
-                Expr_Data *combined = new BinOp_Data(inner, child->left, right);
-                Expr_Data *copy = new ConstExpr_Data(*constant);
-                return new BinOp_Data(outer, combined, copy);
+                Type_Data *outerType = VUC_OWN(new UInt_Data);
+                Add_Data *outer = VUC_OWN(new Add_Data(outerType));
+                Type_Data *innerType = VUC_OWN(new UInt_Data);
+                Add_Data *inner = VUC_OWN(new Add_Data(innerType));
+                Expr_Data *combined = VUC_OWN(new BinOp_Data(inner, child->left, right));
+                Expr_Data *copy = VUC_OWN(new ConstExpr_Data(*constant));
+                return VUC_OWN(new BinOp_Data(outer, combined, copy));
             }
         }
         if (right->kind == IR::ExprBinary) {
             BinOp_Data *child = static_cast<BinOp_Data *>(right);
             if (child->operation->kind == IR::OpAdd && static_cast<Add_Data *>(child->operation)->type->kind == IR::TypeInt && child->right->kind == IR::ExprConstant) {
                 ConstExpr_Data *constant = static_cast<ConstExpr_Data *>(child->right);
-                Type_Data *outerType = new Int_Data;
-                Add_Data *outer = new Add_Data(outerType);
-                Type_Data *innerType = new Int_Data;
-                Add_Data *inner = new Add_Data(innerType);
-                Expr_Data *combined = new BinOp_Data(inner, child->left, left);
-                Expr_Data *copy = new ConstExpr_Data(*constant);
-                return new BinOp_Data(outer, combined, copy);
+                Type_Data *outerType = VUC_OWN(new Int_Data);
+                Add_Data *outer = VUC_OWN(new Add_Data(outerType));
+                Type_Data *innerType = VUC_OWN(new Int_Data);
+                Add_Data *inner = VUC_OWN(new Add_Data(innerType));
+                Expr_Data *combined = VUC_OWN(new BinOp_Data(inner, child->left, left));
+                Expr_Data *copy = VUC_OWN(new ConstExpr_Data(*constant));
+                return VUC_OWN(new BinOp_Data(outer, combined, copy));
             }
         }
         if (right->kind == IR::ExprBinary) {
             BinOp_Data *child = static_cast<BinOp_Data *>(right);
             if (child->operation->kind == IR::OpAdd && static_cast<Add_Data *>(child->operation)->type->kind == IR::TypeUInt && child->right->kind == IR::ExprConstant) {
                 ConstExpr_Data *constant = static_cast<ConstExpr_Data *>(child->right);
-                Type_Data *outerType = new UInt_Data;
-                Add_Data *outer = new Add_Data(outerType);
-                Type_Data *innerType = new UInt_Data;
-                Add_Data *inner = new Add_Data(innerType);
-                Expr_Data *combined = new BinOp_Data(inner, child->left, left);
-                Expr_Data *copy = new ConstExpr_Data(*constant);
-                return new BinOp_Data(outer, combined, copy);
+                Type_Data *outerType = VUC_OWN(new UInt_Data);
+                Add_Data *outer = VUC_OWN(new Add_Data(outerType));
+                Type_Data *innerType = VUC_OWN(new UInt_Data);
+                Add_Data *inner = VUC_OWN(new Add_Data(innerType));
+                Expr_Data *combined = VUC_OWN(new BinOp_Data(inner, child->left, left));
+                Expr_Data *copy = VUC_OWN(new ConstExpr_Data(*constant));
+                return VUC_OWN(new BinOp_Data(outer, combined, copy));
             }
         }
     } else if (expr->kind == IR::ExprUnary) {
         UnOp_Data *u = static_cast<UnOp_Data *>(expr);
         Expr_Data *child = Canonize_Rotate(u->expr);
-        return new UnOp_Data(u->operation, child);
+        return VUC_OWN(new UnOp_Data(u->operation, child));
     } else if (expr->kind == IR::ExprMemory) {
         Mem_Data *m = static_cast<Mem_Data *>(expr);
         m->address = Canonize_Rotate(m->address);

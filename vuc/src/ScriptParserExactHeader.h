@@ -1,4 +1,5 @@
 #include "TypeFlags.h"
+#include "CompilationStorage.h"
 // Provisional parser AST constructor model. Layouts from original reduction
 // actions; kept isolated from accepted reconstruction translation units.
 #include "../src/MLGameString.h"

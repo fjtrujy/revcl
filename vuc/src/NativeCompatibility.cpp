@@ -14,3 +14,21 @@ extern "C" __attribute__((visibility("hidden"))) long __strtol_internal(const ch
     if (value < (-2147483647L - 1)) { errno = ERANGE; return -2147483647L - 1; }
     return value;
 }
+
+#include "CompilationStorage.h"
+
+CompilationStorage *CompilationStorage::active = 0;
+CompilationStorage::CompilationStorage()
+{
+    assert(!active);
+    active = this;
+}
+CompilationStorage::~CompilationStorage()
+{
+    while (!allocations.empty()) {
+        Allocation allocation = allocations.back();
+        allocations.pop_back();
+        allocation.destroy(allocation.object);
+    }
+    active = 0;
+}

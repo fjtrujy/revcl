@@ -1,3 +1,4 @@
+#include "CompilationStorage.h"
 #include "AST.h"
 #include "TypeFlags.h"
 // Symbol binding, stream reader, globals and template instantiations.
@@ -97,7 +98,7 @@ FindOrCreate(SymbolTable &symbols, const MLGameString &name)
         ReportDuplicate(name);
         return entry;
     }
-    entry = new SymbolTableEntry(Type(0, Type::FromBinding), name);
+    entry = VUC_OWN(new SymbolTableEntry(Type(0, Type::FromBinding), name));
     symbols.Enter(name, entry);
     return entry;
 }
@@ -158,7 +159,7 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
         ScopedNode scope(node);
         ASTDoStmt *s = static_cast<ASTDoStmt *>(node);
         symbols.BeginScope();
-        s->loop = new SymbolTableEntry(Type(0, Type::FromBinding), enclosingLoopID);
+        s->loop = VUC_OWN(new SymbolTableEntry(Type(0, Type::FromBinding), enclosingLoopID));
         symbols.Enter(enclosingLoopID, s->loop);
         Bind(s->condition, symbols);
         Bind(s->body, symbols);
@@ -170,7 +171,7 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
         ScopedNode scope(node);
         ASTForStmt *s = static_cast<ASTForStmt *>(node);
         symbols.BeginScope();
-        s->loop = new SymbolTableEntry(Type(0, Type::FromBinding), enclosingLoopID);
+        s->loop = VUC_OWN(new SymbolTableEntry(Type(0, Type::FromBinding), enclosingLoopID));
         symbols.Enter(enclosingLoopID, s->loop);
         Bind(s->initial, symbols);
         Bind(s->condition, symbols);
@@ -373,7 +374,7 @@ void Bind(ASTDecl *node, SymbolTable &symbols)
         symbols.BeginScope();
         symbols.Enter(enclosingFunID, d->signature->entry);
         d->signature->result =
-            new SymbolTableEntry(Type(d->signature->entry->returnType), ASTReturnStmt::regName);
+            VUC_OWN(new SymbolTableEntry(Type(d->signature->entry->returnType), ASTReturnStmt::regName));
         symbols.Enter(ASTReturnStmt::regName, d->signature->result);
         Bind(d->signature->parameters, symbols);
         Bind(d->body, symbols);
@@ -425,7 +426,7 @@ void Bind(MLGameString &name, SymbolTable &symbols)
             char reg[1024];
             input >> reg;
             SymbolTableEntry *entry =
-                new SymbolTableEntry(Type(type), MLGameString(token + 1, false));
+                VUC_OWN(new SymbolTableEntry(Type(type), MLGameString(token + 1, false)));
             entry->registerName = MLGameString(reg, false);
             symbols.Enter(MLGameString(token + 1, false), entry);
         }
@@ -443,7 +444,7 @@ void Bind(MLGameString &name, SymbolTable &symbols)
                 params.push_back(type);
             }
             SymbolTableEntry *entry =
-                new SymbolTableEntry(Type(5, Type::FromBinding), MLGameString(token, false), params);
+                VUC_OWN(new SymbolTableEntry(Type(5, Type::FromBinding), MLGameString(token, false), params));
             entry->returnType = Type(result);
             symbols.Enter(MLGameString(token, false), entry);
         }
@@ -452,39 +453,39 @@ void Bind(MLGameString &name, SymbolTable &symbols)
 void AddFloat4Members(SymbolTable &table)
 {
     SymbolTableEntry *entry;
-    entry = new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("x", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("x", false)));
     entry->type.width = TypeComponentX;
     table.Enter(MLGameString("x", false), entry);
-    entry = new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("y", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("y", false)));
     entry->type.width = TypeComponentY;
     table.Enter(MLGameString("y", false), entry);
-    entry = new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("z", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("z", false)));
     entry->type.width = TypeComponentZ;
     table.Enter(MLGameString("z", false), entry);
-    entry = new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("w", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(3, Type::FromBinding), MLGameString("w", false)));
     entry->type.width = TypeComponentW;
     table.Enter(MLGameString("w", false), entry);
-    entry = new SymbolTableEntry(Type(0xc04, Type::FromBinding), MLGameString("xy", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0xc04, Type::FromBinding), MLGameString("xy", false)));
     table.Enter(MLGameString("xy", false), entry);
-    entry = new SymbolTableEntry(Type(0x1404, Type::FromBinding), MLGameString("xz", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0x1404, Type::FromBinding), MLGameString("xz", false)));
     table.Enter(MLGameString("xz", false), entry);
-    entry = new SymbolTableEntry(Type(0x2404, Type::FromBinding), MLGameString("xw", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0x2404, Type::FromBinding), MLGameString("xw", false)));
     table.Enter(MLGameString("xw", false), entry);
-    entry = new SymbolTableEntry(Type(0x1804, Type::FromBinding), MLGameString("yz", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0x1804, Type::FromBinding), MLGameString("yz", false)));
     table.Enter(MLGameString("yz", false), entry);
-    entry = new SymbolTableEntry(Type(0x2804, Type::FromBinding), MLGameString("yw", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0x2804, Type::FromBinding), MLGameString("yw", false)));
     table.Enter(MLGameString("yw", false), entry);
-    entry = new SymbolTableEntry(Type(0x3004, Type::FromBinding), MLGameString("zw", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0x3004, Type::FromBinding), MLGameString("zw", false)));
     table.Enter(MLGameString("zw", false), entry);
-    entry = new SymbolTableEntry(Type(0x1c04, Type::FromBinding), MLGameString("xyz", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0x1c04, Type::FromBinding), MLGameString("xyz", false)));
     table.Enter(MLGameString("xyz", false), entry);
-    entry = new SymbolTableEntry(Type(0x2c04, Type::FromBinding), MLGameString("xyw", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0x2c04, Type::FromBinding), MLGameString("xyw", false)));
     table.Enter(MLGameString("xyw", false), entry);
-    entry = new SymbolTableEntry(Type(0x3404, Type::FromBinding), MLGameString("xzw", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0x3404, Type::FromBinding), MLGameString("xzw", false)));
     table.Enter(MLGameString("xzw", false), entry);
-    entry = new SymbolTableEntry(Type(0x3804, Type::FromBinding), MLGameString("yzw", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(0x3804, Type::FromBinding), MLGameString("yzw", false)));
     table.Enter(MLGameString("yzw", false), entry);
-    entry = new SymbolTableEntry(Type(TypeFloat4WithComponents, Type::FromBinding), MLGameString("xyzw", false));
+    entry = VUC_OWN(new SymbolTableEntry(Type(TypeFloat4WithComponents, Type::FromBinding), MLGameString("xyzw", false)));
     table.Enter(MLGameString("xyzw", false), entry);
 }
 

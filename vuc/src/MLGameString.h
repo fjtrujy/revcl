@@ -9,6 +9,9 @@ struct MLGameStringData {
     unsigned length;
     bool temporary;
     MLGameStringData(const char *value, bool temporary);
+#ifdef REVCL_VUC_NATIVE_ABI
+    ~MLGameStringData() { if (!temporary) delete[] text; }
+#endif
 };
 
 struct MLTempString {

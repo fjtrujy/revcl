@@ -75,6 +75,12 @@ if(NOT REVCL_HISTORICAL)
     target_compile_options(vuc PRIVATE -fpermissive)
   endif()
   if(BUILD_TESTING)
+    add_executable(vuc-ownership-test vuc/tests/native_ownership.cpp
+      vuc/src/ASTNode.cpp vuc/src/NativeCompatibility.cpp)
+    target_include_directories(vuc-ownership-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/vuc/src")
+    target_compile_definitions(vuc-ownership-test PRIVATE REVCL_VUC_NATIVE_ABI)
+    target_compile_options(vuc-ownership-test PRIVATE -std=gnu++98)
+    add_test(NAME vuc-native-ownership COMMAND vuc-ownership-test)
     add_test(NAME vuc-cli-banner COMMAND "${CMAKE_COMMAND}"
       "-DREVCL_BINARY=$<TARGET_FILE:vuc>" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVucCLI.cmake")
     foreach(scenario Diagnostics Module)

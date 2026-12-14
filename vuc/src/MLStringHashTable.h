@@ -32,6 +32,7 @@ public:
                 Node *node = heads[index];
                 heads[index] = node->next;
 #ifdef REVCL_VUC_NATIVE_ABI
+                delete node->value;
                 delete node;
 #else
                 ::operator delete(node);

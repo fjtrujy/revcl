@@ -1,4 +1,5 @@
 #include "AST.h"
+#include "CompilationStorage.h"
 #include "TypeFlags.h"
 // Compiler driver, module symbol export and source-file compilation.
 #include <iostream>
@@ -46,6 +47,9 @@ void script_error(const char *message)
 
 int ParseFile()
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    CompilationStorage storage;
+#endif
     currFileName=inputFileName;
     result=0;
     std::ifstream input(inputFileName);

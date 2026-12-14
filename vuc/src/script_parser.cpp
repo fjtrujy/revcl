@@ -1101,43 +1101,43 @@ yyreduce:
 
 case 1:
 #line 105 "/work/vuc/src/ScriptParserExact.y"
-{ result = new ASTModule(*yyvsp[-2].imports, *yyvsp[-1].vars, *yyvsp[0].functions); ;
+{ result = VUC_OWN_AST(new ASTModule(*yyvsp[-2].imports, *yyvsp[-1].vars, *yyvsp[0].functions)); ;
     break;}
 case 2:
 #line 108 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(1, false); ;
+{ yyval.type=VUC_OWN(new Type(1, false)); ;
     break;}
 case 3:
 #line 109 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(1, false); yyval.type->isUnsigned=true; ;
+{ yyval.type=VUC_OWN(new Type(1, false)); yyval.type->isUnsigned=true; ;
     break;}
 case 4:
 #line 110 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(2, false); ;
+{ yyval.type=VUC_OWN(new Type(2, false)); ;
     break;}
 case 5:
 #line 111 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(6, false); ;
+{ yyval.type=VUC_OWN(new Type(6, false)); ;
     break;}
 case 6:
 #line 112 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(3, false); ;
+{ yyval.type=VUC_OWN(new Type(3, false)); ;
     break;}
 case 7:
 #line 113 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.type=new Type(4, false); ;
+{ yyval.type=VUC_OWN(new Type(4, false)); ;
     break;}
 case 8:
 #line 116 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTConstValExpr(script_line,Type(3, false),MLGameString(yyvsp[0].text,false)); ;
+{ yyval.expr=VUC_OWN_AST(new ASTConstValExpr(script_line,Type(3, false),MLGameString(yyvsp[0].text,false))); ;
     break;}
 case 9:
 #line 117 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTConstValExpr(script_line,Type(2, false),MLGameString(yyvsp[0].text,false)); ;
+{ yyval.expr=VUC_OWN_AST(new ASTConstValExpr(script_line,Type(2, false),MLGameString(yyvsp[0].text,false))); ;
     break;}
 case 10:
 #line 118 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTConstValExpr(script_line,Type(1, false),MLGameString(yyvsp[0].text,false)); ;
+{ yyval.expr=VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString(yyvsp[0].text,false))); ;
     break;}
 case 11:
 #line 119 "/work/vuc/src/ScriptParserExact.y"
@@ -1145,79 +1145,79 @@ case 11:
     break;}
 case 12:
 #line 120 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Eq); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Eq)); ;
     break;}
 case 13:
 #line 121 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::NEq); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::NEq)); ;
     break;}
 case 14:
 #line 122 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::And); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::And)); ;
     break;}
 case 15:
 #line 123 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Or); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Or)); ;
     break;}
 case 16:
 #line 124 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Gte); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Gte)); ;
     break;}
 case 17:
 #line 125 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Lte); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Lte)); ;
     break;}
 case 18:
 #line 126 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Gt); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Gt)); ;
     break;}
 case 19:
 #line 127 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Lt); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Lt)); ;
     break;}
 case 20:
 #line 128 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Mul); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Mul)); ;
     break;}
 case 21:
 #line 129 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Div); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Div)); ;
     break;}
 case 22:
 #line 130 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Add); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Add)); ;
     break;}
 case 23:
 #line 131 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Sub); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Sub)); ;
     break;}
 case 24:
 #line 132 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::BitwiseAnd); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::BitwiseAnd)); ;
     break;}
 case 25:
 #line 133 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::BitwiseOr); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::BitwiseOr)); ;
     break;}
 case 26:
 #line 134 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTUnExpr(yyvsp[0].expr,ASTUnExpr::Negate); ;
+{ yyval.expr=VUC_OWN_AST(new ASTUnExpr(yyvsp[0].expr,ASTUnExpr::Negate)); ;
     break;}
 case 27:
 #line 135 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTUnExpr(yyvsp[0].expr,ASTUnExpr::Not); ;
+{ yyval.expr=VUC_OWN_AST(new ASTUnExpr(yyvsp[0].expr,ASTUnExpr::Not)); ;
     break;}
 case 28:
 #line 136 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTUnExpr(yyvsp[-1].expr,ASTUnExpr::ToInt); ;
+{ yyval.expr=VUC_OWN_AST(new ASTUnExpr(yyvsp[-1].expr,ASTUnExpr::ToInt)); ;
     break;}
 case 29:
 #line 137 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTUnExpr(yyvsp[-1].expr,ASTUnExpr::ToFloat); ;
+{ yyval.expr=VUC_OWN_AST(new ASTUnExpr(yyvsp[-1].expr,ASTUnExpr::ToFloat)); ;
     break;}
 case 30:
 #line 138 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTUnExpr(yyvsp[-1].expr,ASTUnExpr::ToFloat4); ;
+{ yyval.expr=VUC_OWN_AST(new ASTUnExpr(yyvsp[-1].expr,ASTUnExpr::ToFloat4)); ;
     break;}
 case 31:
 #line 139 "/work/vuc/src/ScriptParserExact.y"
@@ -1225,35 +1225,35 @@ case 31:
     break;}
 case 32:
 #line 140 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=new ASTFunCallExpr(yyvsp[0].call); ;
+{ yyval.expr=VUC_OWN_AST(new ASTFunCallExpr(yyvsp[0].call)); ;
     break;}
 case 33:
 #line 143 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.lval=new ASTLValIDExpr(script_line,MLGameString(yyvsp[0].text,false)); ;
+{ yyval.lval=VUC_OWN_AST(new ASTLValIDExpr(script_line,MLGameString(yyvsp[0].text,false))); ;
     break;}
 case 34:
 #line 144 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.lval=new ASTLValArrayExpr(yyvsp[-3].lval,yyvsp[-1].expr); ;
+{ yyval.lval=VUC_OWN_AST(new ASTLValArrayExpr(yyvsp[-3].lval,yyvsp[-1].expr)); ;
     break;}
 case 35:
 #line 145 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.lval=new ASTLValMemExpr(yyvsp[-2].lval,new ASTLValIDExpr(script_line,MLGameString(yyvsp[0].text,false))); ;
+{ yyval.lval=VUC_OWN_AST(new ASTLValMemExpr(yyvsp[-2].lval,VUC_OWN_AST(new ASTLValIDExpr(script_line,MLGameString(yyvsp[0].text,false))))); ;
     break;}
 case 36:
 #line 148 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTIfStmt(yyvsp[-2].expr,yyvsp[0].stmt); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTIfStmt(yyvsp[-2].expr,yyvsp[0].stmt)); ;
     break;}
 case 37:
 #line 149 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTIfStmt(yyvsp[-4].expr,yyvsp[-2].stmt,yyvsp[0].stmt); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTIfStmt(yyvsp[-4].expr,yyvsp[-2].stmt,yyvsp[0].stmt)); ;
     break;}
 case 38:
 #line 150 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTForStmt(0,yyvsp[-2].expr,0,yyvsp[0].stmt); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTForStmt(0,yyvsp[-2].expr,0,yyvsp[0].stmt)); ;
     break;}
 case 39:
 #line 151 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTDoStmt(yyvsp[-2].expr,yyvsp[-5].stmt); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTDoStmt(yyvsp[-2].expr,yyvsp[-5].stmt)); ;
     break;}
 case 40:
 #line 152 "/work/vuc/src/ScriptParserExact.y"
@@ -1269,59 +1269,59 @@ case 42:
     break;}
 case 43:
 #line 155 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTFunCallStmt(yyvsp[-1].call); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTFunCallStmt(yyvsp[-1].call)); ;
     break;}
 case 44:
 #line 156 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTVarDeclStmt(yyvsp[0].var); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTVarDeclStmt(yyvsp[0].var)); ;
     break;}
 case 45:
 #line 157 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTReturnStmt(script_line,new ASTAssignStmt(new ASTLValIDExpr(script_line,ASTReturnStmt::regName),yyvsp[-1].expr)); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTReturnStmt(script_line,VUC_OWN_AST(new ASTAssignStmt(VUC_OWN_AST(new ASTLValIDExpr(script_line,ASTReturnStmt::regName)),yyvsp[-1].expr)))); ;
     break;}
 case 46:
 #line 158 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTReturnStmt(script_line); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTReturnStmt(script_line)); ;
     break;}
 case 47:
 #line 159 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTBreakStmt(script_line); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTBreakStmt(script_line)); ;
     break;}
 case 48:
 #line 160 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAsmStmt(script_line,asmBuffer); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTAsmStmt(script_line,asmBuffer)); ;
     break;}
 case 49:
 #line 163 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[-2].lval,yyvsp[0].expr); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTAssignStmt(yyvsp[-2].lval,yyvsp[0].expr)); ;
     break;}
 case 50:
 #line 164 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[-2].lval,new ASTBinExpr(yyvsp[-2].lval,yyvsp[0].expr,ASTBinExpr::Add)); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTAssignStmt(yyvsp[-2].lval,VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].lval,yyvsp[0].expr,ASTBinExpr::Add)))); ;
     break;}
 case 51:
 #line 165 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[-2].lval,new ASTBinExpr(yyvsp[-2].lval,yyvsp[0].expr,ASTBinExpr::Sub)); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTAssignStmt(yyvsp[-2].lval,VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].lval,yyvsp[0].expr,ASTBinExpr::Sub)))); ;
     break;}
 case 52:
 #line 166 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[-2].lval,new ASTBinExpr(yyvsp[-2].lval,yyvsp[0].expr,ASTBinExpr::Mul)); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTAssignStmt(yyvsp[-2].lval,VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].lval,yyvsp[0].expr,ASTBinExpr::Mul)))); ;
     break;}
 case 53:
 #line 167 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[-1].lval,new ASTBinExpr(yyvsp[-1].lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Add)); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTAssignStmt(yyvsp[-1].lval,VUC_OWN_AST(new ASTBinExpr(yyvsp[-1].lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false))),ASTBinExpr::Add)))); ;
     break;}
 case 54:
 #line 168 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[0].lval,new ASTBinExpr(yyvsp[0].lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Add)); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTAssignStmt(yyvsp[0].lval,VUC_OWN_AST(new ASTBinExpr(yyvsp[0].lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false))),ASTBinExpr::Add)))); ;
     break;}
 case 55:
 #line 169 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[-1].lval,new ASTBinExpr(yyvsp[-1].lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Sub)); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTAssignStmt(yyvsp[-1].lval,VUC_OWN_AST(new ASTBinExpr(yyvsp[-1].lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false))),ASTBinExpr::Sub)))); ;
     break;}
 case 56:
 #line 170 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTAssignStmt(yyvsp[0].lval,new ASTBinExpr(yyvsp[0].lval,new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false)),ASTBinExpr::Sub)); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTAssignStmt(yyvsp[0].lval,VUC_OWN_AST(new ASTBinExpr(yyvsp[0].lval,VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString("1",false))),ASTBinExpr::Sub)))); ;
     break;}
 case 57:
 #line 173 "/work/vuc/src/ScriptParserExact.y"
@@ -1329,7 +1329,7 @@ case 57:
     break;}
 case 58:
 #line 174 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.var=yyvsp[-2].var; yyval.var->initializer=new ASTAssignStmt(new ASTLValIDExpr(script_line,yyvsp[-2].var->name),yyvsp[0].expr); ;
+{ yyval.var=yyvsp[-2].var; yyval.var->initializer=VUC_OWN_AST(new ASTAssignStmt(VUC_OWN_AST(new ASTLValIDExpr(script_line,yyvsp[-2].var->name)),yyvsp[0].expr)); ;
     break;}
 case 59:
 #line 177 "/work/vuc/src/ScriptParserExact.y"
@@ -1349,11 +1349,11 @@ case 62:
     break;}
 case 63:
 #line 185 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTForStmt(yyvsp[-6].var,yyvsp[-4].expr,yyvsp[-2].stmt,yyvsp[0].stmt); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTForStmt(yyvsp[-6].var,yyvsp[-4].expr,yyvsp[-2].stmt,yyvsp[0].stmt)); ;
     break;}
 case 64:
 #line 188 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.call=new ASTFunCall(yyvsp[-3].lval->line,yyvsp[-3].lval,*yyvsp[-1].exprs); ;
+{ yyval.call=VUC_OWN_AST(new ASTFunCall(yyvsp[-3].lval->line,yyvsp[-3].lval,*yyvsp[-1].exprs)); ;
     break;}
 case 65:
 #line 191 "/work/vuc/src/ScriptParserExact.y"
@@ -1361,31 +1361,31 @@ case 65:
     break;}
 case 66:
 #line 192 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmts=new ASTNodeList<ASTStmt *>; ;
+{ yyval.stmts=VUC_OWN(new ASTNodeList<ASTStmt *>); ;
     break;}
 case 67:
 #line 195 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.stmt=new ASTBlockStmt(*yyvsp[-1].stmts,script_line); ;
+{ yyval.stmt=VUC_OWN_AST(new ASTBlockStmt(*yyvsp[-1].stmts,script_line)); ;
     break;}
 case 68:
 #line 198 "/work/vuc/src/ScriptParserExact.y"
-{ yyvsp[-1].type->isConstant=true; yyval.var=new ASTVarDecl(script_line,yyvsp[-1].type,MLGameString(yyvsp[0].text,false)); ;
+{ yyvsp[-1].type->isConstant=true; yyval.var=VUC_OWN_AST(new ASTVarDecl(script_line,yyvsp[-1].type,MLGameString(yyvsp[0].text,false))); ;
     break;}
 case 69:
 #line 199 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.var=new ASTVarDecl(script_line,yyvsp[-1].type,MLGameString(yyvsp[0].text,false)); ;
+{ yyval.var=VUC_OWN_AST(new ASTVarDecl(script_line,yyvsp[-1].type,MLGameString(yyvsp[0].text,false))); ;
     break;}
 case 70:
 #line 200 "/work/vuc/src/ScriptParserExact.y"
-{ yyvsp[-4].type->component=ParserArrayLength(yyvsp[-1].text); yyvsp[-4].type->unsizedArray=false; yyvsp[-4].type->flags|=TypeArrayFlag; yyval.var=new ASTArrayVarDecl(script_line,yyvsp[-4].type,MLGameString(yyvsp[-3].text,false),MLGameString(yyvsp[-1].text,false)); ;
+{ yyvsp[-4].type->component=ParserArrayLength(yyvsp[-1].text); yyvsp[-4].type->unsizedArray=false; yyvsp[-4].type->flags|=TypeArrayFlag; yyval.var=VUC_OWN_AST(new ASTArrayVarDecl(script_line,yyvsp[-4].type,MLGameString(yyvsp[-3].text,false),MLGameString(yyvsp[-1].text,false))); ;
     break;}
 case 71:
 #line 201 "/work/vuc/src/ScriptParserExact.y"
-{ yyvsp[-3].type->component=0; yyvsp[-3].type->unsizedArray=true; yyvsp[-3].type->flags|=TypeArrayFlag; yyval.var=new ASTArrayVarDecl(script_line,yyvsp[-3].type,MLGameString(yyvsp[-2].text,false),MLGameString("",false)); ;
+{ yyvsp[-3].type->component=0; yyvsp[-3].type->unsizedArray=true; yyvsp[-3].type->flags|=TypeArrayFlag; yyval.var=VUC_OWN_AST(new ASTArrayVarDecl(script_line,yyvsp[-3].type,MLGameString(yyvsp[-2].text,false),MLGameString("",false))); ;
     break;}
 case 72:
 #line 204 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.var=yyvsp[-3].var; yyval.var->initializer=new ASTAssignStmt(new ASTLValIDExpr(script_line,yyvsp[-3].var->name),yyvsp[-1].expr,true); ;
+{ yyval.var=yyvsp[-3].var; yyval.var->initializer=VUC_OWN_AST(new ASTAssignStmt(VUC_OWN_AST(new ASTLValIDExpr(script_line,yyvsp[-3].var->name)),yyvsp[-1].expr,true)); ;
     break;}
 case 73:
 #line 205 "/work/vuc/src/ScriptParserExact.y"
@@ -1393,15 +1393,15 @@ case 73:
     break;}
 case 74:
 #line 208 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.func=new ASTFuncDecl(script_line,MLGameString(yyvsp[-3].text,false),*yyvsp[-1].vars); ;
+{ yyval.func=VUC_OWN_AST(new ASTFuncDecl(script_line,MLGameString(yyvsp[-3].text,false),*yyvsp[-1].vars)); ;
     break;}
 case 75:
 #line 209 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.func=new ASTFuncDecl(script_line,MLGameString(yyvsp[-2].text,false),ASTNodeList<ASTVarDecl *>()); ;
+{ yyval.func=VUC_OWN_AST(new ASTFuncDecl(script_line,MLGameString(yyvsp[-2].text,false),ASTNodeList<ASTVarDecl *>())); ;
     break;}
 case 76:
 #line 212 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.vars=new ASTNodeList<ASTVarDecl *>; yyval.vars->Append(yyvsp[0].var); ;
+{ yyval.vars=VUC_OWN(new ASTNodeList<ASTVarDecl *>); yyval.vars->Append(yyvsp[0].var); ;
     break;}
 case 77:
 #line 213 "/work/vuc/src/ScriptParserExact.y"
@@ -1409,7 +1409,7 @@ case 77:
     break;}
 case 78:
 #line 216 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.exprs=new ASTNodeList<ASTExpr *>; ;
+{ yyval.exprs=VUC_OWN(new ASTNodeList<ASTExpr *>); ;
     break;}
 case 79:
 #line 217 "/work/vuc/src/ScriptParserExact.y"
@@ -1417,7 +1417,7 @@ case 79:
     break;}
 case 80:
 #line 220 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.exprs=new ASTNodeList<ASTExpr *>; yyval.exprs->Append(yyvsp[0].expr); ;
+{ yyval.exprs=VUC_OWN(new ASTNodeList<ASTExpr *>); yyval.exprs->Append(yyvsp[0].expr); ;
     break;}
 case 81:
 #line 221 "/work/vuc/src/ScriptParserExact.y"
@@ -1425,11 +1425,11 @@ case 81:
     break;}
 case 82:
 #line 224 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.function=new ASTFunctionDecl(yyvsp[-2].type,yyvsp[-1].func,yyvsp[0].stmt); ;
+{ yyval.function=VUC_OWN_AST(new ASTFunctionDecl(yyvsp[-2].type,yyvsp[-1].func,yyvsp[0].stmt)); ;
     break;}
 case 83:
 #line 225 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.function=new ASTFunctionDecl(yyvsp[-2].type,yyvsp[-1].func,0); ;
+{ yyval.function=VUC_OWN_AST(new ASTFunctionDecl(yyvsp[-2].type,yyvsp[-1].func,0)); ;
     break;}
 case 84:
 #line 228 "/work/vuc/src/ScriptParserExact.y"
@@ -1437,7 +1437,7 @@ case 84:
     break;}
 case 85:
 #line 229 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.functions=new ASTNodeList<ASTDecl *>; ;
+{ yyval.functions=VUC_OWN(new ASTNodeList<ASTDecl *>); ;
     break;}
 case 86:
 #line 232 "/work/vuc/src/ScriptParserExact.y"
@@ -1445,15 +1445,15 @@ case 86:
     break;}
 case 87:
 #line 233 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.imports=new ASTNodeList<MLGameString>; ;
+{ yyval.imports=VUC_OWN(new ASTNodeList<MLGameString>); ;
     break;}
 case 88:
 #line 236 "/work/vuc/src/ScriptParserExact.y"
-{ yyvsp[-4].type->isConstant=true; yyvsp[-6].vars->Append(new ASTVarDecl(script_line,yyvsp[-4].type,MLGameString(yyvsp[-3].text,false),new ASTAssignStmt(new ASTLValIDExpr(script_line,MLGameString(yyvsp[-3].text,false)),new ASTConstValExpr(script_line,Type(1, false),MLGameString(yyvsp[-1].text,false)),true))); yyval.vars=yyvsp[-6].vars; ;
+{ yyvsp[-4].type->isConstant=true; yyvsp[-6].vars->Append(VUC_OWN_AST(new ASTVarDecl(script_line,yyvsp[-4].type,MLGameString(yyvsp[-3].text,false),VUC_OWN_AST(new ASTAssignStmt(VUC_OWN_AST(new ASTLValIDExpr(script_line,MLGameString(yyvsp[-3].text,false))),VUC_OWN_AST(new ASTConstValExpr(script_line,Type(1, false),MLGameString(yyvsp[-1].text,false))),true))))); yyval.vars=yyvsp[-6].vars; ;
     break;}
 case 89:
 #line 237 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.vars=new ASTNodeList<ASTVarDecl *>; ;
+{ yyval.vars=VUC_OWN(new ASTNodeList<ASTVarDecl *>); ;
     break;}
 }
 
