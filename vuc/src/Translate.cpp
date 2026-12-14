@@ -81,12 +81,7 @@ MakeReturnSequence(Stmt_Data *const &value, const MLGameString &label, const int
 }
 
 } // namespace IR
-class InstructionList
-{
-  public:
-    static MLGameString GenLabel(const char *);
-    static MLGameString GenTmp(const char *);
-};
+#include "Instruction.h"
 IR::Stmt_Data *Translate(ASTStmt *);
 IR::Stmt_Data *Translate(ASTDecl *);
 IR::Stmt_Data *Translate(ASTNodeList<ASTStmt *> &);
