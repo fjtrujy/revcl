@@ -36,6 +36,7 @@ struct ASTExpr : ASTNode
 {
     enum Kind
     {
+        Invalid = -1,
         Binary = 0,
         Unary = 1,
         Constant = 2,
@@ -113,6 +114,7 @@ struct ASTLValExpr : ASTExpr
 {
     enum LValKind
     {
+        InvalidLValue = -1,
         Identifier = 0,
         Array = 1,
         Member = 2
@@ -160,6 +162,7 @@ struct ASTDecl : ASTNode
 {
     enum Kind
     {
+        Invalid = -1,
         Variable = 0,
         ArrayVariable = 1,
         FunctionSignature = 2,
@@ -229,6 +232,7 @@ struct ASTStmt : ASTNode
 {
     enum Kind
     {
+        Invalid = -1,
         If = 0,
         Do = 1,
         For = 2,

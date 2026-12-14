@@ -255,7 +255,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
     if (node)
         switch (node->kind)
         {
-        case -1:
+        case ASTStmt::Invalid:
             return 0;
         case ASTStmt::If:
         {
@@ -405,7 +405,7 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
     if (node)
         switch (node->kind)
         {
-        case -1:
+        case ASTExpr::Invalid:
             return 0;
         case ASTExpr::Binary:
         {
@@ -535,7 +535,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
             return Translate(n->base, n->type.flags & TypeComponents, n->type.width, &n->type);
         }
 
-        case -1:
+        case ASTLValExpr::InvalidLValue:
         default:
             break;
         }
@@ -549,7 +549,7 @@ IR::Stmt_Data *Translate(ASTDecl *node)
     {
         switch (node->kind)
         {
-        case -1:
+        case ASTDecl::Invalid:
             return 0;
         case ASTDecl::Variable:
         {
@@ -637,7 +637,7 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
     if (node)
         switch (node->kind)
         {
-        case -1:
+        case ASTDecl::Invalid:
             return 0;
         case ASTDecl::Variable:
         {

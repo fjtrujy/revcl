@@ -139,7 +139,7 @@ void Check(ASTStmt *node)
         return;
     switch (node->kind)
     {
-    case -1:
+    case ASTStmt::Invalid:
         return;
     case ASTStmt::If:
     {
@@ -213,7 +213,7 @@ Type Check(ASTExpr *node)
     if (node)
         switch (node->kind)
         {
-        case -1:
+        case ASTExpr::Invalid:
             break;
         case ASTExpr::Binary:
         {
@@ -351,7 +351,7 @@ Type Check(ASTLValExpr *node)
                 return node->type;
             }
         }
-        case -1:
+        case ASTLValExpr::InvalidLValue:
         default:
             break;
         }
@@ -378,7 +378,7 @@ void Check(ASTDecl *node)
         return;
     switch (node->kind)
     {
-    case -1:
+    case ASTDecl::Invalid:
         return;
     case ASTDecl::Variable:
     {

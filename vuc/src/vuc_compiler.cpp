@@ -140,7 +140,7 @@ inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out
 static inline __attribute__((always_inline)) void WriteSymbols(ASTModule &obj,std::ofstream *stream){std::ofstream &out=*stream;ASTModule *module=&obj;
         for(int i=0;i<module->constants.Length();++i) {
             ASTVarDecl *v=module->constants.At(i);
-            if(v) switch(v->kind) { case -1: break; case ASTDecl::Variable: {
+            if(v) switch(v->kind) { case ASTDecl::Invalid: break; case ASTDecl::Variable: {
                 { ScopedNode scope(v);
                 out << "$" << v->name.c_str() << std::endl;
                 out << v->type << std::endl;
@@ -149,7 +149,7 @@ static inline __attribute__((always_inline)) void WriteSymbols(ASTModule &obj,st
         }
         for(int i=0;i<module->functions.Length();++i) {
             ASTDecl *const &d=module->functions.At(i);
-            if(d) switch(d->kind) { case -1: break; case ASTDecl::Function: {
+            if(d) switch(d->kind) { case ASTDecl::Invalid: break; case ASTDecl::Function: {
                 ASTFunctionDecl *f=static_cast<ASTFunctionDecl*>(d);
                 { ScopedNode scope(f);
                 out << f->signature->entry->name.c_str() << std::endl;

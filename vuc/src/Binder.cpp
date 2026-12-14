@@ -142,7 +142,7 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
         return;
     switch (node->kind)
     {
-    case -1:
+    case ASTStmt::Invalid:
         return;
     case ASTStmt::If:
     {
@@ -243,7 +243,7 @@ void Bind(ASTExpr *node, SymbolTable &symbols)
         return;
     switch (node->kind)
     {
-    case -1:
+    case ASTExpr::Invalid:
         return;
     case ASTExpr::Binary:
     {
@@ -317,7 +317,7 @@ SymbolTableEntry *Bind(ASTLValExpr *node, SymbolTable &symbols)
             Bind(member->base, symbols);
             return node->entry = Bind(member->member, float4MemSymbols);
         }
-        case -1:
+        case ASTLValExpr::InvalidLValue:
         default:
             break;
         }
@@ -331,7 +331,7 @@ void Bind(ASTDecl *node, SymbolTable &symbols)
         return;
     switch (node->kind)
     {
-    case -1:
+    case ASTDecl::Invalid:
         return;
     case ASTDecl::Variable:
     {

@@ -41,7 +41,7 @@ void Print(ASTStmt *node,std::ostream &output)
 {
     if (!node) return;
     switch (node->kind) {
-    case -1: return;
+    case ASTStmt::Invalid: return;
     case ASTStmt::If: {
         ScopedNode scope(node);
         ASTIfStmt *stmt=static_cast<ASTIfStmt *>(node);
@@ -122,7 +122,7 @@ void Print(ASTExpr *node,std::ostream &output)
 {
     if (!node) return;
     switch (node->kind) {
-    case -1: return;
+    case ASTExpr::Invalid: return;
     case ASTExpr::Binary: {
         ScopedNode scope(node);
         ASTBinExpr *binary=static_cast<ASTBinExpr *>(node);
@@ -161,7 +161,7 @@ void Print(ASTLValExpr *node, std::ostream &output)
 {
     if (!node) return;
     switch (node->lvalKind) {
-    case -1: return;
+    case ASTLValExpr::InvalidLValue: return;
     case ASTLValExpr::Identifier: {
         ScopedNode entry(node);
         output << static_cast<ASTLValIDExpr *>(node)->name.c_str();
@@ -191,7 +191,7 @@ void Print(ASTDecl *node,std::ostream &output)
 {
     if (!node) return;
     switch (node->kind) {
-    case -1: return;
+    case ASTDecl::Invalid: return;
     case ASTDecl::Variable: {
         ScopedNode scope(node);
         break;
