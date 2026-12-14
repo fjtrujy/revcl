@@ -8,11 +8,11 @@ original ELF symbol names are protected; no goal of renaming every short name.
 
 | Review category | Baseline | Current | Change |
 | --- | ---: | ---: | ---: |
-| Record definitions | 376 | 115 | -261 |
-| Other fields | 795 | 261 | -534 |
+| Record definitions | 376 | 117 | -259 |
+| Other fields | 795 | 264 | -531 |
 | Generic fields | 28 | 0 | -28 |
-| Parameters requiring review | 576 | 394 | -182 |
-| Variables requiring review | 328 | 319 | -9 |
+| Parameters requiring review | 576 | 402 | -174 |
+| Variables requiring review | 328 | 318 | -10 |
 | Generic enumerators | 22 | 6 | -16 |
 
 The baseline and current declaration inventories are `vuc-naming-baseline.tsv`

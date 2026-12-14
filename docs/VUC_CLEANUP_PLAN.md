@@ -349,3 +349,59 @@ specializations and repeated header-path spellings remain distinguishable
 from incompatible per-unit views. Remaining parameter and local-variable
 names warrant semantic review, not blind renaming. See the naming report
 for the updated counts and continue expanding original-output coverage.
+
+
+## Ninth completed batch: native ownership and semantic discriminants
+
+The native lifetime investigation identified distinct owners: compilation-scope
+AST and IR objects, parser scratch types and lists, binder symbol entries,
+list buffers, and process-lifetime interned strings and arena chunks. Avoid
+recursive graph deletion: AST compound assignments share child pointers and
+IR canonicalization retains or replaces intermediate nodes. Their links are
+non-owning. `CompilationStorage` registers the actual constructed type at each
+allocation site, releases ordinary heap objects and destroys arena objects in
+reverse order on every `ParseFile` exit, including parse/bind/semantic failures.
+The AST and instruction arena chunks themselves retain their original static
+owners and are released at process teardown. This is a single-compilation CLI,
+not a claim of reentrant or concurrent compiler support.
+
+- `84af3ba0`: native ownership, proper construction/destruction of live list
+  elements (including non-default-constructible `Register`), exception-safe
+  buffer resizing, self-assignment/append, diagnostic stack buffer release,
+  and intern-table cleanup. The ownership macros expand to the original new
+  expressions for the historical build; the generated parser and grammar
+  preserve identical action and source-line contracts. The new native unit
+  test checks aliased growth, copy constructors, self-assignment/append, failed
+  copies, repeated storage scopes and exception unwinding. Native macOS
+  42/42, Linux GCC12 VUC 29/29, combined ASan/UBSan/LSan VUC 29/29 passed.
+  The Linux sanitizer CI job runs `scripts/ci/sanitize-vuc.sh leaks` without
+  suppressions. The prior 21/22 leak-enabled failures are resolved in the
+  covered suite; this is not an exhaustive proof for every input program.
+- `a406a40e`: AST type IDs, named AST dispatch cases, binary operator classes,
+  component-bit shifts and masks. Preserve integer storage and original
+  constructor overload selection.
+- `c5e9aeb6`: explicit original invalid AST discriminants (-1), eliminating
+  out-of-enum switch labels. No changes to the original valid values.
+- `bc398c7c`: enum-typed IR fragment, binary operator and unary operator
+  discriminants with compile-time width checks and original constructor
+  signatures. All-six family trial failed the historical SHA. Isolated
+  expression, statement and type enum trials differed in one function each
+  (19, 1087 and 5 aligned instruction bytes respectively). Nine further
+  constructor-signature/body trials produced the same residuals. Retain the
+  verified integer fields in these three families instead of adding artificial
+  range values, compiler switches or scheduling workarounds.
+- `6d0af155`: original-output fixtures for fixed array copies, scalar/vector/
+  integer memory access, memory casts and constant formal arguments; additional
+  diagnostics for partial parser and binder failures. All eight outcomes were
+  captured independently from the original executable, not from the new build.
+  The native suite contains 48 CTests, including 35 VUC CTests, 31 successful
+  generated-output fixture hashes and seven diagnostic cases. The final Linux
+  x86_64 Clang 14 combined ASan/UBSan/LSan suite passed all 35 VUC CTests,
+  including the newly covered memory and partial-error paths.
+
+All accepted source batches retain the original 314,338-byte VUC ELF SHA.
+The enum experiment logs are in `tmp/vuc-cleanup-audit/native-ownership/`.
+A transient QEMU failure in the combined subset rebuild was resolved by retrying
+without concurrent historical compilation. Next: semantic local/parameter
+naming and remaining enum ownership contracts, with expanded original-output
+coverage and all native sanitizer gates preserved.

@@ -70,10 +70,13 @@ ctest --test-dir build --parallel "$(sh scripts/ci/cpu-count.sh)" --output-on-fa
 ```
 
 CTest verifies both CLIs, VCL's eleven complete-output fixture hashes, and
-twenty-five VUC generated-output fixture hashes, five diagnostic cases and module
+thirty-one VUC generated-output fixture hashes, seven diagnostic cases, a native
+ownership test, and module
 export/import output hashes captured from the original compiler.
 [GitHub Actions](.github/workflows/vcl-modern.yml) runs both programs through
-the six native compiler/architecture combinations.
+the six native compiler/architecture combinations. The Linux sanitizer job
+additionally runs VUC with AddressSanitizer, UndefinedBehaviorSanitizer and
+LeakSanitizer enabled (`sh scripts/ci/sanitize-vuc.sh leaks`).
 
 ## Reproduce the historical Linux i386 executables
 

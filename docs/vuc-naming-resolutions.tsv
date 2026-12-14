@@ -26,3 +26,6 @@ yyFlexLexer	lp	yy_lp	Actual generator field from shared lexer definition
 SymbolTable and lexer	partial declarations	SymbolTable.h and FlexLexer.h	Original full layouts, exact ELF
 MLHashTable	conflicting primary definitions	MLHashTable.h and MLStringHashTable.h	Original string-intern specialization and nonthrow cleanup symbol
 InstructionList	partial Translate declaration	Instruction.h	Canonical complete declaration, exact ELF
+AST type encoding	0-6 and raw component bits	ASTTypeKind and TypeFlagShift	Original grammar, Type constructors, semantic and translator dispatch
+AST discriminants	unnamed -1 switch label	Invalid and InvalidLValue	Existing invalid sentinel branches, exact whole ELF
+IR operators and fragments	integer kind storage	BinaryOperatorKind, UnaryOperatorKind, FragmentKind	Original four-byte storage and constructor signatures; whole ELF exact
