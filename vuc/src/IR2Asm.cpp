@@ -120,12 +120,11 @@ struct ConstLit_Data : Expr_Data
     MLGameString value;
 };
 typedef ConstLit_Data Literal_Data;
-struct FunCallInfo
+} // namespace IR
+#include "IRCallInfo.h"
+namespace IR
 {
-    bool registerReturn;
-    ASTNodeList<bool> format;
-    ASTNodeList<unsigned> parameterFlags;
-};
+
 struct FunCall_Data : Expr_Data
 {
     MLGameString name;
@@ -171,59 +170,23 @@ template <class T> struct Ref
     }
 };
 
-struct Stmt_Data
+} // namespace IR
+#include "IRStatement.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-};
-struct Asm_Data : Stmt_Data
+
+} // namespace IR
+#include "IRStatements.h"
+namespace IR
 {
-    MLGameString text;
-    std::vector<AsmVariable> variables;
-    int line;
-};
-struct Seq_Data : Stmt_Data
-{
-    Stmt_Data *first, *second;
-};
-struct Jump_Data : Stmt_Data
-{
-    MLGameString label;
-    int line;
-};
-struct FunCallStmt_Data : Stmt_Data
-{
-    MLGameString name;
-    ASTNodeList<Expr_Data *> args;
-    FunCallInfo info;
-    int line;
-};
-struct Assign_Data : Stmt_Data
-{
-    Expr_Data *left, *right;
-    int line;
-};
-struct For_Data : Stmt_Data
-{
-    Stmt_Data *initial;
-    Expr_Data *condition;
-    Stmt_Data *step, *body;
-    MLGameString exit;
-    int line;
-};
-struct Do_Data : Stmt_Data
-{
-    Ref<Expr_Data> condition;
-    Stmt_Data *body;
-    MLGameString exit;
-    int line;
-};
-struct If_Data : Stmt_Data
-{
-    Expr_Data *condition;
-    Stmt_Data *body, *otherwise;
-    int line;
-};
+
+
+
+
+
+
+
+
 } // namespace IR
 #include "Instruction.h"
 void GenInlineAsm(MLGameString &, std::vector<AsmVariable> &, InstructionList &);
@@ -1257,7 +1220,7 @@ static void Assemble(IR::Stmt_Data *stmt, InstructionList &out)
         out.AddL(start);
         Assemble(s->body, out);
         out.AddLineComment(s->line);
-        const Register &condition = AssembleDoCondition(s->condition.Get(), out);
+        const Register &condition = AssembleDoCondition(s->condition, out);
         out.AddB("ibne %s, vi00, %s", condition.name.c_str(), start.c_str());
         out.AddL(exit);
     }

@@ -113,12 +113,11 @@ struct ConstLit_Data : Expr_Data
 {
     MLGameString value;
 };
-struct FunCallInfo
+} // namespace IR
+#include "IRCallInfo.h"
+namespace IR
 {
-    bool registerReturn;
-    ASTNodeList<unsigned char> format;
-    ASTNodeList<unsigned> parameterFlags;
-};
+
 struct FunCall_Data : Expr_Data
 {
     MLGameString name;

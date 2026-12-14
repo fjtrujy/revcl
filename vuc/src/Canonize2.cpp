@@ -106,7 +106,11 @@ struct ConstExpr_Data : Expr_Data {
     ConstExpr_Data(const ConstExpr_Data &c) : Expr_Data(IR::ExprConstant), type(c.type), expr(c.expr) {}
 };
 
-struct Stmt_Data { virtual void zzzzMakeRTTIWork(); int kind; };
+} // namespace IR
+#include "IRStatement.h"
+namespace IR
+{
+
 
 
 
@@ -114,17 +118,16 @@ struct Stmt_Data { virtual void zzzzMakeRTTIWork(); int kind; };
 #include "IRModules.h"
 namespace IR
 {
-struct Seq_Data : Stmt_Data { Stmt_Data *first, *second; };
-struct FunCallStmt_Data : Stmt_Data {
-    void *call;
-    struct Arguments { int length, capacity; Expr_Data **entries; } args;
-};
-struct Assign_Data : Stmt_Data { Expr_Data *lhs, *rhs; };
-struct For_Data : Stmt_Data {
-    Stmt_Data *initial; Expr_Data *condition; Stmt_Data *step, *body;
-};
-struct Do_Data : Stmt_Data { Expr_Data *condition; Stmt_Data *body; };
-struct If_Data : Stmt_Data { Expr_Data *condition; Stmt_Data *body, *otherwise; };
+} // namespace IR
+#include "IRStatements.h"
+namespace IR
+{
+
+
+
+
+
+
 }
 
 typedef MLHashTable<MLGameString, MLGameString, MLHashFun<MLGameString>, 513> Env;
@@ -413,8 +416,8 @@ static void Canonize_Reduce(IR::Stmt_Data *stmt)
         if (s->step) Canonize_Reduce(s->step);
     } else if (__builtin_expect(stmt->kind == IR::StmtAssign, 0)) {
         Assign_Data *s = static_cast<Assign_Data *>(stmt);
-        Expr_Data *&lhs = s->lhs;
-        Expr_Data *&rhs = s->rhs;
+        Expr_Data *&lhs = s->left;
+        Expr_Data *&rhs = s->right;
         if (lhs->kind == IR::ExprConstant) {
             Expr_Data *child = static_cast<ConstExpr_Data *>(lhs)->expr;
             if (child->kind == IR::ExprLiteral) {
@@ -433,7 +436,7 @@ static void Canonize_Reduce(IR::Stmt_Data *stmt)
         lhs = Canonize_Rotate(Canonize_Reduce(lhs));
     } else if (stmt->kind == IR::StmtCall) {
         FunCallStmt_Data *s = static_cast<FunCallStmt_Data *>(stmt);
-        FunCallStmt_Data::Arguments &args = s->args;
+        ASTNodeList<Expr_Data *> &args = s->args;
         for (int i = 0; i < args.length; ++i) {
             Expr_Data *&entry = args.entries[i];
             entry = Canonize_Rotate(Canonize_Reduce(entry));
