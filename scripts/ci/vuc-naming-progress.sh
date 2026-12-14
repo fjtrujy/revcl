@@ -17,6 +17,20 @@ case "$mode" in
   --update|--check) ;;
   *) echo "usage: $0 [--scan|--update|--check]" >&2; exit 2 ;;
 esac
+# Reject duplicate canonical record definitions in the committed inventory.
+# --scan refreshes this inventory from source; --check is intentionally offline.
+awk -F '\t' '
+  $1 == "record" && ($3 ~ /^IR(::|$)/ ||
+    ($3 == "" && ($4 ~ /^AST/ || $4 == "InstructionList" ||
+     $4 == "SymbolTable" || $4 == "FlexLexer" || $4 == "yyFlexLexer"))) {
+    key = $3 "::" $4
+    if (++seen[key] > 1) {
+      print "Duplicate canonical declaration: " key > "/dev/stderr"
+      failed = 1
+    }
+  }
+  END { exit failed }
+' docs/vuc-naming-declarations.tsv
 scratch=$(mktemp "${TMPDIR:-/tmp}/revcl-vuc-progress.XXXXXXXX")
 trap 'rm -f "$scratch"' EXIT HUP INT TERM
 {
@@ -44,8 +58,9 @@ and `vuc-naming-declarations.tsv` (category, location, owner, identifier, type).
 Evidence-backed resolutions are in `vuc-naming-resolutions.tsv`. Re-run
 `sh scripts/ci/vuc-naming-progress.sh --scan` on a Linux development host with
 libclang 14 development headers and `llvm-config-14` installed. This regenerates
-the inventory and report. Use `--check` to verify report consistency without
-requiring Clang libraries; it does not reparse source. The generated parser and
+the inventory and report. Use `--check` to verify report consistency and
+check for duplicate canonical AST/IR and selected supporting records in the
+inventory without requiring Clang libraries; it does not reparse source. The generated parser and
 scanner remain in the census, but generator-internal variables are not targeted
 blindly. See `VUC_CLEANUP_PLAN.md` for the acceptance rules.
 TEXT

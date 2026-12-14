@@ -17,3 +17,12 @@ AST classes and symbol entries	incompatible derived type views	AST.h and SymbolT
 Type and ASTNodeList	multiple definitions	Type.h and ASTNodeList.h	Original constructor and allocation contracts, whole ELF identity
 IR fragments and modules	incompatible reconstructed views	IRFragment(s).h and IRModule(s).h	Original RTTI names and member layouts, exact ELF
 IR operators	TypedOperator_Data and false Sub_Data casts	IROperators.h and kind-checked actual subclasses	Original operator constructors and discriminants, exact linked ELF and sanitizer suite
+IR statements and call metadata	partial per-unit statement views	IRStatement.h, IRStatements.h, IRCallInfo.h	Original statement types, full call metadata and exact ELF
+IR register	partial register and Ref views	IRRegister.h	Original value-taking constructor and actual condition pointer
+IR expressions and unary operators	partial per-unit views and raw type words	shared IR expression and operator headers	Original pointer types, constructor reference parameters and RTTI order
+IR types	partial per-unit type views	IRTypes.h	Original Float4-before-Float declaration order and reference-taking scalar constructor, exact ELF
+ASTFuncDecl	extra	reservedWord	Unreferenced original layout word; meaning not established
+yyFlexLexer	lp	yy_lp	Actual generator field from shared lexer definition
+SymbolTable and lexer	partial declarations	SymbolTable.h and FlexLexer.h	Original full layouts, exact ELF
+MLHashTable	conflicting primary definitions	MLHashTable.h and MLStringHashTable.h	Original string-intern specialization and nonthrow cleanup symbol
+InstructionList	partial Translate declaration	Instruction.h	Canonical complete declaration, exact ELF

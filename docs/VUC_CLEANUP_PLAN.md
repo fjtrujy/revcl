@@ -301,3 +301,51 @@ experiment tree is `tmp/vuc-cleanup-audit/ast-consolidation`, with the
 Continue semantic naming and additional original-output fixtures, especially
 uncovered IR paths. Passing the current sanitizer suite is a milestone, not
 proof that the remaining declaration consolidation is complete.
+
+## Eighth completed batch: canonical IR and supporting declarations
+
+The seventh-batch IR prototype investigation is now resolved. The following
+independently verified changes retain the original complete historical ELF:
+
+- `fbc1330b`: shared IR statements, statement base, and call metadata.
+- `41ac40d9`: shared IR register declarations and removal of the unused Ref view.
+- `2c395b09`: shared IR expressions and unary operators, preserving the original
+  reference-taking binary expression constructor and declaration order.
+- `d9708f21`: shared IR type hierarchy. The best isolated constructor trial
+  differed in only 24 instruction bytes referencing swapped floating-point
+  vtables; restoring the original Float4-before-Float declaration order and
+  reference-taking scalar constructor recovered complete ELF identity.
+- `db356954`: shared lexer and symbol table definitions, named operator
+  dispatch, and removal of empty namespace scaffolding.
+- `61af5663`: shared hash-table template and genuine string-interning partial
+  specialization, preserving the original nonthrowing cleanup and symbols.
+- `80899b5f`: six additional original-output fixtures and one diagnostic case.
+- `c3cc52b1`: the remaining partial InstructionList declaration in Translate
+  replaced by the canonical Instruction.h definition.
+
+Each accepted source change passed the three historical VUC tests (SHA,
+complete ELF comparison and compiler-override necessity). Failed constructor
+and template variants remain outside the production tree. No compiler flag
+relaxation or artificial padding was used. A transient QEMU failure in a
+historical build was resolved by rerunning the same build.
+
+The native suite now has 41 CTests, including 28 VUC CTests. Twenty-five VUC
+successful fixture outputs, five diagnostic cases, and three module
+export/import files are checked against the original executable. The combined
+Linux x86_64 Clang 14 AddressSanitizer/UndefinedBehaviorSanitizer run passed
+all 28 VUC tests with leak detection disabled and vptr checks enabled.
+
+A separate leak-enabled run at `61af5663` (before the six additional successful
+fixtures) passed only 1/22 tests. Allocation reports identify symbol entries,
+ASTNodeList buffers and IR nodes; the 600-statement arena fixture reported
+320,584 bytes in 12,100 allocations. This remains a real native lifetime
+management issue, not a passing leak test. Investigate ownership and release
+of these allocations independently, preserving the historical executable.
+
+The refreshed declaration census records zero generic field candidates and
+no duplicate named AST/IR record definitions. Counts remain review queues,
+not an exhaustive proof of C++ ODR correctness. Genuine template
+specializations and repeated header-path spellings remain distinguishable
+from incompatible per-unit views. Remaining parameter and local-variable
+names warrant semantic review, not blind renaming. See the naming report
+for the updated counts and continue expanding original-output coverage.

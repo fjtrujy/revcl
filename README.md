@@ -70,7 +70,7 @@ ctest --test-dir build --parallel "$(sh scripts/ci/cpu-count.sh)" --output-on-fa
 ```
 
 CTest verifies both CLIs, VCL's eleven complete-output fixture hashes, and
-nineteen VUC generated-output fixture hashes, four diagnostic cases and module
+twenty-five VUC generated-output fixture hashes, five diagnostic cases and module
 export/import output hashes captured from the original compiler.
 [GitHub Actions](.github/workflows/vcl-modern.yml) runs both programs through
 the six native compiler/architecture combinations.
