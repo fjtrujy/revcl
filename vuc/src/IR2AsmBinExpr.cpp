@@ -124,17 +124,11 @@ struct FunCall_Data : Expr_Data
     ASTNodeList<Expr_Data *> args;
     FunCallInfo info;
 };
-struct Register
+} // namespace IR
+#include "IRRegister.h"
+namespace IR
 {
-    MLGameString name;
-    unsigned channels;
-    Register(const MLGameString &n, const unsigned &c) : name(n), channels(c)
-    {
-    }
-    Register(const char *n, unsigned c) : name(n, false), channels(c)
-    {
-    }
-};
+
 } // namespace IR
 
 #include "Instruction.h"

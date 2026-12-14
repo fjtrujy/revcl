@@ -131,44 +131,12 @@ struct FunCall_Data : Expr_Data
     ASTNodeList<Expr_Data *> args;
     FunCallInfo info;
 };
-struct Register
+} // namespace IR
+#include "IRRegister.h"
+namespace IR
 {
-    MLGameString name;
-    unsigned channels;
-    Register(const MLGameString &n, unsigned c) : name(n), channels(c)
-    {
-    }
-    Register(const MLTempString &n, unsigned c) : name(n), channels(c)
-    {
-    }
-    Register(const char *n, unsigned c) : name(n, false), channels(c)
-    {
-    }
-};
-template <class T> struct Ref
-{
-    T *pointer;
-    Ref(T *p = 0) : pointer(p)
-    {
-    }
-    operator T *() const
-    {
-        return pointer;
-    }
-    T *const &Get() const
-    {
-        return pointer;
-    }
-    T *operator->() const
-    {
-        return pointer;
-    }
-    Ref &operator=(T *p)
-    {
-        pointer = p;
-        return *this;
-    }
-};
+
+
 
 } // namespace IR
 #include "IRStatement.h"
