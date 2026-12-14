@@ -8,8 +8,8 @@ struct UnOperator_Data
     virtual void zzzzMakeRTTIWork()
     {
     }
-    int kind;
-    explicit UnOperator_Data(int k) : kind(k)
+    UnaryOperatorKind kind;
+    explicit UnOperator_Data(int k) : kind(static_cast<UnaryOperatorKind>(k))
     {
     }
 };

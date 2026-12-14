@@ -1,13 +1,14 @@
 #ifndef VUC_IR_FRAGMENT_H
 #define VUC_IR_FRAGMENT_H
+#include "IRKinds.h"
 namespace IR {
 struct Fragment_Data
 {
     virtual void zzzzMakeRTTIWork()
     {
     }
-    int kind;
-    explicit Fragment_Data(int k) : kind(k)
+    FragmentKind kind;
+    explicit Fragment_Data(int k) : kind(static_cast<FragmentKind>(k))
     {
     }
 };

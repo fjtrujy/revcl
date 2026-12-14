@@ -3,8 +3,9 @@
 
 // AST and IR use different operator numbering. These are IR discriminants
 // established by Translate.cpp constructors and the corresponding consumers.
-// Keep the existing storage and parameter types until an enum-typed layout
-// has been independently verified against the complete original ELF.
+// Fragment and operator discriminants use verified enum storage. Expression,
+// statement and type nodes retain the original integer storage until their
+// enum-typed variants preserve the complete historical ELF.
 namespace IR {
 enum TypeKind {
     TypeArray = 0, TypeUInt = 1, TypeInt = 2, TypeFloat4 = 3, TypeFloat = 4
@@ -28,5 +29,8 @@ enum StatementKind {
     StmtAssign = 4, StmtFor = 5, StmtDo = 6, StmtIf = 7
 };
 enum FragmentKind { FragmentImport = 0, FragmentConstant = 1, FragmentFunction = 2 };
+typedef char BinaryKindWidthCheck[sizeof(BinaryOperatorKind) == sizeof(int) ? 1 : -1];
+typedef char UnaryKindWidthCheck[sizeof(UnaryOperatorKind) == sizeof(int) ? 1 : -1];
+typedef char FragmentKindWidthCheck[sizeof(FragmentKind) == sizeof(int) ? 1 : -1];
 }
 #endif

@@ -6,8 +6,8 @@ struct Type_Data;
 struct Operator_Data
 {
     virtual void zzzzMakeRTTIWork() {}
-    int kind;
-    explicit Operator_Data(int k) : kind(k)
+    BinaryOperatorKind kind;
+    explicit Operator_Data(int k) : kind(static_cast<BinaryOperatorKind>(k))
     {
     }
 };
