@@ -48,82 +48,38 @@ struct Float4_Data : Type_Data
 #include "IROperators.h"
 namespace IR
 {
-struct Expr_Data
+} // namespace IR
+#include "IRExpression.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-    explicit Expr_Data(int k = 0) : kind(k)
-    {
-    }
-};
-struct UnOperator_Data
+
+} // namespace IR
+#include "IRUnaryOperators.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-};
-struct Neg_Data : UnOperator_Data
+
+
+
+} // namespace IR
+#include "IRExpressions.h"
+namespace IR
 {
-    Type_Data *type;
-};
-struct IntCast_Data : UnOperator_Data
+
+} // namespace IR
+#include "IRBinaryExpression.h"
+namespace IR
 {
-    Type_Data *type;
-};
-struct UnOp_Data : Expr_Data
-{
-    UnOperator_Data *operation;
-    Expr_Data *expr;
-};
-struct BinOp_Data : Expr_Data
-{
-    Operator_Data *operation;
-    Expr_Data *left, *right;
-    BinOp_Data(Operator_Data *const &o, Expr_Data *const &l, Expr_Data *const &r)
-        : Expr_Data(IR::ExprBinary), operation(o), left(l), right(r)
-    {
-    }
-};
-struct Mem_Data : Expr_Data
-{
-    Type_Data *type;
-    Expr_Data *address;
-};
-struct Reg_Data : Expr_Data
-{
-    MLGameString name;
-    Type_Data *type;
-    Reg_Data(const MLGameString &n, Type_Data *t) : Expr_Data(IR::ExprRegister), name(n), type(t)
-    {
-    }
-};
-struct ConstExpr_Data : Expr_Data
-{
-    Type_Data *type;
-    Expr_Data *expr;
-    ConstExpr_Data(Type_Data *const &t, Expr_Data *const &e)
-        : Expr_Data(IR::ExprConstant), type(t), expr(e)
-    {
-    }
-    ConstExpr_Data(const ConstExpr_Data &o)
-        : Expr_Data(IR::ExprConstant), type(o.type), expr(o.expr)
-    {
-    }
-};
-struct ConstLit_Data : Expr_Data
-{
-    MLGameString value;
-};
+
+
+
+
+
 } // namespace IR
 #include "IRCallInfo.h"
 namespace IR
 {
 
-struct FunCall_Data : Expr_Data
-{
-    MLGameString name;
-    ASTNodeList<Expr_Data *> args;
-    FunCallInfo info;
-};
+
 } // namespace IR
 #include "IRRegister.h"
 namespace IR

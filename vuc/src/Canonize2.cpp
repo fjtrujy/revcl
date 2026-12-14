@@ -49,62 +49,37 @@ struct Int_Data : Type_Data { Int_Data() : Type_Data(IR::TypeInt) {} };
 #include "IROperators.h"
 namespace IR
 {
-struct UnOperator_Data {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-};
+} // namespace IR
+#include "IRUnaryOperators.h"
+namespace IR
+{
 
-struct Expr_Data {
-    virtual void zzzzMakeRTTIWork() {}
-    int kind;
-    explicit Expr_Data(int k = 0) : kind(k) {}
-};
-struct FunCall_Data : Expr_Data {
-    void *call;
-    ASTNodeList<Expr_Data *> arguments;
-};
-struct Mem_Data : Expr_Data {
-    void *memory;
-    Expr_Data *address;
-};
-// These fields carry type pointers. The historical 32-bit view uses an
-// unsigned word to reproduce the original compiler's instruction selection.
-#ifdef REVCL_VUC_NATIVE_ABI
-typedef Type_Data *RegisterTypeWord;
-#else
-typedef unsigned RegisterTypeWord;
-#endif
-struct IndReg_Data : Expr_Data {
-    MLGameString name;
-    RegisterTypeWord channels;
-    Expr_Data *index;
-};
-struct Reg_Data : Expr_Data {
-    MLGameString name;
-    RegisterTypeWord channels;
-    Reg_Data(const MLGameString &n, const RegisterTypeWord &c) : Expr_Data(IR::ExprRegister), name(n), channels(c) {}
-};
-struct UnOp_Data : Expr_Data {
-    UnOperator_Data *operation;
-    Expr_Data *expr;
-    UnOp_Data(UnOperator_Data *const &o, Expr_Data *e) : Expr_Data(IR::ExprUnary), operation(o), expr(e) {}
-};
-struct BinOp_Data : Expr_Data {
-    Operator_Data *operation;
-    Expr_Data *left, *right;
-    BinOp_Data(Operator_Data *o, Expr_Data *const &l, Expr_Data *const &r)
-        : Expr_Data(IR::ExprBinary), operation(o), left(l), right(r) {}
-};
-struct ConstLit_Data : Expr_Data {
-    MLGameString name;
-    explicit ConstLit_Data(const MLGameString &n) : Expr_Data(IR::ExprLiteral), name(n) {}
-};
-struct ConstExpr_Data : Expr_Data {
-    Type_Data *type;
-    Expr_Data *expr;
-    ConstExpr_Data(Type_Data *t, Expr_Data *e) : Expr_Data(IR::ExprConstant), type(t), expr(e) {}
-    ConstExpr_Data(const ConstExpr_Data &c) : Expr_Data(IR::ExprConstant), type(c.type), expr(c.expr) {}
-};
+
+} // namespace IR
+#include "IRExpression.h"
+#include "IRValueExpressions.h"
+#include "IRUnaryExpression.h"
+#include "IRBinaryExpression.h"
+#include "IRConstantExpressions.h"
+namespace IR
+{
+
+} // namespace IR
+
+namespace IR
+{
+
+
+
+
+
+} // namespace IR
+
+namespace IR
+{
+
+
+
 
 } // namespace IR
 #include "IRStatement.h"
@@ -202,11 +177,11 @@ static IR::Expr_Data *Canonize_FoldExpr(IR::Expr_Data *expr)
                 if (left->kind == IR::ExprConstant) {
                     IR::Expr_Data *lc = ((IR::ConstExpr_Data *)left)->expr;
                     if (lc->kind == IR::ExprLiteral) {
-                        const MLGameString &ln = ((IR::ConstLit_Data *)lc)->name;
+                        const MLGameString &ln = ((IR::ConstLit_Data *)lc)->value;
                         if (right->kind == IR::ExprConstant) {
                             IR::Expr_Data *rc = ((IR::ConstExpr_Data *)right)->expr;
                             if (rc->kind == IR::ExprLiteral) {
-                                const MLGameString &rn = ((IR::ConstLit_Data *)rc)->name;
+                                const MLGameString &rn = ((IR::ConstLit_Data *)rc)->value;
                                 MLGameString text = ConcatenateBinOp(binary->operation, ln, rn);
                                 IR::ConstLit_Data *copy = new IR::ConstLit_Data(text);
                                 return new IR::ConstExpr_Data(((IR::ConstExpr_Data *)right)->type, copy);
@@ -217,7 +192,7 @@ static IR::Expr_Data *Canonize_FoldExpr(IR::Expr_Data *expr)
             }
             return expr;
         } else {
-            const MLGameString &name = ((IR::ConstLit_Data *)child)->name;
+            const MLGameString &name = ((IR::ConstLit_Data *)child)->value;
             LiteralCopy lit(name);
             child = lit;
             return new IR::ConstExpr_Data(wrapper->type, child);
@@ -285,7 +260,7 @@ IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
         m->address = Canonize_Reduce(m->address);
     } else if (expr->kind == IR::ExprCall) {
         FunCall_Data *f = static_cast<FunCall_Data *>(expr);
-        ASTNodeList<Expr_Data *> &args = f->arguments;
+        ASTNodeList<Expr_Data *> &args = f->args;
         for (int i = 0; i < args.Size(); ++i) args[i] = Canonize_Reduce(args[i]);
         return expr;
     } else if (expr->kind == IR::ExprIndexedRegister) {
@@ -293,20 +268,20 @@ IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
         if (r->index->kind == IR::ExprConstant) {
             ConstExpr_Data *c = static_cast<ConstExpr_Data *>(r->index);
             const MLGameString &name = r->name;
-            const RegisterTypeWord &channels = r->channels;
+            Type_Data *const &channels = r->type;
             if (c->type->kind == IR::TypeUInt) {
                 unsigned index;
                 ConstExpr_Data *copy = new ConstExpr_Data(*c);
                 if (Canonize_TryReduceExpr(copy, index)) {
                     MLGameString text(MLTempString("%s[%d]", name.c_str(), index));
-                    return new Reg_Data(text, r->channels);
+                    return new Reg_Data(text, r->type);
                 }
             } else if (c->type->kind == IR::TypeInt) {
                 int index;
                 ConstExpr_Data *copy = new ConstExpr_Data(*c);
                 if (Canonize_TryReduceExpr(copy, index)) {
                     MLGameString text(MLTempString("%s[%d]", name.c_str(), index));
-                    return new Reg_Data(text, r->channels);
+                    return new Reg_Data(text, r->type);
                 }
             }
             const char *n = name.c_str();
@@ -390,7 +365,7 @@ IR::Expr_Data *Canonize_Rotate(IR::Expr_Data *expr)
         m->address = Canonize_Rotate(m->address);
     } else if (expr->kind == IR::ExprCall) {
         FunCall_Data *f = static_cast<FunCall_Data *>(expr);
-        ASTNodeList<Expr_Data *> &args = f->arguments;
+        ASTNodeList<Expr_Data *> &args = f->args;
         for (int i = 0; i < args.Size(); ++i) args[i] = Canonize_Rotate(args[i]);
     }
     return expr;
@@ -421,7 +396,7 @@ static void Canonize_Reduce(IR::Stmt_Data *stmt)
         if (lhs->kind == IR::ExprConstant) {
             Expr_Data *child = static_cast<ConstExpr_Data *>(lhs)->expr;
             if (child->kind == IR::ExprLiteral) {
-                const MLGameString &name = static_cast<ConstLit_Data *>(child)->name;
+                const MLGameString &name = static_cast<ConstLit_Data *>(child)->value;
                 int value;
                 if (Canonize_TryReduceExpr(rhs, value)) {
                     MLGameString text(MLTempString("%d", value));
@@ -494,7 +469,7 @@ static bool Canonize_TryReduceExpr(IR::Expr_Data *expr, T &out)
     case IR::ExprConstant: {
         IR::Expr_Data *child = static_cast<IR::ConstExpr_Data *>(expr)->expr;
         if (child->kind != IR::ExprLiteral) return Canonize_TryReduceExpr(child, out);
-        MLGameString name(static_cast<IR::ConstLit_Data *>(child)->name);
+        MLGameString name(static_cast<IR::ConstLit_Data *>(child)->value);
         for (;;) {
             MLGameString *value = localEnv.FindPtr(name);
             if (!value) break;

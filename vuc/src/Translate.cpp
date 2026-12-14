@@ -72,133 +72,42 @@ struct Array_Data : Type_Data
 #include "IROperators.h"
 namespace IR
 {
-struct Expr_Data
+} // namespace IR
+#include "IRExpression.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-    explicit Expr_Data(int k) : kind(k)
-    {
-    }
-};
-struct BinOp_Data : Expr_Data
+
+} // namespace IR
+#include "IRBinaryExpression.h"
+namespace IR
 {
-    Operator_Data *operation;
-    Expr_Data *left, *right;
-    BinOp_Data(Operator_Data *o, Expr_Data *const &a, Expr_Data *const &b)
-        : Expr_Data(IR::ExprBinary), operation(o), left(a), right(b)
-    {
-    }
-};
-struct UnOperator_Data
+
+} // namespace IR
+#include "IRUnaryOperators.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork()
-    {
-    }
-    int kind;
-    explicit UnOperator_Data(int k) : kind(k)
-    {
-    }
-};
-struct FloatCast_Data : UnOperator_Data
+
+
+
+
+
+
+} // namespace IR
+#include "IRExpressions.h"
+namespace IR
 {
-    FloatCast_Data() : UnOperator_Data(IR::UnaryFloatCast)
-    {
-    }
-};
-struct Float4Cast_Data : UnOperator_Data
-{
-    Float4Cast_Data() : UnOperator_Data(IR::UnaryFloat4Cast)
-    {
-    }
-};
-struct IntCast_Data : UnOperator_Data
-{
-    Type_Data *type;
-    IntCast_Data(Type_Data *t) : UnOperator_Data(IR::UnaryIntCast), type(t)
-    {
-    }
-};
-struct Neg_Data : UnOperator_Data
-{
-    Type_Data *type;
-    Neg_Data(Type_Data *t) : UnOperator_Data(IR::UnaryNegate), type(t)
-    {
-    }
-};
-struct Not_Data : UnOperator_Data
-{
-    Not_Data() : UnOperator_Data(IR::UnaryLogicalNot)
-    {
-    }
-};
-struct UnOp_Data : Expr_Data
-{
-    UnOperator_Data *operation;
-    Expr_Data *expr;
-    UnOp_Data(UnOperator_Data *const &o, Expr_Data *e)
-        : Expr_Data(IR::ExprUnary), operation(o), expr(e)
-    {
-    }
-};
+
 } // namespace IR
 #include "IRCallInfo.h"
 namespace IR
 {
 
-struct FunCall_Data : Expr_Data
-{
-    MLGameString name;
-    ASTNodeList<Expr_Data *> args;
-    FunCallInfo info;
-    FunCall_Data(const MLGameString &n, const ASTNodeList<Expr_Data *> &a, const FunCallInfo &i)
-        : Expr_Data(IR::ExprCall), name(n), args(a), info(i)
-    {
-    }
-};
-struct Mem_Data : Expr_Data
-{
-    Type_Data *type;
-    Expr_Data *address;
-    Mem_Data(Type_Data *const &t, Expr_Data *const &e)
-        : Expr_Data(IR::ExprMemory), type(t), address(e)
-    {
-    }
-};
-struct IndReg_Data : Expr_Data
-{
-    MLGameString name;
-    Type_Data *type;
-    Expr_Data *index;
-    IndReg_Data(const MLGameString &n, Type_Data *const &t, Expr_Data *const &e)
-        : Expr_Data(IR::ExprIndexedRegister), name(n), type(t), index(e)
-    {
-    }
-};
-struct Reg_Data : Expr_Data
-{
-    MLGameString name;
-    Type_Data *type;
-    Reg_Data(const MLGameString &n, Type_Data *const &t)
-        : Expr_Data(IR::ExprRegister), name(n), type(t)
-    {
-    }
-};
-struct ConstLit_Data : Expr_Data
-{
-    MLGameString value;
-    ConstLit_Data(const MLGameString &n) : Expr_Data(IR::ExprLiteral), value(n)
-    {
-    }
-};
-struct ConstExpr_Data : Expr_Data
-{
-    Type_Data *type;
-    Expr_Data *expr;
-    ConstExpr_Data(Type_Data *const &t, Expr_Data *const &e)
-        : Expr_Data(IR::ExprConstant), type(t), expr(e)
-    {
-    }
-};
+
+
+
+
+
+
 
 } // namespace IR
 #include "IRStatement.h"
