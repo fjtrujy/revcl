@@ -34,17 +34,10 @@ struct MLHashTable {
 
 #include "IRFragments.h"
 namespace IR {
-struct Type_Data {
-    virtual void zzzzMakeRTTIWork() {}
-    int kind;
-    explicit Type_Data(int k) : kind(k) {}
-};
-struct UInt_Data : Type_Data { UInt_Data() : Type_Data(IR::TypeUInt) {} };
-struct Int_Data : Type_Data { Int_Data() : Type_Data(IR::TypeInt) {} };
-
-
-
-
+} // namespace IR
+#include "IRTypes.h"
+namespace IR
+{
 } // namespace IR
 #include "IROperators.h"
 namespace IR

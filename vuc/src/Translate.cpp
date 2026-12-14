@@ -23,51 +23,10 @@ struct ASTStmt;
 
 namespace IR
 {
-struct Type_Data
+} // namespace IR
+#include "IRTypes.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork()
-    {
-    }
-    unsigned kind;
-    explicit Type_Data(unsigned k) : kind(k)
-    {
-    }
-};
-struct UInt_Data : Type_Data
-{
-    UInt_Data() : Type_Data(IR::TypeUInt)
-    {
-    }
-};
-struct Int_Data : Type_Data
-{
-    Int_Data() : Type_Data(IR::TypeInt)
-    {
-    }
-};
-struct Float_Data : Type_Data
-{
-    unsigned width;
-    explicit Float_Data(unsigned n) : Type_Data(IR::TypeFloat), width(n)
-    {
-    }
-};
-struct Float4_Data : Type_Data
-{
-    unsigned channel, width;
-    Float4_Data(unsigned c, unsigned w) : Type_Data(IR::TypeFloat4), channel(c), width(w)
-    {
-    }
-};
-struct Array_Data : Type_Data
-{
-    Type_Data *inner;
-    unsigned count;
-    Array_Data(Type_Data *i, const unsigned &n) : Type_Data(IR::TypeArray), inner(i), count(n)
-    {
-    }
-};
-
 } // namespace IR
 #include "IROperators.h"
 namespace IR

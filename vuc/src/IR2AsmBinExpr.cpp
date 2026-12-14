@@ -10,40 +10,10 @@
 
 namespace IR
 {
-struct Type_Data
+} // namespace IR
+#include "IRTypes.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-    explicit Type_Data(int k = 0) : kind(k)
-    {
-    }
-};
-struct UInt_Data : Type_Data
-{
-    UInt_Data() : Type_Data(IR::TypeUInt)
-    {
-    }
-};
-struct Int_Data : Type_Data
-{
-    Int_Data() : Type_Data(IR::TypeInt)
-    {
-    }
-};
-struct Float_Data : Type_Data
-{
-    unsigned width;
-    Float_Data(unsigned w) : Type_Data(IR::TypeFloat), width(w)
-    {
-    }
-};
-struct Float4_Data : Type_Data
-{
-    unsigned channels, width;
-};
-
-
-
 } // namespace IR
 #include "IROperators.h"
 namespace IR
@@ -212,8 +182,8 @@ EmitAccumulator(const Register &target, BinOp_Data *acc, BinOp_Data *mul, Float4
     unsigned rChannels = target.channels;
     Register r = Assemble(Register(InstructionList::GenTmp("tmp"), rChannels), mul->right, out);
     Expr_Data *copy = new BinOp_Data(acc->operation, acc->left, acc->right);
-    AssembleExprReg(Register("acc", t->channels), copy, out, 15);
-    out.Add(format, Suffix(t->channels), target.name.c_str(), l.name.c_str(), r.name.c_str());
+    AssembleExprReg(Register("acc", t->channel), copy, out, 15);
+    out.Add(format, Suffix(t->channel), target.name.c_str(), l.name.c_str(), r.name.c_str());
 }
 IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr,
                                  InstructionList &out)
@@ -292,7 +262,7 @@ after_acc:
         {
             EmitOrdinary(
                 target, b->left, b->right, out, "mul%s",
-                static_cast<Float4_Data *>(static_cast<Mul_Data *>(b->operation)->type)->channels);
+                static_cast<Float4_Data *>(static_cast<Mul_Data *>(b->operation)->type)->channel);
             return target;
         }
     }
@@ -304,7 +274,7 @@ after_acc:
         {
             EmitOrdinary(
                 target, b->left, b->right, out, "add%s",
-                static_cast<Float4_Data *>(static_cast<Add_Data *>(b->operation)->type)->channels);
+                static_cast<Float4_Data *>(static_cast<Add_Data *>(b->operation)->type)->channel);
             return target;
         }
     }
@@ -316,7 +286,7 @@ after_acc:
         {
             EmitOrdinary(
                 target, b->left, b->right, out, "sub%s",
-                static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->operation)->type)->channels);
+                static_cast<Float4_Data *>(static_cast<Sub_Data *>(b->operation)->type)->channel);
             return target;
         }
     }

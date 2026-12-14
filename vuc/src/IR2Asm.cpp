@@ -10,45 +10,10 @@ struct AsmVariable;
 #include "IRFragments.h"
 namespace IR
 {
-struct Type_Data
+} // namespace IR
+#include "IRTypes.h"
+namespace IR
 {
-    virtual void zzzzMakeRTTIWork();
-    int kind;
-    explicit Type_Data(int k = 0) : kind(k)
-    {
-    }
-};
-struct Array_Data : Type_Data
-{
-    Type_Data *inner;
-    unsigned count;
-};
-struct Int_Data : Type_Data
-{
-    Int_Data() : Type_Data(IR::TypeInt)
-    {
-    }
-};
-struct Float4_Data : Type_Data
-{
-    unsigned channel, width;
-    Float4_Data(const Float4_Data &o) : Type_Data(IR::TypeFloat4)
-    {
-        const unsigned &c = o.channel;
-        const unsigned &w = o.width;
-        channel = c;
-        width = w;
-    }
-};
-struct Float_Data : Type_Data
-{
-    unsigned width;
-    explicit Float_Data(const unsigned &w) : Type_Data(IR::TypeFloat), width(w)
-    {
-    }
-};
-
-
 } // namespace IR
 #include "IROperators.h"
 namespace IR
@@ -150,7 +115,9 @@ static inline __attribute__((always_inline)) const char *Suffix(unsigned channel
 }
 static inline __attribute__((always_inline)) unsigned ExprChannels(Type_Data *t)
 {
-    if (t->kind == IR::TypeFloat4 || t->kind == IR::TypeFloat)
+    if (t->kind == IR::TypeFloat4)
+        return static_cast<Float4_Data *>(t)->channel;
+    if (t->kind == IR::TypeFloat)
         return static_cast<Float_Data *>(t)->width;
     return 15;
 }
