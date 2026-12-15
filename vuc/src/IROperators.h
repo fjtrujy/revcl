@@ -7,7 +7,7 @@ struct Operator_Data
 {
     virtual void zzzzMakeRTTIWork() {}
     BinaryOperatorKind kind;
-    explicit Operator_Data(int operatorKind) : kind(static_cast<BinaryOperatorKind>(operatorKind))
+    explicit Operator_Data(BinaryOperatorKind operatorKind) : kind(operatorKind)
     {
     }
 };

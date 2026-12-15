@@ -7,7 +7,7 @@ struct Expr_Data
 {
     virtual void zzzzMakeRTTIWork() {}
     int kind;
-    explicit Expr_Data(int expressionKind) : kind(expressionKind)
+    explicit Expr_Data(ExprKind expressionKind) : kind(expressionKind)
     {
     }
 };

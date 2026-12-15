@@ -9,7 +9,7 @@ struct UnOperator_Data
     {
     }
     UnaryOperatorKind kind;
-    explicit UnOperator_Data(int operatorKind) : kind(static_cast<UnaryOperatorKind>(operatorKind))
+    explicit UnOperator_Data(UnaryOperatorKind operatorKind) : kind(operatorKind)
     {
     }
 };

@@ -8,7 +8,7 @@ struct Type_Data
     {
     }
     unsigned kind;
-    explicit Type_Data(unsigned typeKind) : kind(typeKind)
+    explicit Type_Data(TypeKind typeKind) : kind(typeKind)
     {
     }
 };
