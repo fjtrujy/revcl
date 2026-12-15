@@ -142,12 +142,12 @@ static inline __attribute__((always_inline)) const char *ChannelSuffix(const Typ
     suffix += MLTempString(type.flags & TypeComponentW ? "w" : "");
     return suffix.text;
 }
-static inline __attribute__((always_inline)) std::ostream &WriteInt(std::ostream &out, int n)
+static inline __attribute__((always_inline)) std::ostream &WriteInt(std::ostream &out, int value)
 {
     std::ios_base::fmtflags fmt = out.flags() & std::ios_base::basefield;
     if ((fmt & std::ios_base::oct) || (fmt & std::ios_base::hex))
-        return out << static_cast<unsigned long>(static_cast<unsigned int>(n));
-    return out << static_cast<long>(n);
+        return out << static_cast<unsigned long>(static_cast<unsigned int>(value));
+    return out << static_cast<long>(value);
 }
 inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out, Type type)
 {
@@ -171,19 +171,19 @@ static inline __attribute__((always_inline)) void WriteSymbols(ASTModule &obj,
     ASTModule *module = &obj;
     for (int i = 0; i < module->constants.Length(); ++i)
     {
-        ASTVarDecl *v = module->constants.At(i);
-        if (v)
-            switch (v->kind)
+        ASTVarDecl *variableDecl = module->constants.At(i);
+        if (variableDecl)
+            switch (variableDecl->kind)
             {
             case ASTDecl::Invalid:
                 break;
             case ASTDecl::Variable:
             {
                 {
-                    ScopedNode scope(v);
-                    out << "$" << v->name.c_str() << std::endl;
-                    out << v->type << std::endl;
-                    out << v->entry->registerName.c_str() << std::endl;
+                    ScopedNode scope(variableDecl);
+                    out << "$" << variableDecl->name.c_str() << std::endl;
+                    out << variableDecl->type << std::endl;
+                    out << variableDecl->entry->registerName.c_str() << std::endl;
                 }
                 break;
             }
@@ -191,22 +191,22 @@ static inline __attribute__((always_inline)) void WriteSymbols(ASTModule &obj,
     }
     for (int i = 0; i < module->functions.Length(); ++i)
     {
-        ASTDecl *const &d = module->functions.At(i);
-        if (d)
-            switch (d->kind)
+        ASTDecl *const &declaration = module->functions.At(i);
+        if (declaration)
+            switch (declaration->kind)
             {
             case ASTDecl::Invalid:
                 break;
             case ASTDecl::Function:
             {
-                ASTFunctionDecl *f = static_cast<ASTFunctionDecl *>(d);
+                ASTFunctionDecl *functionDecl = static_cast<ASTFunctionDecl *>(declaration);
                 {
-                    ScopedNode scope(f);
-                    out << f->signature->entry->name.c_str() << std::endl;
-                    out << f->signature->entry->returnType << std::endl;
-                    out << f->signature->entry->params.size() << std::endl;
-                    for (unsigned j = 0; j < f->signature->entry->params.size(); ++j)
-                        out << f->signature->entry->params[j] << std::endl;
+                    ScopedNode scope(functionDecl);
+                    out << functionDecl->signature->entry->name.c_str() << std::endl;
+                    out << functionDecl->signature->entry->returnType << std::endl;
+                    out << functionDecl->signature->entry->params.size() << std::endl;
+                    for (unsigned j = 0; j < functionDecl->signature->entry->params.size(); ++j)
+                        out << functionDecl->signature->entry->params[j] << std::endl;
                 }
                 break;
             }

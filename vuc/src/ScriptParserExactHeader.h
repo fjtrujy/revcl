@@ -13,9 +13,9 @@ extern int script_lex();
 extern void script_error(const char *);
 // glibc 2.3.2 inlined atoi/strtol through this ABI entry point.
 extern "C" long __strtol_internal(const char *, char **, int, int);
-static inline unsigned ParserArrayLength(const char *s)
+static inline unsigned ParserArrayLength(const char *text)
 {
-    return __strtol_internal(s, 0, 10, 0);
+    return __strtol_internal(text, 0, 10, 0);
 }
 #include "Type.h"
 
@@ -23,9 +23,9 @@ static inline unsigned ParserArrayLength(const char *s)
 #include "ASTNode.h"
 #include "AST.h"
 extern ASTModule *result;
-template <class T> static inline T *node(void *p)
+template <class T> static inline T *node(void *value)
 {
-    return static_cast<T *>(p);
+    return static_cast<T *>(value);
 }
 
 union ParserValue

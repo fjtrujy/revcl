@@ -9,7 +9,7 @@ unsigned MLHashFun<const char *>::Hash(const char *const &value)
     const char *first = value;
     const char *last = first + strlen(first);
     while (first < last) {
-        for (int n = 2; n >= 0; --n) {
+        for (int remainingRotations = 2; remainingRotations >= 0; --remainingRotations) {
             unsigned char bit = hash & 1;
             hash >>= 1;
             if (bit)

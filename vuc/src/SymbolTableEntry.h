@@ -11,12 +11,12 @@ struct SymbolTableEntry
     MLGameString name;
     std::vector<Type> params;
     MLGameString registerName;
-    SymbolTableEntry(const Type &t, const MLGameString &n)
-        : type(t), returnType(), name(n), registerName("", false)
+    SymbolTableEntry(const Type &valueType, const MLGameString &identifier)
+        : type(valueType), returnType(), name(identifier), registerName("", false)
     {
     }
-    SymbolTableEntry(const Type &t, const MLGameString &n, const std::vector<Type> &p)
-        : type(t), returnType(), name(n), params(p), registerName("", false)
+    SymbolTableEntry(const Type &valueType, const MLGameString &identifier, const std::vector<Type> &parameterTypes)
+        : type(valueType), returnType(), name(identifier), params(parameterTypes), registerName("", false)
     {
     }
 };

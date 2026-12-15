@@ -106,8 +106,8 @@ EmitCompare(const Register &target, Expr_Data *&leftArg, Expr_Data *&rightArg, I
     MLTempString branch(opcode);
     Expr_Data *left = leftArg;
     Expr_Data *right = rightArg;
-    Type_Data *t = VUC_OWN(new Float_Data(1));
-    Operator_Data *binaryOperator = VUC_OWN(new Sub_Data(t));
+    Type_Data *operandType = VUC_OWN(new Float_Data(1));
+    Operator_Data *binaryOperator = VUC_OWN(new Sub_Data(operandType));
     Expr_Data *diff = VUC_OWN(new BinOp_Data(binaryOperator, left, right));
     Assemble(Register(InstructionList::GenTmp("cmp"), IR::ChannelX), diff, out);
     MLGameString yes = InstructionList::GenLabel("CMP_TRUE");
@@ -159,8 +159,8 @@ IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr
         BinOp_Data *binaryExpr = static_cast<BinOp_Data *>(expr);
         if (binaryExpr->operation->kind == IR::OpAdd)
         {
-            Type_Data *t = static_cast<Add_Data *>(binaryExpr->operation)->type;
-            if (t->kind == IR::TypeFloat4)
+            Type_Data *operandType = static_cast<Add_Data *>(binaryExpr->operation)->type;
+            if (operandType->kind == IR::TypeFloat4)
             {
                 Expr_Data *acc = binaryExpr->left;
                 if (acc->kind == IR::ExprBinary)
@@ -176,7 +176,7 @@ IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr
                             {
                                 EmitAccumulator(target, static_cast<BinOp_Data *>(acc),
                                                 static_cast<BinOp_Data *>(mul),
-                                                static_cast<Float4_Data *>(t), out,
+                                                static_cast<Float4_Data *>(operandType), out,
                                                 "madd%s %s, %s, %s");
                                 return target;
                             }
@@ -192,8 +192,8 @@ IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr
         BinOp_Data *binaryExpr = static_cast<BinOp_Data *>(expr);
         if (binaryExpr->operation->kind == IR::OpSubtract)
         {
-            Type_Data *t = static_cast<Sub_Data *>(binaryExpr->operation)->type;
-            if (t->kind == IR::TypeFloat4)
+            Type_Data *operandType = static_cast<Sub_Data *>(binaryExpr->operation)->type;
+            if (operandType->kind == IR::TypeFloat4)
             {
                 Expr_Data *acc = binaryExpr->left;
                 if (acc->kind == IR::ExprBinary)
@@ -209,7 +209,7 @@ IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr
                             {
                                 EmitAccumulator(target, static_cast<BinOp_Data *>(acc),
                                                 static_cast<BinOp_Data *>(mul),
-                                                static_cast<Float4_Data *>(t), out,
+                                                static_cast<Float4_Data *>(operandType), out,
                                                 "msub%s %s, %s, %s");
                                 return target;
                             }

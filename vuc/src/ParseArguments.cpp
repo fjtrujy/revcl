@@ -20,13 +20,13 @@ int ParseArguments(int argc, char **argv)
     int i = 1;
     int options = 0;
     for (; i < argc; ++i) {
-        char *arg = argv[i];
-        if (arg[0] != '-' && arg[0] != '/') break;
-        if (__builtin_strcmp(arg + 1, "comments") == 0 || __builtin_strcmp(arg + 1, "c") == 0)
+        char *argument = argv[i];
+        if (argument[0] != '-' && argument[0] != '/') break;
+        if (__builtin_strcmp(argument + 1, "comments") == 0 || __builtin_strcmp(argument + 1, "c") == 0)
             addSourceComments = true;
-        else if (__builtin_strcmp(arg + 1, "reduce") == 0)
+        else if (__builtin_strcmp(argument + 1, "reduce") == 0)
             reduceConstantExpressions = true;
-        else if (__builtin_strcmp(arg + 1, "nowarnings") == 0 || __builtin_strcmp(arg + 1, "nw") == 0)
+        else if (__builtin_strcmp(argument + 1, "nowarnings") == 0 || __builtin_strcmp(argument + 1, "nw") == 0)
             noWarnings = true;
         else {
             error = true;

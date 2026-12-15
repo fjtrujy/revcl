@@ -99,9 +99,9 @@ MLGameString InstructionList::GenTmp(const char *name)
 
 void InstructionList::Print(std::ostream &output)
 {
-    for (std::vector<Instruction *>::iterator it = instructions_.begin();
-         it != instructions_.end(); ++it)
-        output << (*it)->ToString() << std::endl;
+    for (std::vector<Instruction *>::iterator instruction = instructions_.begin();
+         instruction != instructions_.end(); ++instruction)
+        output << (*instruction)->ToString() << std::endl;
 }
 
 const char *Instruction::ToString()

@@ -43,8 +43,8 @@ bool ListFile::WriteToFile(const char *path)
 {
     std::ofstream output(path);
     if (!output) return false;
-    int n=lines_.size();
-    for (int i=0;i<n;++i) {
+    int lineCount=lines_.size();
+    for (int i=0;i<lineCount;++i) {
         output << i << ":\t" << lines_[i].c_str() << std::endl;
     }
     return true;

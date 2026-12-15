@@ -145,10 +145,10 @@ IR::Register AssembleExprReg(const IR::Register &target, IR::Expr_Data *expr, In
     if (expr->kind == IR::ExprUnary &&
         static_cast<UnOp_Data *>(expr)->operation->kind == IR::UnaryFloat4Cast)
     {
-        Expr_Data *arg = static_cast<UnOp_Data *>(expr)->expr;
-        if (arg->kind == IR::ExprConstant)
+        Expr_Data *operand = static_cast<UnOp_Data *>(expr)->expr;
+        if (operand->kind == IR::ExprConstant)
         {
-            Expr_Data *literal = static_cast<ConstExpr_Data *>(arg)->expr;
+            Expr_Data *literal = static_cast<ConstExpr_Data *>(operand)->expr;
             if (__builtin_expect((literal->kind == IR::ExprLiteral), 0))
             {
                 const MLGameString &name = MLGameString("0.000000e+00", false);
@@ -164,10 +164,10 @@ IR::Register AssembleExprReg(const IR::Register &target, IR::Expr_Data *expr, In
     if (expr->kind == IR::ExprUnary &&
         static_cast<UnOp_Data *>(expr)->operation->kind == IR::UnaryFloat4Cast)
     {
-        Expr_Data *arg = static_cast<UnOp_Data *>(expr)->expr;
-        if (arg->kind == IR::ExprConstant)
+        Expr_Data *operand = static_cast<UnOp_Data *>(expr)->expr;
+        if (operand->kind == IR::ExprConstant)
         {
-            Expr_Data *literal = static_cast<ConstExpr_Data *>(arg)->expr;
+            Expr_Data *literal = static_cast<ConstExpr_Data *>(operand)->expr;
             if (literal->kind == IR::ExprLiteral)
             {
                 const MLGameString &name = MLGameString("0.000000e+000", false);
@@ -445,8 +445,8 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         UnOp_Data *unaryExpr = static_cast<UnOp_Data *>(expr);
         Operator_Data *binaryOperator = Sub(Int());
         const MLGameString &zero = MLGameString("vi00", false);
-        Expr_Data *z = Reg(zero, Int());
-        Expr_Data *neg = Binary(binaryOperator, z, unaryExpr->expr);
+        Expr_Data *zeroExpr = Reg(zero, Int());
+        Expr_Data *neg = Binary(binaryOperator, zeroExpr, unaryExpr->expr);
         return Assemble(target, neg, out);
     }
     if (expr->kind == IR::ExprUnary &&
@@ -558,24 +558,24 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
                                  binaryExpr->left, out);
         Register right = Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone),
                                   binaryExpr->right, out);
-        const char *op = "";
+        const char *mnemonic = "";
         if (binaryExpr->operation->kind == IR::OpEqual)
-            op = "_const_bool_rel EQ, ";
+            mnemonic = "_const_bool_rel EQ, ";
         else if (binaryExpr->operation->kind == IR::OpNotEqual)
-            op = "_const_bool_rel NE, ";
+            mnemonic = "_const_bool_rel NE, ";
         else if (binaryExpr->operation->kind == IR::OpGreater)
-            op = "_const_bool_rel GT, ";
+            mnemonic = "_const_bool_rel GT, ";
         else if (binaryExpr->operation->kind == IR::OpLess)
-            op = "_const_bool_rel LT, ";
+            mnemonic = "_const_bool_rel LT, ";
         else if (binaryExpr->operation->kind == IR::OpGreaterEqual)
-            op = "_const_bool_rel GE, ";
+            mnemonic = "_const_bool_rel GE, ";
         else if (binaryExpr->operation->kind == IR::OpLessEqual)
-            op = "_const_bool_rel LE, ";
+            mnemonic = "_const_bool_rel LE, ";
         else if (binaryExpr->operation->kind == IR::OpLogicalAnd)
-            op = "_const_bool_and";
+            mnemonic = "_const_bool_and";
         else if (binaryExpr->operation->kind == IR::OpLogicalOr)
-            op = "_const_bool_or";
-        out.Add("%s %s, %s, %s", op, target.name.c_str(), left.name.c_str(), right.name.c_str());
+            mnemonic = "_const_bool_or";
+        out.Add("%s %s, %s, %s", mnemonic, target.name.c_str(), left.name.c_str(), right.name.c_str());
         goto return_target;
     }
     if (expr->kind == IR::ExprRegister &&
@@ -627,10 +627,10 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
     if (expr->kind == IR::ExprCall)
     {
         FunCall_Data *functionCall = static_cast<FunCall_Data *>(expr);
-        const MLGameString &n = functionCall->name;
+        const MLGameString &calleeName = functionCall->name;
         ASTNodeList<Expr_Data *> &args = functionCall->args;
         const FunCallInfo &info = functionCall->info;
-        return AssembleFunCall(info, target, n, args, out);
+        return AssembleFunCall(info, target, calleeName, args, out);
     }
 return_target:
     return target;
@@ -1011,9 +1011,9 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
         else if (assignment->left->kind == IR::ExprConstant &&
                  static_cast<ConstExpr_Data *>(assignment->left)->expr->kind == IR::ExprLiteral)
         {
-            Literal_Data *l =
+            Literal_Data *literalExpr =
                 static_cast<Literal_Data *>(static_cast<ConstExpr_Data *>(assignment->left)->expr);
-            const MLGameString &literal = l->value;
+            const MLGameString &literal = literalExpr->value;
             const char *valueText =
                 Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone),
                          assignment->right, out)

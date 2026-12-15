@@ -32,8 +32,8 @@ static int wordPosition;
 static const char *GetNextWord(const char *input)
 {
     for (;;) {
-        char c = *input;
-        switch (c) {
+        char character = *input;
+        switch (character) {
         case '\t': case '\n': case ' ':
             break;
         case '\0':
@@ -47,14 +47,14 @@ start:
     wordPosition = currentPosition;
     char *dest = word;
     for (;;) {
-        char c = *input;
-        switch (c) {
+        char character = *input;
+        switch (character) {
         case '\0': case '\t': case ' ': case ',': case '.': case '[':
             goto done;
         default:
             break;
         }
-        *dest = c;
+        *dest = character;
         ++currentPosition;
         ++input;
         ++dest;
@@ -64,55 +64,55 @@ done:
     return input;
 }
 
-static inline __attribute__((always_inline)) const char *SkipSpace(const char *p) {
+static inline __attribute__((always_inline)) const char *SkipSpace(const char *input) {
     for (;;) {
-        char c = *p;
-        switch (c) {
+        char character = *input;
+        switch (character) {
         case '\t': case '\n': case ' ': break;
-        case '\0': default: return p;
+        case '\0': default: return input;
         }
-        ++currentPosition; ++p;
+        ++currentPosition; ++input;
     }
 }
-static inline __attribute__((always_inline)) const char *GetNextLine(const char *p) {
-    p = SkipSpace(p);
+static inline __attribute__((always_inline)) const char *GetNextLine(const char *input) {
+    input = SkipSpace(input);
     linePosition = currentPosition;
     char *dest = line;
     for (;;) {
-        char c = *p;
-        switch (c) {
+        char character = *input;
+        switch (character) {
         case '\0': case '\n': goto done;
         default: break;
         }
-        *dest = c; ++currentPosition; ++p; ++dest;
+        *dest = character; ++currentPosition; ++input; ++dest;
     }
 done:
-    *dest = 0; return p;
+    *dest = 0; return input;
 }
-static inline __attribute__((always_inline)) const char *SkipMnemonic(const char *p) {
+static inline __attribute__((always_inline)) const char *SkipMnemonic(const char *input) {
     currentPosition = linePosition;
     goto test;
     for (;;) {
-        ++currentPosition; ++p;
+        ++currentPosition; ++input;
     test:
-        char c = *p;
-        switch (c) {
+        char character = *input;
+        switch (character) {
         case '\0': case '\t': case ' ': goto done;
         default: break;
         }
     }
 done:
     ++currentPosition;
-    return p + 1;
+    return input + 1;
 }
-static inline __attribute__((always_inline)) const char *SkipDelimiters(const char *p) {
+static inline __attribute__((always_inline)) const char *SkipDelimiters(const char *input) {
     for (;;) {
-        char c = *p;
-        switch (c) {
+        char character = *input;
+        switch (character) {
         case ',': case '[': break;
-        default: return p;
+        default: return input;
         }
-        ++currentPosition; ++p;
+        ++currentPosition; ++input;
     }
 }
 static inline __attribute__((always_inline)) void BindWord(ASTAsmStmt *stmt, SymbolTable &symbols) {
@@ -164,8 +164,8 @@ void BindInlineAsm(ASTAsmStmt *stmt, SymbolTable &symbols) {
 static inline const char *SkipWhitespace(const char *input)
 {
     for (;;) {
-        char c = *input;
-        switch (c) {
+        char character = *input;
+        switch (character) {
         case '\t': case '\n': case ' ': break;
         case '\0': default: goto done;
         }
@@ -175,16 +175,16 @@ static inline const char *SkipWhitespace(const char *input)
 done:
     return input;
 }
-static inline const char *GetNextLineGen(const char *p) {
-    p = SkipWhitespace(p);
+static inline const char *GetNextLineGen(const char *input) {
+    input = SkipWhitespace(input);
     linePosition = currentPosition;
     char *dest = line;
     for (;;) {
-        char c = *p;
-        if (c == 0 || c == '\n') break;
-        *dest = c; ++currentPosition; ++p; ++dest;
+        char character = *input;
+        if (character == 0 || character == '\n') break;
+        *dest = character; ++currentPosition; ++input; ++dest;
     }
-    *dest = 0; return p;
+    *dest = 0; return input;
 }
 void GenInlineAsm(MLGameString &source, std::vector<AsmVariable> &vars,
                   InstructionList &instructions)
@@ -194,9 +194,9 @@ void GenInlineAsm(MLGameString &source, std::vector<AsmVariable> &vars,
         const char *text = source.c_str();
         char *dest = buffer;
         int previous = 0;
-        for (std::vector<AsmVariable>::iterator it = vars.begin();
-             it != vars.end(); ++it) {
-            AsmVariable &var = *it;
+        for (std::vector<AsmVariable>::iterator variable = vars.begin();
+             variable != vars.end(); ++variable) {
+            AsmVariable &var = *variable;
             std::memcpy(dest, text + previous, var.offset - previous);
             dest += var.offset - previous;
             const char *reg = var.symbol->registerName.c_str();
