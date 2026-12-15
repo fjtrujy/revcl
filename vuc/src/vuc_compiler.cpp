@@ -67,6 +67,9 @@ int ParseFile()
     {
         std::cout << "File '" << inputFileName << "' could not be opened." << std::endl;
         currFileName = (char *)"";
+#ifdef REVCL_VUC_NATIVE_ABI
+        error = true;
+#endif
         return 0;
     }
     script_debug = 0;
@@ -97,6 +100,9 @@ int ParseFile()
     if (exportModule)
     {
         ExportSymbols(result);
+#ifdef REVCL_VUC_NATIVE_ABI
+        if (error) return 0;
+#endif
         char *extension = std::strrchr(outputFileName, '.');
         if (extension)
             __builtin_strcpy(extension, ".i");
@@ -228,9 +234,20 @@ void ExportSymbols(ASTModule *module)
     std::ofstream out(fileName, std::ios::out | std::ios::trunc);
     if (out.is_open())
         WriteSymbols(*module, &out);
+#ifdef REVCL_VUC_NATIVE_ABI
+    out.close();
+    if (!out) {
+        error = true;
+        std::cout << "Error: Unable to write module export file." << std::endl;
+    }
+#endif
 }
 // Byte-exact VUC original entry point status flow.
+#ifdef REVCL_VUC_NATIVE_ABI
+extern int ParseArguments(int argc, char **argv);
+#else
 extern bool ParseArguments(int argc, char **argv);
+#endif
 extern int ParseFile();
 extern bool error;
 int main(int argc, char **argv)

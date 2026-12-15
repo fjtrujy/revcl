@@ -3,6 +3,10 @@
 #include <cassert>
 #include <cstdarg>
 #include <new>
+#ifdef REVCL_VUC_NATIVE_ABI
+#include <vector>
+#include <stdexcept>
+#endif
 
 #include "MLHashFunGameString.h"
 
@@ -142,14 +146,14 @@ char *MLTempStringData::VFormatString(const char *format, char *arguments)
     va_copy(copy, args);
     int length = vsnprintf(0, 0, format, copy);
     va_end(copy);
-    if (length < 0 || length >= Max())
-        throw std::bad_alloc();
-    char *start = Reserve(length + 1);
+    if (length < 0) throw std::runtime_error("Unable to format temporary string");
+    std::vector<char> formatted(static_cast<std::size_t>(length) + 1);
     va_copy(copy, args);
-    vsnprintf(start, length + 1, format, copy);
+    vsnprintf(&formatted[0], formatted.size(), format, copy);
     va_end(copy);
-    used_ += length + 1;
-    return start;
+    // Native consumers treat temporary string text as read-only. Interned
+    // storage is stable even while subsequent format calls allocate strings.
+    return const_cast<char *>(MLGameString(&formatted[0], false).c_str());
 #else
     int strLen = strlen(format);
     char *start = Reserve(strLen + 1);

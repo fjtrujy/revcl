@@ -4,6 +4,9 @@
 // Symbol binding, stream reader, globals and template instantiations.
 #ifdef REVCL_VUC_NATIVE_ABI
 #include <cstring>
+#include <string>
+#include <cerrno>
+#include <climits>
 #endif
 #include <fstream>
 #include <iostream>
@@ -28,6 +31,16 @@ inline std::istream &operator>>(std::istream &input, Type &type)
     // Original static-local symbol spelling is retained for ELF identity.
     static const char *tn[] = {"error", "int", "bool", "float", "float4", "function", "void"};
     Type temporary(ASTTypeError, Type::FromBinding);
+#ifdef REVCL_VUC_NATIVE_ABI
+    std::string typeText;
+    type = temporary;
+    if (!(input >> typeText)) return input;
+    if (typeText == "const") {
+        type.isConstant = 1;
+        if (!(input >> typeText)) return input;
+    }
+    const char *text = typeText.c_str();
+#else
     char text[1024];
     type = temporary;
     input >> text;
@@ -36,11 +49,36 @@ inline std::istream &operator>>(std::istream &input, Type &type)
         type.isConstant = 1;
         input >> text;
     }
+#endif
     for (unsigned i = 0; i <= ASTTypeVoid; ++i)
         if (std::strstr(text, tn[i]))
             type.flags = i;
     if (type.flags == ASTTypeFloat4)
         type.flags = TypeFloat4WithComponents;
+#ifdef REVCL_VUC_NATIVE_ABI
+    if (type.flags == ASTTypeError) {
+        input.setstate(std::ios::failbit);
+        return input;
+    }
+    const char *left = std::strchr(text, '[');
+    if (left) {
+        const char *right = std::strchr(left + 1, ']');
+        if (!right) { input.setstate(std::ios::failbit); return input; }
+        unsigned long length = 0;
+        if (right != left + 1) {
+            char *end = 0;
+            errno = 0;
+            length = std::strtoul(left + 1, &end, 10);
+            if (left[1] < '0' || left[1] > '9' || end != right || errno == ERANGE || length > UINT_MAX) {
+                input.setstate(std::ios::failbit);
+                return input;
+            }
+        }
+        type.flags |= TypeArrayFlag;
+        type.arrayLength = static_cast<unsigned>(length);
+        type.unsizedArray = type.arrayLength == 0;
+    }
+#else
     char *left = std::strchr(text, '[');
     if (left)
     {
@@ -51,6 +89,7 @@ inline std::istream &operator>>(std::istream &input, Type &type)
         if (type.arrayLength == 0)
             type.unsizedArray = 1;
     }
+#endif
     type.isParameter = 1;
     if (std::strstr(text, "const"))
         type.isConstant = 0;
@@ -415,6 +454,40 @@ void Bind(MLGameString &name, SymbolTable &symbols)
             return;
         }
     }
+#ifdef REVCL_VUC_NATIVE_ABI
+    std::string token;
+    while (input >> token) {
+        if (token[0] == '$') {
+            Type type(ASTTypeError, Type::FromBinding);
+            std::string reg;
+            if (token.size() == 1 || !(input >> type >> reg)) goto malformed;
+            type.isParameter = false;
+            MLGameString identifier(token.c_str()+1, false);
+            SymbolTableEntry *entry = VUC_OWN(new SymbolTableEntry(Type(type), identifier));
+            entry->registerName = MLGameString(reg.c_str(), false);
+            symbols.Enter(identifier, entry);
+        } else {
+            Type result(ASTTypeError, Type::FromBinding);
+            std::vector<Type> params;
+            int count = 0;
+            if (!(input >> result >> count) || count < 0) goto malformed;
+            for (int index=0; index<count; ++index) {
+                Type type(ASTTypeError, Type::FromBinding);
+                if (!(input >> type)) goto malformed;
+                params.push_back(type);
+            }
+            MLGameString identifier(token.c_str(), false);
+            SymbolTableEntry *entry = VUC_OWN(new SymbolTableEntry(
+                Type(ASTTypeFunction, Type::FromBinding), identifier, params));
+            entry->returnType = Type(result);
+            symbols.Enter(identifier, entry);
+        }
+    }
+    if (input.eof() && !input.bad()) return;
+malformed:
+    error = true;
+    std::cout << "Error: Invalid module '" << name.c_str() << "'." << std::endl;
+#else
     char token[1024];
     while (!input.eof())
     {
@@ -450,6 +523,7 @@ void Bind(MLGameString &name, SymbolTable &symbols)
             symbols.Enter(MLGameString(token, false), entry);
         }
     }
+#endif
 }
 void AddFloat4Members(SymbolTable &table)
 {

@@ -54,9 +54,29 @@ int ParseArguments(int argc, char **argv)
             return 0;
         }
         std::strcpy(outputFileName, destination);
+#ifdef REVCL_VUC_NATIVE_ABI
+        if (std::strcmp(inputFileName, outputFileName) == 0) {
+            error = true;
+            std::cout << "Error: Input and output file the same.\n";
+            return 0;
+        }
+#endif
     } else {
         std::strcpy(outputFileName, argv[options + 1]);
         char *ext = std::strrchr(outputFileName, '.');
+#ifdef REVCL_VUC_NATIVE_ABI
+        // A dot in a directory name is not the source file extension.
+        const char *separator = std::strrchr(outputFileName, '/');
+        const char *backslash = std::strrchr(outputFileName, '\\');
+        if (backslash && (!separator || backslash > separator)) separator=backslash;
+        if (ext && separator && ext < separator) ext=0;
+        const std::size_t stemLength = ext ? ext - outputFileName : std::strlen(outputFileName);
+        if (stemLength + sizeof(".vcl") > sizeof(outputFileName)) {
+            error = true;
+            std::cout << "Error: Output file name too long.\n";
+            return 0;
+        }
+#endif
         if (ext) __builtin_strcpy(ext, ".vcl");
         else __builtin_strcpy(outputFileName + __builtin_strlen(outputFileName), ".vcl");
         if (std::strcmp(inputFileName, outputFileName) == 0) {

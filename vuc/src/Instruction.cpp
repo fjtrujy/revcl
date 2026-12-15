@@ -9,6 +9,20 @@
 #include <cstdarg>
 #include "MLGameString.h"
 #ifdef REVCL_VUC_NATIVE_ABI
+#include <stdexcept>
+static MLGameString FormatInstruction(const char *format, va_list arguments)
+{
+    va_list copy;
+    va_copy(copy, arguments);
+    const int length = vsnprintf(0, 0, format, copy);
+    va_end(copy);
+    if (length < 0) throw std::runtime_error("Unable to format instruction");
+    std::vector<char> line(static_cast<std::size_t>(length) + 1);
+    vsnprintf(&line[0], line.size(), format, arguments);
+    return MLGameString(&line[0], false);
+}
+#endif
+#ifdef REVCL_VUC_NATIVE_ABI
 static const std::size_t arenaHeader = sizeof(void *) * 2;
 #else
 static const std::size_t arenaHeader = 4;
@@ -41,24 +55,44 @@ void InstructionList::Add(Instruction *instruction)
 
 void InstructionList::Add(const char *format, ...)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    va_list arguments;
+    va_start(arguments, format);
+    MLGameString text;
+    try { text = FormatInstruction(format, arguments); }
+    catch (...) { va_end(arguments); throw; }
+    va_end(arguments);
+    Instruction *instruction = new Instruction(text);
+#else
     char line[1024];
     va_list arguments;
     va_start(arguments, format);
     vsprintf(line, format, arguments);
     va_end(arguments);
     Instruction *instruction = new Instruction(MLGameString(line, false));
+#endif
     instruction->kind = InstructionText;
     Add(instruction);
 }
 
 void InstructionList::AddB(const char *format, ...)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    va_list arguments;
+    va_start(arguments, format);
+    MLGameString text;
+    try { text = FormatInstruction(format, arguments); }
+    catch (...) { va_end(arguments); throw; }
+    va_end(arguments);
+    Instruction *instruction = new Instruction(text);
+#else
     char line[1024];
     va_list arguments;
     va_start(arguments, format);
     vsprintf(line, format, arguments);
     va_end(arguments);
     Instruction *instruction = new Instruction(MLGameString(line, false));
+#endif
     instruction->kind = InstructionBranch;
     Add(instruction);
 }

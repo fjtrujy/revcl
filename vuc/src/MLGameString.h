@@ -23,6 +23,13 @@ struct MLTempString {
     MLTempString operator+(const MLTempString &other);
 };
 
+// Source names and imported register names are text, not format strings.
+#ifdef REVCL_VUC_NATIVE_ABI
+#define VUC_TEMP_LITERAL(value) MLTempString("%s", value)
+#else
+#define VUC_TEMP_LITERAL(value) MLTempString(value)
+#endif
+
 template <class T> class MLHashFun;
 
 template <> class MLHashFun<const char *> {

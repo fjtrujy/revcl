@@ -380,11 +380,11 @@ static IR::Register AssembleFunCall(const IR::FunCallInfo &info, const IR::Regis
     MLTempString call("%s%s", function.c_str(), " ");
     if (info.registerReturn)
     {
-        call += MLTempString(target.name.c_str());
+        call += VUC_TEMP_LITERAL(target.name.c_str());
         call += MLTempString(" ");
     }
     for (int i = 0; i < registers.length; ++i)
-        call += MLTempString(registers[i].name.c_str()) + MLTempString(" ");
+        call += VUC_TEMP_LITERAL(registers[i].name.c_str()) + MLTempString(" ");
     instructions.Add(call.text);
     return target;
 }
@@ -1038,6 +1038,10 @@ AssembleDoCondition(IR::Expr_Data *const &expr, InstructionList &out)
 }
 static void Assemble(IR::Stmt_Data *stmt, InstructionList &out)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    // Translation represents an empty block as a null statement.
+    if (!stmt) return;
+#endif
     using namespace IR;
     if (stmt->kind == IR::StmtIf)
     {

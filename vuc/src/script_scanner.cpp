@@ -9,6 +9,10 @@ extern const char *script_lval;
 static void yy_flex_free(void *);
 extern char asmBuffer[65536];
 extern int asmBufferIndex;
+#ifdef REVCL_VUC_NATIVE_ABI
+extern int script_line;
+extern void script_error(const char *);
+#endif
 
 struct yy_buffer_state {
     std::istream *yy_input_file;
@@ -255,6 +259,32 @@ yy_do_action:
         case 49: return 0x114;
         case 50: return 0x114;
         case 51: {
+#ifdef REVCL_VUC_NATIVE_ABI
+            int character;
+            asmBufferIndex=0;
+            asmBuffer[0]=0;
+            while ((character=yyinput())>0 && character!='{')
+                if (character=='\n') ++yylineno;
+            if (character=='{') {
+                while ((character=yyinput())>0 && character!='}') {
+                    if (character=='\n') ++yylineno;
+                    if (asmBufferIndex >= static_cast<int>(sizeof asmBuffer)-1) {
+                        script_line=yylineno;
+                        script_error("Inline assembly block exceeds 65535 bytes");
+                        asmBuffer[asmBufferIndex]=0;
+                        return 0;
+                    }
+                    asmBuffer[asmBufferIndex++]=character;
+                }
+            }
+            asmBuffer[asmBufferIndex]=0;
+            if (character!='}') {
+                script_line=yylineno;
+                script_error("Unterminated inline assembly block");
+                return 0;
+            }
+            return 0x120;
+#else
             int c;
             while ((c=yyinput())!=0) {
                 if (c=='\n') ++yylineno;
@@ -272,6 +302,7 @@ yy_do_action:
                 }
             }
             return 0x120;
+#endif
         }
         case 52: {
             const char *text=yytext;
@@ -296,8 +327,31 @@ yy_do_action:
         case 56: ++yylineno; break;
         case 57: break;
         case 58: break;
-        case 59: while (yyinput()!='\n') {} ++yylineno; break;
+        case 59:
+#ifdef REVCL_VUC_NATIVE_ABI
+            { int character; while ((character=yyinput())>0 && character!='\n') {} if (character=='\n') ++yylineno; }
+#else
+            while (yyinput()!='\n') {} ++yylineno;
+#endif
+            break;
         case 60: {
+#ifdef REVCL_VUC_NATIVE_ABI
+            int depth=1;
+            int previous=0;
+            int character;
+            while ((character=yyinput())>0) {
+                if (character=='\n') ++yylineno;
+                if (previous=='/' && character=='*') { ++depth; previous=0; }
+                else if (previous=='*' && character=='/') { if (--depth==0) break; previous=0; }
+                else previous=character;
+            }
+            if (depth) {
+                script_line=yylineno;
+                script_error("Unterminated nested comment");
+                return 0;
+            }
+            break;
+#else
             int depth=1;
             int c;
             while ((c=yyinput())!=0) {
@@ -316,6 +370,7 @@ yy_do_action:
                 }
             }
             break;
+#endif
         }
         case 61: return 0x118;
         case 62: LexerOutput(yytext,yyleng); break;
@@ -408,6 +463,15 @@ void yyFlexLexer::switch_streams(std::istream *new_in, std::ostream *new_out)
 
 int yyFlexLexer::LexerInput(char *buf, int max_size)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    // Files are not interactive terminals. Read a full chunk instead of
+    // repeatedly moving the entire matched token for each input byte.
+    if (yyin->bad()) return -1;
+    if (yyin->eof() || yyin->fail()) return 0;
+    yyin->read(buf, max_size);
+    if (yyin->bad()) return -1;
+    return static_cast<int>(yyin->gcount());
+#else
     if (yyin->eof() || yyin->fail())
         return 0;
     yyin->get(buf[0]);
@@ -417,6 +481,7 @@ int yyFlexLexer::LexerInput(char *buf, int max_size)
         return -1;
     else
         return 1;
+#endif
 }
 
 void yyFlexLexer::LexerOutput(const char *buf, int size)

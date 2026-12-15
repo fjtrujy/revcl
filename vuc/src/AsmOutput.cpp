@@ -28,6 +28,18 @@ void AsmOutput_WriteEpilogue(std::ofstream &out)
 
 char *AlignString(const char *text, int alignment)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    static std::vector<char> formatted;
+    // Retain the original first-space alignment, without a fixed line limit.
+    std::string result(text);
+    std::string::size_type space = result.find(' ');
+    if (space != std::string::npos && alignment > 0 &&
+        space < static_cast<std::string::size_type>(alignment))
+        result.insert(space, static_cast<std::string::size_type>(alignment) - space, ' ');
+    formatted.assign(result.begin(), result.end());
+    formatted.push_back(0);
+    return &formatted[0];
+#else
     static char formatted[256];
     strcpy(formatted, text);
     char *space = strchr(formatted, ' ');
@@ -42,6 +54,7 @@ char *AlignString(const char *text, int alignment)
         }
     }
     return formatted;
+#endif
 }
 
 
@@ -108,7 +121,15 @@ static inline bool IsWriteProtected(const char *filename)
 bool AsmOutput_Emit(InstructionList &list)
 {
     ListFile source;
+#ifdef REVCL_VUC_NATIVE_ABI
+    if (addSourceComments && !source.Generate(inputFileName)) {
+        error=true;
+        std::cout << "Error: Unable to read source comments.\n";
+        return false;
+    }
+#else
     if (addSourceComments) source.Generate(inputFileName);
+#endif
     if(IsWriteProtected(outputFileName)) {
         std::cout << "warning: the file '" << outputFileName
                   << "' contains comment tag 'write-protected' (on first line) and is not written to.\n";
@@ -137,5 +158,13 @@ bool AsmOutput_Emit(InstructionList &list)
         out << "\nVUC_BEGIN:\n  _main vi00\nVUC_END:\n";
         out << "\n--exit\n--endexit\n";
     }
+#ifdef REVCL_VUC_NATIVE_ABI
+    out.close();
+    if (!out) {
+        error=true;
+        std::cout << "Error: Unable to write output file.\n";
+        return false;
+    }
+#endif
     return true;
 }

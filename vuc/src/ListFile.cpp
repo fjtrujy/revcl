@@ -12,12 +12,20 @@ bool ListFile::Generate(const char *filename)
 {
     std::ifstream input(filename);
     if (input.fail()) return false;
+#ifdef REVCL_VUC_NATIVE_ABI
+    std::string text;
+    while (std::getline(input, text)) lines_.push_back(text);
+    if (input.bad() || !input.eof()) return false;
+    // PrintLine uses an exclusive upper bound for the trailing sentinel.
+    lines_.push_back(std::string());
+#else
     while (!input.eof()) {
         char line[256] = "";
         input.getline(line, sizeof(line), '\n');
         std::string text(line);
         lines_.push_back(text);
     }
+#endif
     return true;
 }
 

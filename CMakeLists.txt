@@ -91,6 +91,19 @@ if(NOT REVCL_HISTORICAL)
         -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVuc${scenario}.cmake")
       set_tests_properties("vuc-${scenario_name}" PROPERTIES TIMEOUT 60)
     endforeach()
+    foreach(_name identifier_240 identifier_260 identifier_1020 identifier_1100 identifier_9000
+                  asm_long_line asm_many_lines asm_components asm_limit_65535 asm_limit_65536
+                  asm_unclosed asm_missing_brace comment_long comment_eof comment_nested
+                  comment_unterminated comment_no_newline module_bad_count module_negative_count
+                  module_truncated module_missing_bracket module_bad_type module_long_token
+                  index_divide_zero index_valid empty_loop empty_if missing_source output_directory
+                  export_directory filename_directory_dot filename_251 filename_252)
+      add_test(NAME "vuc-robustness-${_name}" COMMAND "${CMAKE_COMMAND}"
+        "-DREVCL_BINARY=$<TARGET_FILE:vuc>"
+        "-DREVCL_OUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}/vuc-fixture-results" "-DREVCL_CASE=${_name}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVucRobustness.cmake")
+      set_tests_properties("vuc-robustness-${_name}" PROPERTIES TIMEOUT 20)
+    endforeach()
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
       "${CMAKE_CURRENT_SOURCE_DIR}/vuc/tests/fixtures/output.sha256")
     file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/vuc/tests/fixtures/output.sha256" _vuc_fixture_hashes)

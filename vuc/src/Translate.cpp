@@ -310,7 +310,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             ScopedNode scope(node);
             ASTFunCallStmt *callStatement = static_cast<ASTFunCallStmt *>(node);
             MLGameString name(MLTempString("_") +
-                              MLTempString(callStatement->call->callee->entry->name.c_str()));
+                              VUC_TEMP_LITERAL(callStatement->call->callee->entry->name.c_str()));
             ASTNodeList<Expr_Data *> args = Translate(callStatement->call->args);
             FunCallInfo info = TranslateCallInfo(callStatement->call);
             return MakeFunCallStmt(callStatement->line, name, args, info);
@@ -459,7 +459,7 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
             ScopedNode scope(node);
             ASTFunCallExpr *callExpr = static_cast<ASTFunCallExpr *>(node);
             MLGameString name(MLTempString("_") +
-                              MLTempString(callExpr->call->callee->entry->name.c_str()));
+                              VUC_TEMP_LITERAL(callExpr->call->callee->entry->name.c_str()));
             ASTNodeList<Expr_Data *> args = Translate(callExpr->call->args);
             FunCallInfo info = TranslateCallInfo(callExpr->call);
             return VUC_OWN(new FunCall_Data(name, args, info));
@@ -471,7 +471,7 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
 static inline MLGameString PrepareRegister(ASTVarDecl *decl, MLGameString name)
 {
     return decl->entry->GetType().isParameter
-               ? MLGameString(MLTempString("\\") + MLTempString(name.c_str()))
+               ? MLGameString(MLTempString("\\") + VUC_TEMP_LITERAL(name.c_str()))
                : name;
 }
 
@@ -565,7 +565,7 @@ IR::Stmt_Data *Translate(ASTDecl *node)
             MLGameString *reg = &entry->registerName;
             entry->registerName =
                 entry->GetType().isParameter
-                    ? MLGameString(MLTempString("\\") + MLTempString(reg->c_str()))
+                    ? MLGameString(MLTempString("\\") + VUC_TEMP_LITERAL(reg->c_str()))
                     : *reg;
             if (__builtin_expect(decl->initializer != 0, 0))
                 return Translate(decl->initializer);
@@ -614,7 +614,7 @@ static inline __attribute__((always_inline)) MLGameString FragmentRegister(MLGam
                                                                            Type type)
 {
     if (type.isParameter)
-        return MLGameString(MLTempString("\\") + MLTempString(name.c_str()));
+        return MLGameString(MLTempString("\\") + VUC_TEMP_LITERAL(name.c_str()));
     return name;
 }
 static inline __attribute__((always_inline)) ASTNodeList<MLGameString>
@@ -632,7 +632,7 @@ ParameterNames(ASTNodeList<ASTVarDecl *> &decls)
             MLGameString &name = parameterEntry->registerName;
             Type type = parameterEntry->type;
             parameterEntry->registerName =
-                type.isParameter ? MLGameString(MLTempString("\\") + MLTempString(name.c_str()))
+                type.isParameter ? MLGameString(MLTempString("\\") + VUC_TEMP_LITERAL(name.c_str()))
                                  : name;
         } while (++i < decls.Size());
     return args;
@@ -689,13 +689,13 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
                 MLGameString &name = resultEntry->registerName;
                 Type type = resultEntry->type;
                 resultEntry->registerName =
-                    type.isParameter ? MLGameString(MLTempString("\\") + MLTempString(name.c_str()))
+                    type.isParameter ? MLGameString(MLTempString("\\") + VUC_TEMP_LITERAL(name.c_str()))
                                      : name;
             }
             ASTNodeList<MLGameString> args = ParameterNames(functionDecl->signature->parameters);
             params += args;
             const MLGameString &functionName = functionDecl->signature->name;
-            MLGameString name(MLTempString("_") + MLTempString(functionName.c_str()));
+            MLGameString name(MLTempString("_") + VUC_TEMP_LITERAL(functionName.c_str()));
             Stmt_Data *body = Translate(functionDecl->body);
             FragFunction_Data *result = VUC_OWN(new FragFunction_Data(name, params, body, exit));
             return result;

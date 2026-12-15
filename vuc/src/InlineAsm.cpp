@@ -3,6 +3,9 @@
 #include <iostream>
 #include <vector>
 #include <cstring>
+#ifdef REVCL_VUC_NATIVE_ABI
+#include <string>
+#endif
 #include "MLGameString.h"
 
 // SymbolTableEntry's register name follows two Type records, the source
@@ -143,6 +146,37 @@ static inline int VariableLength(const char *input)
 }
 
 void BindInlineAsm(ASTAsmStmt *stmt, SymbolTable &symbols) {
+#ifdef REVCL_VUC_NATIVE_ABI
+    const std::string source(stmt->Text());
+    std::string::size_type start=0;
+    while (start < source.size()) {
+        std::string::size_type end=source.find('\n', start);
+        if (end==std::string::npos) end=source.size();
+        std::string::size_type cursor=source.find_first_not_of(" \t",start);
+        if (cursor < end) {
+            // Skip the mnemonic, then bind whole operand names. A dot
+            // introduces a register component suffix, not a second symbol.
+            cursor=source.find_first_of(" \t",cursor);
+            while (cursor < end) {
+                cursor=source.find_first_not_of(" \t,[",cursor);
+                if (cursor>=end) break;
+                if (source[cursor]=='.') {
+                    ++cursor;
+                    while (cursor<end && source[cursor]!=' ' && source[cursor]!='\t' &&
+                           source[cursor]!=',' && source[cursor]!='[' && source[cursor]!='.') ++cursor;
+                    continue;
+                }
+                std::string::size_type stop=source.find_first_of(" \t,.[",cursor);
+                if (stop>end) stop=end;
+                std::string operand=source.substr(cursor,stop-cursor);
+                SymbolTableEntry *entry=symbols.Find(MLGameString(operand.c_str(),false),false);
+                if (entry) stmt->Variables().push_back(AsmVariable(static_cast<int>(cursor),entry));
+                cursor=stop;
+            }
+        }
+        start=end+1;
+    }
+#else
     const char *input = stmt->Text();
     currentPosition = 0;
     memset(&line, 0, sizeof(line));
@@ -159,6 +193,7 @@ void BindInlineAsm(ASTAsmStmt *stmt, SymbolTable &symbols) {
         test_operand:;
         } while (*operand);
     }
+#endif
 }
 
 static inline const char *SkipWhitespace(const char *input)
@@ -189,6 +224,41 @@ static inline const char *GetNextLineGen(const char *input) {
 void GenInlineAsm(MLGameString &source, std::vector<AsmVariable> &vars,
                   InstructionList &instructions)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    if (!vars.empty()) {
+        const std::string text(source.c_str());
+        std::string replaced;
+        std::string::size_type previous=0;
+        for (std::vector<AsmVariable>::const_iterator variable=vars.begin(); variable!=vars.end(); ++variable) {
+            const std::string::size_type offset=static_cast<std::string::size_type>(variable->offset);
+            // Binder supplies monotonically ordered offsets into the source.
+            if (offset<previous || offset>=text.size()) continue;
+            replaced.append(text,previous,offset-previous);
+            replaced.append(variable->symbol->registerName.c_str());
+            previous=offset+VariableLength(text.c_str()+offset);
+        }
+        replaced.append(text,previous,std::string::npos);
+        source=MLGameString(replaced.c_str(),false);
+    }
+    const std::string text(source.c_str());
+    std::string::size_type cursor=0;
+    while (cursor<text.size()) {
+        cursor=text.find_first_not_of(" \t\n",cursor);
+        if (cursor==std::string::npos) break;
+        std::string::size_type end=text.find('\n',cursor);
+        if (end==std::string::npos) end=text.size();
+        std::string normalized;
+        while (cursor<end) {
+            std::string::size_type stop=text.find_first_of(" \t\n",cursor);
+            if (stop>end) stop=end;
+            normalized.append(text,cursor,stop-cursor);
+            normalized+=' ';
+            cursor=text.find_first_not_of(" \t",stop);
+        }
+        instructions.Add("%s",normalized.c_str());
+        cursor=end+1;
+    }
+#else
     char buffer[1024];
     if (!vars.empty()) {
         const char *text = source.c_str();
@@ -232,5 +302,6 @@ void GenInlineAsm(MLGameString &source, std::vector<AsmVariable> &vars,
         std::strcpy(line, buffer);
         instructions.Add("%s", line.bytes);
     }
+#endif
 }
 

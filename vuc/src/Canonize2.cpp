@@ -3,6 +3,10 @@
 #include <iostream>
 #include <cctype>
 #include <cstdlib>
+#ifdef REVCL_VUC_NATIVE_ABI
+#include <limits>
+#include <set>
+#endif
 #include "MLGameString.h"
 #include "MLHashFunGameString.h"
 #include "ASTNodeList.h"
@@ -31,6 +35,19 @@ extern "C" long __strtol_internal(const char *, char **, int, int);
 
 static Env globalEnv;
 static Env localEnv;
+#ifdef REVCL_VUC_NATIVE_ABI
+// Environments can contain symbolic aliases. Stop if malformed input
+// introduces a cycle, rather than following the same chain indefinitely.
+static bool ResolveLiteral(Env &environment, MLGameString &name)
+{
+    std::set<const char *> seen;
+    while (MLGameString *value=environment.FindPtr(name)) {
+        if (!seen.insert(name.c_str()).second) return false;
+        name=*value;
+    }
+    return true;
+}
+#endif
 
 bool IsFoldable(IR::Operator_Data *);
 IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *);
@@ -379,6 +396,10 @@ IR::Expr_Data *Canonize_Rotate(IR::Expr_Data *expr)
 
 static void Canonize_Reduce(IR::Stmt_Data *stmt)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    // Translation represents an empty block as a null statement.
+    if (!stmt) return;
+#endif
     using namespace IR;
     if (stmt->kind == IR::StmtIf)
     {
@@ -507,6 +528,9 @@ template <class T> static bool Canonize_TryReduceExpr(IR::Expr_Data *expr, T &ou
         if (child->kind != IR::ExprLiteral)
             return Canonize_TryReduceExpr(child, out);
         MLGameString name(static_cast<IR::ConstLit_Data *>(child)->value);
+#ifdef REVCL_VUC_NATIVE_ABI
+        if (!ResolveLiteral(localEnv,name) || !ResolveLiteral(globalEnv,name)) return false;
+#else
         for (;;)
         {
             MLGameString *value = localEnv.FindPtr(name);
@@ -521,6 +545,7 @@ template <class T> static bool Canonize_TryReduceExpr(IR::Expr_Data *expr, T &ou
                 break;
             name = *value;
         }
+#endif
         if (std::isdigit(name.c_str()[0]))
         {
             out = (T)__strtol_internal(name.c_str(), 0, 10, 0);
@@ -536,6 +561,25 @@ template <class T>
 static bool ReduceBinOp(IR::Operator_Data *binaryOperator, const T &lhs, const T &rhs, T &out)
 {
     unsigned operation = binaryOperator->kind;
+#ifdef REVCL_VUC_NATIVE_ABI
+    if (operation == IR::OpDivide && (rhs == 0 ||
+        (std::numeric_limits<T>::is_signed && lhs == std::numeric_limits<T>::min() && rhs == static_cast<T>(-1)))) {
+        error=true;
+        std::cout << "Error: Invalid constant integer division." << std::endl;
+        return false;
+    }
+    if (std::numeric_limits<T>::is_signed && (operation == IR::OpAdd || operation == IR::OpSubtract || operation == IR::OpMultiply)) {
+        const long long left=lhs, right=rhs;
+        const long long value=operation==IR::OpAdd ? left+right : operation==IR::OpSubtract ? left-right : left*right;
+        if (value < std::numeric_limits<T>::min() || value > std::numeric_limits<T>::max()) {
+            error=true;
+            std::cout << "Error: Constant integer arithmetic overflow." << std::endl;
+            return false;
+        }
+        out=static_cast<T>(value);
+        return true;
+    }
+#endif
     if (operation == IR::OpAdd)
         out = lhs + rhs;
     else if (operation == IR::OpSubtract)
