@@ -522,3 +522,63 @@ coverage. Native compilation still assumes inputs fit available resources;
 no blanket resource limits or changes to VUC language semantics were added.
 Next: audit remaining live and legacy value conversions with a dedicated
 native harness, then expand malformed-token and control-flow testing.
+
+
+## Twelfth completed batch: Value API and native numeric bounds
+
+The complete original `Value.cpp` object is retained, including its legacy
+formatting and arithmetic ABI. No calls to Value methods were found in the
+other 21 historical compilation units' generated assembly or the native CLI
+sources. The old class is now declared in a self-contained `Value.h` for direct
+native testing; it is not substituted into the live expression evaluator.
+
+- `3b4f9746`: the standalone sanitizer probe reproduced a negative-size memcpy
+  from repeated last-comma vector parsing, a 188-byte formatted Float4 result
+  written to a 64-byte buffer, signed addition overflow, integer division by
+  zero and out-of-range float-to-int conversion. It also exposed skipped
+  Float4 parsing for the actual component-mask encoding, stale operand results
+  on incompatible types, and comparison results with the wrong type tags.
+  The native implementation initializes error values, validates complete scalar
+  and four-lane input, bounds integer operations and casts, checks finite
+  floating results, formats dynamically and returns correct result types.
+  Native conversion copies its input operands before writing outputs and rejects
+  aliased output references. Unsupported operations yield a zeroed ASTTypeError
+  value. Vector relational, logical and inequality reductions retain the original
+  all-lanes contract; no reinterpretation of vector inequality as any-lane was
+  made. Native Value integers use signed 32-bit storage, independently of the
+  live unsigned literal magnitude domain. Four CTest groups directly exercise
+  parsing, arithmetic, comparison, casts/formatting and error propagation.
+- `a4fd7b69`: common checked native numeric helpers in `NativeNumeric.h` and
+  `NativeCompatibility.cpp`, with a fifth test group for signed/unsigned range,
+  explicit hexadecimal prefixes, decimal leading zeroes, suffixes, underflow,
+  non-finite floats and failed conversions. These helpers serve Value, the live
+  translator, array-length parser and constant-index evaluator. Native literal
+  tokens retain their original text for output, reject magnitudes beyond 32 bits
+  and reject non-finite/out-of-range floating-point values; float underflow is
+  still permitted. Array lengths fit the historical signed count representation;
+  zero retains the original unsized-array behavior. The native indexed-register
+  node carries the known fixed array length and rejects indices outside it after
+  constant reduction. Fixed array assignments reject a source shorter than the
+  destination, because the emitted copy macro uses the destination count. Copies
+  of a prefix of a longer array retain the original output. Dynamic memory
+  accesses without known bounds are not checked at runtime.
+
+The original oracle independently confirmed that hexadecimal lengths and indices
+were incorrectly converted as decimal zero, and accepted fixed-array indices
+at the length and copies beyond a shorter source. Those native behavior changes
+are intentional and tested separately from original-output fixtures. The 11 new
+native-only CLI boundary cases cover both hexadecimal conversions, decimal
+leading zeroes, direct and reduced out-of-bounds indices, negative indices,
+short-source and valid-prefix copies, and length/integer/float range overflow.
+Four new regular oracle fixtures (`array_copy_prefix`, `float_suffix`,
+`integer_hex`, `zero_exp`) preserve original output hashes for valid behavior.
+
+Final verification: macOS native 105/105; Linux Clang 14 combined
+ASan/UBSan/LSan 92/92 VUC CTests; historical VUC 3/3 and VCL 2/2. All original
+ELF bytes and historical compiler options are unchanged. The census remains at
+zero generic fields. Both original binary reproductions remain accepted.
+The native-only checks are not a proof of exhaustive malformed-input safety.
+Next: bounded malformed-token/control-flow testing, particularly parser stack
+and deep expression limits, module format validation, and native VCL coverage.
+The three unresolved historical IR enum-storage experiments remain optional
+research, not a blocker for the verified binaries.

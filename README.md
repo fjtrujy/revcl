@@ -70,9 +70,9 @@ ctest --test-dir build --parallel "$(sh scripts/ci/cpu-count.sh)" --output-on-fa
 ```
 
 CTest verifies both CLIs, VCL's eleven complete-output fixture hashes, and
-thirty-five VUC generated-output fixture hashes, seven diagnostic cases, a
-native ownership test, and module export/import output hashes captured from
-the original compiler. Thirty-three additional native-only boundary tests
+thirty-nine VUC generated-output fixture hashes, seven diagnostic cases, a
+native ownership test, five native Value test groups, and module export/import
+output hashes captured from the original compiler. Forty-four additional native-only boundary tests
 cover long inputs, malformed modules, scanner termination, empty control
 flow, arithmetic errors and file I/O.
 [GitHub Actions](.github/workflows/vcl-modern.yml) runs both programs through
