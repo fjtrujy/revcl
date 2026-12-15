@@ -92,60 +92,60 @@ ASTNodeList<IR::Expr_Data *> Translate(ASTNodeList<ASTExpr *> &);
 IR::FunCallInfo TranslateCallInfo(ASTFunCall *);
 
 IR::Type_Data *Translate(const Type &, unsigned, int);
-inline IR::Operator_Data *Translate(ASTBinExpr::Operator op, Type type, unsigned int channels,
+inline IR::Operator_Data *Translate(ASTBinExpr::Operator operatorKind, Type type, unsigned int channels,
                                     unsigned int allocation)
 {
-    switch (op)
+    switch (operatorKind)
     {
     case ASTBinExpr::Add:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::Add_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::Add_Data(operandType));
     }
     case ASTBinExpr::Sub:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::Sub_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::Sub_Data(operandType));
     }
     case ASTBinExpr::Mul:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::Mul_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::Mul_Data(operandType));
     }
     case ASTBinExpr::Div:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::Div_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::Div_Data(operandType));
     }
     case ASTBinExpr::Eq:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::Eq_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::Eq_Data(operandType));
     }
     case ASTBinExpr::NEq:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::NEq_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::NEq_Data(operandType));
     }
     case ASTBinExpr::Gt:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::Gt_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::Gt_Data(operandType));
     }
     case ASTBinExpr::Lt:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::Lt_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::Lt_Data(operandType));
     }
     case ASTBinExpr::Gte:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::Gte_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::Gte_Data(operandType));
     }
     case ASTBinExpr::Lte:
     {
-        IR::Type_Data *o = Translate(type, channels, allocation);
-        return VUC_OWN(new IR::Lte_Data(o));
+        IR::Type_Data *operandType = Translate(type, channels, allocation);
+        return VUC_OWN(new IR::Lte_Data(operandType));
     }
     case ASTBinExpr::And:
         return VUC_OWN(new IR::And_Data());
@@ -173,8 +173,8 @@ IR::Type_Data *Translate(const Type &type, unsigned options, int allocation)
         return VUC_OWN(new IR::UInt_Data);
     case ASTTypeFloat:
     {
-        int w = type.width;
-        return VUC_OWN(new IR::Float_Data(w >> TypeComponentShift));
+        int componentBits = type.width;
+        return VUC_OWN(new IR::Float_Data(componentBits >> TypeComponentShift));
     }
     }
     if (type.flags & TypeArrayFlag)
@@ -190,20 +190,20 @@ IR::Type_Data *Translate(const Type &type, unsigned options, int allocation)
     }
     if (type.flags & ASTTypeFloat4)
     {
-        unsigned c = (type.flags & options & static_cast<unsigned>(TypeComponents)) >> TypeComponentShift;
+        unsigned channelMask = (type.flags & options & static_cast<unsigned>(TypeComponents)) >> TypeComponentShift;
         unsigned width = ((int)(type.width | allocation)) >> TypeComponentShift;
-        return VUC_OWN(new IR::Float4_Data(c, width));
+        return VUC_OWN(new IR::Float4_Data(channelMask, width));
     }
     return 0;
 }
 
-static inline unsigned RegisterMask(const Type &t)
+static inline unsigned RegisterMask(const Type &valueType)
 {
-    if (t.flags == ASTTypeFloat)
+    if (valueType.flags == ASTTypeFloat)
         return 1;
-    if (t.flags & ASTTypeFloat4)
+    if (valueType.flags & ASTTypeFloat4)
     {
-        if (!(t.flags & TypeArrayFlag))
+        if (!(valueType.flags & TypeArrayFlag))
             return 15;
     }
     return 0;
@@ -260,43 +260,43 @@ IR::Stmt_Data *Translate(ASTStmt *node)
         case ASTStmt::If:
         {
             ScopedNode scope(node);
-            ASTIfStmt *s = static_cast<ASTIfStmt *>(node);
-            Expr_Data *condition = Translate(s->condition);
-            Stmt_Data *body = Translate(s->body);
-            Stmt_Data *otherwise = Translate(s->otherwise);
-            return MakeIf(s->line, condition, body, otherwise);
+            ASTIfStmt *conditional = static_cast<ASTIfStmt *>(node);
+            Expr_Data *condition = Translate(conditional->condition);
+            Stmt_Data *body = Translate(conditional->body);
+            Stmt_Data *otherwise = Translate(conditional->otherwise);
+            return MakeIf(conditional->line, condition, body, otherwise);
         }
         case ASTStmt::Do:
         {
             ScopedNode scope(node);
-            ASTDoStmt *s = static_cast<ASTDoStmt *>(node);
+            ASTDoStmt *doLoop = static_cast<ASTDoStmt *>(node);
             MLGameString label = InstructionList::GenLabel("DO_END");
-            s->loop->registerName = label;
-            Expr_Data *condition = Translate(s->condition);
-            Stmt_Data *body = Translate(s->body);
-            return MakeDo(s->line, condition, body, label);
+            doLoop->loop->registerName = label;
+            Expr_Data *condition = Translate(doLoop->condition);
+            Stmt_Data *body = Translate(doLoop->body);
+            return MakeDo(doLoop->line, condition, body, label);
         }
         case ASTStmt::For:
         {
             ScopedNode scope(node);
-            ASTForStmt *s = static_cast<ASTForStmt *>(node);
+            ASTForStmt *forLoop = static_cast<ASTForStmt *>(node);
             MLGameString label = InstructionList::GenLabel("FOR_END");
-            s->loop->registerName = label;
-            Stmt_Data *initial = Translate(s->initial);
-            Expr_Data *condition = Translate(s->condition);
-            Stmt_Data *step = Translate(s->step);
-            Stmt_Data *body = Translate(s->body);
-            return MakeFor(s->line, initial, condition, step, body, label);
+            forLoop->loop->registerName = label;
+            Stmt_Data *initial = Translate(forLoop->initial);
+            Expr_Data *condition = Translate(forLoop->condition);
+            Stmt_Data *step = Translate(forLoop->step);
+            Stmt_Data *body = Translate(forLoop->body);
+            return MakeFor(forLoop->line, initial, condition, step, body, label);
         }
         case ASTStmt::Assign:
         {
             ScopedNode scope(node);
-            ASTAssignStmt *s = static_cast<ASTAssignStmt *>(node);
-            Expr_Data *left = Translate(s->left, TypeComponents, 0, 0);
-            unsigned mask = s->type.flags & TypeComponents;
-            int width = s->type.width;
-            Expr_Data *right = Translate(s->right, mask, width);
-            return MakeAssign(s->line, left, right);
+            ASTAssignStmt *assignment = static_cast<ASTAssignStmt *>(node);
+            Expr_Data *left = Translate(assignment->left, TypeComponents, 0, 0);
+            unsigned mask = assignment->type.flags & TypeComponents;
+            int width = assignment->type.width;
+            Expr_Data *right = Translate(assignment->right, mask, width);
+            return MakeAssign(assignment->line, left, right);
         }
         case ASTStmt::Block:
         {
@@ -306,12 +306,12 @@ IR::Stmt_Data *Translate(ASTStmt *node)
         case ASTStmt::Call:
         {
             ScopedNode scope(node);
-            ASTFunCallStmt *s = static_cast<ASTFunCallStmt *>(node);
+            ASTFunCallStmt *callStatement = static_cast<ASTFunCallStmt *>(node);
             MLGameString name(MLTempString("_") +
-                              MLTempString(s->call->callee->entry->name.c_str()));
-            ASTNodeList<Expr_Data *> args = Translate(s->call->args);
-            FunCallInfo info = TranslateCallInfo(s->call);
-            return MakeFunCallStmt(s->line, name, args, info);
+                              MLTempString(callStatement->call->callee->entry->name.c_str()));
+            ASTNodeList<Expr_Data *> args = Translate(callStatement->call->args);
+            FunCallInfo info = TranslateCallInfo(callStatement->call);
+            return MakeFunCallStmt(callStatement->line, name, args, info);
         }
         case ASTStmt::Declaration:
         {
@@ -321,27 +321,27 @@ IR::Stmt_Data *Translate(ASTStmt *node)
         case ASTStmt::Return:
         {
             ScopedNode scope(node);
-            ASTReturnStmt *s = static_cast<ASTReturnStmt *>(node);
-            Stmt_Data *value = Translate(s->value);
+            ASTReturnStmt *returnStatement = static_cast<ASTReturnStmt *>(node);
+            Stmt_Data *value = Translate(returnStatement->value);
             if (value)
-                return MakeReturnSequence(value, s->function->registerName, s->line);
-            const MLGameString &label = s->function->registerName;
-            const int &line = s->line;
+                return MakeReturnSequence(value, returnStatement->function->registerName, returnStatement->line);
+            const MLGameString &label = returnStatement->function->registerName;
+            const int &line = returnStatement->line;
             return MakeJump(line, label);
         }
         case ASTStmt::Break:
         {
             ScopedNode scope(node);
-            ASTBreakStmt *s = static_cast<ASTBreakStmt *>(node);
-            const MLGameString &label = s->loop->registerName;
-            const int &line = s->line;
+            ASTBreakStmt *breakStatement = static_cast<ASTBreakStmt *>(node);
+            const MLGameString &label = breakStatement->loop->registerName;
+            const int &line = breakStatement->line;
             return MakeJump(line, label);
         }
         case ASTStmt::InlineAsm:
         {
             ScopedNode scope(node);
-            ASTAsmStmt *s = static_cast<ASTAsmStmt *>(node);
-            return MakeAsm(s->text, s->variables, s->line);
+            ASTAsmStmt *assembly = static_cast<ASTAsmStmt *>(node);
+            return MakeAsm(assembly->text, assembly->variables, assembly->line);
         }
         }
     return 0;
@@ -382,15 +382,15 @@ TranslateUnary(int operation, Type type, unsigned channels, int width)
     {
     case ASTUnExpr::Negate:
     {
-        Type_Data *t = Translate(type, channels, width);
-        return VUC_OWN(new Neg_Data(t));
+        Type_Data *valueType = Translate(type, channels, width);
+        return VUC_OWN(new Neg_Data(valueType));
     }
     case ASTUnExpr::Not:
         return VUC_OWN(new Not_Data);
     case ASTUnExpr::ToInt:
     {
-        Type_Data *t = Translate(type, channels, width);
-        return VUC_OWN(new IntCast_Data(t));
+        Type_Data *valueType = Translate(type, channels, width);
+        return VUC_OWN(new IntCast_Data(valueType));
     }
     case ASTUnExpr::ToFloat:
         return VUC_OWN(new FloatCast_Data);
@@ -410,39 +410,39 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
         case ASTExpr::Binary:
         {
             ScopedNode scope(node);
-            ASTBinExpr *n = static_cast<ASTBinExpr *>(node);
-            Operator_Data *op = Translate(n->operatorKind, n->operandType, channels, width);
-            Expr_Data *left = Translate(n->left, channels, width);
-            Expr_Data *right = Translate(n->right, channels, width);
-            Expr_Data *result = VUC_OWN(new BinOp_Data(op, left, right));
+            ASTBinExpr *binaryExpr = static_cast<ASTBinExpr *>(node);
+            Operator_Data *binaryOperator = Translate(binaryExpr->operatorKind, binaryExpr->operandType, channels, width);
+            Expr_Data *left = Translate(binaryExpr->left, channels, width);
+            Expr_Data *right = Translate(binaryExpr->right, channels, width);
+            Expr_Data *result = VUC_OWN(new BinOp_Data(binaryOperator, left, right));
             if (node->type.isConstant)
             {
-                Type_Data *t = Translate(node->type, channels, width);
-                return VUC_OWN(new ConstExpr_Data(t, result));
+                Type_Data *valueType = Translate(node->type, channels, width);
+                return VUC_OWN(new ConstExpr_Data(valueType, result));
             }
             return result;
         }
         case ASTExpr::Unary:
         {
             ScopedNode scope(node);
-            ASTUnExpr *n = static_cast<ASTUnExpr *>(node);
-            UnOperator_Data *op = TranslateUnary(n->operatorKind, n->operandType, channels, width);
-            Expr_Data *operand = Translate(n->operand, channels, width);
-            Expr_Data *result = VUC_OWN(new UnOp_Data(op, operand));
+            ASTUnExpr *unaryExpr = static_cast<ASTUnExpr *>(node);
+            UnOperator_Data *unaryOperator = TranslateUnary(unaryExpr->operatorKind, unaryExpr->operandType, channels, width);
+            Expr_Data *operand = Translate(unaryExpr->operand, channels, width);
+            Expr_Data *result = VUC_OWN(new UnOp_Data(unaryOperator, operand));
             if (node->type.isConstant)
             {
-                Type_Data *t = Translate(node->type, channels, width);
-                return VUC_OWN(new ConstExpr_Data(t, result));
+                Type_Data *valueType = Translate(node->type, channels, width);
+                return VUC_OWN(new ConstExpr_Data(valueType, result));
             }
             return result;
         }
         case ASTExpr::Constant:
         {
             ScopedNode scope(node);
-            ASTConstValExpr *n = static_cast<ASTConstValExpr *>(node);
-            Type_Data *t = Translate(n->type, channels, width);
-            Expr_Data *e = TranslateConst(n->value, n->type);
-            return VUC_OWN(new ConstExpr_Data(t, e));
+            ASTConstValExpr *constantExpr = static_cast<ASTConstValExpr *>(node);
+            Type_Data *valueType = Translate(constantExpr->type, channels, width);
+            Expr_Data *literalExpr = TranslateConst(constantExpr->value, constantExpr->type);
+            return VUC_OWN(new ConstExpr_Data(valueType, literalExpr));
         }
         case ASTExpr::LValue:
         {
@@ -452,11 +452,11 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
         case ASTExpr::Call:
         {
             ScopedNode scope(node);
-            ASTFunCallExpr *n = static_cast<ASTFunCallExpr *>(node);
+            ASTFunCallExpr *callExpr = static_cast<ASTFunCallExpr *>(node);
             MLGameString name(MLTempString("_") +
-                              MLTempString(n->call->callee->entry->name.c_str()));
-            ASTNodeList<Expr_Data *> args = Translate(n->call->args);
-            FunCallInfo info = TranslateCallInfo(n->call);
+                              MLTempString(callExpr->call->callee->entry->name.c_str()));
+            ASTNodeList<Expr_Data *> args = Translate(callExpr->call->args);
+            FunCallInfo info = TranslateCallInfo(callExpr->call);
             return VUC_OWN(new FunCall_Data(name, args, info));
         }
         }
@@ -473,14 +473,14 @@ static inline MLGameString PrepareRegister(ASTVarDecl *decl, MLGameString name)
 namespace IR
 {
 static inline __attribute__((always_inline)) Expr_Data *MakeReg_Data(const MLGameString &name,
-                                                                     Type_Data *t)
+                                                                     Type_Data *valueType)
 {
-    return VUC_OWN(new Reg_Data(name, t));
+    return VUC_OWN(new Reg_Data(name, valueType));
 }
 static inline __attribute__((always_inline)) Expr_Data *
-MakeIndReg_Data(const MLGameString &name, Type_Data *t, Expr_Data *index)
+MakeIndReg_Data(const MLGameString &name, Type_Data *valueType, Expr_Data *index)
 {
-    return VUC_OWN(new IndReg_Data(name, t, index));
+    return VUC_OWN(new IndReg_Data(name, valueType, index));
 }
 } // namespace IR
 IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const Type *overrideType)
@@ -494,45 +494,45 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
         case ASTLValExpr::Identifier:
         {
             ScopedNode scope(node);
-            ASTLValIDExpr *n = static_cast<ASTLValIDExpr *>(node);
-            if (n->type.isConstant)
+            ASTLValIDExpr *identifierExpr = static_cast<ASTLValIDExpr *>(node);
+            if (identifierExpr->type.isConstant)
             {
-                Type_Data *const &t = Translate(n->type, channels, width);
-                MLGameString name(n->entry->registerName.c_str(), false);
+                Type_Data *const &valueType = Translate(identifierExpr->type, channels, width);
+                MLGameString name(identifierExpr->entry->registerName.c_str(), false);
                 Expr_Data *lit = VUC_OWN(new ConstLit_Data(name));
-                return VUC_OWN(new ConstExpr_Data(t, lit));
+                return VUC_OWN(new ConstExpr_Data(valueType, lit));
             }
-            MLGameString name(MLTempString("%s", n->entry->registerName.c_str()));
+            MLGameString name(MLTempString("%s", identifierExpr->entry->registerName.c_str()));
             return MakeReg_Data(name,
-                                Translate(overrideType ? *overrideType : n->type, channels, width));
+                                Translate(overrideType ? *overrideType : identifierExpr->type, channels, width));
         }
 
         case ASTLValExpr::Array:
         {
             ScopedNode scope(node);
-            ASTLValArrayExpr *n = static_cast<ASTLValArrayExpr *>(node);
-            if (!n->type.component)
+            ASTLValArrayExpr *arrayExpr = static_cast<ASTLValArrayExpr *>(node);
+            if (!arrayExpr->type.component)
             {
-                Type_Data *const &t =
-                    Translate(overrideType ? *overrideType : n->type, channels, width);
+                Type_Data *const &valueType =
+                    Translate(overrideType ? *overrideType : arrayExpr->type, channels, width);
                 Type_Data *integer = VUC_OWN(new UInt_Data);
-                Operator_Data *op = VUC_OWN(new Add_Data(integer));
-                Expr_Data *left = Translate(n->base, TypeComponents, 0, 0);
-                Expr_Data *right = Translate(n->index, TypeComponents, 0);
-                Expr_Data *address = VUC_OWN(new BinOp_Data(op, left, right));
-                return VUC_OWN(new Mem_Data(t, address));
+                Operator_Data *binaryOperator = VUC_OWN(new Add_Data(integer));
+                Expr_Data *left = Translate(arrayExpr->base, TypeComponents, 0, 0);
+                Expr_Data *right = Translate(arrayExpr->index, TypeComponents, 0);
+                Expr_Data *address = VUC_OWN(new BinOp_Data(binaryOperator, left, right));
+                return VUC_OWN(new Mem_Data(valueType, address));
             }
-            const MLGameString &name = n->base->entry->registerName;
-            Type_Data *const &t =
-                Translate(overrideType ? *overrideType : n->type, channels, width);
-            return MakeIndReg_Data(name, t, Translate(n->index, TypeComponents, 0));
+            const MLGameString &name = arrayExpr->base->entry->registerName;
+            Type_Data *const &valueType =
+                Translate(overrideType ? *overrideType : arrayExpr->type, channels, width);
+            return MakeIndReg_Data(name, valueType, Translate(arrayExpr->index, TypeComponents, 0));
         }
 
         case ASTLValExpr::Member:
         {
             ScopedNode scope(node);
-            ASTLValMemExpr *n = static_cast<ASTLValMemExpr *>(node);
-            return Translate(n->base, n->type.flags & TypeComponents, n->type.width, &n->type);
+            ASTLValMemExpr *memberExpr = static_cast<ASTLValMemExpr *>(node);
+            return Translate(memberExpr->base, memberExpr->type.flags & TypeComponents, memberExpr->type.width, &memberExpr->type);
         }
 
         case ASTLValExpr::InvalidLValue:
@@ -622,10 +622,10 @@ ParameterNames(ASTNodeList<ASTVarDecl *> &decls)
             SymbolTableEntry *entry = decls[i]->entry;
             entry->registerName = InstructionList::GenTmp(entry->name.c_str());
             args.Add(decls[i]->entry->registerName);
-            SymbolTableEntry *r = decls[i]->entry;
-            MLGameString &name = r->registerName;
-            Type type = r->type;
-            r->registerName = type.isParameter
+            SymbolTableEntry *parameterEntry = decls[i]->entry;
+            MLGameString &name = parameterEntry->registerName;
+            Type type = parameterEntry->type;
+            parameterEntry->registerName = type.isParameter
                                   ? MLGameString(MLTempString("\\") + MLTempString(name.c_str()))
                                   : name;
         } while (++i < decls.Size());
@@ -642,16 +642,16 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
         case ASTDecl::Variable:
         {
             ScopedNode scope(node);
-            ASTVarDecl *d = static_cast<ASTVarDecl *>(node);
-            SymbolTableEntry *entry = d->entry;
+            ASTVarDecl *variableDecl = static_cast<ASTVarDecl *>(node);
+            SymbolTableEntry *entry = variableDecl->entry;
             entry->registerName =
-                FragmentRegister(InstructionList::GenTmp(entry->name.c_str()), d->type);
-            if (__builtin_expect(d->initializer != 0, 0))
+                FragmentRegister(InstructionList::GenTmp(entry->name.c_str()), variableDecl->type);
+            if (__builtin_expect(variableDecl->initializer != 0, 0))
             {
-                ASTAssignStmt *init = static_cast<ASTAssignStmt *>(d->initializer);
-                const MLGameString &n = d->entry->registerName;
-                const MLGameString &v = static_cast<ASTConstValExpr *>(init->right)->value;
-                return VUC_OWN(new FragConstant_Data(n, v));
+                ASTAssignStmt *init = static_cast<ASTAssignStmt *>(variableDecl->initializer);
+                const MLGameString &constantName = variableDecl->entry->registerName;
+                const MLGameString &constantValue = static_cast<ASTConstValExpr *>(init->right)->value;
+                return VUC_OWN(new FragConstant_Data(constantName, constantValue));
             }
             return 0;
         }
@@ -669,27 +669,27 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
         case ASTDecl::Function:
         {
             ScopedNode scope(node);
-            ASTFunctionDecl *d = static_cast<ASTFunctionDecl *>(node);
+            ASTFunctionDecl *functionDecl = static_cast<ASTFunctionDecl *>(node);
             ASTNodeList<MLGameString> params;
             MLGameString exit = InstructionList::GenLabel("RETURN");
-            d->signature->entry->registerName = exit;
-            if ((d->signature->entry->returnType.flags & ASTTypeVoid) != ASTTypeVoid)
+            functionDecl->signature->entry->registerName = exit;
+            if ((functionDecl->signature->entry->returnType.flags & ASTTypeVoid) != ASTTypeVoid)
             {
-                SymbolTableEntry *entry = d->signature->result;
+                SymbolTableEntry *entry = functionDecl->signature->result;
                 entry->registerName = entry->name;
                 params.Add(entry->registerName);
-                SymbolTableEntry *r = d->signature->result;
-                MLGameString &name = r->registerName;
-                Type type = r->type;
-                r->registerName =
+                SymbolTableEntry *resultEntry = functionDecl->signature->result;
+                MLGameString &name = resultEntry->registerName;
+                Type type = resultEntry->type;
+                resultEntry->registerName =
                     type.isParameter ? MLGameString(MLTempString("\\") + MLTempString(name.c_str()))
                                      : name;
             }
-            ASTNodeList<MLGameString> args = ParameterNames(d->signature->parameters);
+            ASTNodeList<MLGameString> args = ParameterNames(functionDecl->signature->parameters);
             params += args;
-            const MLGameString &functionName = d->signature->name;
+            const MLGameString &functionName = functionDecl->signature->name;
             MLGameString name(MLTempString("_") + MLTempString(functionName.c_str()));
-            Stmt_Data *body = Translate(d->body);
+            Stmt_Data *body = Translate(functionDecl->body);
             FragFunction_Data *result = VUC_OWN(new FragFunction_Data(name, params, body, exit));
             return result;
         }

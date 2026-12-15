@@ -78,9 +78,9 @@ SymbolTableEntry *Bind(ASTLValExpr *, SymbolTable &);
 void Bind(ASTFunCall *, SymbolTable &);
 template <class T> void Bind(ASTNodeList<T> &, SymbolTable &);
 void BindInlineAsm(ASTAsmStmt *, SymbolTable &);
-static inline void ReportDuplicate(const MLGameString &id)
+static inline void ReportDuplicate(const MLGameString &identifier)
 {
-    const char *name = id.c_str();
+    const char *name = identifier.c_str();
     error = true;
     std::cout << currFileName;
     std::cout << "(" << matchStack[matchStack.Size() - 1]->line << "): symbol '" << name
@@ -105,7 +105,7 @@ FindOrCreate(SymbolTable &symbols, const MLGameString &name)
 
 struct BuiltinIDString : MLGameString
 {
-    BuiltinIDString(const char *s, bool b) : MLGameString(s, b)
+    BuiltinIDString(const char *identifier, bool temporary) : MLGameString(identifier, temporary)
     {
     }
 };
@@ -127,9 +127,9 @@ void Bind(ASTFunCall *call, SymbolTable &symbols)
               << "' uses recursion! Recursion is forbidden in VUC!" << std::endl;
 }
 
-static inline void ReportUndefined(const MLGameString &id)
+static inline void ReportUndefined(const MLGameString &identifier)
 {
-    const char *name = id.c_str();
+    const char *name = identifier.c_str();
     error = true;
     std::cout << currFileName;
     std::cout << "(" << matchStack[matchStack.Size() - 1]->line << "): symbol '" << name
@@ -147,45 +147,45 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
     case ASTStmt::If:
     {
         ScopedNode scope(node);
-        ASTIfStmt *s = static_cast<ASTIfStmt *>(node);
-        Bind(s->condition, symbols);
-        Bind(s->body, symbols);
-        if (s->otherwise)
-            Bind(s->otherwise, symbols);
+        ASTIfStmt *conditional = static_cast<ASTIfStmt *>(node);
+        Bind(conditional->condition, symbols);
+        Bind(conditional->body, symbols);
+        if (conditional->otherwise)
+            Bind(conditional->otherwise, symbols);
         break;
     }
     case ASTStmt::Do:
     {
         ScopedNode scope(node);
-        ASTDoStmt *s = static_cast<ASTDoStmt *>(node);
+        ASTDoStmt *doLoop = static_cast<ASTDoStmt *>(node);
         symbols.BeginScope();
-        s->loop = VUC_OWN(new SymbolTableEntry(Type(ASTTypeError, Type::FromBinding), enclosingLoopID));
-        symbols.Enter(enclosingLoopID, s->loop);
-        Bind(s->condition, symbols);
-        Bind(s->body, symbols);
+        doLoop->loop = VUC_OWN(new SymbolTableEntry(Type(ASTTypeError, Type::FromBinding), enclosingLoopID));
+        symbols.Enter(enclosingLoopID, doLoop->loop);
+        Bind(doLoop->condition, symbols);
+        Bind(doLoop->body, symbols);
         symbols.EndScope();
         break;
     }
     case ASTStmt::For:
     {
         ScopedNode scope(node);
-        ASTForStmt *s = static_cast<ASTForStmt *>(node);
+        ASTForStmt *forLoop = static_cast<ASTForStmt *>(node);
         symbols.BeginScope();
-        s->loop = VUC_OWN(new SymbolTableEntry(Type(ASTTypeError, Type::FromBinding), enclosingLoopID));
-        symbols.Enter(enclosingLoopID, s->loop);
-        Bind(s->initial, symbols);
-        Bind(s->condition, symbols);
-        Bind(s->step, symbols);
-        Bind(s->body, symbols);
+        forLoop->loop = VUC_OWN(new SymbolTableEntry(Type(ASTTypeError, Type::FromBinding), enclosingLoopID));
+        symbols.Enter(enclosingLoopID, forLoop->loop);
+        Bind(forLoop->initial, symbols);
+        Bind(forLoop->condition, symbols);
+        Bind(forLoop->step, symbols);
+        Bind(forLoop->body, symbols);
         symbols.EndScope();
         break;
     }
     case ASTStmt::Assign:
     {
         ScopedNode scope(node);
-        ASTAssignStmt *s = static_cast<ASTAssignStmt *>(node);
-        Bind(s->left, symbols);
-        Bind(s->right, symbols);
+        ASTAssignStmt *assignment = static_cast<ASTAssignStmt *>(node);
+        Bind(assignment->left, symbols);
+        Bind(assignment->right, symbols);
         break;
     }
     case ASTStmt::Block:
@@ -211,12 +211,12 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
     case ASTStmt::Return:
     {
         ScopedNode scope(node);
-        ASTReturnStmt *s = static_cast<ASTReturnStmt *>(node);
+        ASTReturnStmt *returnStatement = static_cast<ASTReturnStmt *>(node);
         SymbolTableEntry *entry = symbols.Find(enclosingFunID, false);
         if (!entry)
             ReportUndefined(enclosingFunID);
-        s->function = entry;
-        Bind(s->value, symbols);
+        returnStatement->function = entry;
+        Bind(returnStatement->value, symbols);
         break;
     }
     case ASTStmt::Break:
@@ -289,11 +289,11 @@ SymbolTableEntry *Bind(ASTLValExpr *node, SymbolTable &symbols)
         case ASTLValExpr::Identifier:
         {
             ScopedNode scope(node);
-            ASTLValIDExpr *id = static_cast<ASTLValIDExpr *>(node);
-            SymbolTableEntry *entry = symbols.Find(id->name, false);
+            ASTLValIDExpr *identifierExpr = static_cast<ASTLValIDExpr *>(node);
+            SymbolTableEntry *entry = symbols.Find(identifierExpr->name, false);
             if (!entry)
             {
-                const char *name = id->name.c_str();
+                const char *name = identifierExpr->name.c_str();
                 error = true;
                 std::cout << currFileName;
                 std::cout << "(" << matchStack[matchStack.Size() - 1]->line << "): symbol '" << name
@@ -336,48 +336,48 @@ void Bind(ASTDecl *node, SymbolTable &symbols)
     case ASTDecl::Variable:
     {
         ScopedNode scope(node);
-        ASTVarDecl *d = static_cast<ASTVarDecl *>(node);
-        SymbolTableEntry *entry = FindOrCreate(symbols, d->name);
-        d->entry = entry;
-        const MLGameString &id = entry->name;
-        entry->registerName = InstructionList::GenTmp(id.c_str());
-        if (d->initializer)
-            Bind(d->initializer, symbols);
+        ASTVarDecl *variableDecl = static_cast<ASTVarDecl *>(node);
+        SymbolTableEntry *entry = FindOrCreate(symbols, variableDecl->name);
+        variableDecl->entry = entry;
+        const MLGameString &identifier = entry->name;
+        entry->registerName = InstructionList::GenTmp(identifier.c_str());
+        if (variableDecl->initializer)
+            Bind(variableDecl->initializer, symbols);
         break;
     }
     case ASTDecl::ArrayVariable:
     {
         ScopedNode scope(node);
-        ASTArrayVarDecl *d = static_cast<ASTArrayVarDecl *>(node);
-        SymbolTableEntry *entry = FindOrCreate(symbols, d->name);
-        d->entry = entry;
-        if (d->initializer)
-            Bind(d->initializer, symbols);
+        ASTArrayVarDecl *arrayDecl = static_cast<ASTArrayVarDecl *>(node);
+        SymbolTableEntry *entry = FindOrCreate(symbols, arrayDecl->name);
+        arrayDecl->entry = entry;
+        if (arrayDecl->initializer)
+            Bind(arrayDecl->initializer, symbols);
         break;
     }
     case ASTDecl::FunctionSignature:
     {
         ScopedNode scope(node);
-        ASTFuncDecl *d = static_cast<ASTFuncDecl *>(node);
-        SymbolTableEntry *entry = FindOrCreate(symbols, d->name);
-        d->entry = entry;
+        ASTFuncDecl *signature = static_cast<ASTFuncDecl *>(node);
+        SymbolTableEntry *entry = FindOrCreate(symbols, signature->name);
+        signature->entry = entry;
         symbols.BeginScope();
-        Bind(d->parameters, symbols);
+        Bind(signature->parameters, symbols);
         symbols.EndScope();
         break;
     }
     case ASTDecl::Function:
     {
         ScopedNode scope(node);
-        ASTFunctionDecl *d = static_cast<ASTFunctionDecl *>(node);
-        Bind(d->signature, symbols);
+        ASTFunctionDecl *functionDecl = static_cast<ASTFunctionDecl *>(node);
+        Bind(functionDecl->signature, symbols);
         symbols.BeginScope();
-        symbols.Enter(enclosingFunID, d->signature->entry);
-        d->signature->result =
-            VUC_OWN(new SymbolTableEntry(Type(d->signature->entry->returnType), ASTReturnStmt::regName));
-        symbols.Enter(ASTReturnStmt::regName, d->signature->result);
-        Bind(d->signature->parameters, symbols);
-        Bind(d->body, symbols);
+        symbols.Enter(enclosingFunID, functionDecl->signature->entry);
+        functionDecl->signature->result =
+            VUC_OWN(new SymbolTableEntry(Type(functionDecl->signature->entry->returnType), ASTReturnStmt::regName));
+        symbols.Enter(ASTReturnStmt::regName, functionDecl->signature->result);
+        Bind(functionDecl->signature->parameters, symbols);
+        Bind(functionDecl->body, symbols);
         symbols.EndScope();
     }
         return;

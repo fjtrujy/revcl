@@ -69,31 +69,31 @@ static inline __attribute__((always_inline)) Type CheckEqual(const Type &actual,
     return actual;
 }
 
-static inline __attribute__((always_inline)) const char *BinaryOperatorName(unsigned op)
+static inline __attribute__((always_inline)) const char *BinaryOperatorName(unsigned operatorKind)
 {
     const char *names[14] = {"+", "-",  "*",  "/",   "==", "!=", ">",
                              "<", ">=", "<=", "and", "or", 0,    0};
-    return names[op];
+    return names[operatorKind];
 }
 enum BinaryClass { BinaryArithmetic = 0, BinaryComparison = 1, BinaryLogical = 2 };
-static inline __attribute__((always_inline)) int BinaryOperatorClass(unsigned op)
+static inline __attribute__((always_inline)) int BinaryOperatorClass(unsigned operatorKind)
 {
     int classes[14] = {BinaryArithmetic, BinaryArithmetic, BinaryArithmetic, BinaryArithmetic,
                        BinaryComparison, BinaryComparison, BinaryComparison, BinaryComparison,
                        BinaryComparison, BinaryComparison, BinaryLogical, BinaryLogical,
                        BinaryArithmetic, BinaryArithmetic};
-    return classes[op];
+    return classes[operatorKind];
 }
-static inline __attribute__((always_inline)) void InvalidBinary(unsigned op, const Type &type)
+static inline __attribute__((always_inline)) void InvalidBinary(unsigned operatorKind, const Type &type)
 {
-    const char *name = BinaryOperatorName(op);
+    const char *name = BinaryOperatorName(operatorKind);
     ErrorPrefix() << "): the operator '" << name << "' is not defined for operands of type '"
                   << type << "'" << std::endl;
 }
 
-template <class T> inline T Min(T a, T b)
+template <class T> inline T Min(T first, T second)
 {
-    return a > b ? b : a;
+    return first > second ? second : first;
 }
 void CheckActualParamList(const ASTNodeList<ASTExpr *> &args, const std::vector<Type> &params,
                           const MLGameString &name)
@@ -144,43 +144,43 @@ void Check(ASTStmt *node)
     case ASTStmt::If:
     {
         ScopedNode scope(node);
-        ASTIfStmt *s = static_cast<ASTIfStmt *>(node);
-        Check(s->condition);
-        Check(s->body);
-        if (s->otherwise)
-            Check(s->otherwise);
+        ASTIfStmt *conditional = static_cast<ASTIfStmt *>(node);
+        Check(conditional->condition);
+        Check(conditional->body);
+        if (conditional->otherwise)
+            Check(conditional->otherwise);
         break;
     }
     case ASTStmt::Do:
     {
         ScopedNode scope(node);
-        ASTDoStmt *s = static_cast<ASTDoStmt *>(node);
-        Check(s->condition);
-        Check(s->body);
+        ASTDoStmt *doLoop = static_cast<ASTDoStmt *>(node);
+        Check(doLoop->condition);
+        Check(doLoop->body);
         break;
     }
     case ASTStmt::For:
     {
         ScopedNode scope(node);
-        ASTForStmt *s = static_cast<ASTForStmt *>(node);
-        Check(s->initial);
-        Check(s->condition);
-        Check(s->step);
-        Check(s->body);
+        ASTForStmt *forLoop = static_cast<ASTForStmt *>(node);
+        Check(forLoop->initial);
+        Check(forLoop->condition);
+        Check(forLoop->step);
+        Check(forLoop->body);
         break;
     }
     case ASTStmt::Assign:
     {
         ScopedNode scope(node);
-        ASTAssignStmt *s = static_cast<ASTAssignStmt *>(node);
+        ASTAssignStmt *assignment = static_cast<ASTAssignStmt *>(node);
         Type result(Type::Uninitialized);
-        Type left = Check(s->left);
-        Type right = Check(s->right);
-        if (!left.IsAssignable(right, s->allowConstant))
+        Type left = Check(assignment->left);
+        Type right = Check(assignment->right);
+        if (!left.IsAssignable(right, assignment->allowConstant))
             ErrorPrefix() << "): variables of type '" << left
                           << "' cannot be assigned the value of '" << right << "'" << std::endl;
         result.Merge(left, right);
-        s->type = result;
+        assignment->type = result;
         break;
     }
     case ASTStmt::Block:
@@ -218,77 +218,77 @@ Type Check(ASTExpr *node)
         case ASTExpr::Binary:
         {
             ScopedNode scope(node);
-            ASTBinExpr *s = static_cast<ASTBinExpr *>(node);
-            Type left = Check(s->left);
-            Type right = Check(s->right);
-            if (static_cast<unsigned>(s->operatorKind) <= static_cast<unsigned>(ASTBinExpr::Sub) && (left.flags & TypeArrayFlag) && right.flags == ASTTypeInt)
+            ASTBinExpr *binaryExpr = static_cast<ASTBinExpr *>(node);
+            Type left = Check(binaryExpr->left);
+            Type right = Check(binaryExpr->right);
+            if (static_cast<unsigned>(binaryExpr->operatorKind) <= static_cast<unsigned>(ASTBinExpr::Sub) && (left.flags & TypeArrayFlag) && right.flags == ASTTypeInt)
             {
-                s->operandType = left;
+                binaryExpr->operandType = left;
                 return node->type = left;
             }
             CheckEqual(left, right);
-            switch (BinaryOperatorClass(s->operatorKind))
+            switch (BinaryOperatorClass(binaryExpr->operatorKind))
             {
             case BinaryComparison:
                 if (left.flags & ASTTypeFloat4)
                     if (!(left.flags & TypeArrayFlag))
-                        InvalidBinary(s->operatorKind, left);
-                s->operandType = left;
+                        InvalidBinary(binaryExpr->operatorKind, left);
+                binaryExpr->operandType = left;
                 node->type = Type(ASTTypeBool);
                 node->type.isConstant = left.isConstant && right.isConstant;
                 return node->type;
             case BinaryLogical:
                 if ((left.flags & TypeArrayFlag) || (right.flags & TypeArrayFlag))
-                    InvalidBinary(s->operatorKind, left);
+                    InvalidBinary(binaryExpr->operatorKind, left);
                 CheckEqual(left, Type(ASTTypeBool));
-                s->operandType = Type(ASTTypeBool);
+                binaryExpr->operandType = Type(ASTTypeBool);
                 return node->type = Type(ASTTypeBool);
             case BinaryArithmetic:
                 if ((left.flags & TypeArrayFlag) || (right.flags & TypeArrayFlag))
-                    InvalidBinary(s->operatorKind, left);
+                    InvalidBinary(binaryExpr->operatorKind, left);
                 if (left.flags == ASTTypeBool)
-                    InvalidBinary(s->operatorKind, left);
-                if (s->operatorKind == ASTBinExpr::Div && (left.flags & ASTTypeFloat4))
+                    InvalidBinary(binaryExpr->operatorKind, left);
+                if (binaryExpr->operatorKind == ASTBinExpr::Div && (left.flags & ASTTypeFloat4))
                     ErrorPrefix()
                         << "): the operator '/' is not defined for operands of type 'float4'."
                         << std::endl;
-                s->operandType = Type(left, right);
-                return node->type = s->operandType;
+                binaryExpr->operandType = Type(left, right);
+                return node->type = binaryExpr->operandType;
             }
             break;
         }
         case ASTExpr::Unary:
         {
             ScopedNode scope(node);
-            ASTUnExpr *s = static_cast<ASTUnExpr *>(node);
-            Type operand = Check(s->operand);
-            switch (s->operatorKind)
+            ASTUnExpr *unaryExpr = static_cast<ASTUnExpr *>(node);
+            Type operand = Check(unaryExpr->operand);
+            switch (unaryExpr->operatorKind)
             {
             case ASTUnExpr::Not:
                 CheckEqual(operand, Type(ASTTypeBool));
                 node->type = operand;
-                return s->operandType = operand;
+                return unaryExpr->operandType = operand;
             case ASTUnExpr::Negate:
                 if (operand.flags == ASTTypeBool)
                     ErrorPrefix() << "): unary '-' is not defined for operands of type '" << operand
                                   << "'" << std::endl;
-                s->operandType = operand;
+                unaryExpr->operandType = operand;
                 return node->type = operand;
             case ASTUnExpr::ToInt:
                 if (operand.flags - ASTTypeBool > ASTTypeFloat - ASTTypeBool)
                     ErrorPrefix() << "): the operator 'int()' is not defined for operands of type '"
                                   << operand << "'" << std::endl;
-                s->operandType = operand;
+                unaryExpr->operandType = operand;
                 return node->type = Type(ASTTypeInt);
             case ASTUnExpr::ToFloat4:
-                s->operandType = Type(ASTTypeFloat);
+                unaryExpr->operandType = Type(ASTTypeFloat);
                 CheckEqual(operand, Type(ASTTypeFloat));
                 return node->type = Type(ASTTypeFloat4);
             case ASTUnExpr::ToFloat:
-                s->operandType = Type(ASTTypeFloat);
-                s->operandType.width = TypeComponentX;
+                unaryExpr->operandType = Type(ASTTypeFloat);
+                unaryExpr->operandType.width = TypeComponentX;
                 CheckEqual(operand, Type(ASTTypeInt));
-                return node->type = s->operandType;
+                return node->type = unaryExpr->operandType;
             }
             break;
         }
@@ -305,9 +305,9 @@ Type Check(ASTExpr *node)
         case ASTExpr::Call:
         {
             ScopedNode scope(node);
-            ASTFunCallExpr *s = static_cast<ASTFunCallExpr *>(node);
-            Check(s->call);
-            return node->type = s->call->callee->entry->returnType;
+            ASTFunCallExpr *callExpr = static_cast<ASTFunCallExpr *>(node);
+            Check(callExpr->call);
+            return node->type = callExpr->call->callee->entry->returnType;
         }
         }
     return Type(ASTTypeError);
@@ -327,11 +327,11 @@ Type Check(ASTLValExpr *node)
         case ASTLValExpr::Array:
         {
             ScopedNode scope(node);
-            ASTLValArrayExpr *n = static_cast<ASTLValArrayExpr *>(node);
-            Type base = Check(n->base);
+            ASTLValArrayExpr *arrayExpr = static_cast<ASTLValArrayExpr *>(node);
+            Type base = Check(arrayExpr->base);
             CheckEqual(base, Type(base.flags | TypeArrayFlag));
-            CheckEqual(Check(n->index), Type(ASTTypeInt));
-            if (base.component && !n->index->type.isConstant)
+            CheckEqual(Check(arrayExpr->index), Type(ASTTypeInt));
+            if (base.component && !arrayExpr->index->type.isConstant)
                 ErrorPrefix() << "): the indexing expression of a fixed length array must be a "
                                  "compile time constant (all terms constants)"
                               << std::endl;
@@ -342,12 +342,12 @@ Type Check(ASTLValExpr *node)
         case ASTLValExpr::Member:
         {
             ScopedNode scope(node);
-            ASTLValMemExpr *n = static_cast<ASTLValMemExpr *>(node);
-            Type base = Check(n->base);
+            ASTLValMemExpr *memberExpr = static_cast<ASTLValMemExpr *>(node);
+            Type base = Check(memberExpr->base);
             if (base.flags & ASTTypeFloat4)
             {
-                n->member->entry->type.unsizedArray = base.unsizedArray;
-                node->type = n->member->entry->type;
+                memberExpr->member->entry->type.unsizedArray = base.unsizedArray;
+                node->type = memberExpr->member->entry->type;
                 return node->type;
             }
         }
