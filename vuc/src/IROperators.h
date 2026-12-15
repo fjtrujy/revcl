@@ -1,11 +1,14 @@
 #ifndef VUC_IR_OPERATORS_H
 #define VUC_IR_OPERATORS_H
 #include "IRKinds.h"
-namespace IR {
+namespace IR
+{
 struct Type_Data;
 struct Operator_Data
 {
-    virtual void zzzzMakeRTTIWork() {}
+    virtual void zzzzMakeRTTIWork()
+    {
+    }
     BinaryOperatorKind kind;
     explicit Operator_Data(BinaryOperatorKind operatorKind) : kind(operatorKind)
     {
@@ -105,5 +108,5 @@ struct Add_Data : Operator_Data
     {
     }
 };
-}
+} // namespace IR
 #endif

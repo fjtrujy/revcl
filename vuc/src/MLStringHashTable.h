@@ -6,29 +6,39 @@
 // The string intern table has the original nonthrow cleanup contract.
 // This is a partial specialization, not a second primary template.
 template <class Hasher, int Buckets>
-class MLHashTable<const char *, MLGameStringData *, Hasher, Buckets> {
-public:
+class MLHashTable<const char *, MLGameStringData *, Hasher, Buckets>
+{
+  public:
     typedef const char *Key;
     typedef MLGameStringData *Value;
-    struct Node {
+    struct Node
+    {
         Key key;
         unsigned hash;
         Value value;
         Node *next;
-        Node(const Key &nodeKey, const Value &nodeValue) {
+        Node(const Key &nodeKey, const Value &nodeValue)
+        {
             hash = Hasher().Hash(nodeKey);
             key = nodeKey;
             value = nodeValue;
         }
     };
-    MLHashTable() {
+    MLHashTable()
+    {
         for (int i = 0; i < Buckets; ++i)
             heads[i] = 0;
     }
-    ~MLHashTable() { clear(); }
-    void clear() throw() {
-        for (int index = 0; index < Buckets; ++index) {
-            while (heads[index]) {
+    ~MLHashTable()
+    {
+        clear();
+    }
+    void clear() throw()
+    {
+        for (int index = 0; index < Buckets; ++index)
+        {
+            while (heads[index])
+            {
                 Node *node = heads[index];
                 heads[index] = node->next;
 #ifdef REVCL_VUC_NATIVE_ABI
@@ -40,17 +50,20 @@ public:
             }
         }
     }
-    Value FindCopy(const Key &key) {
+    Value FindCopy(const Key &key)
+    {
         unsigned hash = Hasher().Hash(key);
         Node *node = heads[hash % Buckets];
-        while (node) {
+        while (node)
+        {
             if (node->hash == hash && Hasher().IsEqual(node->key, key))
                 return node->value;
             node = node->next;
         }
         return Value();
     }
-protected:
+
+  protected:
     Node *heads[Buckets];
 };
 #endif

@@ -10,35 +10,54 @@
 
 class CompilationStorage
 {
-    struct Allocation {
+    struct Allocation
+    {
         void *object;
         void (*destroy)(void *);
-        Allocation(void *value, void (*destructor)(void *)) : object(value), destroy(destructor) {}
+        Allocation(void *value, void (*destructor)(void *)) : object(value), destroy(destructor)
+        {
+        }
     };
     std::vector<Allocation> allocations;
     static CompilationStorage *active;
     CompilationStorage(const CompilationStorage &);
     CompilationStorage &operator=(const CompilationStorage &);
 
-    template <class T> static void Destroy(void *object) { delete static_cast<T *>(object); }
-    template <class T> static void DestroyArena(void *object) { static_cast<T *>(object)->~T(); }
+    template <class T> static void Destroy(void *object)
+    {
+        delete static_cast<T *>(object);
+    }
+    template <class T> static void DestroyArena(void *object)
+    {
+        static_cast<T *>(object)->~T();
+    }
 
     template <class T> static T *Adopt(T *object, void (*destroy)(void *))
     {
         assert(active);
-        try {
+        try
+        {
             active->allocations.push_back(Allocation(object, destroy));
-        } catch (...) {
+        }
+        catch (...)
+        {
             destroy(object);
             throw;
         }
         return object;
     }
-public:
+
+  public:
     CompilationStorage();
     ~CompilationStorage();
-    template <class T> static T *Own(T *object) { return Adopt(object, &Destroy<T>); }
-    template <class T> static T *OwnArena(T *object) { return Adopt(object, &DestroyArena<T>); }
+    template <class T> static T *Own(T *object)
+    {
+        return Adopt(object, &Destroy<T>);
+    }
+    template <class T> static T *OwnArena(T *object)
+    {
+        return Adopt(object, &DestroyArena<T>);
+    }
 };
 
 #define VUC_OWN(expression) CompilationStorage::Own(expression)

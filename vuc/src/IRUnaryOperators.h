@@ -1,7 +1,8 @@
 #ifndef VUC_IRUNARYOPERATORS_H
 #define VUC_IRUNARYOPERATORS_H
 #include "IRKinds.h"
-namespace IR {
+namespace IR
+{
 struct Type_Data;
 struct UnOperator_Data
 {
@@ -45,5 +46,5 @@ struct Not_Data : UnOperator_Data
     {
     }
 };
-}
+} // namespace IR
 #endif

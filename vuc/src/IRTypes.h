@@ -1,7 +1,8 @@
 #ifndef VUC_IR_TYPES_H
 #define VUC_IR_TYPES_H
 #include "IRKinds.h"
-namespace IR {
+namespace IR
+{
 struct Type_Data
 {
     virtual void zzzzMakeRTTIWork()
@@ -34,14 +35,16 @@ struct Float4_Data : Type_Data
         channels = channelMask;
         selectedComponents = componentMask;
     }
-    Float4_Data(unsigned channelMask, unsigned componentMask) : Type_Data(IR::TypeFloat4), channels(channelMask), selectedComponents(componentMask)
+    Float4_Data(unsigned channelMask, unsigned componentMask)
+        : Type_Data(IR::TypeFloat4), channels(channelMask), selectedComponents(componentMask)
     {
     }
 };
 struct Float_Data : Type_Data
 {
     unsigned selectedComponents;
-    explicit Float_Data(const unsigned &componentMask) : Type_Data(IR::TypeFloat), selectedComponents(componentMask)
+    explicit Float_Data(const unsigned &componentMask)
+        : Type_Data(IR::TypeFloat), selectedComponents(componentMask)
     {
     }
 };
@@ -49,10 +52,11 @@ struct Array_Data : Type_Data
 {
     Type_Data *inner;
     unsigned count;
-    Array_Data(Type_Data *elementType, const unsigned &elementCount) : Type_Data(IR::TypeArray), inner(elementType), count(elementCount)
+    Array_Data(Type_Data *elementType, const unsigned &elementCount)
+        : Type_Data(IR::TypeArray), inner(elementType), count(elementCount)
     {
     }
 };
 
-}
+} // namespace IR
 #endif

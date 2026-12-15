@@ -1,7 +1,8 @@
 #ifndef VUC_IRSTATEMENT_H
 #define VUC_IRSTATEMENT_H
 #include "IRKinds.h"
-namespace IR {
+namespace IR
+{
 struct Expr_Data;
 struct Stmt_Data
 {
@@ -13,5 +14,5 @@ struct Stmt_Data
     {
     }
 };
-}
+} // namespace IR
 #endif

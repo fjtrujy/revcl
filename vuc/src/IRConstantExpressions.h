@@ -4,7 +4,8 @@
 #include "IRUnaryOperators.h"
 #include "IRCallInfo.h"
 #include "MLGameString.h"
-namespace IR {
+namespace IR
+{
 struct Type_Data;
 struct ConstLit_Data : Expr_Data
 {
@@ -15,7 +16,10 @@ struct ConstLit_Data : Expr_Data
 };
 struct ConstExpr_Data : Expr_Data
 {
-    ConstExpr_Data(const ConstExpr_Data &other) : Expr_Data(IR::ExprConstant), type(other.type), expr(other.expr) {}
+    ConstExpr_Data(const ConstExpr_Data &other)
+        : Expr_Data(IR::ExprConstant), type(other.type), expr(other.expr)
+    {
+    }
     Type_Data *type;
     Expr_Data *expr;
     ConstExpr_Data(Type_Data *const &valueType, Expr_Data *const &expression)
@@ -23,5 +27,5 @@ struct ConstExpr_Data : Expr_Data
     {
     }
 };
-}
+} // namespace IR
 #endif

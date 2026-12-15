@@ -14,13 +14,11 @@
 
 #include "ASTNode.h"
 
-
 struct ASTExpr;
 struct ASTLValExpr;
 struct ASTFunCall;
 
 #include "ASTNodeList.h"
-
 
 #include "Type.h"
 
@@ -160,7 +158,8 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
         ScopedNode scope(node);
         ASTDoStmt *doLoop = static_cast<ASTDoStmt *>(node);
         symbols.BeginScope();
-        doLoop->loop = VUC_OWN(new SymbolTableEntry(Type(ASTTypeError, Type::FromBinding), enclosingLoopID));
+        doLoop->loop =
+            VUC_OWN(new SymbolTableEntry(Type(ASTTypeError, Type::FromBinding), enclosingLoopID));
         symbols.Enter(enclosingLoopID, doLoop->loop);
         Bind(doLoop->condition, symbols);
         Bind(doLoop->body, symbols);
@@ -172,7 +171,8 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
         ScopedNode scope(node);
         ASTForStmt *forLoop = static_cast<ASTForStmt *>(node);
         symbols.BeginScope();
-        forLoop->loop = VUC_OWN(new SymbolTableEntry(Type(ASTTypeError, Type::FromBinding), enclosingLoopID));
+        forLoop->loop =
+            VUC_OWN(new SymbolTableEntry(Type(ASTTypeError, Type::FromBinding), enclosingLoopID));
         symbols.Enter(enclosingLoopID, forLoop->loop);
         Bind(forLoop->initial, symbols);
         Bind(forLoop->condition, symbols);
@@ -374,8 +374,8 @@ void Bind(ASTDecl *node, SymbolTable &symbols)
         Bind(functionDecl->signature, symbols);
         symbols.BeginScope();
         symbols.Enter(enclosingFunID, functionDecl->signature->entry);
-        functionDecl->signature->result =
-            VUC_OWN(new SymbolTableEntry(Type(functionDecl->signature->entry->returnType), ASTReturnStmt::regName));
+        functionDecl->signature->result = VUC_OWN(new SymbolTableEntry(
+            Type(functionDecl->signature->entry->returnType), ASTReturnStmt::regName));
         symbols.Enter(ASTReturnStmt::regName, functionDecl->signature->result);
         Bind(functionDecl->signature->parameters, symbols);
         Bind(functionDecl->body, symbols);
@@ -444,8 +444,8 @@ void Bind(MLGameString &name, SymbolTable &symbols)
                 input >> type;
                 params.push_back(type);
             }
-            SymbolTableEntry *entry =
-                VUC_OWN(new SymbolTableEntry(Type(ASTTypeFunction, Type::FromBinding), MLGameString(token, false), params));
+            SymbolTableEntry *entry = VUC_OWN(new SymbolTableEntry(
+                Type(ASTTypeFunction, Type::FromBinding), MLGameString(token, false), params));
             entry->returnType = Type(result);
             symbols.Enter(MLGameString(token, false), entry);
         }
@@ -454,42 +454,66 @@ void Bind(MLGameString &name, SymbolTable &symbols)
 void AddFloat4Members(SymbolTable &table)
 {
     SymbolTableEntry *entry;
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("x", false)));
+    entry = VUC_OWN(
+        new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("x", false)));
     entry->type.componentBits = TypeComponentX;
     table.Enter(MLGameString("x", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("y", false)));
+    entry = VUC_OWN(
+        new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("y", false)));
     entry->type.componentBits = TypeComponentY;
     table.Enter(MLGameString("y", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("z", false)));
+    entry = VUC_OWN(
+        new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("z", false)));
     entry->type.componentBits = TypeComponentZ;
     table.Enter(MLGameString("z", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("w", false)));
+    entry = VUC_OWN(
+        new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("w", false)));
     entry->type.componentBits = TypeComponentW;
     table.Enter(MLGameString("w", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentX | TypeComponentY, Type::FromBinding), MLGameString("xy", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentX | TypeComponentY, Type::FromBinding),
+        MLGameString("xy", false)));
     table.Enter(MLGameString("xy", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentX | TypeComponentZ, Type::FromBinding), MLGameString("xz", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentX | TypeComponentZ, Type::FromBinding),
+        MLGameString("xz", false)));
     table.Enter(MLGameString("xz", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentX | TypeComponentW, Type::FromBinding), MLGameString("xw", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentX | TypeComponentW, Type::FromBinding),
+        MLGameString("xw", false)));
     table.Enter(MLGameString("xw", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentY | TypeComponentZ, Type::FromBinding), MLGameString("yz", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentY | TypeComponentZ, Type::FromBinding),
+        MLGameString("yz", false)));
     table.Enter(MLGameString("yz", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentY | TypeComponentW, Type::FromBinding), MLGameString("yw", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentY | TypeComponentW, Type::FromBinding),
+        MLGameString("yw", false)));
     table.Enter(MLGameString("yw", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentZ | TypeComponentW, Type::FromBinding), MLGameString("zw", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentZ | TypeComponentW, Type::FromBinding),
+        MLGameString("zw", false)));
     table.Enter(MLGameString("zw", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentX | TypeComponentY | TypeComponentZ, Type::FromBinding), MLGameString("xyz", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentX | TypeComponentY | TypeComponentZ, Type::FromBinding),
+        MLGameString("xyz", false)));
     table.Enter(MLGameString("xyz", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentX | TypeComponentY | TypeComponentW, Type::FromBinding), MLGameString("xyw", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentX | TypeComponentY | TypeComponentW, Type::FromBinding),
+        MLGameString("xyw", false)));
     table.Enter(MLGameString("xyw", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentX | TypeComponentZ | TypeComponentW, Type::FromBinding), MLGameString("xzw", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentX | TypeComponentZ | TypeComponentW, Type::FromBinding),
+        MLGameString("xzw", false)));
     table.Enter(MLGameString("xzw", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentY | TypeComponentZ | TypeComponentW, Type::FromBinding), MLGameString("yzw", false)));
+    entry = VUC_OWN(new SymbolTableEntry(
+        Type(ASTTypeFloat4 | TypeComponentY | TypeComponentZ | TypeComponentW, Type::FromBinding),
+        MLGameString("yzw", false)));
     table.Enter(MLGameString("yzw", false), entry);
-    entry = VUC_OWN(new SymbolTableEntry(Type(TypeFloat4WithComponents, Type::FromBinding), MLGameString("xyzw", false)));
+    entry = VUC_OWN(new SymbolTableEntry(Type(TypeFloat4WithComponents, Type::FromBinding),
+                                         MLGameString("xyzw", false)));
     table.Enter(MLGameString("xyzw", false), entry);
 }
-
 
 extern bool exportModule;
 void Binder_Bind(ASTModule *module)

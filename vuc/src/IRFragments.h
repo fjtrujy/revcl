@@ -33,9 +33,10 @@ struct FragFunction_Data : Fragment_Data
     MLGameString exit;
     FragFunction_Data(const MLGameString &functionName, const ASTNodeList<MLGameString> &parameters,
                       Stmt_Data *const &functionBody, const MLGameString &exitLabel)
-        : Fragment_Data(IR::FragmentFunction), name(functionName), params(parameters), body(functionBody), exit(exitLabel)
+        : Fragment_Data(IR::FragmentFunction), name(functionName), params(parameters),
+          body(functionBody), exit(exitLabel)
     {
     }
 };
-}
+} // namespace IR
 #endif

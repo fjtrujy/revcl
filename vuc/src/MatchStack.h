@@ -6,12 +6,23 @@ struct MatchStack
 {
     int length, capacity;
     ASTNode **entries;
-    MatchStack() : length(0), capacity(0), entries(0) {}
+    MatchStack() : length(0), capacity(0), entries(0)
+    {
+    }
 #ifdef REVCL_VUC_NATIVE_ABI
-    ~MatchStack() { delete[] entries; }
+    ~MatchStack()
+    {
+        delete[] entries;
+    }
 #endif
-    int Size() const { return length; }
-    ASTNode *&operator[](int index) { return entries[index]; }
+    int Size() const
+    {
+        return length;
+    }
+    ASTNode *&operator[](int index)
+    {
+        return entries[index];
+    }
     void Resize(int expanded)
     {
         int previous = length;

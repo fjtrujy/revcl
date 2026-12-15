@@ -1,7 +1,8 @@
 #ifndef VUC_IR_FRAGMENT_H
 #define VUC_IR_FRAGMENT_H
 #include "IRKinds.h"
-namespace IR {
+namespace IR
+{
 struct Fragment_Data
 {
     virtual void zzzzMakeRTTIWork()
@@ -12,5 +13,5 @@ struct Fragment_Data
     {
     }
 };
-}
+} // namespace IR
 #endif

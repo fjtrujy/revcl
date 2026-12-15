@@ -92,8 +92,8 @@ ASTNodeList<IR::Expr_Data *> Translate(ASTNodeList<ASTExpr *> &);
 IR::FunCallInfo TranslateCallInfo(ASTFunCall *);
 
 IR::Type_Data *Translate(const Type &, unsigned, int);
-inline IR::Operator_Data *Translate(ASTBinExpr::Operator operatorKind, Type type, unsigned int channels,
-                                    unsigned int allocation)
+inline IR::Operator_Data *Translate(ASTBinExpr::Operator operatorKind, Type type,
+                                    unsigned int channels, unsigned int allocation)
 {
     switch (operatorKind)
     {
@@ -190,7 +190,8 @@ IR::Type_Data *Translate(const Type &type, unsigned options, int allocation)
     }
     if (type.flags & ASTTypeFloat4)
     {
-        unsigned channelMask = (type.flags & options & static_cast<unsigned>(TypeComponents)) >> TypeComponentShift;
+        unsigned channelMask =
+            (type.flags & options & static_cast<unsigned>(TypeComponents)) >> TypeComponentShift;
         unsigned width = ((int)(type.componentBits | allocation)) >> TypeComponentShift;
         return VUC_OWN(new IR::Float4_Data(channelMask, width));
     }
@@ -218,7 +219,8 @@ IR::FunCallInfo TranslateCallInfo(ASTFunCall *call)
         format.Add(types[i].isConstant);
         flags.Add(RegisterMask(types[i]));
     }
-    return IR::FunCallInfo((call->callee->entry->returnType.flags & ASTTypeVoid) != ASTTypeVoid, format, flags);
+    return IR::FunCallInfo((call->callee->entry->returnType.flags & ASTTypeVoid) != ASTTypeVoid,
+                           format, flags);
 }
 
 IR::Stmt_Data *Translate(ASTNodeList<ASTStmt *> &statements)
@@ -324,7 +326,8 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             ASTReturnStmt *returnStatement = static_cast<ASTReturnStmt *>(node);
             Stmt_Data *value = Translate(returnStatement->value);
             if (value)
-                return MakeReturnSequence(value, returnStatement->function->registerName, returnStatement->line);
+                return MakeReturnSequence(value, returnStatement->function->registerName,
+                                          returnStatement->line);
             const MLGameString &label = returnStatement->function->registerName;
             const int &line = returnStatement->line;
             return MakeJump(line, label);
@@ -411,7 +414,8 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
         {
             ScopedNode scope(node);
             ASTBinExpr *binaryExpr = static_cast<ASTBinExpr *>(node);
-            Operator_Data *binaryOperator = Translate(binaryExpr->operatorKind, binaryExpr->operandType, channels, width);
+            Operator_Data *binaryOperator =
+                Translate(binaryExpr->operatorKind, binaryExpr->operandType, channels, width);
             Expr_Data *left = Translate(binaryExpr->left, channels, width);
             Expr_Data *right = Translate(binaryExpr->right, channels, width);
             Expr_Data *result = VUC_OWN(new BinOp_Data(binaryOperator, left, right));
@@ -426,7 +430,8 @@ IR::Expr_Data *Translate(ASTExpr *node, unsigned channels, int width)
         {
             ScopedNode scope(node);
             ASTUnExpr *unaryExpr = static_cast<ASTUnExpr *>(node);
-            UnOperator_Data *unaryOperator = TranslateUnary(unaryExpr->operatorKind, unaryExpr->operandType, channels, width);
+            UnOperator_Data *unaryOperator =
+                TranslateUnary(unaryExpr->operatorKind, unaryExpr->operandType, channels, width);
             Expr_Data *operand = Translate(unaryExpr->operand, channels, width);
             Expr_Data *result = VUC_OWN(new UnOp_Data(unaryOperator, operand));
             if (node->type.isConstant)
@@ -503,8 +508,8 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
                 return VUC_OWN(new ConstExpr_Data(valueType, lit));
             }
             MLGameString name(MLTempString("%s", identifierExpr->entry->registerName.c_str()));
-            return MakeReg_Data(name,
-                                Translate(overrideType ? *overrideType : identifierExpr->type, channels, width));
+            return MakeReg_Data(name, Translate(overrideType ? *overrideType : identifierExpr->type,
+                                                channels, width));
         }
 
         case ASTLValExpr::Array:
@@ -532,7 +537,8 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
         {
             ScopedNode scope(node);
             ASTLValMemExpr *memberExpr = static_cast<ASTLValMemExpr *>(node);
-            return Translate(memberExpr->base, memberExpr->type.flags & TypeComponents, memberExpr->type.componentBits, &memberExpr->type);
+            return Translate(memberExpr->base, memberExpr->type.flags & TypeComponents,
+                             memberExpr->type.componentBits, &memberExpr->type);
         }
 
         case ASTLValExpr::InvalidLValue:
@@ -625,9 +631,9 @@ ParameterNames(ASTNodeList<ASTVarDecl *> &decls)
             SymbolTableEntry *parameterEntry = decls[i]->entry;
             MLGameString &name = parameterEntry->registerName;
             Type type = parameterEntry->type;
-            parameterEntry->registerName = type.isParameter
-                                  ? MLGameString(MLTempString("\\") + MLTempString(name.c_str()))
-                                  : name;
+            parameterEntry->registerName =
+                type.isParameter ? MLGameString(MLTempString("\\") + MLTempString(name.c_str()))
+                                 : name;
         } while (++i < decls.Size());
     return args;
 }
@@ -650,7 +656,8 @@ IR::Fragment_Data *TranslateFrag(ASTDecl *node)
             {
                 ASTAssignStmt *init = static_cast<ASTAssignStmt *>(variableDecl->initializer);
                 const MLGameString &constantName = variableDecl->entry->registerName;
-                const MLGameString &constantValue = static_cast<ASTConstValExpr *>(init->right)->value;
+                const MLGameString &constantValue =
+                    static_cast<ASTConstValExpr *>(init->right)->value;
                 return VUC_OWN(new FragConstant_Data(constantName, constantValue));
             }
             return 0;

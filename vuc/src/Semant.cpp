@@ -76,16 +76,22 @@ static inline __attribute__((always_inline)) const char *BinaryOperatorName(unsi
                              "<", ">=", "<=", "and", "or", 0,    0};
     return names[operatorKind];
 }
-enum BinaryClass { BinaryArithmetic = 0, BinaryComparison = 1, BinaryLogical = 2 };
+enum BinaryClass
+{
+    BinaryArithmetic = 0,
+    BinaryComparison = 1,
+    BinaryLogical = 2
+};
 static inline __attribute__((always_inline)) int BinaryOperatorClass(unsigned operatorKind)
 {
     int classes[14] = {BinaryArithmetic, BinaryArithmetic, BinaryArithmetic, BinaryArithmetic,
                        BinaryComparison, BinaryComparison, BinaryComparison, BinaryComparison,
-                       BinaryComparison, BinaryComparison, BinaryLogical, BinaryLogical,
+                       BinaryComparison, BinaryComparison, BinaryLogical,    BinaryLogical,
                        BinaryArithmetic, BinaryArithmetic};
     return classes[operatorKind];
 }
-static inline __attribute__((always_inline)) void InvalidBinary(unsigned operatorKind, const Type &type)
+static inline __attribute__((always_inline)) void InvalidBinary(unsigned operatorKind,
+                                                                const Type &type)
 {
     const char *name = BinaryOperatorName(operatorKind);
     ErrorPrefix() << "): the operator '" << name << "' is not defined for operands of type '"
@@ -222,7 +228,9 @@ Type Check(ASTExpr *node)
             ASTBinExpr *binaryExpr = static_cast<ASTBinExpr *>(node);
             Type left = Check(binaryExpr->left);
             Type right = Check(binaryExpr->right);
-            if (static_cast<unsigned>(binaryExpr->operatorKind) <= static_cast<unsigned>(ASTBinExpr::Sub) && (left.flags & TypeArrayFlag) && right.flags == ASTTypeInt)
+            if (static_cast<unsigned>(binaryExpr->operatorKind) <=
+                    static_cast<unsigned>(ASTBinExpr::Sub) &&
+                (left.flags & TypeArrayFlag) && right.flags == ASTTypeInt)
             {
                 binaryExpr->operandType = left;
                 return node->type = left;

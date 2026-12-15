@@ -7,7 +7,10 @@
 template <class T> struct ASTNodeList
 {
 #ifndef REVCL_VUC_NATIVE_ABI
-    static void *operator new(std::size_t bytes) { return ::operator new[](bytes); }
+    static void *operator new(std::size_t bytes)
+    {
+        return ::operator new[](bytes);
+    }
 #endif
     int length, capacity;
     T *entries;
@@ -19,19 +22,33 @@ template <class T> struct ASTNodeList
     {
         return entries[index];
     }
-    T &At(int index) { return entries[index]; }
-    const T &At(int index) const { return entries[index]; }
-    int Length() const { return length; }
+    T &At(int index)
+    {
+        return entries[index];
+    }
+    const T &At(int index) const
+    {
+        return entries[index];
+    }
+    int Length() const
+    {
+        return length;
+    }
     int Size() const
     {
         return length;
     }
 #ifdef REVCL_VUC_NATIVE_ABI
-    ~ASTNodeList() { Release(); }
-private:
+    ~ASTNodeList()
+    {
+        Release();
+    }
+
+  private:
     static void Destroy(T *buffer, int count)
     {
-        while (count > 0) buffer[--count].~T();
+        while (count > 0)
+            buffer[--count].~T();
         ::operator delete(buffer);
     }
     void Release()
@@ -40,7 +57,8 @@ private:
         entries = 0;
         length = capacity = 0;
     }
-public:
+
+  public:
 #endif
     void Resize(int expanded)
     {
@@ -52,10 +70,13 @@ public:
         // Only live elements are constructed: Register has no default ctor.
         T *replacement = static_cast<T *>(::operator new(expanded * sizeof(T)));
         int copied = 0;
-        try {
+        try
+        {
             for (; copied < sourceLength; ++copied)
                 new (replacement + copied) T(old[copied]);
-        } catch (...) {
+        }
+        catch (...)
+        {
             Destroy(replacement, copied);
             throw;
         }
@@ -100,8 +121,10 @@ public:
     ASTNodeList &operator=(const ASTNodeList &other)
     {
 #ifdef REVCL_VUC_NATIVE_ABI
-        if (this == &other) return *this;
-        if (!other.capacity) {
+        if (this == &other)
+            return *this;
+        if (!other.capacity)
+        {
             Release();
             return *this;
         }
@@ -123,7 +146,8 @@ public:
     }
     ASTNodeList(const ASTNodeList &other, bool copyFromParser) __attribute__((always_inline));
 };
-template <class T> inline void ASTNodeList<T>::ResizeFromList(int newCapacity, const ASTNodeList &source)
+template <class T>
+inline void ASTNodeList<T>::ResizeFromList(int newCapacity, const ASTNodeList &source)
 {
 #ifdef REVCL_VUC_NATIVE_ABI
     Resize(newCapacity, source.entries, source.length);
@@ -148,12 +172,12 @@ template <class T> inline void ASTNodeList<T>::Append(const T &item)
 #endif
 }
 template <class T> inline ASTNodeList<T>::ASTNodeList(const ASTNodeList &other, bool copyFromParser)
-    {
-        (void)copyFromParser;
-        capacity = 0;
-        entries = 0;
-        length = 0;
-        if (other.capacity)
-            ResizeFromList(other.capacity, other);
-    }
+{
+    (void)copyFromParser;
+    capacity = 0;
+    entries = 0;
+    length = 0;
+    if (other.capacity)
+        ResizeFromList(other.capacity, other);
+}
 #endif

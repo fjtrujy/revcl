@@ -4,14 +4,16 @@
 #include "IRUnaryOperators.h"
 #include "IRCallInfo.h"
 #include "MLGameString.h"
-namespace IR {
+namespace IR
+{
 struct Type_Data;
 struct FunCall_Data : Expr_Data
 {
     MLGameString name;
     ASTNodeList<Expr_Data *> args;
     FunCallInfo info;
-    FunCall_Data(const MLGameString &calleeName, const ASTNodeList<Expr_Data *> &arguments, const FunCallInfo &callInfo)
+    FunCall_Data(const MLGameString &calleeName, const ASTNodeList<Expr_Data *> &arguments,
+                 const FunCallInfo &callInfo)
         : Expr_Data(IR::ExprCall), name(calleeName), args(arguments), info(callInfo)
     {
     }
@@ -30,8 +32,10 @@ struct IndReg_Data : Expr_Data
     MLGameString name;
     Type_Data *type;
     Expr_Data *index;
-    IndReg_Data(const MLGameString &registerName, Type_Data *const &valueType, Expr_Data *const &indexExpression)
-        : Expr_Data(IR::ExprIndexedRegister), name(registerName), type(valueType), index(indexExpression)
+    IndReg_Data(const MLGameString &registerName, Type_Data *const &valueType,
+                Expr_Data *const &indexExpression)
+        : Expr_Data(IR::ExprIndexedRegister), name(registerName), type(valueType),
+          index(indexExpression)
     {
     }
 };
@@ -45,5 +49,5 @@ struct Reg_Data : Expr_Data
     }
 };
 
-}
+} // namespace IR
 #endif

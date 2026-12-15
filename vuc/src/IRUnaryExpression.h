@@ -4,7 +4,8 @@
 #include "IRUnaryOperators.h"
 #include "IRCallInfo.h"
 #include "MLGameString.h"
-namespace IR {
+namespace IR
+{
 struct Type_Data;
 struct UnOp_Data : Expr_Data
 {
@@ -16,5 +17,5 @@ struct UnOp_Data : Expr_Data
     }
 };
 
-}
+} // namespace IR
 #endif
