@@ -55,6 +55,127 @@ void script_error(const char *message)
     std::cout << "(" << script_line << "):" << message << std::endl;
 }
 
+#ifdef REVCL_VUC_NATIVE_ABI
+// The LR parser's 200-entry stack does not bound left-associated expression
+// trees. Subsequent recursive passes need a separate, conservative limit.
+// A flat statement or parameter list does not consume nesting depth.
+namespace
+{
+const unsigned MaxAstDepth = 256;
+bool CheckDepth(const ASTExpr *, unsigned);
+bool CheckDepth(const ASTStmt *, unsigned);
+bool CheckDepth(const ASTDecl *, unsigned);
+
+bool CheckDepth(const ASTFunCall *call, unsigned depth)
+{
+    if (!call) return true;
+    if (depth > MaxAstDepth || !CheckDepth(call->callee, depth + 1)) return false;
+    for (int index = 0; index < call->args.Size(); ++index)
+        if (!CheckDepth(call->args[index], depth + 1)) return false;
+    return true;
+}
+
+bool CheckDepth(const ASTExpr *expr, unsigned depth)
+{
+    if (!expr) return true;
+    if (depth > MaxAstDepth) return false;
+    switch (expr->kind) {
+    case ASTExpr::Binary: {
+        const ASTBinExpr *binary = static_cast<const ASTBinExpr *>(expr);
+        return CheckDepth(binary->left, depth + 1) && CheckDepth(binary->right, depth + 1);
+    }
+    case ASTExpr::Unary:
+        return CheckDepth(static_cast<const ASTUnExpr *>(expr)->operand, depth + 1);
+    case ASTExpr::Call:
+        return CheckDepth(static_cast<const ASTFunCallExpr *>(expr)->call, depth + 1);
+    case ASTExpr::LValue: {
+        const ASTLValExpr *lvalue = static_cast<const ASTLValExpr *>(expr);
+        if (lvalue->lvalKind == ASTLValExpr::Array) {
+            const ASTLValArrayExpr *array = static_cast<const ASTLValArrayExpr *>(lvalue);
+            return CheckDepth(array->base, depth + 1) && CheckDepth(array->index, depth + 1);
+        }
+        if (lvalue->lvalKind == ASTLValExpr::Member) {
+            const ASTLValMemExpr *member = static_cast<const ASTLValMemExpr *>(lvalue);
+            return CheckDepth(member->base, depth + 1) && CheckDepth(member->member, depth + 1);
+        }
+        return true;
+    }
+    default: return true;
+    }
+}
+
+bool CheckDepth(const ASTStmt *stmt, unsigned depth)
+{
+    if (!stmt) return true;
+    if (depth > MaxAstDepth) return false;
+    switch (stmt->kind) {
+    case ASTStmt::If: {
+        const ASTIfStmt *conditional = static_cast<const ASTIfStmt *>(stmt);
+        return CheckDepth(conditional->condition, depth + 1) &&
+               CheckDepth(conditional->body, depth + 1) && CheckDepth(conditional->otherwise, depth + 1);
+    }
+    case ASTStmt::Do: {
+        const ASTDoStmt *loop = static_cast<const ASTDoStmt *>(stmt);
+        return CheckDepth(loop->condition, depth + 1) && CheckDepth(loop->body, depth + 1);
+    }
+    case ASTStmt::For: {
+        const ASTForStmt *loop = static_cast<const ASTForStmt *>(stmt);
+        return CheckDepth(loop->initial, depth + 1) && CheckDepth(loop->condition, depth + 1) &&
+               CheckDepth(loop->step, depth + 1) && CheckDepth(loop->body, depth + 1);
+    }
+    case ASTStmt::Assign: {
+        const ASTAssignStmt *assignment = static_cast<const ASTAssignStmt *>(stmt);
+        return CheckDepth(assignment->left, depth + 1) && CheckDepth(assignment->right, depth + 1);
+    }
+    case ASTStmt::Block: {
+        const ASTNodeList<ASTStmt *> &statements = static_cast<const ASTBlockStmt *>(stmt)->statements;
+        for (int index = 0; index < statements.Size(); ++index)
+            if (!CheckDepth(statements[index], depth + 1)) return false;
+        return true;
+    }
+    case ASTStmt::Call:
+        return CheckDepth(static_cast<const ASTFunCallStmt *>(stmt)->call, depth + 1);
+    case ASTStmt::Declaration:
+        return CheckDepth(static_cast<const ASTVarDeclStmt *>(stmt)->decl, depth + 1);
+    case ASTStmt::Return:
+        return CheckDepth(static_cast<const ASTReturnStmt *>(stmt)->value, depth + 1);
+    default: return true;
+    }
+}
+
+bool CheckDepth(const ASTDecl *decl, unsigned depth)
+{
+    if (!decl) return true;
+    if (depth > MaxAstDepth) return false;
+    switch (decl->kind) {
+    case ASTDecl::Variable: case ASTDecl::ArrayVariable:
+        return CheckDepth(static_cast<const ASTVarDecl *>(decl)->initializer, depth + 1);
+    case ASTDecl::FunctionSignature: {
+        const ASTNodeList<ASTVarDecl *> &parameters = static_cast<const ASTFuncDecl *>(decl)->parameters;
+        for (int index = 0; index < parameters.Size(); ++index)
+            if (!CheckDepth(parameters[index], depth + 1)) return false;
+        return true;
+    }
+    case ASTDecl::Function: {
+        const ASTFunctionDecl *function = static_cast<const ASTFunctionDecl *>(decl);
+        return CheckDepth(function->signature, depth + 1) && CheckDepth(function->body, depth + 1);
+    }
+    default: return true;
+    }
+}
+
+bool CheckModuleDepth(const ASTModule *module)
+{
+    if (!module) return false;
+    for (int index = 0; index < module->constants.Size(); ++index)
+        if (!CheckDepth(module->constants[index], 1)) return false;
+    for (int index = 0; index < module->functions.Size(); ++index)
+        if (!CheckDepth(module->functions[index], 1)) return false;
+    return true;
+}
+} // namespace
+#endif
+
 int ParseFile()
 {
 #ifdef REVCL_VUC_NATIVE_ABI
@@ -76,7 +197,15 @@ int ParseFile()
     script_line = 1;
     yyFlexLexer scanner(&input, 0);
     lexer = &scanner;
+#ifdef REVCL_VUC_NATIVE_ABI
+    if (script_parse() != 0 || !result) error = true;
+    if (!error && !CheckModuleDepth(result)) {
+        error = true;
+        std::cout << "Error: AST nesting exceeds the native limit of " << MaxAstDepth << "." << std::endl;
+    }
+#else
     script_parse();
+#endif
     input.close();
     if (error)
     {

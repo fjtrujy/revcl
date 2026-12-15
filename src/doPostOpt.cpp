@@ -11,7 +11,7 @@
 #include "instStream.h"
 #include "Program.h"
 
-typedef bool (*wrangleFunc)(ScheduleTable *, int *);
+#include "wrangleFunc.h"
 
 
 static inline void dumpOptInstruction(Instr *instruction)

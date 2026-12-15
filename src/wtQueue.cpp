@@ -6,7 +6,7 @@
 #include "instStream.h"
 #include "Program.h"
 
-typedef bool (*wrangleFunc)(ScheduleTable *, int *);
+#include "wrangleFunc.h"
 
 struct optimiser {
     const char *name;

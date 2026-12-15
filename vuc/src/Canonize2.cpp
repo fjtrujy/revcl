@@ -495,9 +495,26 @@ static void Canonize_Reduce(IR::Stmt_Data *stmt)
     }
     else if (stmt->kind == IR::StmtSequence)
     {
+#ifdef REVCL_VUC_NATIVE_ABI
+        // The translator emits a left-deep sequence for flat blocks. Visit
+        // its leaves in source order without growing the machine stack.
+        std::vector<Stmt_Data *> pending;
+        pending.push_back(stmt);
+        while (!pending.empty()) {
+            Stmt_Data *item = pending.back();
+            pending.pop_back();
+            if (!item) continue;
+            if (item->kind == IR::StmtSequence) {
+                Seq_Data *sequence = static_cast<Seq_Data *>(item);
+                pending.push_back(sequence->second);
+                pending.push_back(sequence->first);
+            } else Canonize_Reduce(item);
+        }
+#else
         Seq_Data *sequence = static_cast<Seq_Data *>(stmt);
         Canonize_Reduce(sequence->first);
         Canonize_Reduce(sequence->second);
+#endif
     }
 }
 

@@ -240,7 +240,11 @@ bool Program::decodeAndSplitStreams(Parser *parser, int buildType, bool newSynta
     }
     if (count <= 0) {
         reportError("<=0 number of decoded line entries from source??\n");
+#ifdef REVCL_VCL_NATIVE_ABI
+        delete[] decodedLines;
+#else
         delete decodedLines;
+#endif
         return false;
     }
     bool splitSucceeded = splitParserStream(this, decodedLines, count);
@@ -402,7 +406,11 @@ bool recalcFlowUIDs(Program *program)
     program->flowIdCount = streamIndex;
     int size = program->flowIdCount + 1;
     if (program->streamsById) {
+#ifdef REVCL_VCL_NATIVE_ABI
+        delete[] program->streamsById;
+#else
         delete program->streamsById;
+#endif
         program->streamsById = 0;
     }
     program->streamsById = new InstructionStream *[size];

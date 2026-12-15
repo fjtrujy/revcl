@@ -81,6 +81,14 @@ if(NOT REVCL_HISTORICAL)
     target_compile_definitions(vuc-ownership-test PRIVATE REVCL_VUC_NATIVE_ABI)
     target_compile_options(vuc-ownership-test PRIVATE -std=gnu++98)
     add_test(NAME vuc-native-ownership COMMAND vuc-ownership-test)
+    enable_language(C)
+    add_executable(vuc-corpus-generator vuc/tests/native_corpus.c)
+    set_target_properties(vuc-corpus-generator PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED YES)
+    add_test(NAME vuc-native-corpus COMMAND "${CMAKE_COMMAND}"
+      "-DREVCL_BINARY=$<TARGET_FILE:vuc>" "-DREVCL_GENERATOR=$<TARGET_FILE:vuc-corpus-generator>"
+      "-DREVCL_OUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}/vuc-fixture-results"
+      -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVucCorpus.cmake")
+    set_tests_properties(vuc-native-corpus PROPERTIES TIMEOUT 300)
     add_executable(vuc-value-test vuc/tests/native_value.cpp
       vuc/src/Value.cpp vuc/src/ASTNode.cpp vuc/src/MLGameString.cpp
       vuc/src/MLHashTable.cpp vuc/src/NativeCompatibility.cpp)
@@ -105,6 +113,10 @@ if(NOT REVCL_HISTORICAL)
                   asm_unclosed asm_missing_brace comment_long comment_eof comment_nested
                   comment_unterminated comment_no_newline module_bad_count module_negative_count
                   module_truncated module_missing_bracket module_bad_type module_long_token
+                  module_partial_type module_bad_suffix module_array_junk module_void_variable
+                  module_function_type module_void_parameter module_duplicate module_array_return
+                  module_array_overflow module_bad_identifier
+                  ast_deep_chain ast_shallow_chain parser_stack_limit flat_long_block
                   index_divide_zero index_valid index_hex array_hex_length array_decimal_leading_zero
                   index_at_bound index_arithmetic_bound index_negative array_short_source array_copy_prefix
                   array_length_overflow integer_literal_overflow float_literal_overflow
@@ -195,6 +207,7 @@ else()
       "Modern VCL requires a 64-bit target. Use the historical Docker "
       "toolchain to reproduce the original 32-bit Linux executable.")
   endif()
+  target_compile_definitions(vcl PRIVATE REVCL_VCL_NATIVE_ABI)
   target_compile_options(vcl PRIVATE -std=gnu++98 -O2 -Wno-write-strings)
   if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     target_compile_options(vcl PRIVATE -fpermissive)

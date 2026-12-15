@@ -8,7 +8,7 @@
 #include "instStream.h"
 #include "Program.h"
 
-typedef bool (*wrangleFunc)(ScheduleTable *, int *);
+#include "wrangleFunc.h"
 
 
 const char *currentOptimizerName;
@@ -26,19 +26,25 @@ bool optVuta1(ScheduleTable *wt, wrangleCand *c);
 bool optNormal2(ScheduleTable *wt, wrangleCand *c);
 bool optDumb2(ScheduleTable *wt, wrangleCand *c);
 
+#ifdef REVCL_VCL_NATIVE_ABI
+#define VCL_SELECTOR(function) function
+#else
+#define VCL_SELECTOR(function) (wrangleFunc)function
+#endif
 optimiser optTable[11] = {
-    {"dumb", 1, 3, (wrangleFunc)selectDumbSchedulingCandidate, 0},
-    {"ldumb", 1, 3, (wrangleFunc)selectLoopDumbSchedulingCandidate, 0},
-    {"normal1", 1, 1, (wrangleFunc)optNormal1, 0},
-    {"hDown", 1, 1, (wrangleFunc)optHDown, 0},
-    {"vuta", 1, 3, (wrangleFunc)optVuta, 0},
-    {"dUp", 1, 1, (wrangleFunc)optDUp, 0},
-    {"normal", 1, 3, (wrangleFunc)optNormal, 0},
-    {"another", 1, 3, (wrangleFunc)optAnother, 0},
-    {"vuta1", 0, 3, (wrangleFunc)optVuta1, 0},
-    {"normal2", 0, 3, (wrangleFunc)optNormal2, 0},
-    {"dumb2", 0, 1, (wrangleFunc)optDumb2, 0},
+    {"dumb", 1, 3, VCL_SELECTOR(selectDumbSchedulingCandidate), 0},
+    {"ldumb", 1, 3, VCL_SELECTOR(selectLoopDumbSchedulingCandidate), 0},
+    {"normal1", 1, 1, VCL_SELECTOR(optNormal1), 0},
+    {"hDown", 1, 1, VCL_SELECTOR(optHDown), 0},
+    {"vuta", 1, 3, VCL_SELECTOR(optVuta), 0},
+    {"dUp", 1, 1, VCL_SELECTOR(optDUp), 0},
+    {"normal", 1, 3, VCL_SELECTOR(optNormal), 0},
+    {"another", 1, 3, VCL_SELECTOR(optAnother), 0},
+    {"vuta1", 0, 3, VCL_SELECTOR(optVuta1), 0},
+    {"normal2", 0, 3, VCL_SELECTOR(optNormal2), 0},
+    {"dumb2", 0, 1, VCL_SELECTOR(optDumb2), 0},
 };
+#undef VCL_SELECTOR
 
 int getOptimizerCount()
 {

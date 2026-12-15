@@ -7,6 +7,8 @@
 #include <string>
 #include <cerrno>
 #include <climits>
+#include <set>
+#include <cctype>
 #endif
 #include <fstream>
 #include <iostream>
@@ -50,26 +52,32 @@ inline std::istream &operator>>(std::istream &input, Type &type)
         input >> text;
     }
 #endif
-    for (unsigned i = 0; i <= ASTTypeVoid; ++i)
-        if (std::strstr(text, tn[i]))
-            type.flags = i;
-    if (type.flags == ASTTypeFloat4)
-        type.flags = TypeFloat4WithComponents;
 #ifdef REVCL_VUC_NATIVE_ABI
+    // Match complete type names, followed only by the optional array and
+    // component suffixes emitted by the module writer.
+    std::string::size_type cursor = typeText.find_first_of("[.");
+    const std::string base = typeText.substr(0, cursor);
+    for (unsigned kind = ASTTypeInt; kind <= ASTTypeVoid; ++kind)
+        if (kind != ASTTypeFunction && base == tn[kind]) type.flags = kind;
     if (type.flags == ASTTypeError) {
         input.setstate(std::ios::failbit);
         return input;
     }
-    const char *left = std::strchr(text, '[');
-    if (left) {
-        const char *right = std::strchr(left + 1, ']');
-        if (!right) { input.setstate(std::ios::failbit); return input; }
+    if (type.flags == ASTTypeFloat4) type.flags = TypeFloat4WithComponents;
+    if (cursor != std::string::npos && typeText[cursor] == '[') {
+        const std::string::size_type close = typeText.find(']', cursor + 1);
+        if (close == std::string::npos || type.flags == ASTTypeVoid) {
+            input.setstate(std::ios::failbit);
+            return input;
+        }
+        const std::string lengthText = typeText.substr(cursor + 1, close - cursor - 1);
         unsigned long length = 0;
-        if (right != left + 1) {
+        if (!lengthText.empty()) {
             char *end = 0;
             errno = 0;
-            length = std::strtoul(left + 1, &end, 10);
-            if (left[1] < '0' || left[1] > '9' || end != right || errno == ERANGE || length > UINT_MAX) {
+            length = std::strtoul(lengthText.c_str(), &end, 10);
+            if (lengthText.find_first_not_of("0123456789") != std::string::npos ||
+                *end || errno == ERANGE || length > INT_MAX) {
                 input.setstate(std::ios::failbit);
                 return input;
             }
@@ -77,8 +85,34 @@ inline std::istream &operator>>(std::istream &input, Type &type)
         type.flags |= TypeArrayFlag;
         type.arrayLength = static_cast<unsigned>(length);
         type.unsizedArray = type.arrayLength == 0;
+        cursor = close + 1;
+    }
+    if (cursor != std::string::npos && cursor < typeText.size()) {
+        // Module types encode the original XYZW mask in an ordered suffix.
+        unsigned mask = 0;
+        const char *components = "xyzw";
+        int previous = -1;
+        if (!(type.flags & TypeComponents) || typeText[cursor++] != '.' || cursor == typeText.size()) {
+            input.setstate(std::ios::failbit);
+            return input;
+        }
+        for (; cursor < typeText.size(); ++cursor) {
+            const char *component = std::strchr(components, typeText[cursor]);
+            if (!component || component - components <= previous) {
+                input.setstate(std::ios::failbit);
+                return input;
+            }
+            previous = static_cast<int>(component - components);
+            mask |= TypeComponentX << previous;
+        }
+        type.flags = (type.flags & ~static_cast<unsigned>(TypeComponents)) | mask;
     }
 #else
+    for (unsigned i = 0; i <= ASTTypeVoid; ++i)
+        if (std::strstr(text, tn[i]))
+            type.flags = i;
+    if (type.flags == ASTTypeFloat4)
+        type.flags = TypeFloat4WithComponents;
     char *left = std::strchr(text, '[');
     if (left)
     {
@@ -434,6 +468,15 @@ bool TryOpenFile(const char *path)
 extern char inputPath[];
 extern bool error;
 bool TryOpenFile(const char *);
+#ifdef REVCL_VUC_NATIVE_ABI
+static bool ValidModuleIdentifier(const std::string &identifier)
+{
+    if (identifier.empty() || !std::isalpha(static_cast<unsigned char>(identifier[0]))) return false;
+    for (std::string::size_type index = 1; index < identifier.size(); ++index)
+        if (!std::isalnum(static_cast<unsigned char>(identifier[index])) && identifier[index] != '_') return false;
+    return true;
+}
+#endif
 void Bind(MLGameString &name, SymbolTable &symbols)
 {
     std::ifstream input;
@@ -456,11 +499,14 @@ void Bind(MLGameString &name, SymbolTable &symbols)
     }
 #ifdef REVCL_VUC_NATIVE_ABI
     std::string token;
+    std::set<std::string> identifiers;
     while (input >> token) {
+        const std::string identifierText = token[0] == '$' ? token.substr(1) : token;
+        if (!ValidModuleIdentifier(identifierText) || !identifiers.insert(identifierText).second) goto malformed;
         if (token[0] == '$') {
             Type type(ASTTypeError, Type::FromBinding);
             std::string reg;
-            if (token.size() == 1 || !(input >> type >> reg)) goto malformed;
+            if (!(input >> type >> reg) || type.flags == ASTTypeVoid) goto malformed;
             type.isParameter = false;
             MLGameString identifier(token.c_str()+1, false);
             SymbolTableEntry *entry = VUC_OWN(new SymbolTableEntry(Type(type), identifier));
@@ -470,10 +516,10 @@ void Bind(MLGameString &name, SymbolTable &symbols)
             Type result(ASTTypeError, Type::FromBinding);
             std::vector<Type> params;
             int count = 0;
-            if (!(input >> result >> count) || count < 0) goto malformed;
+            if (!(input >> result >> count) || count < 0 || (result.flags & TypeArrayFlag)) goto malformed;
             for (int index=0; index<count; ++index) {
                 Type type(ASTTypeError, Type::FromBinding);
-                if (!(input >> type)) goto malformed;
+                if (!(input >> type) || type.flags == ASTTypeVoid) goto malformed;
                 params.push_back(type);
             }
             MLGameString identifier(token.c_str(), false);
