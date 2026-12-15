@@ -3,6 +3,9 @@
 #include "workTable.h"
 #include "instStream.h"
 #include "Block.h"
+#ifdef REVCL_VCL_NATIVE_ABI
+#include <set>
+#endif
 
 ScheduleTable::ScheduleTable()
 {
@@ -60,6 +63,21 @@ bool ScheduleTable::init(unsigned char mode, int size)
 
 bool ScheduleTable::dispose()
 {
+#ifdef REVCL_VCL_NATIVE_ABI
+    // Row slots own placed instructions. UTA/synthetic tables have no rows,
+    // so their linear list is the owner. Pending instructions can also be
+    // on that list; collect them once before releasing either list.
+    std::set<Instr *> unplaced;
+    for (Instr *instruction = pendingInstructions.head; instruction;
+         instruction = instruction->pendingLink.nextInstruction)
+        if (instruction->position.loopRow < 0) unplaced.insert(instruction);
+    if (!rows)
+        for (Instr *instruction = linearInstructions.head; instruction;
+             instruction = instruction->linearLink.nextInstruction)
+            unplaced.insert(instruction);
+    for (std::set<Instr *>::iterator instruction = unplaced.begin(); instruction != unplaced.end(); ++instruction)
+        delete *instruction;
+#else
     Instr *currentInstruction = pendingInstructions.head;
     while (currentInstruction) {
         Instr *next = currentInstruction->pendingLink.nextInstruction;
@@ -67,6 +85,7 @@ bool ScheduleTable::dispose()
             delete currentInstruction;
         currentInstruction = next;
     }
+#endif
     postOptimizationPrepared = 0;
     if (!freeLockLists(registerLockLists)) {
         reportError("failed to dispose rll list\n");
@@ -1246,6 +1265,13 @@ bool ScheduleTable::destroyInstruction(Instr *&removedInstruction)
         }
         pipelineEntries[pipe] = 0;
     }
+#ifdef REVCL_VCL_NATIVE_ABI
+    // The instruction has been detached from both its owning list and row.
+    if (removedInstruction->moveRecordWord)
+        addFreeMove(removedInstruction);
+    else
+        delete removedInstruction;
+#endif
     removedInstruction = 0;
     return 1;
 }

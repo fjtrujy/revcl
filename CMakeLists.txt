@@ -230,6 +230,12 @@ else()
       COMMAND "${CMAKE_COMMAND}"
         "-DREVCL_BINARY=$<TARGET_FILE:vcl>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyCLI.cmake")
+    foreach(scenario preprocessor output_files partial_decode)
+      add_test(NAME "vcl-native-ownership-${scenario}" COMMAND "${CMAKE_COMMAND}"
+        "-DREVCL_BINARY=$<TARGET_FILE:vcl>" "-DREVCL_OUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}/fixture-results"
+        "-DREVCL_CASE=${scenario}" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVclNativeOwnership.cmake")
+      set_tests_properties("vcl-native-ownership-${scenario}" PROPERTIES TIMEOUT 25)
+    endforeach()
 
     # Individual fixture tests check the complete generated stdout SHA,
     # correct status, and errors using CMake's execute_process/file(SHA256).

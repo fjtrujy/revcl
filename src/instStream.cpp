@@ -1,5 +1,8 @@
 #include "os.h"
 #include "instStream.h"
+#ifdef REVCL_VCL_NATIVE_ABI
+#include <set>
+#endif
 
 bool isReferencedLabel(Program *p, char *name);
 bool isExportedSymbol(Program *p, char *name);
@@ -50,8 +53,26 @@ InstructionStream::InstructionStream()
     optimizationRecordCount = 0;
 }
 
+#ifdef REVCL_VCL_NATIVE_ABI
+void InstructionStream::retireTable(ScheduleTable *table)
+{
+    if (table && table != &sourceTable) retiredTables.push_back(table);
+}
+#endif
+
 InstructionStream::~InstructionStream()
 {
+#ifdef REVCL_VCL_NATIVE_ABI
+    retireTable(workTablePtr);
+    retireTable(optimizedTable);
+    retireTable(emissionTable);
+    retireTable(savedTable);
+    std::set<ScheduleTable *> owned(retiredTables.begin(), retiredTables.end());
+    for (std::set<ScheduleTable *>::iterator table = owned.begin(); table != owned.end(); ++table)
+        delete *table;
+    retiredTables.clear();
+    workTablePtr = optimizedTable = emissionTable = savedTable = 0;
+#endif
     reset();
 }
 

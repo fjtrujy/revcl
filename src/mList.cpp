@@ -37,6 +37,11 @@ bool mList::clearNodes()
             return false;
         if (!node->clearNameAndOwner())
             return false;
+#ifdef REVCL_VCL_NATIVE_ABI
+        // All nodes in the current compiler are allocated by appendNamedNode.
+        // Transfer/detach do not delete, but clearing the owning list does.
+        delete node;
+#endif
         node = next;
     }
     return true;

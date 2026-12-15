@@ -19,6 +19,10 @@ struct DecodedLine {
     Instr *instructions[2];
     mList labels;
 
+#ifdef REVCL_VCL_NATIVE_ABI
+    DecodedLine() { initialize(); }
+    ~DecodedLine() { releaseContents(); }
+#endif
     void initialize();
     void refreshInstructionOperands(int lineIndex);
     void releaseContents();

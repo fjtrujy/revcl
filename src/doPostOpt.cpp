@@ -339,6 +339,9 @@ bool InstructionStream::setOptTable(ScheduleTable *scheduleTable)
     }
     scheduleTable->clearClones();
     old->clearClones();
+#ifdef REVCL_VCL_NATIVE_ABI
+    retireTable(old);
+#endif
     workTablePtr = scheduleTable;
     optimizedTable = scheduleTable;
     if (scheduleTable->optimizerIndex >= 0)
