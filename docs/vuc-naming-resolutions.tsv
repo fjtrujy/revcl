@@ -29,3 +29,8 @@ InstructionList	partial Translate declaration	Instruction.h	Canonical complete d
 AST type encoding	0-6 and raw component bits	ASTTypeKind and TypeFlagShift	Original grammar, Type constructors, semantic and translator dispatch
 AST discriminants	unnamed -1 switch label	Invalid and InvalidLValue	Existing invalid sentinel branches, exact whole ELF
 IR operators and fragments	integer kind storage	BinaryOperatorKind, UnaryOperatorKind, FragmentKind	Original four-byte storage and constructor signatures; whole ELF exact
+IR base constructors	integer discriminant parameters	typed discriminant parameters	All six constructors accept their existing enums; original field storage preserved
+Type fields	component, width	arrayLength, componentBits	Original fixed array length and shifted XYZW component selection, verified grammar and generated actions
+IR floating types	channel, width	channels, selectedComponents	Assembly mask and selected component semantics recovered from translator and assembler
+IR assembly masks	0, 1, 2, 4, 8, 15	ChannelMask enumerators	Distinct unshifted assembly register mask domain, exact ELF
+Binder and Semant type stream operators	tn	tn (protected original symbol)	Static local symbols _ZZrsRSiR4TypeE2tn and _ZZlsRSo4TypeE2tn; rename rejected by complete ELF SHA

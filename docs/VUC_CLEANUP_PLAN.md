@@ -405,3 +405,58 @@ A transient QEMU failure in the combined subset rebuild was resolved by retrying
 without concurrent historical compilation. Next: semantic local/parameter
 naming and remaining enum ownership contracts, with expanded original-output
 coverage and all native sanitizer gates preserved.
+
+## Tenth completed batch: semantic IR and frontend naming
+
+The interrupted copy-constructor grid was recovered without changing the
+verified checkout. The 13 compilable copy variants, 31 further operand-capture
+variants, and six enum declaration ownership variants (namespace-adjacent or
+nested in the owning class) did not preserve the complete historical ELF.
+Three older GCC-specific enum mode trials failed compilation and were not
+accepted. The remaining typed-storage residuals stay at 5 bytes in
+`AssembleAssign`, 19 in `AssembleBinOpInt`, and 1,087 in `Translate(ASTStmt*)`.
+The differences stem from constructor instruction scheduling and shared tail
+formation; there is no evidence that the original fields must be enums.
+Preserve the verified integer storage rather than introducing artificial enum
+ranges, forced scheduling, or compiler changes.
+
+- `028d36fc`: descriptive IR constructor arguments in fourteen shared headers,
+  plus 219 source-located assembly operand/parameter declarations. A temporary
+  C/libclang declaration-reference audit emitted 719 checked token edits.
+  The remaining integer logical/bitwise operator comparisons use named values.
+- `a42c9e4a`: semantic frontend/canonicalizer declaration naming. Of 110
+  proposed declaration renames, the two original static-local `tn` arrays
+  are retained: their spellings occur in `_ZZrsRSiR4TypeE2tn` and
+  `_ZZlsRSo4TypeE2tn`. Renaming them changed the unstripped ELF symbol table,
+  not the intended compiler behavior. All other accepted renames retain the
+  complete ELF. No automatic rename is applied by the production build.
+- `6928a1b5`: all six IR base constructors now accept their corresponding
+  discriminant enum type. The original integer field layouts for expression,
+  statement and type nodes remain unchanged. This supplies type-checked
+  construction independently of the unresolved storage experiments.
+- `d61cea90`: rename the original AST Type array-length and shifted component
+  selection fields to `arrayLength` and `componentBits`; rename IR floating
+  component selection to `selectedComponents` and vector channel mask to
+  `channels`. Retain the original layouts, constructor parameter types and
+  generated parser action line count. Name supporting list/hash parameters.
+- `07a552d1`: named assembly `ChannelMask` bits (none, X, Y, Z, W, all),
+  distinct from the AST's shifted component bits. Preserve all numeric values.
+- `c9a94230`: format the 28 edited handwritten source/header files using the
+  existing clang-format 14 style. Verified identical non-comment lexical
+  tokens before and after the formatting pass; no generated source formatting.
+
+- `6c02fc1a`: finish the 13 remaining named handwritten parameter candidates
+  and 25 nontrivial local names, using 130 declaration-resolved token edits.
+  Retain conventional loop indices and original emitted static names.
+
+All seven source commits passed the complete 314,338-byte historical VUC SHA,
+whole-ELF check, compiler-override audit and 48 native CTests. The research
+trials remain in `tmp/vuc-cleanup-audit/native-ownership/`; no failed enum
+storage trial is part of production. The final Linux Clang 14 ASan/UBSan/LSan run passed all 35 VUC CTests,
+and the historical VCL gate passed both tests. The refreshed inventory has
+181 parameter candidates (160 unnamed handwritten declarations, 21 generated
+parser/scanner or lexer declarations, zero named handwritten candidates) and
+47 variable candidates, predominantly conventional indices and original
+static names. Next: review remaining genuine semantic ambiguities and
+additional native robustness/fixture coverage rather than blindly renaming
+original symbols or generated internals.
