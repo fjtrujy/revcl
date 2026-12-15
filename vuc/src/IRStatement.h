@@ -9,7 +9,7 @@ struct Stmt_Data
     {
     }
     int kind;
-    explicit Stmt_Data(int k) : kind(k)
+    explicit Stmt_Data(int statementKind) : kind(statementKind)
     {
     }
 };

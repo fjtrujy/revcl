@@ -8,7 +8,7 @@ struct Fragment_Data
     {
     }
     FragmentKind kind;
-    explicit Fragment_Data(int k) : kind(static_cast<FragmentKind>(k))
+    explicit Fragment_Data(int fragmentKind) : kind(static_cast<FragmentKind>(fragmentKind))
     {
     }
 };

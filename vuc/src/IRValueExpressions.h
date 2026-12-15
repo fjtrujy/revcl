@@ -11,8 +11,8 @@ struct FunCall_Data : Expr_Data
     MLGameString name;
     ASTNodeList<Expr_Data *> args;
     FunCallInfo info;
-    FunCall_Data(const MLGameString &n, const ASTNodeList<Expr_Data *> &a, const FunCallInfo &i)
-        : Expr_Data(IR::ExprCall), name(n), args(a), info(i)
+    FunCall_Data(const MLGameString &calleeName, const ASTNodeList<Expr_Data *> &arguments, const FunCallInfo &callInfo)
+        : Expr_Data(IR::ExprCall), name(calleeName), args(arguments), info(callInfo)
     {
     }
 };
@@ -20,8 +20,8 @@ struct Mem_Data : Expr_Data
 {
     Type_Data *type;
     Expr_Data *address;
-    Mem_Data(Type_Data *const &t, Expr_Data *const &e)
-        : Expr_Data(IR::ExprMemory), type(t), address(e)
+    Mem_Data(Type_Data *const &valueType, Expr_Data *const &addressExpression)
+        : Expr_Data(IR::ExprMemory), type(valueType), address(addressExpression)
     {
     }
 };
@@ -30,8 +30,8 @@ struct IndReg_Data : Expr_Data
     MLGameString name;
     Type_Data *type;
     Expr_Data *index;
-    IndReg_Data(const MLGameString &n, Type_Data *const &t, Expr_Data *const &e)
-        : Expr_Data(IR::ExprIndexedRegister), name(n), type(t), index(e)
+    IndReg_Data(const MLGameString &registerName, Type_Data *const &valueType, Expr_Data *const &indexExpression)
+        : Expr_Data(IR::ExprIndexedRegister), name(registerName), type(valueType), index(indexExpression)
     {
     }
 };
@@ -39,8 +39,8 @@ struct Reg_Data : Expr_Data
 {
     MLGameString name;
     Type_Data *type;
-    Reg_Data(const MLGameString &n, Type_Data *const &t)
-        : Expr_Data(IR::ExprRegister), name(n), type(t)
+    Reg_Data(const MLGameString &registerName, Type_Data *const &valueType)
+        : Expr_Data(IR::ExprRegister), name(registerName), type(valueType)
     {
     }
 };

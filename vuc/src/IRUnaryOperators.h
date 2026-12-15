@@ -9,7 +9,7 @@ struct UnOperator_Data
     {
     }
     UnaryOperatorKind kind;
-    explicit UnOperator_Data(int k) : kind(static_cast<UnaryOperatorKind>(k))
+    explicit UnOperator_Data(int operatorKind) : kind(static_cast<UnaryOperatorKind>(operatorKind))
     {
     }
 };
@@ -28,14 +28,14 @@ struct Float4Cast_Data : UnOperator_Data
 struct IntCast_Data : UnOperator_Data
 {
     Type_Data *type;
-    IntCast_Data(Type_Data *t) : UnOperator_Data(IR::UnaryIntCast), type(t)
+    IntCast_Data(Type_Data *resultType) : UnOperator_Data(IR::UnaryIntCast), type(resultType)
     {
     }
 };
 struct Neg_Data : UnOperator_Data
 {
     Type_Data *type;
-    Neg_Data(Type_Data *t) : UnOperator_Data(IR::UnaryNegate), type(t)
+    Neg_Data(Type_Data *operandType) : UnOperator_Data(IR::UnaryNegate), type(operandType)
     {
     }
 };

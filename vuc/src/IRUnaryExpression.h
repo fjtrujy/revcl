@@ -10,8 +10,8 @@ struct UnOp_Data : Expr_Data
 {
     UnOperator_Data *operation;
     Expr_Data *expr;
-    UnOp_Data(UnOperator_Data *const &o, Expr_Data *e)
-        : Expr_Data(IR::ExprUnary), operation(o), expr(e)
+    UnOp_Data(UnOperator_Data *const &unaryOperator, Expr_Data *operand)
+        : Expr_Data(IR::ExprUnary), operation(unaryOperator), expr(operand)
     {
     }
 };

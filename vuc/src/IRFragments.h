@@ -20,8 +20,8 @@ class FragImport_Data : public Fragment_Data
 struct FragConstant_Data : Fragment_Data
 {
     MLGameString name, value;
-    FragConstant_Data(const MLGameString &n, const MLGameString &v)
-        : Fragment_Data(IR::FragmentConstant), name(n), value(v)
+    FragConstant_Data(const MLGameString &constantName, const MLGameString &constantValue)
+        : Fragment_Data(IR::FragmentConstant), name(constantName), value(constantValue)
     {
     }
 };
@@ -31,9 +31,9 @@ struct FragFunction_Data : Fragment_Data
     ASTNodeList<MLGameString> params;
     Stmt_Data *body;
     MLGameString exit;
-    FragFunction_Data(const MLGameString &n, const ASTNodeList<MLGameString> &p,
-                      Stmt_Data *const &b, const MLGameString &e)
-        : Fragment_Data(IR::FragmentFunction), name(n), params(p), body(b), exit(e)
+    FragFunction_Data(const MLGameString &functionName, const ASTNodeList<MLGameString> &parameters,
+                      Stmt_Data *const &functionBody, const MLGameString &exitLabel)
+        : Fragment_Data(IR::FragmentFunction), name(functionName), params(parameters), body(functionBody), exit(exitLabel)
     {
     }
 };

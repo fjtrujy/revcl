@@ -8,8 +8,8 @@ struct FunCallInfo
     bool registerReturn;
     ASTNodeList<bool> format;
     ASTNodeList<unsigned> parameterFlags;
-    FunCallInfo(bool r, const ASTNodeList<bool> &f, const ASTNodeList<unsigned> &p)
-        : registerReturn(r), format(f), parameterFlags(p)
+    FunCallInfo(bool hasRegisterReturn, const ASTNodeList<bool> &argumentFormats, const ASTNodeList<unsigned> &argumentFlags)
+        : registerReturn(hasRegisterReturn), format(argumentFormats), parameterFlags(argumentFlags)
     {
     }
 };
