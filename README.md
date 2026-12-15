@@ -72,13 +72,16 @@ ctest --test-dir build --parallel "$(sh scripts/ci/cpu-count.sh)" --output-on-fa
 CTest verifies both CLIs, VCL's eleven complete-output fixture hashes, and
 thirty-nine VUC generated-output fixture hashes, seven diagnostic cases, a
 native ownership test, five native Value test groups, and module export/import
-output hashes captured from the original compiler. Forty-four additional native-only boundary tests
-cover long inputs, malformed modules, scanner termination, empty control
-flow, arithmetic errors and file I/O.
+output hashes captured from the original compiler. Fifty-eight native-only
+VUC boundary tests and a deterministic 378-input mutation corpus cover long
+inputs, malformed modules, scanner termination, empty control flow, arithmetic
+errors, expression depth and file I/O. Three additional VCL ownership tests
+cover preprocessing, output/label files and partial decoding.
 [GitHub Actions](.github/workflows/vcl-modern.yml) runs both programs through
-the six native compiler/architecture combinations. The Linux sanitizer job
-additionally runs VUC with AddressSanitizer, UndefinedBehaviorSanitizer and
-LeakSanitizer enabled (`sh scripts/ci/sanitize-vuc.sh leaks`).
+the six native compiler/architecture combinations. Separate Linux sanitizer
+jobs run VUC and VCL with AddressSanitizer, UndefinedBehaviorSanitizer and
+LeakSanitizer enabled (`sh scripts/ci/sanitize-vuc.sh leaks` and
+`sh scripts/ci/sanitize-vcl.sh leaks`).
 
 ## Reproduce the historical Linux i386 executables
 

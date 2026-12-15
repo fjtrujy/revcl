@@ -1,8 +1,8 @@
 category	identifier	occurrences	files	first_location
-needs-review	expressionUnknownSymbolCount	7	1	src/xpNode.cpp:593
-needs-review	newUnknownSymbol	7	1	src/xpNode.cpp:625
-needs-review	countUnknownSymbolsInNode	4	2	src/xpNode.cpp:666
+needs-review	newUnknownSymbol	8	1	src/xpNode.cpp:656
+needs-review	expressionUnknownSymbolCount	7	1	src/xpNode.cpp:620
+needs-review	countUnknownSymbolsInNode	4	2	src/xpNode.cpp:701
 needs-review	countUnknownExpressionSymbols	3	3	src/immediate.cpp:32
-needs-review	recordUnknownSymbol	3	2	src/xpNode.cpp:616
-needs-review	clearUnknownSymbols	2	2	src/xpNode.cpp:603
-needs-review	visitUnknownSymbols	2	2	src/xpNode.cpp:642
+needs-review	recordUnknownSymbol	3	2	src/xpNode.cpp:647
+needs-review	clearUnknownSymbols	2	2	src/xpNode.cpp:630
+needs-review	visitUnknownSymbols	2	2	src/xpNode.cpp:677

@@ -582,3 +582,59 @@ Next: bounded malformed-token/control-flow testing, particularly parser stack
 and deep expression limits, module format validation, and native VCL coverage.
 The three unresolved historical IR enum-storage experiments remain optional
 research, not a blocker for the verified binaries.
+
+## Thirteenth completed batch: bounded corpus and VCL native ownership
+
+`80d57400` adds a deterministic C99 corpus generator (378 programs) and a
+bounded CMake runner. The baseline mutation sweep reproduced ASan stack
+overflow on left-associated addition chains of 1,024, 4,096 and 12,000
+operators. Native VUC now validates the parsed AST before recursive passes
+with a conservative depth limit of 256 (independent of the original parser's
+200-entry stack). Iterative IR statement-sequence traversal preserves source
+order and accepts a flat block of 12,000 statements without machine-stack
+recursion. Module metadata requires complete type names, ordered valid
+component suffixes, bounded array lengths, valid identifiers, unique records,
+and valid variable, parameter and return types. Fourteen dedicated boundary
+cases and the corpus test supplement the previous suite. Mutations need not
+compile successfully, but they must terminate with a documented compiler
+status, no sanitizer diagnostics and the corresponding output contract.
+
+The same commit adds `REVCL_VCL_NATIVE_ABI` to native VCL builds. It corrects
+array new/delete mismatches in Program and uses the actual wrangleCand callback
+argument type for all eleven optimizer selectors, rather than calling through
+an incompatible int-pointer signature. Historical paths and symbols remain
+unchanged. The VCL ASan/UBSan baseline was 4/13, and both fixes raised it to
+13/13. With leak detection enabled the initial baseline was 2/13.
+
+`2318ba15` addresses the remaining observed native VCL leaks:
+
+- Release the two 10 MB output buffers on successful completion, free the
+  malloc-owned input after Parser copies it, use matching free operations
+  in the preprocessor, and release Processor's unique-name allocation.
+- Clear dynamically allocated mList nodes when their owning list is cleared;
+  transfer and explicit detach continue to transfer ownership without deletion.
+- Release unplaced instructions in rowless scheduling tables, retain displaced
+  dynamic work tables while clone references may be live, then release the
+  unique owned tables with the stream. Remove discarded instructions from
+  their owning list/row before deletion or recycling.
+- Use genuine native expression/unknown-symbol destructors rather than the
+  historical fixed-offset destructor shims. Initialize decoded line ownership
+  and release untransferred instructions on parse failures. Successful ownership
+  transfers clear the source pointers.
+- Add native VCL ownership tests for real GCC preprocessing, output and label
+  files, and failure after partial decoding. Add an independent VCL sanitizer
+  script and Linux CI job without disabling any of the sanitizer checks.
+
+Final verification: macOS native 123/123; Linux Clang 14 combined
+ASan/UBSan/LSan 123/123 (VUC 107 and VCL 16, including the 378-input corpus);
+historical VUC 3/3 and VCL 2/2. Both historical ELF hashes are unchanged.
+The native VCL tests exercise the existing eleven oracle fixtures and the new
+ownership paths. These results do not prove general memory safety: the larger
+archived MASP-dependent program, broad VCL malformed-input testing, deep loops
+and more complex scheduling/ownership paths remain to be investigated. Global
+reachable caches are not evidence of exhaustive lifetime cleanup; error exits
+and resource exhaustion beyond the tested paths may still require work.
+No sanitizer suppression or historical compiler flag changes were introduced.
+Next: build a bounded VCL mutation corpus and extend tests to loop scheduling,
+raw streams, register pressure and expression arithmetic. Audit actual
+buffer bounds and allocator/lifetime contracts uncovered by those cases.
