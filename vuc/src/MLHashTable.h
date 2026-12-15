@@ -11,17 +11,17 @@ public:
         Value value;
         Node *next;
         Node() {}
-        Node(const Key &k, const Value &v) {
-            hash = Hasher().Hash(k);
-            key = k;
-            value = v;
+        Node(const Key &nodeKey, const Value &nodeValue) {
+            hash = Hasher().Hash(nodeKey);
+            key = nodeKey;
+            value = nodeValue;
         }
-        Node(const Key &k, unsigned h, const Value &v)
-            : key(k), hash(h), value(v) {}
-        Node(const Key &k, unsigned h, const Value &v, Node **slot)
-            : key(k), hash(h)
+        Node(const Key &nodeKey, unsigned nodeHash, const Value &nodeValue)
+            : key(nodeKey), hash(nodeHash), value(nodeValue) {}
+        Node(const Key &nodeKey, unsigned nodeHash, const Value &nodeValue, Node **slot)
+            : key(nodeKey), hash(nodeHash)
         {
-            value = v;
+            value = nodeValue;
             *slot = this;
             next = 0;
         }

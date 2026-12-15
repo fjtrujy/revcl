@@ -173,25 +173,25 @@ IR::Type_Data *Translate(const Type &type, unsigned options, int allocation)
         return VUC_OWN(new IR::UInt_Data);
     case ASTTypeFloat:
     {
-        int componentBits = type.width;
+        int componentBits = type.componentBits;
         return VUC_OWN(new IR::Float_Data(componentBits >> TypeComponentShift));
     }
     }
     if (type.flags & TypeArrayFlag)
     {
-        if (!type.component)
+        if (!type.arrayLength)
             return VUC_OWN(new IR::UInt_Data);
         else
         {
-            unsigned width = ((int)(type.width | allocation)) >> TypeComponentShift;
+            unsigned width = ((int)(type.componentBits | allocation)) >> TypeComponentShift;
             IR::Type_Data *element = VUC_OWN(new IR::Float4_Data(0, width));
-            return VUC_OWN(new IR::Array_Data(element, type.component));
+            return VUC_OWN(new IR::Array_Data(element, type.arrayLength));
         }
     }
     if (type.flags & ASTTypeFloat4)
     {
         unsigned channelMask = (type.flags & options & static_cast<unsigned>(TypeComponents)) >> TypeComponentShift;
-        unsigned width = ((int)(type.width | allocation)) >> TypeComponentShift;
+        unsigned width = ((int)(type.componentBits | allocation)) >> TypeComponentShift;
         return VUC_OWN(new IR::Float4_Data(channelMask, width));
     }
     return 0;
@@ -294,7 +294,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             ASTAssignStmt *assignment = static_cast<ASTAssignStmt *>(node);
             Expr_Data *left = Translate(assignment->left, TypeComponents, 0, 0);
             unsigned mask = assignment->type.flags & TypeComponents;
-            int width = assignment->type.width;
+            int width = assignment->type.componentBits;
             Expr_Data *right = Translate(assignment->right, mask, width);
             return MakeAssign(assignment->line, left, right);
         }
@@ -511,7 +511,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
         {
             ScopedNode scope(node);
             ASTLValArrayExpr *arrayExpr = static_cast<ASTLValArrayExpr *>(node);
-            if (!arrayExpr->type.component)
+            if (!arrayExpr->type.arrayLength)
             {
                 Type_Data *const &valueType =
                     Translate(overrideType ? *overrideType : arrayExpr->type, channels, width);
@@ -532,7 +532,7 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
         {
             ScopedNode scope(node);
             ASTLValMemExpr *memberExpr = static_cast<ASTLValMemExpr *>(node);
-            return Translate(memberExpr->base, memberExpr->type.flags & TypeComponents, memberExpr->type.width, &memberExpr->type);
+            return Translate(memberExpr->base, memberExpr->type.flags & TypeComponents, memberExpr->type.componentBits, &memberExpr->type);
         }
 
         case ASTLValExpr::InvalidLValue:

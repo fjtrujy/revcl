@@ -197,8 +197,8 @@ block : T_BEGIN stmt_list T_END { $$.stmt=VUC_OWN_AST(new ASTBlockStmt(*$2.stmts
 
 simple_var_decl : T_CONST type T_ID { $2.type->isConstant=true; $$.var=VUC_OWN_AST(new ASTVarDecl(script_line,$2.type,MLGameString($3.text,false))); }
   | type T_ID { $$.var=VUC_OWN_AST(new ASTVarDecl(script_line,$1.type,MLGameString($2.text,false))); }
-  | type T_ID '[' T_INUM ']' { $1.type->component=ParserArrayLength($4.text); $1.type->unsizedArray=false; $1.type->flags|=TypeArrayFlag; $$.var=VUC_OWN_AST(new ASTArrayVarDecl(script_line,$1.type,MLGameString($2.text,false),MLGameString($4.text,false))); }
-  | type T_ID '[' ']' { $1.type->component=0; $1.type->unsizedArray=true; $1.type->flags|=TypeArrayFlag; $$.var=VUC_OWN_AST(new ASTArrayVarDecl(script_line,$1.type,MLGameString($2.text,false),MLGameString("",false))); } ;
+  | type T_ID '[' T_INUM ']' { $1.type->arrayLength=ParserArrayLength($4.text); $1.type->unsizedArray=false; $1.type->flags|=TypeArrayFlag; $$.var=VUC_OWN_AST(new ASTArrayVarDecl(script_line,$1.type,MLGameString($2.text,false),MLGameString($4.text,false))); }
+  | type T_ID '[' ']' { $1.type->arrayLength=0; $1.type->unsizedArray=true; $1.type->flags|=TypeArrayFlag; $$.var=VUC_OWN_AST(new ASTArrayVarDecl(script_line,$1.type,MLGameString($2.text,false),MLGameString("",false))); } ;
 
 
 var_decl : simple_var_decl T_ASSIGN expr ';' { $$.var=$1.var; $$.var->initializer=VUC_OWN_AST(new ASTAssignStmt(VUC_OWN_AST(new ASTLValIDExpr(script_line,$1.var->name)),$3.expr,true)); }

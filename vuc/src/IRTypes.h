@@ -26,22 +26,22 @@ struct Int_Data : Type_Data
 };
 struct Float4_Data : Type_Data
 {
-    unsigned channel, width;
+    unsigned channels, selectedComponents;
     Float4_Data(const Float4_Data &other) : Type_Data(IR::TypeFloat4)
     {
-        const unsigned &channelMask = other.channel;
-        const unsigned &componentMask = other.width;
-        channel = channelMask;
-        width = componentMask;
+        const unsigned &channelMask = other.channels;
+        const unsigned &componentMask = other.selectedComponents;
+        channels = channelMask;
+        selectedComponents = componentMask;
     }
-    Float4_Data(unsigned channelMask, unsigned componentMask) : Type_Data(IR::TypeFloat4), channel(channelMask), width(componentMask)
+    Float4_Data(unsigned channelMask, unsigned componentMask) : Type_Data(IR::TypeFloat4), channels(channelMask), selectedComponents(componentMask)
     {
     }
 };
 struct Float_Data : Type_Data
 {
-    unsigned width;
-    explicit Float_Data(const unsigned &componentMask) : Type_Data(IR::TypeFloat), width(componentMask)
+    unsigned selectedComponents;
+    explicit Float_Data(const unsigned &componentMask) : Type_Data(IR::TypeFloat), selectedComponents(componentMask)
     {
     }
 };

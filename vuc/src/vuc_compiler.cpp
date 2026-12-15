@@ -132,7 +132,7 @@ inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out
     unsigned base=type.flags&~static_cast<unsigned>(TypeComponents | TypeArrayFlag);
     if(array) {
         const char *suffix=ChannelSuffix(type);
-        return WriteInt(out << (type.isConstant?"const ":"") << tn[base] << "[",(int)type.component) << "]" << suffix;
+        return WriteInt(out << (type.isConstant?"const ":"") << tn[base] << "[",(int)type.arrayLength) << "]" << suffix;
     }
     const char *suffix=ChannelSuffix(type);
     return out << (type.isConstant?"const ":"") << tn[base] << suffix;

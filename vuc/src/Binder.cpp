@@ -27,6 +27,7 @@ struct ASTFunCall;
 #include <cstdlib>
 inline std::istream &operator>>(std::istream &input, Type &type)
 {
+    // Original static-local symbol spelling is retained for ELF identity.
     static const char *tn[] = {"error", "int", "bool", "float", "float4", "function", "void"};
     Type temporary(ASTTypeError, Type::FromBinding);
     char text[1024];
@@ -48,14 +49,14 @@ inline std::istream &operator>>(std::istream &input, Type &type)
         type.flags |= TypeArrayFlag;
         char *right = std::strchr(text, ']');
         *right = 0;
-        type.component = std::atoi(left + 1);
-        if (type.component == 0)
+        type.arrayLength = std::atoi(left + 1);
+        if (type.arrayLength == 0)
             type.unsizedArray = 1;
     }
     type.isParameter = 1;
     if (std::strstr(text, "const"))
         type.isConstant = 0;
-    type.width = 0;
+    type.componentBits = 0;
     return input;
 }
 #include "SymbolTableEntry.h"
@@ -454,16 +455,16 @@ void AddFloat4Members(SymbolTable &table)
 {
     SymbolTableEntry *entry;
     entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("x", false)));
-    entry->type.width = TypeComponentX;
+    entry->type.componentBits = TypeComponentX;
     table.Enter(MLGameString("x", false), entry);
     entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("y", false)));
-    entry->type.width = TypeComponentY;
+    entry->type.componentBits = TypeComponentY;
     table.Enter(MLGameString("y", false), entry);
     entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("z", false)));
-    entry->type.width = TypeComponentZ;
+    entry->type.componentBits = TypeComponentZ;
     table.Enter(MLGameString("z", false), entry);
     entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat, Type::FromBinding), MLGameString("w", false)));
-    entry->type.width = TypeComponentW;
+    entry->type.componentBits = TypeComponentW;
     table.Enter(MLGameString("w", false), entry);
     entry = VUC_OWN(new SymbolTableEntry(Type(ASTTypeFloat4 | TypeComponentX | TypeComponentY, Type::FromBinding), MLGameString("xy", false)));
     table.Enter(MLGameString("xy", false), entry);

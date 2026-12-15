@@ -40,13 +40,14 @@ static inline const char *ChannelSuffix(const Type &type)
 
 inline __attribute__((always_inline)) std::ostream &operator<<(std::ostream &out, Type type)
 {
+    // Original static-local symbol spelling is retained for ELF identity.
     static const char *tn[] = {"error", "int", "bool", "float", "float4", "function", "void"};
     bool array = (type.flags >> TypeArrayShift) & 1;
     unsigned base = type.flags & ~static_cast<unsigned>(TypeComponents | TypeArrayFlag);
     if (array)
     {
         const char *suffix = ChannelSuffix(type);
-        return out << (type.isConstant ? "const " : "") << tn[base] << "[" << (int)type.component
+        return out << (type.isConstant ? "const " : "") << tn[base] << "[" << (int)type.arrayLength
                    << "]" << suffix;
     }
     const char *suffix = ChannelSuffix(type);
@@ -286,7 +287,7 @@ Type Check(ASTExpr *node)
                 return node->type = Type(ASTTypeFloat4);
             case ASTUnExpr::ToFloat:
                 unaryExpr->operandType = Type(ASTTypeFloat);
-                unaryExpr->operandType.width = TypeComponentX;
+                unaryExpr->operandType.componentBits = TypeComponentX;
                 CheckEqual(operand, Type(ASTTypeInt));
                 return node->type = unaryExpr->operandType;
             }
@@ -331,7 +332,7 @@ Type Check(ASTLValExpr *node)
             Type base = Check(arrayExpr->base);
             CheckEqual(base, Type(base.flags | TypeArrayFlag));
             CheckEqual(Check(arrayExpr->index), Type(ASTTypeInt));
-            if (base.component && !arrayExpr->index->type.isConstant)
+            if (base.arrayLength && !arrayExpr->index->type.isConstant)
                 ErrorPrefix() << "): the indexing expression of a fixed length array must be a "
                                  "compile time constant (all terms constants)"
                               << std::endl;
@@ -385,7 +386,7 @@ void Check(ASTDecl *node)
         ScopedNode scope(node);
         ASTVarDecl *decl = static_cast<ASTVarDecl *>(node);
         if (__builtin_expect((decl->type.flags & 3) == 3, 1))
-            decl->type.width = TypeComponentX;
+            decl->type.componentBits = TypeComponentX;
         decl->entry->type = decl->type;
         if (decl->initializer)
             Check(decl->initializer);

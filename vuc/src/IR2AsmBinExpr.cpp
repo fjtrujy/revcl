@@ -142,8 +142,8 @@ EmitAccumulator(const Register &target, BinOp_Data *acc, BinOp_Data *mul, Float4
     unsigned rChannels = target.channels;
     Register rightRegister = Assemble(Register(InstructionList::GenTmp("tmp"), rChannels), mul->right, out);
     Expr_Data *copy = VUC_OWN(new BinOp_Data(acc->operation, acc->left, acc->right));
-    AssembleExprReg(Register("acc", vectorType->channel), copy, out, 15);
-    out.Add(format, Suffix(vectorType->channel), target.name.c_str(), leftRegister.name.c_str(), rightRegister.name.c_str());
+    AssembleExprReg(Register("acc", vectorType->channels), copy, out, 15);
+    out.Add(format, Suffix(vectorType->channels), target.name.c_str(), leftRegister.name.c_str(), rightRegister.name.c_str());
 }
 IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr,
                                  InstructionList &out)
@@ -222,7 +222,7 @@ after_acc:
         {
             EmitOrdinary(
                 target, binaryExpr->left, binaryExpr->right, out, "mul%s",
-                static_cast<Float4_Data *>(static_cast<Mul_Data *>(binaryExpr->operation)->type)->channel);
+                static_cast<Float4_Data *>(static_cast<Mul_Data *>(binaryExpr->operation)->type)->channels);
             return target;
         }
     }
@@ -234,7 +234,7 @@ after_acc:
         {
             EmitOrdinary(
                 target, binaryExpr->left, binaryExpr->right, out, "add%s",
-                static_cast<Float4_Data *>(static_cast<Add_Data *>(binaryExpr->operation)->type)->channel);
+                static_cast<Float4_Data *>(static_cast<Add_Data *>(binaryExpr->operation)->type)->channels);
             return target;
         }
     }
@@ -246,7 +246,7 @@ after_acc:
         {
             EmitOrdinary(
                 target, binaryExpr->left, binaryExpr->right, out, "sub%s",
-                static_cast<Float4_Data *>(static_cast<Sub_Data *>(binaryExpr->operation)->type)->channel);
+                static_cast<Float4_Data *>(static_cast<Sub_Data *>(binaryExpr->operation)->type)->channels);
             return target;
         }
     }

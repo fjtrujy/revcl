@@ -13,15 +13,15 @@ class CompilationStorage
     struct Allocation {
         void *object;
         void (*destroy)(void *);
-        Allocation(void *p, void (*d)(void *)) : object(p), destroy(d) {}
+        Allocation(void *value, void (*destructor)(void *)) : object(value), destroy(destructor) {}
     };
     std::vector<Allocation> allocations;
     static CompilationStorage *active;
     CompilationStorage(const CompilationStorage &);
     CompilationStorage &operator=(const CompilationStorage &);
 
-    template <class T> static void Destroy(void *p) { delete static_cast<T *>(p); }
-    template <class T> static void DestroyArena(void *p) { static_cast<T *>(p)->~T(); }
+    template <class T> static void Destroy(void *object) { delete static_cast<T *>(object); }
+    template <class T> static void DestroyArena(void *object) { static_cast<T *>(object)->~T(); }
 
     template <class T> static T *Adopt(T *object, void (*destroy)(void *))
     {

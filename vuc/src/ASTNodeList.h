@@ -7,20 +7,20 @@
 template <class T> struct ASTNodeList
 {
 #ifndef REVCL_VUC_NATIVE_ABI
-    static void *operator new(std::size_t n) { return ::operator new[](n); }
+    static void *operator new(std::size_t bytes) { return ::operator new[](bytes); }
 #endif
     int length, capacity;
     T *entries;
-    T &operator[](int i)
+    T &operator[](int index)
     {
-        return entries[i];
+        return entries[index];
     }
-    const T &operator[](int i) const
+    const T &operator[](int index) const
     {
-        return entries[i];
+        return entries[index];
     }
-    T &At(int i) { return entries[i]; }
-    const T &At(int i) const { return entries[i]; }
+    T &At(int index) { return entries[index]; }
+    const T &At(int index) const { return entries[index]; }
     int Length() const { return length; }
     int Size() const
     {
@@ -46,14 +46,14 @@ public:
     {
         Resize(expanded, entries, length);
     }
-    void Resize(int expanded, T *old, int n)
+    void Resize(int expanded, T *old, int sourceLength)
     {
 #ifdef REVCL_VUC_NATIVE_ABI
         // Only live elements are constructed: Register has no default ctor.
         T *replacement = static_cast<T *>(::operator new(expanded * sizeof(T)));
         int copied = 0;
         try {
-            for (; copied < n; ++copied)
+            for (; copied < sourceLength; ++copied)
                 new (replacement + copied) T(old[copied]);
         } catch (...) {
             Destroy(replacement, copied);
@@ -64,13 +64,13 @@ public:
 #else
         entries = reinterpret_cast<T *>(new char[expanded * sizeof(T)]);
         if (old)
-            __builtin_memcpy(entries, old, n * sizeof(T));
+            __builtin_memcpy(entries, old, sourceLength * sizeof(T));
 #endif
         capacity = expanded;
-        length = n;
+        length = sourceLength;
     }
-    void ResizeFromList(int cap, const ASTNodeList &src) __attribute__((always_inline));
-    void Append(const T &x) __attribute__((always_inline));
+    void ResizeFromList(int newCapacity, const ASTNodeList &source) __attribute__((always_inline));
+    void Append(const T &item) __attribute__((always_inline));
     void Add(const T &item)
     {
 #ifdef REVCL_VUC_NATIVE_ABI
@@ -86,15 +86,15 @@ public:
         entries[length++] = item;
 #endif
     }
-    ASTNodeList &operator+=(const ASTNodeList &o)
+    ASTNodeList &operator+=(const ASTNodeList &other)
     {
 #ifdef REVCL_VUC_NATIVE_ABI
-        const int count = o.length;
-        for (int i = 0; i < count; ++i)
+        const int count = other.length;
+        for (int index = 0; index < count; ++index)
 #else
-        for (int i = 0; i < o.length; ++i)
+        for (int index = 0; index < other.length; ++index)
 #endif
-            Add(o.entries[i]);
+            Add(other.entries[index]);
         return *this;
     }
     ASTNodeList &operator=(const ASTNodeList &other)
@@ -123,28 +123,28 @@ public:
     }
     ASTNodeList(const ASTNodeList &other, bool copyFromParser) __attribute__((always_inline));
 };
-template <class T> inline void ASTNodeList<T>::ResizeFromList(int cap, const ASTNodeList &src)
+template <class T> inline void ASTNodeList<T>::ResizeFromList(int newCapacity, const ASTNodeList &source)
 {
 #ifdef REVCL_VUC_NATIVE_ABI
-    Resize(cap, src.entries, src.length);
+    Resize(newCapacity, source.entries, source.length);
 #else
-    T *old = src.entries;
-    int n = src.length;
-    entries = static_cast<T *>(::operator new[](cap * sizeof(T)));
+    T *old = source.entries;
+    int sourceLength = source.length;
+    entries = static_cast<T *>(::operator new[](newCapacity * sizeof(T)));
     if (old)
-        __builtin_memcpy(entries, old, n * sizeof(T));
-    capacity = cap;
-    length = n;
+        __builtin_memcpy(entries, old, sourceLength * sizeof(T));
+    capacity = newCapacity;
+    length = sourceLength;
 #endif
 }
-template <class T> inline void ASTNodeList<T>::Append(const T &x)
+template <class T> inline void ASTNodeList<T>::Append(const T &item)
 {
 #ifdef REVCL_VUC_NATIVE_ABI
-    Add(x);
+    Add(item);
 #else
     if (length >= capacity)
         ResizeFromList(capacity ? capacity * 2 : 16, *this);
-    entries[length++] = x;
+    entries[length++] = item;
 #endif
 }
 template <class T> inline ASTNodeList<T>::ASTNodeList(const ASTNodeList &other, bool copyFromParser)

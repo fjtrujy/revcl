@@ -62,17 +62,17 @@ static inline __attribute__((always_inline)) const char *Suffix(unsigned channel
 static inline __attribute__((always_inline)) unsigned ExprChannels(Type_Data *valueType)
 {
     if (valueType->kind == IR::TypeFloat4)
-        return static_cast<Float4_Data *>(valueType)->channel;
+        return static_cast<Float4_Data *>(valueType)->channels;
     if (valueType->kind == IR::TypeFloat)
-        return static_cast<Float_Data *>(valueType)->width;
+        return static_cast<Float_Data *>(valueType)->selectedComponents;
     return 15;
 }
 static inline __attribute__((always_inline)) unsigned Component(Type_Data *valueType)
 {
     if (valueType->kind == IR::TypeFloat4)
-        return static_cast<Float4_Data *>(valueType)->width;
+        return static_cast<Float4_Data *>(valueType)->selectedComponents;
     if (valueType->kind == IR::TypeFloat)
-        return static_cast<Float_Data *>(valueType)->width;
+        return static_cast<Float_Data *>(valueType)->selectedComponents;
     return 0;
 }
 static inline __attribute__((always_inline)) const char *ComponentSuffix(int mask)
@@ -189,14 +189,14 @@ IR::Register AssembleExprReg(const IR::Register &target, IR::Expr_Data *expr, In
         Type_Data *type = reg->type;
         if (type->kind == IR::TypeFloat4)
         {
-            if (!static_cast<Float4_Data *>(type)->width)
+            if (!static_cast<Float4_Data *>(type)->selectedComponents)
                 goto fallback;
             const Register &valueRegister = Assemble(target, expr, out);
             return BroadcastMove(target, valueRegister, out);
         }
         else if (type->kind == IR::TypeFloat)
         {
-            const unsigned mask = static_cast<Float_Data *>(type)->width;
+            const unsigned mask = static_cast<Float_Data *>(type)->selectedComponents;
             const MLGameString &regName = reg->name;
             if (__builtin_expect((mask != target.channels), 1))
                 return BroadcastMove(target, Assemble(target, expr, out), out);
@@ -210,7 +210,7 @@ IR::Register AssembleExprReg(const IR::Register &target, IR::Expr_Data *expr, In
         Type_Data *type = mem->type;
         if (type->kind == IR::TypeFloat4)
         {
-            if (!static_cast<Float4_Data *>(type)->width)
+            if (!static_cast<Float4_Data *>(type)->selectedComponents)
                 goto fallback;
             const Register &valueRegister = Assemble(target, expr, out);
             return BroadcastMove(target, valueRegister, out);
@@ -227,9 +227,9 @@ return_target:
 static inline __attribute__((always_inline)) unsigned MemoryChannels(Type_Data *valueType)
 {
     if (valueType->kind == IR::TypeFloat4)
-        return static_cast<Float4_Data *>(valueType)->channel;
+        return static_cast<Float4_Data *>(valueType)->channels;
     if (valueType->kind == IR::TypeFloat)
-        return static_cast<Float_Data *>(valueType)->width;
+        return static_cast<Float_Data *>(valueType)->selectedComponents;
     return 15;
 }
 static inline __attribute__((always_inline)) Register MakeTmp(unsigned channelMask = 0)
@@ -324,7 +324,7 @@ MatchScalarReg(Expr_Data *expression, const MLGameString *&registerName, const u
     if (sourceReg->type->kind != IR::TypeFloat)
         return false;
     registerName = &sourceReg->name;
-    componentMask = &static_cast<Float_Data *>(sourceReg->type)->width;
+    componentMask = &static_cast<Float_Data *>(sourceReg->type)->selectedComponents;
     return true;
 }
 static inline __attribute__((always_inline)) const char *ScalarSuffix0(unsigned input)
@@ -393,15 +393,15 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Float4_Data *type = static_cast<Float4_Data *>(static_cast<Neg_Data *>(unaryExpr->operation)->type);
         Register value = Assemble(target, unaryExpr->expr, out);
         Register zero(InstructionList::GenTmp("zero"), 0);
-        if (type->channel & 8)
+        if (type->channels & 8)
         {
             out.Add("mul %s, vf00, vf00[x]", zero.name.c_str());
-            out.Add("sub%s %s, %s, %s", Suffix(type->channel), target.name.c_str(),
+            out.Add("sub%s %s, %s, %s", Suffix(type->channels), target.name.c_str(),
                     zero.name.c_str(), value.name.c_str());
         }
         else
         {
-            out.Add("sub%s %s, %s, %s", Suffix(type->channel), target.name.c_str(), "vf00",
+            out.Add("sub%s %s, %s, %s", Suffix(type->channels), target.name.c_str(), "vf00",
                     value.name.c_str());
         }
         return target;
@@ -415,7 +415,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Float_Data *type = static_cast<Float_Data *>(static_cast<Neg_Data *>(unaryExpr->operation)->type);
         Register value = Assemble(target, unaryExpr->expr, out);
         Register zero(InstructionList::GenTmp("zero"), 0);
-        if (type->width & 8)
+        if (type->selectedComponents & 8)
         {
             out.Add("mul %s, vf00, vf00[x]", zero.name.c_str());
             out.Add("sub%s %s, %s, %s", Suffix(target.channels), target.name.c_str(),
@@ -472,7 +472,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Register offset = Assemble(Register(InstructionList::GenTmp("tmp"), 0), copy, out);
         Register base =
             AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), addressExpr->left, out, 15);
-        out.Add("ilw%s %s, %s(%s)", Suffix(scalarType->width), target.name.c_str(), offset.name.c_str(),
+        out.Add("ilw%s %s, %s(%s)", Suffix(scalarType->selectedComponents), target.name.c_str(), offset.name.c_str(),
                 base.name.c_str());
         goto return_target;
     }
@@ -485,7 +485,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Float_Data *scalarType = static_cast<Float_Data *>(memoryExpr->type);
         Register base =
             AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), memoryExpr->address, out, 15);
-        out.Add("ilw%s %s, 0(%s)", Suffix(scalarType->width), target.name.c_str(), base.name.c_str());
+        out.Add("ilw%s %s, 0(%s)", Suffix(scalarType->selectedComponents), target.name.c_str(), base.name.c_str());
         goto return_target;
     }
     if (expr->kind == IR::ExprUnary &&
@@ -495,7 +495,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
     {
         UnOp_Data *unaryExpr = static_cast<UnOp_Data *>(expr);
         Float_Data *scalarType = static_cast<Float_Data *>(static_cast<IntCast_Data *>(unaryExpr->operation)->type);
-        Register value = AssembleExprReg(MakeTmp(scalarType->width), unaryExpr->expr, out, 15);
+        Register value = AssembleExprReg(MakeTmp(scalarType->selectedComponents), unaryExpr->expr, out, 15);
         const char *component = ComponentSuffix(value.channels);
         out.Add("mtir %s, %s%s", target.name.c_str(), value.name.c_str(), component);
         goto return_target;
@@ -566,7 +566,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
     {
         Reg_Data *sourceReg = static_cast<Reg_Data *>(expr);
         const MLGameString &regName = sourceReg->name;
-        const char *component = ComponentSuffix(static_cast<Float_Data *>(sourceReg->type)->width);
+        const char *component = ComponentSuffix(static_cast<Float_Data *>(sourceReg->type)->selectedComponents);
         return Register(MLTempString("%s%s", regName.c_str(), component), 0);
     }
     if (expr->kind == IR::ExprRegister)
@@ -673,9 +673,9 @@ static void Assemble(IR::Fragment_Data *fragment, InstructionList &instructions)
 static inline unsigned Channels(Type_Data *type)
 {
     if (type->kind == IR::TypeFloat4)
-        return static_cast<Float4_Data *>(type)->channel;
+        return static_cast<Float4_Data *>(type)->channels;
     if (type->kind == IR::TypeFloat)
-        return static_cast<Float_Data *>(type)->width;
+        return static_cast<Float_Data *>(type)->selectedComponents;
     return 15;
 }
 static inline const char *AssignSuffix(unsigned mask)
@@ -729,9 +729,9 @@ static inline __attribute__((always_inline)) Expr_Data *CopyVectorReg(const MLGa
 static inline __attribute__((always_inline)) unsigned TypeChannels(Type_Data &valueType)
 {
     if (valueType.kind == IR::TypeFloat4)
-        return static_cast<Float4_Data *>(&valueType)->channel;
+        return static_cast<Float4_Data *>(&valueType)->channels;
     if (valueType.kind == IR::TypeFloat)
-        return static_cast<Float_Data *>(&valueType)->width;
+        return static_cast<Float_Data *>(&valueType)->selectedComponents;
     return 15;
 }
 static inline __attribute__((always_inline)) bool MatchInteger(Mem_Data *destination, Assign_Data *assignment,
@@ -920,14 +920,14 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             Type_Data *const &rightType = sourceReg->type;
             const MLGameString &destinationName = destinationReg->name;
             const MLGameString &sourceName = sourceReg->name;
-            if (static_cast<Float4_Data *>(rightType)->width)
+            if (static_cast<Float4_Data *>(rightType)->selectedComponents)
             {
                 AssembleExprReg(Register(destinationName, 0),
                                 CopyVectorReg(sourceName, *static_cast<Float4_Data *>(rightType)), out,
-                                destinationType->channel);
+                                destinationType->channels);
             }
             else
-                out.Add("move%s %s, %s", AssignSuffix(destinationType->channel), destinationName.c_str(), sourceName.c_str());
+                out.Add("move%s %s, %s", AssignSuffix(destinationType->channels), destinationName.c_str(), sourceName.c_str());
             return;
         }
     }
@@ -944,9 +944,9 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             Float_Data *sourceType = static_cast<Float_Data *>(sourceReg->type);
             const MLGameString &destinationName = destinationReg->name;
             const MLGameString &sourceName = sourceReg->name;
-            Float_Data *destinationType = VUC_OWN(new Float_Data(static_cast<Float_Data *>(leftType)->width));
-            const Register &dst = Register(destinationName, destinationType->width);
-            Float_Data *copyType = VUC_OWN(new Float_Data(sourceType->width));
+            Float_Data *destinationType = VUC_OWN(new Float_Data(static_cast<Float_Data *>(leftType)->selectedComponents));
+            const Register &dst = Register(destinationName, destinationType->selectedComponents);
+            Float_Data *copyType = VUC_OWN(new Float_Data(sourceType->selectedComponents));
             const Register &value = Assemble(Register(sourceName, 0), CopyReg(sourceName, copyType), out);
             BroadcastMove(dst, value, out);
             return;

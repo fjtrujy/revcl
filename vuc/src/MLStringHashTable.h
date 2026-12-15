@@ -15,10 +15,10 @@ public:
         unsigned hash;
         Value value;
         Node *next;
-        Node(const Key &k, const Value &v) {
-            hash = Hasher().Hash(k);
-            key = k;
-            value = v;
+        Node(const Key &nodeKey, const Value &nodeValue) {
+            hash = Hasher().Hash(nodeKey);
+            key = nodeKey;
+            value = nodeValue;
         }
     };
     MLHashTable() {

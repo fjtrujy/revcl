@@ -11,7 +11,7 @@ struct MatchStack
     ~MatchStack() { delete[] entries; }
 #endif
     int Size() const { return length; }
-    ASTNode *&operator[](int i) { return entries[i]; }
+    ASTNode *&operator[](int index) { return entries[index]; }
     void Resize(int expanded)
     {
         int previous = length;
@@ -33,21 +33,21 @@ struct MatchStack
     }
     ASTNode *Last() const
     {
-        int n = length;
-        --n;
-        return entries[n];
+        int lastIndex = length;
+        --lastIndex;
+        return entries[lastIndex];
     }
     ASTNode *Top() const
     {
-        int n = length;
-        --n;
-        return entries[n];
+        int lastIndex = length;
+        --lastIndex;
+        return entries[lastIndex];
     }
     ASTNode *GetLast() const
     {
-        int n = length;
-        --n;
-        return entries[n];
+        int lastIndex = length;
+        --lastIndex;
+        return entries[lastIndex];
     }
     void Pop()
     {

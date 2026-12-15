@@ -4,17 +4,17 @@
 
 struct Type
 {
-    unsigned flags, component, width;
+    unsigned flags, arrayLength, componentBits;
     bool isParameter, isConstant, unsizedArray, isUnsigned;
     enum Initialization { Uninitialized };
     explicit Type(Initialization) {}
     Type()
-        : flags(ASTTypeVoid), component(0), width(0), isParameter(false), isConstant(false),
+        : flags(ASTTypeVoid), arrayLength(0), componentBits(0), isParameter(false), isConstant(false),
           unsizedArray(false), isUnsigned(false)
     {
     }
-    Type(unsigned k, bool unsignedValue)
-        : flags(k), component(0), width(0), isParameter(false), isConstant(false),
+    Type(unsigned typeFlags, bool unsignedValue)
+        : flags(typeFlags), arrayLength(0), componentBits(0), isParameter(false), isConstant(false),
           unsizedArray(false), isUnsigned(unsignedValue)
     {
         if (flags == ASTTypeFloat4)
@@ -27,15 +27,15 @@ struct Type
             flags = left.flags & right.flags;
         else
             flags = left.flags;
-        component = 0;
+        arrayLength = 0;
         isParameter = false;
         isConstant = left.isConstant && right.isConstant;
         unsizedArray = left.unsizedArray || right.unsizedArray;
-        width = left.width;
+        componentBits = left.componentBits;
         isUnsigned = left.isUnsigned || right.isUnsigned;
     }
     enum BindingFlags { FromBinding };
-    Type(unsigned k, BindingFlags) : flags(k), component(0), width(0), isParameter(false), isConstant(false)
+    Type(unsigned typeFlags, BindingFlags) : flags(typeFlags), arrayLength(0), componentBits(0), isParameter(false), isConstant(false)
     {
         if (flags & TypeArrayFlag)
             unsizedArray = true;
@@ -45,31 +45,32 @@ struct Type
         if (flags == ASTTypeFloat4)
             flags = TypeFloat4WithComponents;
     }
-    Type(unsigned k) : flags(k), component(0), width(0), isParameter(false), isConstant(false)
+    Type(unsigned typeFlags) : flags(typeFlags), arrayLength(0), componentBits(0), isParameter(false), isConstant(false)
     {
-        bool p2 = false;
+        bool isUnsized = false;
         if (flags & TypeArrayFlag)
-            p2 = true;
-        unsizedArray = p2;
+            isUnsized = true;
+        unsizedArray = isUnsized;
         isUnsigned = false;
         if (flags == ASTTypeFloat4)
             flags |= TypeComponents;
     }
-    Type(int k) : flags(k), component(0), width(0), isParameter(false), isConstant(false)
+    Type(int typeFlags) : flags(typeFlags), arrayLength(0), componentBits(0), isParameter(false), isConstant(false)
     {
-        bool p2;
+        bool isUnsized;
         if (flags & TypeArrayFlag)
-            p2 = true;
+            isUnsized = true;
         else
-            p2 = false;
-        unsizedArray = p2;
+            isUnsized = false;
+        unsizedArray = isUnsized;
         isUnsigned = false;
         if (flags == ASTTypeFloat4)
             flags |= TypeComponents;
     }
-    Type(unsigned f, unsigned c, unsigned w, bool p, bool i, bool q, bool r)
-        : flags(f), component(c), width(w), isParameter(p), isConstant(i), unsizedArray(q),
-          isUnsigned(r)
+    Type(unsigned typeFlags, unsigned length, unsigned selectedComponents, bool parameter,
+         bool constant, bool unsized, bool unsignedValue)
+        : flags(typeFlags), arrayLength(length), componentBits(selectedComponents),
+          isParameter(parameter), isConstant(constant), unsizedArray(unsized), isUnsigned(unsignedValue)
     {
     }
     inline void Merge(const Type &left, const Type &right)
@@ -79,30 +80,30 @@ struct Type
             flags = left.flags & right.flags;
         else
             flags = left.flags;
-        component = 0;
+        arrayLength = 0;
         isParameter = false;
         isConstant = left.isConstant && right.isConstant;
         unsizedArray = left.unsizedArray || right.unsizedArray;
-        width = left.width;
+        componentBits = left.componentBits;
         isUnsigned = left.isUnsigned || right.isUnsigned;
     }
-    bool IsAssignable(const Type &other, bool allow) const __attribute__((pure));
+    bool IsAssignable(const Type &other, bool allowConstantAssignment) const __attribute__((pure));
 };
 
-inline bool Type::IsAssignable(const Type &other, bool allow) const
+inline bool Type::IsAssignable(const Type &other, bool allowConstantAssignment) const
 {
     if (flags != other.flags)
     {
-        if ((flags & ~static_cast<unsigned>(TypeComponents)) == 4 && (other.flags & ~static_cast<unsigned>(TypeComponents)) == ASTTypeFloat4)
+        if ((flags & ~static_cast<unsigned>(TypeComponents)) == ASTTypeFloat4 && (other.flags & ~static_cast<unsigned>(TypeComponents)) == ASTTypeFloat4)
         {
             if ((other.flags & flags) == flags)
                 return true;
         }
         return false;
     }
-    if ((flags & static_cast<unsigned>(TypeArrayFlag)) && !component && other.component)
+    if ((flags & static_cast<unsigned>(TypeArrayFlag)) && !arrayLength && other.arrayLength)
         return false;
-    if (isConstant && (!other.isConstant || !allow))
+    if (isConstant && (!other.isConstant || !allowConstantAssignment))
         return false;
     return true;
 }
