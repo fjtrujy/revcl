@@ -460,3 +460,65 @@ parser/scanner or lexer declarations, zero named handwritten candidates) and
 static names. Next: review remaining genuine semantic ambiguities and
 additional native robustness/fixture coverage rather than blindly renaming
 original symbols or generated internals.
+
+
+## Eleventh completed batch: native boundary and malformed-input robustness
+
+`0f3649b8` fixes reproducible native execution failures without changing the
+historical source paths, flags or linked ELF. The Linux ASan/UBSan baseline
+recorded stack/global buffer overflows for identifiers of 240, 260, 1020 and
+1100 characters, long inline-assembly lines and multi-line replacements,
+long module tokens, and output filename extension growth. It also exposed
+nonterminating comment-listing/module/assembly paths, an out-of-bounds write
+on unterminated assembly, integer division by zero during index reduction,
+and null IR statement accesses for empty loops and conditional branches.
+The original executable is not used as a correctness oracle for inputs that
+trigger these failures. Native-only behavior is explicit under
+`REVCL_VUC_NATIVE_ABI`:
+
+- Size formatted instructions and alignment strings dynamically. Intern
+  native temporary strings with the existing process-lifetime string owner
+  so later formatting cannot overwrite live arguments on ring-buffer wrap.
+  Treat imported register/name data as literal text rather than a format.
+- Read complete source-listing lines using `std::getline`, retaining a trailing
+  sentinel for the existing exclusive line-count convention. This also keeps
+  the last source line when no terminating newline is present.
+- Use dynamic strings for inline-assembly operand binding, substitution and
+  whitespace normalization. Skip register component suffixes rather than
+  stalling at a dot. Preserve the scanner's original assembly storage bound:
+  65,535 payload bytes are accepted; a larger or unterminated block is a
+  parse error. Read scanner input in chunks to avoid quadratic per-byte
+  copying, and diagnose unterminated nested comments while accepting a final
+  line comment without a newline. `script_scanner.l` remains the reconstructed
+  rule inventory; native action handling is in the accepted scanner source.
+- Read module fields with checked stream extraction and dynamic strings;
+  reject malformed or truncated records, negative formal counts, invalid
+  type fields and missing array brackets without continuing on failed streams.
+- Reject division by zero and signed integer arithmetic overflow in the
+  live constant-index reducer; retain unsigned wrap semantics and guard
+  symbolic alias traversal against cycles. Empty translated statement bodies
+  are no-ops in the native canonicalizer and assembler.
+- Check output name extension capacity, distinguish directory dots from file
+  extensions, reject identical explicit input/output names, report missing
+  source and output/module write failures. Keep the historical CLI argument
+  convention and the write-protected output warning behavior.
+
+Thirty-three generated native-only CMake tests exercise the boundaries and
+error paths. Four additional regular fixtures (`asm_multiple`, `asm_spaces`,
+`comments_nested` with `-comments`, and `constant_index`) have generated-output
+hashes independently captured from the original i386 compiler. macOS native
+85/85 CTests; Linux Clang 14 ASan/UBSan/LSan 72/72 VUC CTests; historical VUC
+3/3 and VCL 2/2 passed. The original 314,338-byte VUC SHA and 482,736-byte
+VCL SHA remain unchanged. The native source census has zero generic fields;
+new native-only declarations are included in the refreshed inventory.
+
+Limitations: this is targeted boundary coverage, not exhaustive fuzzing or
+formal proof. The intentionally historical paths retain their original bounds
+and behavior; do not treat the historical executable as a hardened compiler.
+The legacy `Value.cpp` routines have separate fixed-size formatting/parsing
+and arithmetic contracts, and no discovered call sites from the live native
+compiler. Those routines require an independent harness before claiming
+coverage. Native compilation still assumes inputs fit available resources;
+no blanket resource limits or changes to VUC language semantics were added.
+Next: audit remaining live and legacy value conversions with a dedicated
+native harness, then expand malformed-token and control-flow testing.

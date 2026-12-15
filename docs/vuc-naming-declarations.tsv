@@ -6,7 +6,7 @@ enum-review	vuc/src/AST.h:63:9	ASTBinExpr::Operator	Lt	ASTBinExpr::Operator
 enum-review	vuc/src/AST.h:67:9	ASTBinExpr::Operator	Or	ASTBinExpr::Operator
 field	vuc/src/../src/MLGameString.h:10:10	MLGameStringData	temporary	bool
 field	vuc/src/../src/MLGameString.h:18:17	MLTempString	text	const char *
-field	vuc/src/../src/MLGameString.h:46:23	MLGameString	data_	MLGameStringData *
+field	vuc/src/../src/MLGameString.h:53:23	MLGameString	data_	MLGameStringData *
 field	vuc/src/../src/MLGameString.h:7:14	MLGameStringData	hash	unsigned int
 field	vuc/src/../src/MLGameString.h:8:17	MLGameStringData	text	const char *
 field	vuc/src/../src/MLGameString.h:9:14	MLGameStringData	length	unsigned int
@@ -79,7 +79,7 @@ field	vuc/src/ASTNode.h:13:9	ASTNode	line	int
 field	vuc/src/ASTNodeList.h:15:17	ASTNodeList	capacity	int
 field	vuc/src/ASTNodeList.h:15:9	ASTNodeList	length	int
 field	vuc/src/ASTNodeList.h:16:8	ASTNodeList	entries	T *
-field	vuc/src/Canonize2.cpp:98:20	LiteralCopy	copy	IR::Expr_Data *
+field	vuc/src/Canonize2.cpp:115:20	LiteralCopy	copy	IR::Expr_Data *
 field	vuc/src/CompilationStorage.h:15:15	CompilationStorage::Allocation	object	void *
 field	vuc/src/CompilationStorage.h:16:16	CompilationStorage::Allocation	destroy	void (*)(void *)
 field	vuc/src/CompilationStorage.h:21:29	CompilationStorage	allocations	std::vector<Allocation>
@@ -195,21 +195,21 @@ field	vuc/src/IRValueExpressions.h:33:16	IR::IndReg_Data	type	IR::Type_Data *
 field	vuc/src/IRValueExpressions.h:34:16	IR::IndReg_Data	index	IR::Expr_Data *
 field	vuc/src/IRValueExpressions.h:44:18	IR::Reg_Data	name	MLGameString
 field	vuc/src/IRValueExpressions.h:45:16	IR::Reg_Data	type	IR::Type_Data *
-field	vuc/src/InlineAsm.cpp:23:10	ScannerBuffer	bytes	char[1024]
-field	vuc/src/Instruction.cpp:17:11	InstrArena	currentChunk	char *
+field	vuc/src/InlineAsm.cpp:26:10	ScannerBuffer	bytes	char[1024]
+field	vuc/src/Instruction.cpp:31:11	InstrArena	currentChunk	char *
 field	vuc/src/Instruction.h:23:18	Instruction	text	MLGameString
 field	vuc/src/Instruction.h:24:9	Instruction	sourceLine	int
 field	vuc/src/Instruction.h:25:21	Instruction	kind	InstructionKind
 field	vuc/src/Instruction.h:42:32	InstructionList	instructions_	std::vector<Instruction *>
 field	vuc/src/Instruction.h:43:45	InstructionList	sourceLines	MLHashTable<int, int, MLHashFun<int>, 513>
 field	vuc/src/ListFile.h:15:30	ListFile	lines_	std::vector<std::string>
-field	vuc/src/MLGameString.cpp:20:14	MLGameStringTable	count_	unsigned int
-field	vuc/src/MLGameString.cpp:21:14	MLGameStringTable	used_	unsigned int
-field	vuc/src/MLGameString.cpp:37:10	MLTempStringData	bytes_	char[12224]
-field	vuc/src/MLGameString.cpp:38:14	MLTempStringData	used_	unsigned int
+field	vuc/src/MLGameString.cpp:24:14	MLGameStringTable	count_	unsigned int
+field	vuc/src/MLGameString.cpp:25:14	MLGameStringTable	used_	unsigned int
+field	vuc/src/MLGameString.cpp:41:10	MLTempStringData	bytes_	char[12224]
+field	vuc/src/MLGameString.cpp:42:14	MLTempStringData	used_	unsigned int
 field	vuc/src/MLGameString.h:10:10	MLGameStringData	temporary	bool
 field	vuc/src/MLGameString.h:18:17	MLTempString	text	const char *
-field	vuc/src/MLGameString.h:46:23	MLGameString	data_	MLGameStringData *
+field	vuc/src/MLGameString.h:53:23	MLGameString	data_	MLGameStringData *
 field	vuc/src/MLGameString.h:7:14	MLGameStringData	hash	unsigned int
 field	vuc/src/MLGameString.h:8:17	MLGameStringData	text	const char *
 field	vuc/src/MLGameString.h:9:14	MLGameStringData	length	unsigned int
@@ -258,51 +258,51 @@ field	vuc/src/Type.h:8:49	Type	isUnsigned	bool
 field	vuc/src/Value.cpp:22:10	Value	type	Type
 field	vuc/src/Value.cpp:24:13	Value::	bits	int
 field	vuc/src/Value.cpp:25:15	Value::	values	float[4]
-field	vuc/src/script_scanner.cpp:14:19	yy_buffer_state	yy_input_file	std::istream *
-field	vuc/src/script_scanner.cpp:15:11	yy_buffer_state	yy_ch_buf	char *
-field	vuc/src/script_scanner.cpp:16:11	yy_buffer_state	yy_buf_pos	char *
-field	vuc/src/script_scanner.cpp:17:9	yy_buffer_state	yy_buf_size	int
-field	vuc/src/script_scanner.cpp:18:9	yy_buffer_state	yy_n_chars	int
-field	vuc/src/script_scanner.cpp:19:9	yy_buffer_state	yy_is_our_buffer	int
-field	vuc/src/script_scanner.cpp:20:9	yy_buffer_state	yy_is_interactive	int
-field	vuc/src/script_scanner.cpp:21:9	yy_buffer_state	yy_at_bol	int
-field	vuc/src/script_scanner.cpp:22:9	yy_buffer_state	yy_fill_buffer	int
-field	vuc/src/script_scanner.cpp:23:9	yy_buffer_state	yy_buffer_status	int
+field	vuc/src/script_scanner.cpp:18:19	yy_buffer_state	yy_input_file	std::istream *
+field	vuc/src/script_scanner.cpp:19:11	yy_buffer_state	yy_ch_buf	char *
+field	vuc/src/script_scanner.cpp:20:11	yy_buffer_state	yy_buf_pos	char *
+field	vuc/src/script_scanner.cpp:21:9	yy_buffer_state	yy_buf_size	int
+field	vuc/src/script_scanner.cpp:22:9	yy_buffer_state	yy_n_chars	int
+field	vuc/src/script_scanner.cpp:23:9	yy_buffer_state	yy_is_our_buffer	int
+field	vuc/src/script_scanner.cpp:24:9	yy_buffer_state	yy_is_interactive	int
+field	vuc/src/script_scanner.cpp:25:9	yy_buffer_state	yy_at_bol	int
+field	vuc/src/script_scanner.cpp:26:9	yy_buffer_state	yy_fill_buffer	int
+field	vuc/src/script_scanner.cpp:27:9	yy_buffer_state	yy_buffer_status	int
 parameter-review	vuc/src/ASTNode.h:12:42	ASTNode::operator new		std::size_t
 parameter-review	vuc/src/AsmOutput.cpp:14:46	AsmOutput_TabConstants		InstructionList &
 parameter-review	vuc/src/AsmOutput.cpp:15:46	AsmOutput_PrintInstruction		Instruction *
 parameter-review	vuc/src/AsmOutput.cpp:15:62	AsmOutput_PrintInstruction		std::ofstream &
-parameter-review	vuc/src/Binder.cpp:397:30	TryOpenFile		const char *
-parameter-review	vuc/src/Binder.cpp:73:20	Bind		ASTDecl *
-parameter-review	vuc/src/Binder.cpp:73:35	Bind		SymbolTable &
-parameter-review	vuc/src/Binder.cpp:74:20	Bind		ASTStmt *
-parameter-review	vuc/src/Binder.cpp:74:35	Bind		SymbolTable &
-parameter-review	vuc/src/Binder.cpp:75:20	Bind		ASTExpr *
-parameter-review	vuc/src/Binder.cpp:75:35	Bind		SymbolTable &
-parameter-review	vuc/src/Binder.cpp:76:37	Bind		ASTLValExpr *
-parameter-review	vuc/src/Binder.cpp:76:52	Bind		SymbolTable &
-parameter-review	vuc/src/Binder.cpp:77:23	Bind		ASTFunCall *
-parameter-review	vuc/src/Binder.cpp:77:38	Bind		SymbolTable &
-parameter-review	vuc/src/Binder.cpp:78:46	Bind		ASTNodeList<T> &
-parameter-review	vuc/src/Binder.cpp:78:61	Bind		SymbolTable &
-parameter-review	vuc/src/Binder.cpp:79:32	BindInlineAsm		ASTAsmStmt *
-parameter-review	vuc/src/Binder.cpp:79:47	BindInlineAsm		SymbolTable &
-parameter-review	vuc/src/Canonize2.cpp:29:49	::__strtod_internal		const char *
-parameter-review	vuc/src/Canonize2.cpp:29:58	::__strtod_internal		char **
-parameter-review	vuc/src/Canonize2.cpp:29:63	::__strtod_internal		int
-parameter-review	vuc/src/Canonize2.cpp:30:47	::__strtol_internal		const char *
-parameter-review	vuc/src/Canonize2.cpp:30:56	::__strtol_internal		char **
-parameter-review	vuc/src/Canonize2.cpp:30:61	::__strtol_internal		int
-parameter-review	vuc/src/Canonize2.cpp:30:66	::__strtol_internal		int
-parameter-review	vuc/src/Canonize2.cpp:35:36	IsFoldable		IR::Operator_Data *
-parameter-review	vuc/src/Canonize2.cpp:36:47	Canonize_Reduce		IR::Expr_Data *
-parameter-review	vuc/src/Canonize2.cpp:37:47	Canonize_Rotate		IR::Expr_Data *
-parameter-review	vuc/src/Canonize2.cpp:38:70	Canonize_TryReduceExpr		IR::Expr_Data *
-parameter-review	vuc/src/Canonize2.cpp:38:75	Canonize_TryReduceExpr		T &
-parameter-review	vuc/src/Canonize2.cpp:39:63	ReduceBinOp		IR::Operator_Data *
-parameter-review	vuc/src/Canonize2.cpp:39:74	ReduceBinOp		const T &
-parameter-review	vuc/src/Canonize2.cpp:39:85	ReduceBinOp		const T &
-parameter-review	vuc/src/Canonize2.cpp:39:90	ReduceBinOp		T &
+parameter-review	vuc/src/Binder.cpp:112:20	Bind		ASTDecl *
+parameter-review	vuc/src/Binder.cpp:112:35	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:113:20	Bind		ASTStmt *
+parameter-review	vuc/src/Binder.cpp:113:35	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:114:20	Bind		ASTExpr *
+parameter-review	vuc/src/Binder.cpp:114:35	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:115:37	Bind		ASTLValExpr *
+parameter-review	vuc/src/Binder.cpp:115:52	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:116:23	Bind		ASTFunCall *
+parameter-review	vuc/src/Binder.cpp:116:38	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:117:46	Bind		ASTNodeList<T> &
+parameter-review	vuc/src/Binder.cpp:117:61	Bind		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:118:32	BindInlineAsm		ASTAsmStmt *
+parameter-review	vuc/src/Binder.cpp:118:47	BindInlineAsm		SymbolTable &
+parameter-review	vuc/src/Binder.cpp:436:30	TryOpenFile		const char *
+parameter-review	vuc/src/Canonize2.cpp:33:49	::__strtod_internal		const char *
+parameter-review	vuc/src/Canonize2.cpp:33:58	::__strtod_internal		char **
+parameter-review	vuc/src/Canonize2.cpp:33:63	::__strtod_internal		int
+parameter-review	vuc/src/Canonize2.cpp:34:47	::__strtol_internal		const char *
+parameter-review	vuc/src/Canonize2.cpp:34:56	::__strtol_internal		char **
+parameter-review	vuc/src/Canonize2.cpp:34:61	::__strtol_internal		int
+parameter-review	vuc/src/Canonize2.cpp:34:66	::__strtol_internal		int
+parameter-review	vuc/src/Canonize2.cpp:52:36	IsFoldable		IR::Operator_Data *
+parameter-review	vuc/src/Canonize2.cpp:53:47	Canonize_Reduce		IR::Expr_Data *
+parameter-review	vuc/src/Canonize2.cpp:54:47	Canonize_Rotate		IR::Expr_Data *
+parameter-review	vuc/src/Canonize2.cpp:55:70	Canonize_TryReduceExpr		IR::Expr_Data *
+parameter-review	vuc/src/Canonize2.cpp:55:75	Canonize_TryReduceExpr		T &
+parameter-review	vuc/src/Canonize2.cpp:56:63	ReduceBinOp		IR::Operator_Data *
+parameter-review	vuc/src/Canonize2.cpp:56:74	ReduceBinOp		const T &
+parameter-review	vuc/src/Canonize2.cpp:56:85	ReduceBinOp		const T &
+parameter-review	vuc/src/Canonize2.cpp:56:90	ReduceBinOp		T &
 parameter-review	vuc/src/CompilationStorage.h:16:31			void *
 parameter-review	vuc/src/CompilationStorage.h:17:58			void *
 parameter-review	vuc/src/CompilationStorage.h:23:50	CompilationStorage::CompilationStorage		const CompilationStorage &
@@ -369,7 +369,7 @@ parameter-review	vuc/src/IR2AsmBinExpr.cpp:29:47	::__strtol_internal		const char
 parameter-review	vuc/src/IR2AsmBinExpr.cpp:29:56	::__strtol_internal		char **
 parameter-review	vuc/src/IR2AsmBinExpr.cpp:29:61	::__strtol_internal		int
 parameter-review	vuc/src/IR2AsmBinExpr.cpp:29:66	::__strtol_internal		int
-parameter-review	vuc/src/Instruction.cpp:84:52	InstructionList::GenerateImage		unsigned char *
+parameter-review	vuc/src/Instruction.cpp:118:52	InstructionList::GenerateImage		unsigned char *
 parameter-review	vuc/src/Instruction.h:28:42	Instruction::operator new		std::size_t
 parameter-review	vuc/src/Instruction.h:37:39	InstructionList::GenerateImage		unsigned char *
 parameter-review	vuc/src/ListFile.h:11:34	ListFile::WriteToFile		const char *
@@ -434,12 +434,13 @@ parameter-review	vuc/src/Value.cpp:94:36	Value::Set		const ASTLValExpr *
 parameter-review	vuc/src/Value.cpp:9:49	::__strtod_internal		const char *
 parameter-review	vuc/src/Value.cpp:9:58	::__strtod_internal		char **
 parameter-review	vuc/src/Value.cpp:9:63	::__strtod_internal		int
-parameter-review	vuc/src/script_scanner.cpp:427:43	yy_flex_realloc	p	void *
-parameter-review	vuc/src/script_scanner.cpp:533:31	yyFlexLexer::yyunput	c	int
-parameter-review	vuc/src/script_scanner.cpp:627:53	yyFlexLexer::yy_delete_buffer	b	yy_buffer_state *
-parameter-review	vuc/src/script_scanner.cpp:638:51	yyFlexLexer::yy_init_buffer	b	yy_buffer_state *
-parameter-review	vuc/src/script_scanner.cpp:646:52	yyFlexLexer::yy_flush_buffer	b	yy_buffer_state *
-parameter-review	vuc/src/script_scanner.cpp:667:32	yy_flex_free	ptr	void *
+parameter-review	vuc/src/script_scanner.cpp:14:38	script_error		const char *
+parameter-review	vuc/src/script_scanner.cpp:492:43	yy_flex_realloc	p	void *
+parameter-review	vuc/src/script_scanner.cpp:598:31	yyFlexLexer::yyunput	c	int
+parameter-review	vuc/src/script_scanner.cpp:692:53	yyFlexLexer::yy_delete_buffer	b	yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:703:51	yyFlexLexer::yy_init_buffer	b	yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:711:52	yyFlexLexer::yy_flush_buffer	b	yy_buffer_state *
+parameter-review	vuc/src/script_scanner.cpp:732:32	yy_flex_free	ptr	void *
 parameter-review	vuc/src/script_scanner.cpp:9:32	yy_flex_free		void *
 parameter-review	vuc/src/vuc_compiler.cpp:38:29	Binder_Bind		ASTModule *
 parameter-review	vuc/src/vuc_compiler.cpp:39:30	Semant_Check		ASTModule *
@@ -450,8 +451,8 @@ parameter-review	vuc/src/vuc_compiler.cpp:43:38	AssembleModule		IR::Module_Data 
 parameter-review	vuc/src/vuc_compiler.cpp:43:57	AssembleModule		InstructionList &
 parameter-review	vuc/src/vuc_compiler.cpp:44:38	AsmOutput_Emit		InstructionList &
 record	vuc/src/../src/MLGameString.h:17:8		MLTempString	MLTempString
-record	vuc/src/../src/MLGameString.h:28:19		MLHashFun	MLHashFun<const char *>
-record	vuc/src/../src/MLGameString.h:34:7		MLGameString	MLGameString
+record	vuc/src/../src/MLGameString.h:35:19		MLHashFun	MLHashFun<const char *>
+record	vuc/src/../src/MLGameString.h:41:7		MLGameString	MLGameString
 record	vuc/src/../src/MLGameString.h:6:8		MLGameStringData	MLGameStringData
 record	vuc/src/AST.h:113:8		ASTLValExpr	ASTLValExpr
 record	vuc/src/AST.h:128:8		ASTLValIDExpr	ASTLValIDExpr
@@ -485,8 +486,8 @@ record	vuc/src/AST.h:99:8		ASTConstValExpr	ASTConstValExpr
 record	vuc/src/ASTNode.cpp:12:8		ArenaMem	ArenaMem
 record	vuc/src/ASTNode.h:6:8		ASTNode	ASTNode
 record	vuc/src/ASTNodeList.h:7:27		ASTNodeList	-
-record	vuc/src/Binder.cpp:105:8		BuiltinIDString	BuiltinIDString
-record	vuc/src/Canonize2.cpp:96:8		LiteralCopy	LiteralCopy
+record	vuc/src/Binder.cpp:144:8		BuiltinIDString	BuiltinIDString
+record	vuc/src/Canonize2.cpp:113:8		LiteralCopy	LiteralCopy
 record	vuc/src/CompilationStorage.h:11:7		CompilationStorage	CompilationStorage
 record	vuc/src/CompilationStorage.h:13:12	CompilationStorage	Allocation	CompilationStorage::Allocation
 record	vuc/src/FlexLexer.h:23:7		yyFlexLexer	yyFlexLexer
@@ -544,16 +545,16 @@ record	vuc/src/IRValueExpressions.h:10:8	IR	FunCall_Data	IR::FunCall_Data
 record	vuc/src/IRValueExpressions.h:21:8	IR	Mem_Data	IR::Mem_Data
 record	vuc/src/IRValueExpressions.h:30:8	IR	IndReg_Data	IR::IndReg_Data
 record	vuc/src/IRValueExpressions.h:42:8	IR	Reg_Data	IR::Reg_Data
-record	vuc/src/InlineAsm.cpp:22:8		ScannerBuffer	ScannerBuffer
-record	vuc/src/Instruction.cpp:16:8		InstrArena	InstrArena
+record	vuc/src/InlineAsm.cpp:25:8		ScannerBuffer	ScannerBuffer
+record	vuc/src/Instruction.cpp:30:8		InstrArena	InstrArena
 record	vuc/src/Instruction.h:22:8		Instruction	Instruction
 record	vuc/src/Instruction.h:31:7		InstructionList	InstructionList
 record	vuc/src/ListFile.h:7:7		ListFile	ListFile
-record	vuc/src/MLGameString.cpp:12:7		MLGameStringTable	MLGameStringTable
-record	vuc/src/MLGameString.cpp:24:7		MLTempStringData	MLTempStringData
+record	vuc/src/MLGameString.cpp:16:7		MLGameStringTable	MLGameStringTable
+record	vuc/src/MLGameString.cpp:28:7		MLTempStringData	MLTempStringData
 record	vuc/src/MLGameString.h:17:8		MLTempString	MLTempString
-record	vuc/src/MLGameString.h:28:19		MLHashFun	MLHashFun<const char *>
-record	vuc/src/MLGameString.h:34:7		MLGameString	MLGameString
+record	vuc/src/MLGameString.h:35:19		MLHashFun	MLHashFun<const char *>
+record	vuc/src/MLGameString.h:41:7		MLGameString	MLGameString
 record	vuc/src/MLGameString.h:6:8		MLGameStringData	MLGameStringData
 record	vuc/src/MLHashFunGameString.h:5:19		MLHashFun	MLHashFun<MLGameString>
 record	vuc/src/MLHashTable.h:5:68		MLHashTable	-
@@ -565,26 +566,24 @@ record	vuc/src/SymbolTable.h:9:8		SymbolTable	SymbolTable
 record	vuc/src/SymbolTableEntry.h:7:8		SymbolTableEntry	SymbolTableEntry
 record	vuc/src/Type.h:5:8		Type	Type
 record	vuc/src/Value.cpp:21:8		Value	Value
-record	vuc/src/script_scanner.cpp:13:8		yy_buffer_state	yy_buffer_state
-variable-review	vuc/src/AsmOutput.cpp:130:13	AsmOutput_Emit	i	int
-variable-review	vuc/src/AsmOutput.cpp:37:17	AlignString	i	int
-variable-review	vuc/src/AsmOutput.cpp:85:14	AsmOutput_TabConstants	i	int
-variable-review	vuc/src/Binder.cpp:29:24	operator>>	tn	const char *[7]
-variable-review	vuc/src/Binder.cpp:39:19	operator>>	i	unsigned int
-variable-review	vuc/src/Binder.cpp:441:22	Bind	i	int
-variable-review	vuc/src/Binder.cpp:537:14	Bind	i	int
-variable-review	vuc/src/Canonize2.cpp:236:18	Canonize_Reduce	i	int
-variable-review	vuc/src/Canonize2.cpp:374:18	Canonize_Rotate	i	int
-variable-review	vuc/src/Canonize2.cpp:438:18	Canonize_Reduce	i	int
-variable-review	vuc/src/Canonize2.cpp:486:14	Canonize2_Reduce	i	int
-variable-review	vuc/src/IR2Asm.cpp:1165:14	AssembleModule	i	int
+record	vuc/src/script_scanner.cpp:17:8		yy_buffer_state	yy_buffer_state
+variable-review	vuc/src/AsmOutput.cpp:151:13	AsmOutput_Emit	i	int
+variable-review	vuc/src/AsmOutput.cpp:98:14	AsmOutput_TabConstants	i	int
+variable-review	vuc/src/Binder.cpp:32:24	operator>>	tn	const char *[7]
+variable-review	vuc/src/Binder.cpp:53:19	operator>>	i	unsigned int
+variable-review	vuc/src/Binder.cpp:611:14	Bind	i	int
+variable-review	vuc/src/Canonize2.cpp:253:18	Canonize_Reduce	i	int
+variable-review	vuc/src/Canonize2.cpp:391:18	Canonize_Rotate	i	int
+variable-review	vuc/src/Canonize2.cpp:459:18	Canonize_Reduce	i	int
+variable-review	vuc/src/Canonize2.cpp:507:14	Canonize2_Reduce	i	int
+variable-review	vuc/src/IR2Asm.cpp:1169:14	AssembleModule	i	int
 variable-review	vuc/src/IR2Asm.cpp:360:14	AssembleFunCall	i	int
 variable-review	vuc/src/IR2Asm.cpp:386:14	AssembleFunCall	i	int
 variable-review	vuc/src/IR2Asm.cpp:661:22	Assemble	i	int
-variable-review	vuc/src/Instruction.cpp:88:16	InstructionList::GenLabel	id	int
-variable-review	vuc/src/Instruction.cpp:95:16	InstructionList::GenTmp	id	int
-variable-review	vuc/src/ListFile.cpp:37:14	ListFile::Print	i	int
-variable-review	vuc/src/ListFile.cpp:47:14	ListFile::WriteToFile	i	int
+variable-review	vuc/src/Instruction.cpp:122:16	InstructionList::GenLabel	id	int
+variable-review	vuc/src/Instruction.cpp:129:16	InstructionList::GenTmp	id	int
+variable-review	vuc/src/ListFile.cpp:45:14	ListFile::Print	i	int
+variable-review	vuc/src/ListFile.cpp:55:14	ListFile::WriteToFile	i	int
 variable-review	vuc/src/MLHashTable.h:52:18	MLHashTable::MLHashTable<Key, Value, Hasher, Buckets>	i	int
 variable-review	vuc/src/MLHashTable.h:87:14	MLHashTable::MLHashTable<Key, Value, Hasher, Buckets>	i	int
 variable-review	vuc/src/MLStringHashTable.h:29:18	MLHashTable::MLHashTable<const char *, MLGameStringData *, type-parameter-0-0, Buckets>	i	int
@@ -603,13 +602,11 @@ variable-review	vuc/src/Translate.cpp:610:14	Translate	i	int
 variable-review	vuc/src/Translate.cpp:624:9	ParameterNames	i	int
 variable-review	vuc/src/Translate.cpp:717:14	TranslateFragList	i	int
 variable-review	vuc/src/Value.cpp:81:18	Value::Set	i	int
-variable-review	vuc/src/script_scanner.cpp:258:17	yyFlexLexer::yylex	c	int
-variable-review	vuc/src/script_scanner.cpp:302:17	yyFlexLexer::yylex	c	int
-variable-review	vuc/src/script_scanner.cpp:436:25	yyFlexLexer::yy_get_next_buffer	i	int
-variable-review	vuc/src/script_scanner.cpp:454:30	yyFlexLexer::yy_get_next_buffer	b	yy_buffer_state *
-variable-review	vuc/src/script_scanner.cpp:558:9	yyFlexLexer::yyinput	c	int
-variable-review	vuc/src/script_scanner.cpp:615:22	yyFlexLexer::yy_create_buffer	b	yy_buffer_state *
-variable-review	vuc/src/vuc_compiler.cpp:154:24	operator<<	tn	const char *[7]
-variable-review	vuc/src/vuc_compiler.cpp:172:14	WriteSymbols	i	int
-variable-review	vuc/src/vuc_compiler.cpp:192:14	WriteSymbols	i	int
-variable-review	vuc/src/vuc_compiler.cpp:208:35	WriteSymbols	j	unsigned int
+variable-review	vuc/src/script_scanner.cpp:501:25	yyFlexLexer::yy_get_next_buffer	i	int
+variable-review	vuc/src/script_scanner.cpp:519:30	yyFlexLexer::yy_get_next_buffer	b	yy_buffer_state *
+variable-review	vuc/src/script_scanner.cpp:623:9	yyFlexLexer::yyinput	c	int
+variable-review	vuc/src/script_scanner.cpp:680:22	yyFlexLexer::yy_create_buffer	b	yy_buffer_state *
+variable-review	vuc/src/vuc_compiler.cpp:160:24	operator<<	tn	const char *[7]
+variable-review	vuc/src/vuc_compiler.cpp:178:14	WriteSymbols	i	int
+variable-review	vuc/src/vuc_compiler.cpp:198:14	WriteSymbols	i	int
+variable-review	vuc/src/vuc_compiler.cpp:214:35	WriteSymbols	j	unsigned int
