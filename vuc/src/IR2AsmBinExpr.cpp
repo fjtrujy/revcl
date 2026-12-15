@@ -85,13 +85,13 @@ using namespace IR;
 
 static inline __attribute__((always_inline)) const char *Suffix(unsigned mask)
 {
-    if (mask == 15 || mask == 0)
+    if (mask == IR::ChannelAll || mask == IR::ChannelNone)
         return "";
     MLTempString suffix(".");
-    suffix += MLTempString(mask & 1 ? "x" : "");
-    suffix += MLTempString(mask & 2 ? "y" : "");
-    suffix += MLTempString(mask & 4 ? "z" : "");
-    suffix += MLTempString(mask & 8 ? "w" : "");
+    suffix += MLTempString(mask & IR::ChannelX ? "x" : "");
+    suffix += MLTempString(mask & IR::ChannelY ? "y" : "");
+    suffix += MLTempString(mask & IR::ChannelZ ? "z" : "");
+    suffix += MLTempString(mask & IR::ChannelW ? "w" : "");
     return suffix.text;
 }
 static inline bool EqLit(const MLGameString &literal, const char *lit)
@@ -108,7 +108,7 @@ EmitCompare(const Register &target, Expr_Data *&leftArg, Expr_Data *&rightArg, I
     Type_Data *t = VUC_OWN(new Float_Data(1));
     Operator_Data *binaryOperator = VUC_OWN(new Sub_Data(t));
     Expr_Data *diff = VUC_OWN(new BinOp_Data(binaryOperator, left, right));
-    Assemble(Register(InstructionList::GenTmp("cmp"), 1), diff, out);
+    Assemble(Register(InstructionList::GenTmp("cmp"), IR::ChannelX), diff, out);
     MLGameString yes = InstructionList::GenLabel("CMP_TRUE");
     MLGameString end = InstructionList::GenLabel("CMP_END");
     out.Add("%s %s", branch.text, yes.c_str());
@@ -127,7 +127,7 @@ EmitOrdinary(const Register &target, Expr_Data *&left, Expr_Data *&right, Instru
     Expr_Data *rExpr = right;
     unsigned lChannels = target.channels;
     Register leftRegister =
-        AssembleExprReg(Register(InstructionList::GenTmp("tmp"), lChannels), lExpr, out, 15);
+        AssembleExprReg(Register(InstructionList::GenTmp("tmp"), lChannels), lExpr, out, IR::ChannelAll);
     unsigned rChannels = target.channels;
     Register rightRegister = flag ? Assemble(Register("q", rChannels), rExpr, out)
                       : Assemble(Register(InstructionList::GenTmp("tmp"), rChannels), rExpr, out);
@@ -142,7 +142,7 @@ EmitAccumulator(const Register &target, BinOp_Data *acc, BinOp_Data *mul, Float4
     unsigned rChannels = target.channels;
     Register rightRegister = Assemble(Register(InstructionList::GenTmp("tmp"), rChannels), mul->right, out);
     Expr_Data *copy = VUC_OWN(new BinOp_Data(acc->operation, acc->left, acc->right));
-    AssembleExprReg(Register("acc", vectorType->channels), copy, out, 15);
+    AssembleExprReg(Register("acc", vectorType->channels), copy, out, IR::ChannelAll);
     out.Add(format, Suffix(vectorType->channels), target.name.c_str(), leftRegister.name.c_str(), rightRegister.name.c_str());
 }
 IR::Register AssembleBinOpFloat4(const IR::Register &target, IR::Expr_Data *expr,
@@ -291,7 +291,7 @@ after_acc:
             EqLit(static_cast<ConstLit_Data *>(static_cast<ConstExpr_Data *>(binaryExpr->left)->expr)->value,
                   "1.000000e+000"))
         {
-            Register right = Assemble(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->right, out);
+            Register right = Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->right, out);
             out.Add("div q, vf00[w], %s", right.name.c_str());
             return BroadcastMove(target, Register("q", 0), out);
         }
@@ -307,7 +307,7 @@ after_acc:
             EqLit(static_cast<ConstLit_Data *>(static_cast<ConstExpr_Data *>(binaryExpr->left)->expr)->value,
                   "1.000000e+00"))
         {
-            Register right = Assemble(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->right, out);
+            Register right = Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->right, out);
             out.Add("div q, vf00[w], %s", right.name.c_str());
             return BroadcastMove(target, Register("q", 0), out);
         }
@@ -319,9 +319,9 @@ after_acc:
             static_cast<Div_Data *>(binaryExpr->operation)->type->kind == IR::TypeFloat)
         {
             Register left =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 1), binaryExpr->left, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelX), binaryExpr->left, out, IR::ChannelAll);
             Register right =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 1), binaryExpr->right, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelX), binaryExpr->right, out, IR::ChannelAll);
             out.Add("div q, %s[x], %s[x]", left.name.c_str(), right.name.c_str());
             BroadcastMove(target, Register("q", 0), out);
             return target;
@@ -373,10 +373,10 @@ static inline __attribute__((always_inline)) void Arithmetic(const Register &tar
 {
     unsigned lChannels = target.channels;
     Register left =
-        AssembleExprReg(Register(InstructionList::GenTmp("tmp"), lChannels), leftOperand, out, 15);
+        AssembleExprReg(Register(InstructionList::GenTmp("tmp"), lChannels), leftOperand, out, IR::ChannelAll);
     unsigned rChannels = target.channels;
     MLGameString rTmp = InstructionList::GenTmp("tmp");
-    Register right = registerRight ? AssembleExprReg(Register(rTmp, rChannels), rightOperand, out, 15)
+    Register right = registerRight ? AssembleExprReg(Register(rTmp, rChannels), rightOperand, out, IR::ChannelAll)
                                    : Assemble(Register(rTmp, rChannels), rightOperand, out);
     out.Add("%s %s, %s, %s", mnemonic.text, target.name.c_str(), left.name.c_str(), right.name.c_str());
 }
@@ -386,10 +386,10 @@ ArithmeticImm(const Register &target, Expr_Data *leftOperand, Expr_Data *rightOp
 {
     unsigned lChannels = target.channels;
     Register left =
-        AssembleExprReg(Register(InstructionList::GenTmp("tmp"), lChannels), leftOperand, out, 15);
+        AssembleExprReg(Register(InstructionList::GenTmp("tmp"), lChannels), leftOperand, out, IR::ChannelAll);
     unsigned rChannels = target.channels;
     Register right = registerRight
-                         ? AssembleExprReg(Register(target.name, rChannels), rightOperand, out, 15)
+                         ? AssembleExprReg(Register(target.name, rChannels), rightOperand, out, IR::ChannelAll)
                          : Assemble(Register(InstructionList::GenTmp("tmp"), rChannels), rightOperand, out);
     out.Add("%s %s, %s, %s", mnemonic.text, target.name.c_str(), left.name.c_str(), right.name.c_str());
 }
@@ -400,7 +400,7 @@ static inline __attribute__((always_inline)) void Compare(const Register &target
     Type_Data *type = VUC_OWN(new UInt_Data);
     Operator_Data *sub = VUC_OWN(new Sub_Data(type));
     Expr_Data *difference = VUC_OWN(new BinOp_Data(sub, leftOperand, rightOperand));
-    Register cmp = Assemble(Register(InstructionList::GenTmp("cmp"), 0), difference, out);
+    Register cmp = Assemble(Register(InstructionList::GenTmp("cmp"), IR::ChannelNone), difference, out);
     MLGameString yes = InstructionList::GenLabel("CMP_TRUE");
     MLGameString end = InstructionList::GenLabel("CMP_END");
     out.Add("%s %s, %s", mnemonic.text, cmp.name.c_str(), yes.c_str());
@@ -414,8 +414,8 @@ static inline __attribute__((always_inline)) void Equality(const Register &targe
                                                            Expr_Data *rightOperand, InstructionList &out,
                                                            const MLTempString &mnemonic)
 {
-    Register left = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), leftOperand, out, 15);
-    Register right = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), rightOperand, out, 15);
+    Register left = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), leftOperand, out, IR::ChannelAll);
+    Register right = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), rightOperand, out, IR::ChannelAll);
     MLGameString end = InstructionList::GenLabel("END");
     out.Add("iaddiu %s, vi00, 0", target.name.c_str());
     out.Add("%s %s, %s, %s", mnemonic.text, left.name.c_str(), right.name.c_str(), end.c_str());
@@ -438,8 +438,8 @@ IR::Register AssembleBinOpInt(const IR::Register &target, IR::Expr_Data *expr, I
                 if (isdigit(literal.c_str()[0]) &&
                     __strtol_internal(literal.c_str(), 0, 10, 0) <= 8)
                 {
-                    Register left = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0),
-                                                    binaryExpr->left, out, 15);
+                    Register left = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone),
+                                                    binaryExpr->left, out, IR::ChannelAll);
                     out.Add("_imul %s, %s, %s", target.name.c_str(), left.name.c_str(),
                             literal.c_str());
                     return target;
@@ -514,9 +514,9 @@ IR::Register AssembleBinOpInt(const IR::Register &target, IR::Expr_Data *expr, I
     {
         BinOp_Data *binaryExpr = static_cast<BinOp_Data *>(expr);
         Register left =
-            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->left, out, 15);
+            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->left, out, IR::ChannelAll);
         Register right =
-            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->right, out, 15);
+            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->right, out, IR::ChannelAll);
         MLGameString fleft = InstructionList::GenTmp("tmp");
         MLGameString fright = InstructionList::GenTmp("tmp");
         out.Add("mfir.x %s, %s", fleft.c_str(), left.name.c_str());
@@ -532,9 +532,9 @@ IR::Register AssembleBinOpInt(const IR::Register &target, IR::Expr_Data *expr, I
     {
         BinOp_Data *binaryExpr = static_cast<BinOp_Data *>(expr);
         Register left =
-            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->left, out, 15);
+            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->left, out, IR::ChannelAll);
         Register right =
-            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->right, out, 15);
+            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->right, out, IR::ChannelAll);
         MLGameString fleft = InstructionList::GenTmp("tmp");
         MLGameString fright = InstructionList::GenTmp("tmp");
         out.Add("mfir.x %s, %s", fleft.c_str(), left.name.c_str());
@@ -599,9 +599,9 @@ IR::Register AssembleBinOpInt(const IR::Register &target, IR::Expr_Data *expr, I
     {
         BinOp_Data *binaryExpr = static_cast<BinOp_Data *>(expr);
         Register left =
-            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->left, out, 15);
+            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->left, out, IR::ChannelAll);
         Register right =
-            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->right, out, 15);
+            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->right, out, IR::ChannelAll);
         MLGameString yes = InstructionList::GenLabel("OR_TRUE");
         MLGameString end = InstructionList::GenLabel("OR_END");
         out.Add("ibne %s, vi00, %s", left.name.c_str(), yes.c_str());
@@ -620,9 +620,9 @@ IR::Register AssembleBinOpInt(const IR::Register &target, IR::Expr_Data *expr, I
         if (operatorKind == IR::OpLogicalAnd)
         {
             Register left =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->left, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->left, out, IR::ChannelAll);
             Register right =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->right, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->right, out, IR::ChannelAll);
             MLGameString falseLabel = InstructionList::GenLabel("AND_FALSE");
             MLGameString end = InstructionList::GenLabel("AND_END");
             out.AddB("ibeq %s, vi00, %s", left.name.c_str(), falseLabel.c_str());

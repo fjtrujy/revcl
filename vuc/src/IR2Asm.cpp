@@ -46,15 +46,15 @@ static void Assemble(IR::Stmt_Data *, InstructionList &);
 static inline __attribute__((always_inline)) const char *Suffix(unsigned channels)
 {
     const char *result;
-    if (channels == 15 || channels == 0)
+    if (channels == IR::ChannelAll || channels == IR::ChannelNone)
         result = "";
     else
     {
         MLTempString suffix(".");
-        suffix += MLTempString((channels & 1) ? "x" : "");
-        suffix += MLTempString((channels & 2) ? "y" : "");
-        suffix += MLTempString((channels & 4) ? "z" : "");
-        suffix += MLTempString((channels & 8) ? "w" : "");
+        suffix += MLTempString((channels & IR::ChannelX) ? "x" : "");
+        suffix += MLTempString((channels & IR::ChannelY) ? "y" : "");
+        suffix += MLTempString((channels & IR::ChannelZ) ? "z" : "");
+        suffix += MLTempString((channels & IR::ChannelW) ? "w" : "");
         result = suffix.text;
     }
     return result;
@@ -65,7 +65,7 @@ static inline __attribute__((always_inline)) unsigned ExprChannels(Type_Data *va
         return static_cast<Float4_Data *>(valueType)->channels;
     if (valueType->kind == IR::TypeFloat)
         return static_cast<Float_Data *>(valueType)->selectedComponents;
-    return 15;
+    return IR::ChannelAll;
 }
 static inline __attribute__((always_inline)) unsigned Component(Type_Data *valueType)
 {
@@ -81,10 +81,10 @@ static inline __attribute__((always_inline)) const char *ComponentSuffix(int mas
     if (mask)
     {
         suffix += MLTempString("[");
-        suffix += MLTempString(mask & 1 ? "x" : "");
-        suffix += MLTempString(mask & 2 ? "y" : "");
-        suffix += MLTempString(mask & 4 ? "z" : "");
-        suffix += MLTempString(mask & 8 ? "w" : "");
+        suffix += MLTempString(mask & IR::ChannelX ? "x" : "");
+        suffix += MLTempString(mask & IR::ChannelY ? "y" : "");
+        suffix += MLTempString(mask & IR::ChannelZ ? "z" : "");
+        suffix += MLTempString(mask & IR::ChannelW ? "w" : "");
         suffix += MLTempString("]");
     }
     return suffix.text;
@@ -110,7 +110,7 @@ IR::Register BroadcastMove(const IR::Register &result, const IR::Register &input
         const char *suffix = Suffix(mask);
         output.Add("add%s %s, vf00, %s", suffix, resultName, inputName);
     }
-    if (result.channels & 8)
+    if (result.channels & IR::ChannelW)
     {
         output.Add("mul.w %s, vf00, %s", result.name.c_str(), input.name.c_str());
     }
@@ -181,7 +181,7 @@ IR::Register AssembleExprReg(const IR::Register &target, IR::Expr_Data *expr, In
     }
     if (expr->kind == IR::ExprUnary &&
         static_cast<UnOp_Data *>(expr)->operation->kind == IR::UnaryFloat4Cast)
-        return AssembleExprReg(target, static_cast<UnOp_Data *>(expr)->expr, out, 15);
+        return AssembleExprReg(target, static_cast<UnOp_Data *>(expr)->expr, out, IR::ChannelAll);
 
     if (expr->kind == IR::ExprRegister)
     {
@@ -230,7 +230,7 @@ static inline __attribute__((always_inline)) unsigned MemoryChannels(Type_Data *
         return static_cast<Float4_Data *>(valueType)->channels;
     if (valueType->kind == IR::TypeFloat)
         return static_cast<Float_Data *>(valueType)->selectedComponents;
-    return 15;
+    return IR::ChannelAll;
 }
 static inline __attribute__((always_inline)) Register MakeTmp(unsigned channelMask = 0)
 {
@@ -280,16 +280,16 @@ EmitNeg(InstructionList &output, unsigned channelMask, const MLGameString &desti
 }
 static inline __attribute__((always_inline)) const char *NegSuffix1(unsigned channelMask)
 {
-    if (channelMask == 15 || channelMask == 0)
+    if (channelMask == IR::ChannelAll || channelMask == IR::ChannelNone)
         return "";
     MLTempString suffix(".");
-    unsigned xBit = (channelMask & 1);
+    unsigned xBit = (channelMask & IR::ChannelX);
     suffix += MLTempString(xBit ? "x" : "");
-    unsigned yBit = (channelMask & 2);
+    unsigned yBit = (channelMask & IR::ChannelY);
     suffix += MLTempString(yBit ? "y" : "");
-    unsigned zBit = (channelMask & 4);
+    unsigned zBit = (channelMask & IR::ChannelZ);
     suffix += MLTempString(zBit ? "z" : "");
-    unsigned wBit = (channelMask & 8);
+    unsigned wBit = (channelMask & IR::ChannelW);
     suffix += MLTempString(wBit ? "w" : "");
     return suffix.text;
 }
@@ -330,17 +330,17 @@ MatchScalarReg(Expr_Data *expression, const MLGameString *&registerName, const u
 static inline __attribute__((always_inline)) const char *ScalarSuffix0(unsigned input)
 {
     const unsigned channelMask = input;
-    if (channelMask == 15 || channelMask == 0)
+    if (channelMask == IR::ChannelAll || channelMask == IR::ChannelNone)
         return "";
-    const unsigned firstBit = channelMask & 1;
+    const unsigned firstBit = channelMask & IR::ChannelX;
     MLTempString suffix(".");
     const char *itemx = firstBit ? "x" : "";
     suffix += MLTempString(itemx);
-    const char *itemy = (channelMask & 2) ? "y" : "";
+    const char *itemy = (channelMask & IR::ChannelY) ? "y" : "";
     suffix += MLTempString(itemy);
-    const char *itemz = (channelMask & 4) ? "z" : "";
+    const char *itemz = (channelMask & IR::ChannelZ) ? "z" : "";
     suffix += MLTempString(itemz);
-    const char *itemw = (channelMask & 8) ? "w" : "";
+    const char *itemw = (channelMask & IR::ChannelW) ? "w" : "";
     suffix += MLTempString(itemw);
     return suffix.text;
 }
@@ -356,7 +356,7 @@ static IR::Register AssembleFunCall(const IR::FunCallInfo &info, const IR::Regis
         {
             IR::Expr_Data *&argument = arguments[i];
             IR::Register assembled =
-                Assemble(IR::Register(InstructionList::GenTmp("tmp"), 0), argument, instructions);
+                Assemble(IR::Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), argument, instructions);
             registers.Add(assembled);
         }
         else
@@ -364,7 +364,7 @@ static IR::Register AssembleFunCall(const IR::FunCallInfo &info, const IR::Regis
             IR::Expr_Data *&argument = arguments[i];
             unsigned mask = info.parameterFlags[i];
             IR::Register assembled = AssembleExprReg(
-                IR::Register(InstructionList::GenTmp("tmp"), mask), argument, instructions, 15);
+                IR::Register(InstructionList::GenTmp("tmp"), mask), argument, instructions, IR::ChannelAll);
             registers.Add(assembled);
         }
     }
@@ -393,7 +393,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Float4_Data *type = static_cast<Float4_Data *>(static_cast<Neg_Data *>(unaryExpr->operation)->type);
         Register value = Assemble(target, unaryExpr->expr, out);
         Register zero(InstructionList::GenTmp("zero"), 0);
-        if (type->channels & 8)
+        if (type->channels & IR::ChannelW)
         {
             out.Add("mul %s, vf00, vf00[x]", zero.name.c_str());
             out.Add("sub%s %s, %s, %s", Suffix(type->channels), target.name.c_str(),
@@ -415,7 +415,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Float_Data *type = static_cast<Float_Data *>(static_cast<Neg_Data *>(unaryExpr->operation)->type);
         Register value = Assemble(target, unaryExpr->expr, out);
         Register zero(InstructionList::GenTmp("zero"), 0);
-        if (type->selectedComponents & 8)
+        if (type->selectedComponents & IR::ChannelW)
         {
             out.Add("mul %s, vf00, vf00[x]", zero.name.c_str());
             out.Add("sub%s %s, %s, %s", Suffix(target.channels), target.name.c_str(),
@@ -443,8 +443,8 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
     {
         out.Add("iaddiu %s, vi00, 0", target.name.c_str());
         MLGameString end = InstructionList::GenLabel("END");
-        Register value = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0),
-                                         static_cast<UnOp_Data *>(expr)->expr, out, 15);
+        Register value = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone),
+                                         static_cast<UnOp_Data *>(expr)->expr, out, IR::ChannelAll);
         out.Add("ibne %s, vi00, %s", value.name.c_str(), end.c_str());
         out.Add("iaddiu %s, vi00, 1", target.name.c_str());
         out.AddL(end);
@@ -469,9 +469,9 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         BinOp_Data *addressExpr = static_cast<BinOp_Data *>(memoryExpr->address);
         ConstExpr_Data *constantExpr = static_cast<ConstExpr_Data *>(addressExpr->right);
         Expr_Data *copy = VUC_OWN(new ConstExpr_Data(constantExpr->type, constantExpr->expr));
-        Register offset = Assemble(Register(InstructionList::GenTmp("tmp"), 0), copy, out);
+        Register offset = Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), copy, out);
         Register base =
-            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), addressExpr->left, out, 15);
+            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), addressExpr->left, out, IR::ChannelAll);
         out.Add("ilw%s %s, %s(%s)", Suffix(scalarType->selectedComponents), target.name.c_str(), offset.name.c_str(),
                 base.name.c_str());
         goto return_target;
@@ -484,7 +484,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Mem_Data *memoryExpr = static_cast<Mem_Data *>(static_cast<UnOp_Data *>(expr)->expr);
         Float_Data *scalarType = static_cast<Float_Data *>(memoryExpr->type);
         Register base =
-            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), memoryExpr->address, out, 15);
+            AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), memoryExpr->address, out, IR::ChannelAll);
         out.Add("ilw%s %s, 0(%s)", Suffix(scalarType->selectedComponents), target.name.c_str(), base.name.c_str());
         goto return_target;
     }
@@ -495,22 +495,22 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
     {
         UnOp_Data *unaryExpr = static_cast<UnOp_Data *>(expr);
         Float_Data *scalarType = static_cast<Float_Data *>(static_cast<IntCast_Data *>(unaryExpr->operation)->type);
-        Register value = AssembleExprReg(MakeTmp(scalarType->selectedComponents), unaryExpr->expr, out, 15);
+        Register value = AssembleExprReg(MakeTmp(scalarType->selectedComponents), unaryExpr->expr, out, IR::ChannelAll);
         const char *component = ComponentSuffix(value.channels);
         out.Add("mtir %s, %s%s", target.name.c_str(), value.name.c_str(), component);
         goto return_target;
     }
     if (expr->kind == IR::ExprUnary &&
         static_cast<UnOp_Data *>(expr)->operation->kind == IR::UnaryIntCast)
-        return AssembleExprReg(target, static_cast<UnOp_Data *>(expr)->expr, out, 15);
+        return AssembleExprReg(target, static_cast<UnOp_Data *>(expr)->expr, out, IR::ChannelAll);
     if (expr->kind == IR::ExprUnary &&
         static_cast<UnOp_Data *>(expr)->operation->kind == IR::UnaryFloat4Cast)
         return Assemble(target, static_cast<UnOp_Data *>(expr)->expr, out);
     if (expr->kind == IR::ExprUnary &&
         static_cast<UnOp_Data *>(expr)->operation->kind == IR::UnaryFloatCast)
     {
-        Register value = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0),
-                                         static_cast<UnOp_Data *>(expr)->expr, out, 15);
+        Register value = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone),
+                                         static_cast<UnOp_Data *>(expr)->expr, out, IR::ChannelAll);
         out.Add("mfir%s %s, %s", Suffix(target.channels), target.name.c_str(), value.name.c_str());
         return target;
     }
@@ -539,8 +539,8 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
     {
         ConstExpr_Data *constantExpr = static_cast<ConstExpr_Data *>(expr);
         BinOp_Data *binaryExpr = static_cast<BinOp_Data *>(constantExpr->expr);
-        Register left = Assemble(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->left, out);
-        Register right = Assemble(Register(InstructionList::GenTmp("tmp"), 0), binaryExpr->right, out);
+        Register left = Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->left, out);
+        Register right = Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), binaryExpr->right, out);
         const char *op = "";
         if (binaryExpr->operation->kind == IR::OpEqual)
             op = "_const_bool_rel EQ, ";
@@ -584,10 +584,10 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         ConstExpr_Data *rhs = static_cast<ConstExpr_Data *>(addressExpr->right);
         Type_Data *const &constantType = rhs->type;
         Expr_Data *const &constantValue = rhs->expr;
-        Register base = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), lhs, out,
+        Register base = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), lhs, out,
                                         MemoryChannels(type));
         Expr_Data *copy = VUC_OWN(new ConstExpr_Data(constantType, constantValue));
-        Register offset = Assemble(Register(InstructionList::GenTmp("tmp"), 0), copy, out);
+        Register offset = Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), copy, out);
         out.Add("lq%s %s, %s(%s)", Suffix(MemoryChannels(type)), target.name.c_str(),
                 offset.name.c_str(), base.name.c_str());
         const char *component = ComponentSuffix(Component(type));
@@ -598,7 +598,7 @@ IR::Register Assemble(const IR::Register &target, IR::Expr_Data *expr, Instructi
         Mem_Data *memoryExpr = static_cast<Mem_Data *>(expr);
         Type_Data *const &type = memoryExpr->type;
         Expr_Data *const &address = memoryExpr->address;
-        Register base = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), address, out,
+        Register base = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), address, out,
                                         MemoryChannels(type));
         out.Add("lq%s %s, 0(%s)", Suffix(MemoryChannels(type)), target.name.c_str(),
                 base.name.c_str());
@@ -676,17 +676,17 @@ static inline unsigned Channels(Type_Data *type)
         return static_cast<Float4_Data *>(type)->channels;
     if (type->kind == IR::TypeFloat)
         return static_cast<Float_Data *>(type)->selectedComponents;
-    return 15;
+    return IR::ChannelAll;
 }
 static inline const char *AssignSuffix(unsigned mask)
 {
-    if (mask == 15 || mask == 0)
+    if (mask == IR::ChannelAll || mask == IR::ChannelNone)
         return "";
     MLTempString channels(".");
-    channels += MLTempString(mask & 1 ? "x" : "");
-    channels += MLTempString(mask & 2 ? "y" : "");
-    channels += MLTempString(mask & 4 ? "z" : "");
-    channels += MLTempString(mask & 8 ? "w" : "");
+    channels += MLTempString(mask & IR::ChannelX ? "x" : "");
+    channels += MLTempString(mask & IR::ChannelY ? "y" : "");
+    channels += MLTempString(mask & IR::ChannelZ ? "z" : "");
+    channels += MLTempString(mask & IR::ChannelW ? "w" : "");
     return channels.text;
 }
 static inline bool ConstantAdd(Expr_Data *expression)
@@ -713,7 +713,7 @@ static inline __attribute__((always_inline)) void AssembleRegisterTarget(const M
                                                                          InstructionList &out)
 {
     const Register &target = Register(registerName, Channels(type));
-    AssembleExprReg(target, expression, out, 15);
+    AssembleExprReg(target, expression, out, IR::ChannelAll);
 }
 static inline __attribute__((always_inline)) Expr_Data *CopyReg(const MLGameString &registerName, Type_Data *valueType)
 {
@@ -732,7 +732,7 @@ static inline __attribute__((always_inline)) unsigned TypeChannels(Type_Data &va
         return static_cast<Float4_Data *>(&valueType)->channels;
     if (valueType.kind == IR::TypeFloat)
         return static_cast<Float_Data *>(&valueType)->selectedComponents;
-    return 15;
+    return IR::ChannelAll;
 }
 static inline __attribute__((always_inline)) bool MatchInteger(Mem_Data *destination, Assign_Data *assignment,
                                                                Type_Data *const *&matchedType,
@@ -783,9 +783,9 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             BinOp_Data *sourceBinaryExpr = static_cast<BinOp_Data *>(assignment->right);
             ConstExpr_Data *constant = static_cast<ConstExpr_Data *>(sourceBinaryExpr->right);
             Expr_Data *offset = VUC_OWN(new ConstExpr_Data(*constant));
-            Register offs = Assemble(Register(InstructionList::GenTmp("tmp"), 0), offset, out);
+            Register offs = Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), offset, out);
             Register base =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), sourceBinaryExpr->left, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), sourceBinaryExpr->left, out, IR::ChannelAll);
             const char *offsetText = offs.name.c_str();
             const char *baseText = base.name.c_str();
             const char *dest = destName.c_str();
@@ -804,7 +804,7 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
         {
             const MLGameString &destName = destinationReg->name;
             Register base =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), assignment->right, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), assignment->right, out, IR::ChannelAll);
             const char *baseText = base.name.c_str();
             const char *dest = destName.c_str();
             out.Add("_GenericArrayLoad %s, %s, 0, %d", dest, baseText,
@@ -826,12 +826,12 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             ConstExpr_Data *constantExpr = static_cast<ConstExpr_Data *>(addressExpr->right);
             Expr_Data *offset = VUC_OWN(new ConstExpr_Data(*constantExpr));
             const Register &offs =
-                Assemble(Register(InstructionList::GenTmp("tmp"), 0), offset, out);
+                Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), offset, out);
 
-            const Register &value = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0),
+            const Register &value = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone),
                                                     operand, out, Channels(memoryExpr->type));
             Register base =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), baseExpr, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), baseExpr, out, IR::ChannelAll);
             const char *baseText = base.name.c_str();
             const char *offsetText = offs.name.c_str();
             const char *valueText = value.name.c_str();
@@ -853,10 +853,10 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             Type_Data *const &type = *matchedType;
             Expr_Data *const &baseExpr = *matchedBase;
             Expr_Data *const &operand = *matchedOperand;
-            const Register &value = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0),
+            const Register &value = AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone),
                                                     operand, out, Channels(memoryExpr->type));
             Register base =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), baseExpr, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), baseExpr, out, IR::ChannelAll);
             const char *baseText = base.name.c_str();
             const char *valueText = value.name.c_str();
             out.Add("isw%s %s, 0(%s)", AssignSuffix(Channels(type)), valueText, baseText);
@@ -878,13 +878,13 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             Expr_Data *const &right = assignment->right;
             Expr_Data *offset = VUC_OWN(new ConstExpr_Data(*constant));
             const Register &offs =
-                Assemble(Register(InstructionList::GenTmp("tmp"), 0), offset, out);
+                Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), offset, out);
             unsigned mask = Channels(memoryExpr->type);
             unsigned channel = Channels(type);
             const Register &value = AssembleExprReg(
                 Register(InstructionList::GenTmp("tmp"), channel), right, out, mask);
             Register base =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), baseExpr, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), baseExpr, out, IR::ChannelAll);
             out.Add("sq%s %s, %s(%s)", AssignSuffix(Channels(type)), value.name.c_str(),
                     offs.name.c_str(), base.name.c_str());
             return;
@@ -904,7 +904,7 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
             const Register &value = AssembleExprReg(
                 Register(InstructionList::GenTmp("tmp"), channel), right, out, mask);
             Register base =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), baseExpr, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), baseExpr, out, IR::ChannelAll);
             const char *baseText = base.name.c_str();
             const char *valueText = value.name.c_str();
             out.Add("sq%s %s, 0(%s)", AssignSuffix(Channels(type)), valueText, baseText);
@@ -983,7 +983,7 @@ static void AssembleAssign(IR::Stmt_Data *stmt, InstructionList &out)
                 static_cast<Literal_Data *>(static_cast<ConstExpr_Data *>(assignment->left)->expr);
             const MLGameString &literal = l->value;
             const char *valueText =
-                Assemble(Register(InstructionList::GenTmp("tmp"), 0), assignment->right, out).name.c_str();
+                Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), assignment->right, out).name.c_str();
             out.Add("%s .equ %s", literal.c_str(), valueText);
         }
     }
@@ -998,7 +998,7 @@ static inline __attribute__((always_inline)) IR::Register
 AssembleDoCondition(IR::Expr_Data *const &expr, InstructionList &out)
 {
     using namespace IR;
-    const Register &target = Register(InstructionList::GenTmp("tmp"), 0);
+    const Register &target = Register(InstructionList::GenTmp("tmp"), IR::ChannelNone);
     Register result = Assemble(target, expr, out);
     return result;
 }
@@ -1031,7 +1031,7 @@ static void Assemble(IR::Stmt_Data *stmt, InstructionList &out)
         MLGameString finish = InstructionList::GenLabel("END_IF");
         {
             const Register &condition =
-                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), 0), conditional->condition, out, 15);
+                AssembleExprReg(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), conditional->condition, out, IR::ChannelAll);
             out.AddB("ibeq %s, vi00, %s", condition.name.c_str(), otherwise.c_str());
         }
         Assemble(conditional->body, out);
@@ -1071,7 +1071,7 @@ static void Assemble(IR::Stmt_Data *stmt, InstructionList &out)
         {
             {
                 const Register &condition =
-                    Assemble(Register(InstructionList::GenTmp("tmp"), 0), forLoop->condition, out);
+                    Assemble(Register(InstructionList::GenTmp("tmp"), IR::ChannelNone), forLoop->condition, out);
                 const MLGameString &conditionName = condition.name;
                 out.AddB("ibeq %s, vi00, %s", conditionName.c_str(), exit.c_str());
             }

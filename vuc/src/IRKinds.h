@@ -3,10 +3,16 @@
 
 // AST and IR use different operator numbering. These are IR discriminants
 // established by Translate.cpp constructors and the corresponding consumers.
-// Fragment and operator discriminants use verified enum storage. Expression,
-// statement and type nodes retain the original integer storage until their
-// enum-typed variants preserve the complete historical ELF.
+// All six base constructors accept their discriminant enums. Fragment and
+// operator fields use verified enum storage; expression, statement and type
+// fields retain the original integer storage to preserve historical codegen.
 namespace IR {
+// Assembly channel masks are distinct from the AST's shifted component bits.
+// Zero requests no explicit suffix; a full mask also emits no suffix.
+enum ChannelMask {
+    ChannelNone = 0, ChannelX = 1, ChannelY = 2, ChannelZ = 4, ChannelW = 8,
+    ChannelAll = ChannelX | ChannelY | ChannelZ | ChannelW
+};
 enum TypeKind {
     TypeArray = 0, TypeUInt = 1, TypeInt = 2, TypeFloat4 = 3, TypeFloat = 4
 };

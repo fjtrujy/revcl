@@ -184,7 +184,7 @@ IR::Type_Data *Translate(const Type &type, unsigned options, int allocation)
         else
         {
             unsigned width = ((int)(type.componentBits | allocation)) >> TypeComponentShift;
-            IR::Type_Data *element = VUC_OWN(new IR::Float4_Data(0, width));
+            IR::Type_Data *element = VUC_OWN(new IR::Float4_Data(IR::ChannelNone, width));
             return VUC_OWN(new IR::Array_Data(element, type.arrayLength));
         }
     }
@@ -200,13 +200,13 @@ IR::Type_Data *Translate(const Type &type, unsigned options, int allocation)
 static inline unsigned RegisterMask(const Type &valueType)
 {
     if (valueType.flags == ASTTypeFloat)
-        return 1;
+        return IR::ChannelX;
     if (valueType.flags & ASTTypeFloat4)
     {
         if (!(valueType.flags & TypeArrayFlag))
-            return 15;
+            return IR::ChannelAll;
     }
-    return 0;
+    return IR::ChannelNone;
 }
 IR::FunCallInfo TranslateCallInfo(ASTFunCall *call)
 {
