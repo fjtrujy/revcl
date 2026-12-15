@@ -6,6 +6,7 @@
 #ifdef REVCL_VUC_NATIVE_ABI
 #include <limits>
 #include <set>
+#include "NativeNumeric.h"
 #endif
 #include "MLGameString.h"
 #include "MLHashFunGameString.h"
@@ -194,18 +195,30 @@ bool IsFoldable(IR::Operator_Data *binaryOperator)
 
 bool ConvVal(const MLGameString &string, float &value)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    return NativeNumeric::ParseFloat(string.c_str(), value);
+#else
     value = __strtod_internal(string.c_str(), 0, 0);
     return true;
+#endif
 }
 bool ConvVal(const MLGameString &string, int &value)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    return NativeNumeric::ParseInt(string.c_str(), value);
+#else
     value = __strtol_internal(string.c_str(), 0, 10, 0);
     return true;
+#endif
 }
 bool ConvVal(const MLGameString &string, unsigned &value)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    return NativeNumeric::ParseUInt(string.c_str(), value);
+#else
     value = __strtol_internal(string.c_str(), 0, 10, 0);
     return true;
+#endif
 }
 
 IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
@@ -268,6 +281,13 @@ IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
                 ConstExpr_Data *copy = VUC_OWN(new ConstExpr_Data(*constantExpr));
                 if (Canonize_TryReduceExpr(copy, index))
                 {
+#ifdef REVCL_VUC_NATIVE_ABI
+                    if (indexedRegister->arrayLength && (index >= indexedRegister->arrayLength)) {
+                        error = true;
+                        std::cout << "Error: Fixed array index out of bounds." << std::endl;
+                        return VUC_OWN(new Reg_Data(MLGameString("invalid_index", false), indexedRegister->type));
+                    }
+#endif
                     MLGameString text(MLTempString("%s[%d]", name.c_str(), index));
                     return VUC_OWN(new Reg_Data(text, indexedRegister->type));
                 }
@@ -278,6 +298,13 @@ IR::Expr_Data *Canonize_Reduce(IR::Expr_Data *expr)
                 ConstExpr_Data *copy = VUC_OWN(new ConstExpr_Data(*constantExpr));
                 if (Canonize_TryReduceExpr(copy, index))
                 {
+#ifdef REVCL_VUC_NATIVE_ABI
+                    if (indexedRegister->arrayLength && (index < 0 || static_cast<unsigned>(index) >= indexedRegister->arrayLength)) {
+                        error = true;
+                        std::cout << "Error: Fixed array index out of bounds." << std::endl;
+                        return VUC_OWN(new Reg_Data(MLGameString("invalid_index", false), indexedRegister->type));
+                    }
+#endif
                     MLGameString text(MLTempString("%s[%d]", name.c_str(), index));
                     return VUC_OWN(new Reg_Data(text, indexedRegister->type));
                 }
@@ -546,11 +573,15 @@ template <class T> static bool Canonize_TryReduceExpr(IR::Expr_Data *expr, T &ou
             name = *value;
         }
 #endif
+#ifdef REVCL_VUC_NATIVE_ABI
+        if (ConvVal(name, out)) return true;
+#else
         if (std::isdigit(name.c_str()[0]))
         {
             out = (T)__strtol_internal(name.c_str(), 0, 10, 0);
             return true;
         }
+#endif
         break;
     }
     }

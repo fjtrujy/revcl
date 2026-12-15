@@ -32,11 +32,17 @@ struct IndReg_Data : Expr_Data
     MLGameString name;
     Type_Data *type;
     Expr_Data *index;
+#ifdef REVCL_VUC_NATIVE_ABI
+    unsigned arrayLength;
+#endif
     IndReg_Data(const MLGameString &registerName, Type_Data *const &valueType,
                 Expr_Data *const &indexExpression)
         : Expr_Data(IR::ExprIndexedRegister), name(registerName), type(valueType),
           index(indexExpression)
     {
+#ifdef REVCL_VUC_NATIVE_ABI
+        arrayLength = 0;
+#endif
     }
 };
 struct Reg_Data : Expr_Data

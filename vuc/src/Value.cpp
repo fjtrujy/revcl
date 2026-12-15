@@ -10,11 +10,9 @@ extern "C" double __strtod_internal(const char *, char **, int);
 
 #include "Value.h"
 #ifdef REVCL_VUC_NATIVE_ABI
-#include <cerrno>
 #include <climits>
-#include <cfloat>
 #include <cmath>
-#include <cctype>
+#include "NativeNumeric.h"
 #endif
 
 Value::Value() : type(0, false)
@@ -31,31 +29,6 @@ static unsigned ValueKind(const Type &type)
     if (kind == ASTTypeFloat4) return kind;
     if (kind >= ASTTypeInt && kind <= ASTTypeFloat && type.flags == kind) return kind;
     return ASTTypeError;
-}
-
-static bool ReadInteger(const char *text, int &value)
-{
-    char *end = 0;
-    errno = 0;
-    const long parsed = std::strtol(text, &end, 10);
-    if (end == text || errno == ERANGE || parsed < INT_MIN || parsed > INT_MAX) return false;
-    while (std::isspace(static_cast<unsigned char>(*end))) ++end;
-    if (*end) return false;
-    value = static_cast<int>(parsed);
-    return true;
-}
-
-static bool ReadFloat(const char *&text, float &value)
-{
-    char *end = 0;
-    errno = 0;
-    const double parsed = std::strtod(text, &end);
-    if (end == text || errno == ERANGE || !std::isfinite(parsed) || parsed > FLT_MAX || parsed < -FLT_MAX)
-        return false;
-    value = static_cast<float>(parsed);
-    text = end;
-    while (std::isspace(static_cast<unsigned char>(*text))) ++text;
-    return true;
 }
 
 static bool FloatToInteger(float value, int &result)
@@ -116,19 +89,19 @@ void Value::Set(const ASTConstValExpr *expression)
     Value parsed;
     switch (kind) {
     case ASTTypeInt:
-        if (!ReadInteger(text, parsed.bits)) return;
+        if (!NativeNumeric::ParseInt(text, parsed.bits)) return;
         break;
     case ASTTypeBool:
         if (std::strcmp(text, "true") == 0) parsed.bits = 1;
         else if (std::strcmp(text, "false") == 0) parsed.bits = 0;
-        else if (!ReadInteger(text, parsed.bits)) return;
+        else if (!NativeNumeric::ParseInt(text, parsed.bits)) return;
         else parsed.bits = parsed.bits != 0;
         break;
     case ASTTypeFloat:
     case ASTTypeFloat4: {
         const int count = kind == ASTTypeFloat4 ? 4 : 1;
         for (int index = 0; index < count; ++index) {
-            if (!ReadFloat(text, parsed.values[index])) return;
+            if (!NativeNumeric::ReadFloat(text, parsed.values[index], true)) return;
             if (index + 1 < count) {
                 if (*text != ',') return;
                 ++text;
@@ -279,8 +252,18 @@ Value Value::operator/(const Value &other) const
 #else
         result.bits = (int)result.bits / (int)temporary.bits; break;
 #endif
-        case ASTTypeFloat: { float divisor = temporary.values[0]; result.values[0] /= divisor; break; }
+        case ASTTypeFloat: {
+            float divisor = temporary.values[0];
+#ifdef REVCL_VUC_NATIVE_ABI
+            if (divisor == 0.0f) return Value();
+#endif
+            result.values[0] /= divisor; break;
+        }
         case ASTTypeFloat4:
+#ifdef REVCL_VUC_NATIVE_ABI
+            for (int index = 0; index < 4; ++index)
+                if (temporary.values[index] == 0.0f) return Value();
+#endif
             result.values[0] *= 1.0f / temporary.values[0];
             result.values[1] *= 1.0f / temporary.values[1];
             result.values[2] *= 1.0f / temporary.values[2];
@@ -518,6 +501,7 @@ Value Value::operator|(const Value &other) const
 MLGameString Value::ToString() const
 {
 #ifdef REVCL_VUC_NATIVE_ABI
+    if (!ValidFloatResult(*this)) return MLGameString("", false);
     switch (ValueKind(type)) {
     case ASTTypeInt:
     case ASTTypeBool: return MLGameString(MLTempString("%d", bits));

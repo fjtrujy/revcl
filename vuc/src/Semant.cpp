@@ -183,6 +183,13 @@ void Check(ASTStmt *node)
         Type result(Type::Uninitialized);
         Type left = Check(assignment->left);
         Type right = Check(assignment->right);
+#ifdef REVCL_VUC_NATIVE_ABI
+        // The array-copy macro uses the destination count. Reject copies
+        // that would read beyond a statically known source array.
+        if ((left.flags & TypeArrayFlag) && (right.flags & TypeArrayFlag) &&
+            left.arrayLength && right.arrayLength && right.arrayLength < left.arrayLength)
+            ErrorPrefix() << "): source array is shorter than destination array" << std::endl;
+#endif
         if (!left.IsAssignable(right, assignment->allowConstant))
             ErrorPrefix() << "): variables of type '" << left
                           << "' cannot be assigned the value of '" << right << "'" << std::endl;

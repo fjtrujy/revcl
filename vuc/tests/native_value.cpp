@@ -1,6 +1,7 @@
 // Exercise the retained Value API independently of the compiler pipeline.
 #include "Value.h"
 #include "AST.h"
+#include "NativeNumeric.h"
 #include <climits>
 #include <cfloat>
 #include <cstdlib>
@@ -37,6 +38,32 @@ static void ExpectBool(const Value &value, bool expected)
     CHECK(value.type.flags == ASTTypeBool);
     CHECK(value.bits == static_cast<int>(expected));
     CHECK(std::strcmp(value.ToString().c_str(), expected ? "1" : "0") == 0);
+}
+
+static void NumericConversions()
+{
+    int signedValue = 42;
+    unsigned unsignedValue = 42;
+    float floatValue = 42.0f;
+    CHECK(NativeNumeric::ParseInt("010", signedValue) && signedValue == 10);
+    CHECK(NativeNumeric::ParseInt("-0x80000000", signedValue) && signedValue == INT_MIN);
+    CHECK(NativeNumeric::ParseInt("+0X7FFFFFFF", signedValue) && signedValue == INT_MAX);
+    CHECK(!NativeNumeric::ParseInt("0x80000000", signedValue) && signedValue == INT_MAX);
+    CHECK(!NativeNumeric::ParseInt("0x", signedValue));
+    CHECK(NativeNumeric::ParseUInt("0xFFFFFFFF", unsignedValue) && unsignedValue == UINT_MAX);
+    CHECK(NativeNumeric::ParseUInt("4294967295", unsignedValue) && unsignedValue == UINT_MAX);
+    CHECK(!NativeNumeric::ParseUInt("4294967296", unsignedValue) && unsignedValue == UINT_MAX);
+    CHECK(!NativeNumeric::ParseUInt("-1", unsignedValue));
+    CHECK(!NativeNumeric::ParseUInt("0x1junk", unsignedValue));
+    CHECK(NativeNumeric::ParseFloat("1.25f", floatValue, true) && floatValue == 1.25f);
+    CHECK(!NativeNumeric::ParseFloat("1.25f", floatValue) && floatValue == 1.25f);
+    CHECK(NativeNumeric::ParseFloat("1e-999", floatValue) && floatValue == 0.0f);
+    CHECK(!NativeNumeric::ParseFloat("1e999", floatValue) && floatValue == 0.0f);
+    CHECK(!NativeNumeric::ParseFloat("1e39", floatValue));
+    CHECK(!NativeNumeric::ParseFloat("nan", floatValue));
+    CHECK(!NativeNumeric::ParseInt(0, signedValue));
+    CHECK(!NativeNumeric::ParseUInt(0, unsignedValue));
+    CHECK(!NativeNumeric::ParseFloat(0, floatValue));
 }
 
 static void Parsing()
@@ -173,7 +200,8 @@ int main(int argc, char **argv)
 {
     CHECK(argc == 2);
     const std::string scenario(argv[1]);
-    if (scenario == "parsing") Parsing();
+    if (scenario == "numeric-conversions") NumericConversions();
+    else if (scenario == "parsing") Parsing();
     else if (scenario == "arithmetic") Arithmetic();
     else if (scenario == "comparisons") Comparisons();
     else if (scenario == "casts-formatting") CastsAndFormatting();

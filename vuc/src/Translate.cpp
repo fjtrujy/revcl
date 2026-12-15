@@ -1,5 +1,9 @@
 #include "CompilationStorage.h"
 #include "AST.h"
+#ifdef REVCL_VUC_NATIVE_ABI
+#include "NativeNumeric.h"
+extern bool error;
+#endif
 #include "TypeFlags.h"
 #include "IRKinds.h"
 #include <iostream>
@@ -355,6 +359,20 @@ IR::Expr_Data *TranslateConst(const MLGameString &value, const Type &type)
     MLGameString text("", false);
     switch (type.flags)
     {
+#ifdef REVCL_VUC_NATIVE_ABI
+    case ASTTypeInt:
+    {
+        // Integer literal tokens carry unsigned magnitude; unary minus is
+        // represented separately. Keep the original text for VCL emission.
+        unsigned magnitude;
+        if (!NativeNumeric::ParseUInt(value.c_str(), magnitude)) {
+            error = true;
+            std::cout << "Error: Integer literal outside the 32-bit range." << std::endl;
+            text = MLGameString("0", false);
+        } else text = value;
+        break;
+    }
+#endif
     case ASTTypeBool:
     {
         text = MLGameString(value == MLGameString("true", false) ? "1" : "0", false);
@@ -362,7 +380,14 @@ IR::Expr_Data *TranslateConst(const MLGameString &value, const Type &type)
     }
     case ASTTypeFloat:
     {
-#if defined(__GNUC__) && __GNUC__ == 3 && defined(__linux__)
+#ifdef REVCL_VUC_NATIVE_ABI
+        float scalar;
+        if (!NativeNumeric::ParseFloat(value.c_str(), scalar, true)) {
+            error = true;
+            std::cout << "Error: Floating-point literal outside the finite float range." << std::endl;
+            scalar = 0.0f;
+        }
+#elif defined(__GNUC__) && __GNUC__ == 3 && defined(__linux__)
         float scalar = (float)__strtod_internal(value.c_str(), 0, 0);
 #else
         float scalar = (float)std::strtod(value.c_str(), 0);
@@ -530,7 +555,14 @@ IR::Expr_Data *Translate(ASTLValExpr *node, unsigned channels, int width, const 
             const MLGameString &name = arrayExpr->base->entry->registerName;
             Type_Data *const &valueType =
                 Translate(overrideType ? *overrideType : arrayExpr->type, channels, width);
+#ifdef REVCL_VUC_NATIVE_ABI
+            IndReg_Data *indexed = static_cast<IndReg_Data *>(
+                MakeIndReg_Data(name, valueType, Translate(arrayExpr->index, TypeComponents, 0)));
+            indexed->arrayLength = arrayExpr->type.arrayLength;
+            return indexed;
+#else
             return MakeIndReg_Data(name, valueType, Translate(arrayExpr->index, TypeComponents, 0));
+#endif
         }
 
         case ASTLValExpr::Member:

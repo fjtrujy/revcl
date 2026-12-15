@@ -87,7 +87,7 @@ if(NOT REVCL_HISTORICAL)
     target_include_directories(vuc-value-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/vuc/src")
     target_compile_definitions(vuc-value-test PRIVATE REVCL_VUC_NATIVE_ABI)
     target_compile_options(vuc-value-test PRIVATE -std=gnu++98)
-    foreach(scenario parsing arithmetic comparisons casts-formatting)
+    foreach(scenario parsing arithmetic comparisons casts-formatting numeric-conversions)
       add_test(NAME "vuc-native-value-${scenario}" COMMAND vuc-value-test "${scenario}")
     endforeach()
     add_test(NAME vuc-cli-banner COMMAND "${CMAKE_COMMAND}"
@@ -105,7 +105,10 @@ if(NOT REVCL_HISTORICAL)
                   asm_unclosed asm_missing_brace comment_long comment_eof comment_nested
                   comment_unterminated comment_no_newline module_bad_count module_negative_count
                   module_truncated module_missing_bracket module_bad_type module_long_token
-                  index_divide_zero index_valid empty_loop empty_if missing_source output_directory
+                  index_divide_zero index_valid index_hex array_hex_length array_decimal_leading_zero
+                  index_at_bound index_arithmetic_bound index_negative array_short_source array_copy_prefix
+                  array_length_overflow integer_literal_overflow float_literal_overflow
+                  empty_loop empty_if missing_source output_directory
                   export_directory filename_directory_dot filename_251 filename_252)
       add_test(NAME "vuc-robustness-${_name}" COMMAND "${CMAKE_COMMAND}"
         "-DREVCL_BINARY=$<TARGET_FILE:vuc>"

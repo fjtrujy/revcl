@@ -13,9 +13,22 @@ extern int script_lex();
 extern void script_error(const char *);
 // glibc 2.3.2 inlined atoi/strtol through this ABI entry point.
 extern "C" long __strtol_internal(const char *, char **, int, int);
+#ifdef REVCL_VUC_NATIVE_ABI
+#include "NativeNumeric.h"
+#include <climits>
+#endif
 static inline unsigned ParserArrayLength(const char *text)
 {
+#ifdef REVCL_VUC_NATIVE_ABI
+    unsigned length;
+    if (!NativeNumeric::ParseUInt(text, length) || length > INT_MAX) {
+        script_error("Invalid array length");
+        return 0;
+    }
+    return length;
+#else
     return __strtol_internal(text, 0, 10, 0);
+#endif
 }
 #include "Type.h"
 
