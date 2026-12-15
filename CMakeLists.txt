@@ -81,6 +81,15 @@ if(NOT REVCL_HISTORICAL)
     target_compile_definitions(vuc-ownership-test PRIVATE REVCL_VUC_NATIVE_ABI)
     target_compile_options(vuc-ownership-test PRIVATE -std=gnu++98)
     add_test(NAME vuc-native-ownership COMMAND vuc-ownership-test)
+    add_executable(vuc-value-test vuc/tests/native_value.cpp
+      vuc/src/Value.cpp vuc/src/ASTNode.cpp vuc/src/MLGameString.cpp
+      vuc/src/MLHashTable.cpp vuc/src/NativeCompatibility.cpp)
+    target_include_directories(vuc-value-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/vuc/src")
+    target_compile_definitions(vuc-value-test PRIVATE REVCL_VUC_NATIVE_ABI)
+    target_compile_options(vuc-value-test PRIVATE -std=gnu++98)
+    foreach(scenario parsing arithmetic comparisons casts-formatting)
+      add_test(NAME "vuc-native-value-${scenario}" COMMAND vuc-value-test "${scenario}")
+    endforeach()
     add_test(NAME vuc-cli-banner COMMAND "${CMAKE_COMMAND}"
       "-DREVCL_BINARY=$<TARGET_FILE:vuc>" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/VerifyVucCLI.cmake")
     foreach(scenario Diagnostics Module)

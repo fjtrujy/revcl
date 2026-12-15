@@ -14,6 +14,6 @@ esac
 build="tmp/cmake/vuc-sanitize-$mode"
 cmake -S . -B "$build" -DCMAKE_CXX_COMPILER="${CXX:-clang++}" \
     -DCMAKE_CXX_FLAGS="$flags -fno-omit-frame-pointer -g"
-cmake --build "$build" --target vuc vuc-ownership-test --parallel "$(sh scripts/ci/cpu-count.sh)"
+cmake --build "$build" --target vuc vuc-ownership-test vuc-value-test --parallel "$(sh scripts/ci/cpu-count.sh)"
 ASAN_OPTIONS=detect_leaks="$detect_leaks" UBSAN_OPTIONS=halt_on_error=1 \
     ctest --test-dir "$build" -R '^vuc-' --output-on-failure
