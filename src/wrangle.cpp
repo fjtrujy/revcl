@@ -5,7 +5,7 @@
 #include "Block.h"
 #include "wrangle.h"
 
-typedef bool (*wrangleFunc)(ScheduleTable *, int *);
+#include "wrangleFunc.h"
 
 void adjustMoveCount(Block *blk, Instr *mv, int n);
 extern int optimizationTimeoutSeconds;
@@ -206,7 +206,11 @@ bool wrangleMode1Worker(ScheduleTable *table, wrangleFunc candidateSelector)
             mor.candidateInstruction = 0;
             mor.candidateRow = -1;
             mor.candidatePipe = 0;
+#ifdef REVCL_VCL_NATIVE_ABI
+            if (!candidateSelector(table, &selectedCandidate))
+#else
             if (!candidateSelector(table, (int *)&selectedCandidate))
+#endif
                 goto faulted;
             schedulingScratchValue = table->loopSize;
             bool isLoop = schedulingScratchValue != 0;

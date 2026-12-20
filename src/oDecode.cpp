@@ -518,8 +518,13 @@ done:
 DecodedLine *decodeSourceLines(Program *program, Parser *parser, int type, bool newSyntax, int *count)
 {
     mList labels;
+#ifdef REVCL_VCL_NATIVE_ABI
+    int nOut = 0;
+    Instr *ins[2] = {0, 0};
+#else
     int nOut;
     Instr *ins[2];
+#endif
     int pos = 0;
     *count = 0;
     bool decodedSuccessfully = false;
@@ -566,6 +571,12 @@ DecodedLine *decodeSourceLines(Program *program, Parser *parser, int type, bool 
             goto done;
         }
         if (locationTag->isRawMacroBlock) {
+#ifdef REVCL_VCL_NATIVE_ABI
+            if (decodedLineCount >= maxLines) {
+                reportError("out of bounds decoded source lines\n");
+                goto done;
+            }
+#endif
             DecodedLine *decodedLine = &blocks[decodedLineCount];
             decodedLine->decodeMode = 6;
             char *copiedLineText = dupString(locationTag->lineText);
@@ -656,6 +667,9 @@ DecodedLine *decodeSourceLines(Program *program, Parser *parser, int type, bool 
         if (synth) {
             Instr *firstInstruction = ins[0];
             decodedBlock->instructions[0] = firstInstruction;
+#ifdef REVCL_VCL_NATIVE_ABI
+            ins[0] = 0;
+#endif
             if (!firstInstruction) {
                 reportError("during the initial build, found an iEntry, which thought it was synthetic, but had no instruction\n");
                 goto done;
@@ -738,8 +752,15 @@ DecodedLine *decodeSourceLines(Program *program, Parser *parser, int type, bool 
             }
             if (program->proc.insideRawLoop)
                 decodedBlock->rawLoopId = program->proc.rawLoopId;
+#ifdef REVCL_VCL_NATIVE_ABI
+            for (int instructionIndex = 0; instructionIndex != program->proc.instructionsPerRawLine; instructionIndex++) {
+                decodedBlock->instructions[instructionIndex] = ins[instructionIndex];
+                ins[instructionIndex] = 0;
+            }
+#else
             for (int instructionIndex = 0; instructionIndex != program->proc.instructionsPerRawLine; instructionIndex++)
                 decodedBlock->instructions[instructionIndex] = ins[instructionIndex];
+#endif
         } else {
             if (program->proc.insideRawLoop) {
                 reportError("Build() - was in loop mode during uta\n");
@@ -760,9 +781,15 @@ DecodedLine *decodeSourceLines(Program *program, Parser *parser, int type, bool 
                 reportUserMessage("vcl: instruction '%s' is unsupported, except in RAW mode.\n", decodedInstruction->opcodeInfo->mnemonic);
                 decodedInstruction->dumpInstructionContext();
                 delete decodedInstruction;
+#ifdef REVCL_VCL_NATIVE_ABI
+                ins[0] = 0;
+#endif
                 goto done;
             }
             decodedBlock->instructions[0] = decodedInstruction;
+#ifdef REVCL_VCL_NATIVE_ABI
+            ins[0] = 0;
+#endif
         }
         if (decodedBlock->decodeMode == 1) {
             Instr *branchInstruction = decodedBlock->instructions[0];
@@ -837,6 +864,11 @@ DecodedLine *decodeSourceLines(Program *program, Parser *parser, int type, bool 
     *count = decodedLineCount;
     decodedSuccessfully = true;
 done:
+#ifdef REVCL_VCL_NATIVE_ABI
+    // Any instruction not moved into a DecodedLine is still owned here.
+    delete ins[0];
+    delete ins[1];
+#endif
     if (!decodedSuccessfully) {
         delete[] blocks;
         blocks = 0;

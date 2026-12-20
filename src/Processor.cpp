@@ -36,6 +36,10 @@ Processor::Processor()
 
 Processor::~Processor()
 {
+#ifdef REVCL_VCL_NATIVE_ABI
+    delete[] uniqueName;
+    uniqueName = 0;
+#endif
 }
 
 bool Processor::initializeProcessor(CpuDef *cpu)

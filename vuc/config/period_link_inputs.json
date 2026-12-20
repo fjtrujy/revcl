@@ -1,0 +1,81 @@
+{
+  "scope": "period_link_inputs_archival_provenance_not_final_elf_equivalence",
+  "archive": "https://archive.org/download/knoppix-v-3.3-2004-02-09-en/KNOPPIX_V3.3-2004-02-09-EN.iso",
+  "manifests": {
+    "var/lib/dpkg/info/gcc-3.3.md5sums": "c9c99ddb15bfce2f1abe3bc9d48820fd68b3cb86592cd436314ff3991f2717f1",
+    "var/lib/dpkg/info/libc6-dev.md5sums": "dfeb87b7acda1dfb792266e18105bbb876afa315a3cf880ae772f61968670d56",
+    "var/lib/dpkg/info/libc6.md5sums": "3d2b650ee658f2a1bdfbeca4bc7ee16d66aadd26f80894234e1e49866bf32dbd",
+    "var/lib/dpkg/info/libgcc1.md5sums": "b8379a6668a9a78432572277c43b262d8c8aeb89630688c6c782cb6d153726cf",
+    "var/lib/dpkg/info/libstdc++5.md5sums": "71eba7b56e3f9bee9a43fe1297ab238c69b9a979e81584afdaa807dd4935aa41"
+  },
+  "files": {
+    "usr/lib/gcc-lib/i486-linux/3.3.3/crtbegin.o": {
+      "sha256": "0ba49b643dab44923ede8be5efc7e584872360367863561e601529d21e694aff",
+      "manifest": "var/lib/dpkg/info/gcc-3.3.md5sums"
+    },
+    "usr/lib/gcc-lib/i486-linux/3.3.3/crtend.o": {
+      "sha256": "6835e623edbb64c0a96a7bfa04441771dd9be0759ae101950422d1d348049f10",
+      "manifest": "var/lib/dpkg/info/gcc-3.3.md5sums"
+    },
+    "usr/lib/gcc-lib/i486-linux/3.3.3/libgcc.a": {
+      "sha256": "2ea4df59940c3ba01bbcc5a6fe69bd23b305cae9149b52c77ac9e0726df32ac2",
+      "manifest": "var/lib/dpkg/info/gcc-3.3.md5sums"
+    },
+    "usr/lib/gcc-lib/i486-linux/3.3.3/collect2": {
+      "sha256": "aa0f4b3f7cdd4523f73681e16913b960755f14c8cb99b6432a63408c71dd6395",
+      "manifest": "var/lib/dpkg/info/gcc-3.3.md5sums"
+    },
+    "usr/lib/crt1.o": {
+      "sha256": "11d1b6e5bceda0e66ee5eab1161ecf96c4da582a19106f6d284e73a43ce697ae",
+      "manifest": "var/lib/dpkg/info/libc6-dev.md5sums"
+    },
+    "usr/lib/crti.o": {
+      "sha256": "2b9de95b2703ed88828ebcf7102e42dc512f0851eb9e94575b25df145d132d43",
+      "manifest": "var/lib/dpkg/info/libc6-dev.md5sums"
+    },
+    "usr/lib/crtn.o": {
+      "sha256": "7b009ce6e37c2a5fe9ea23d9ada0af03a3cecd214ae72aa9f933e293254a8b8a",
+      "manifest": "var/lib/dpkg/info/libc6-dev.md5sums"
+    },
+    "usr/lib/libc.so": {
+      "sha256": "68c46c2d59b80f5878c14dcef3a26e593595c06f559b0a587c94eea51c77233a",
+      "manifest": "var/lib/dpkg/info/libc6-dev.md5sums"
+    },
+    "usr/lib/libc_nonshared.a": {
+      "sha256": "bfe03eef33ba297344b00100a76a1214c45462034c5d251aa9f362f144997491",
+      "manifest": "var/lib/dpkg/info/libc6-dev.md5sums"
+    },
+    "lib/ld-2.3.2.so": {
+      "sha256": "a31635c861ee2d18235c213e60c1222c2fe578f2a0bb7e5e718682ea5dc027d4",
+      "manifest": "var/lib/dpkg/info/libc6.md5sums"
+    },
+    "lib/libc-2.3.2.so": {
+      "sha256": "4cd9835964700aa81878ff093cb5244ae5da23ed3ceab16027766f686a425b8b",
+      "manifest": "var/lib/dpkg/info/libc6.md5sums"
+    },
+    "lib/libm-2.3.2.so": {
+      "sha256": "ed863b610816a9d05f2aa761785c1454e69e4d14b3e4913af820190f0b2ab4e1",
+      "manifest": "var/lib/dpkg/info/libc6.md5sums"
+    },
+    "lib/libgcc_s.so.1": {
+      "sha256": "05af033a56596ea0abb3d64baa766553245a1aaca34cdec478d281e3eb00925a",
+      "manifest": "var/lib/dpkg/info/libgcc1.md5sums"
+    },
+    "usr/lib/libstdc++.so.5.0.5": {
+      "sha256": "62562b966f55718803e93ad575a9aae863011f71df0208f4b114e4371197c6ca",
+      "manifest": "var/lib/dpkg/info/libstdc++5.md5sums"
+    },
+    "usr/bin/as": {
+      "sha256": "d747fb20e037f9491561aaa2a617ed61a68312d58447b41f371760ccf0cd8a30",
+      "manifest": null
+    },
+    "usr/bin/ld": {
+      "sha256": "a6b155ceedcc304a983f2dd2ee904aebb356f378337dfd3880d8f769b7cbcf6c",
+      "manifest": null
+    },
+    "usr/lib/libbfd-2.14.90.0.7.so": {
+      "sha256": "499563b7ad96350af4d7fcb3f6aef4b8828f8755e0544508373b84800e6db8b0",
+      "manifest": null
+    }
+  }
+}

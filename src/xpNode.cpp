@@ -3,6 +3,7 @@
 #include "xun.h"
 #include "os.h"
 
+#ifndef REVCL_VCL_NATIVE_ABI
 struct xpNodeDel {
     char pad[0x14];
     TypedValue val;
@@ -14,6 +15,8 @@ struct xunDel {
     char *name;
     ~xunDel() { delete[] name; name = 0; next = 0; }
 };
+
+#endif
 
 xpOp expressionOperatorTable[20] = {
     {"LIT", 0, 0, 1},
@@ -152,7 +155,11 @@ bool ExpressionTree::dispose(ExpressionNode *node)
     for (int childIndex = 0; childIndex != node->childCount; childIndex++)
         if (!dispose(node->child[childIndex]))
             return false;
+#ifdef REVCL_VCL_NATIVE_ABI
+    delete node;
+#else
     delete (xpNodeDel *)node;
+#endif
     return true;
 }
 
@@ -400,25 +407,41 @@ bool ExpressionTree::evalExp(const char *expressionText)
             }
             expressionCursor = parseExpressionTokenIntoNode(expressionCursor, node, xpNodeIsFull(cur));
             if (!expressionCursor) {
+#ifdef REVCL_VCL_NATIVE_ABI
+                delete node;
+#else
                 delete (xpNodeDel *)node;
+#endif
                 goto fail;
             }
             if (cur->childCount >= cur->operandArity) {
                 if (node->operandArity <= 1) {
                     reportError("evalExp: syntax error at : nArgs=%d\n", node->operandArity);
                     node->val.dump();
+#ifdef REVCL_VCL_NATIVE_ABI
+                    delete node;
+#else
                     delete (xpNodeDel *)node;
+#endif
                     goto fail;
                 }
                 while (cur && node->precedence <= cur->precedence && cur->unmatchedOpeningParentheses == 0)
                     cur = cur->parent;
                 if (!cur || cur->childCount == 0) {
+#ifdef REVCL_VCL_NATIVE_ABI
+                    delete node;
+#else
                     delete (xpNodeDel *)node;
+#endif
                     goto fail;
                 }
                 ExpressionNode *last = cur->child[cur->childCount - 1];
                 if (last->parent != cur) {
+#ifdef REVCL_VCL_NATIVE_ABI
+                    delete node;
+#else
                     delete (xpNodeDel *)node;
+#endif
                     goto fail;
                 }
                 node->parent = cur;
@@ -429,7 +452,11 @@ bool ExpressionTree::evalExp(const char *expressionText)
                 cur = node;
             } else {
                 if (node->operandArity > 1) {
+#ifdef REVCL_VCL_NATIVE_ABI
+                    delete node;
+#else
                     delete (xpNodeDel *)node;
+#endif
                     goto fail;
                 }
                 cur->child[cur->childCount] = node;
@@ -605,7 +632,11 @@ void clearUnknownSymbols()
     while (unknownSymbolListHead) {
         xun *unknownSymbol = unknownSymbolListHead;
         unknownSymbolListHead = unknownSymbol->next;
+#ifdef REVCL_VCL_NATIVE_ABI
+        delete unknownSymbol;
+#else
         delete (xunDel *)unknownSymbol;
+#endif
     }
     unknownSymbolListHead = 0;
     unknownSymbolCount = 0;
@@ -630,7 +661,11 @@ bool recordUnknownSymbol(const char *symbolName)
     newUnknownSymbol->name = dupString(symbolName);
     if (!newUnknownSymbol->name) {
         reportError("failed to dup string for xun\n");
+#ifdef REVCL_VCL_NATIVE_ABI
+        delete newUnknownSymbol;
+#else
         delete (xunDel *)newUnknownSymbol;
+#endif
         return false;
     }
     unknownSymbolCount++;

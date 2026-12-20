@@ -265,12 +265,23 @@ int main(int argc, char **argv)
         }
     }
     if (!warnAboutMissingPreprocessing(buf)) {
+#ifdef REVCL_VCL_NATIVE_ABI
+        free(buf);
+#endif
         reportUserMessage("Simple buffer check failed.. please read the above USER comments\n");
         exitAfterCleanup(-1);
     }
 
     Parser parser;
+#ifdef REVCL_VCL_NATIVE_ABI
+    // initializeParser copies the malloc-owned input to its own buffer.
+    bool parserInitialized = parser.initializeParser(buf, inFile, usesGaspPreprocessor(gaspFlags), usesGccPreprocessor(gaspFlags));
+    free(buf);
+    buf = 0;
+    if (!parserInitialized) {
+#else
     if (!parser.initializeParser(buf, inFile, usesGaspPreprocessor(gaspFlags), usesGccPreprocessor(gaspFlags))) {
+#endif
         reportError("failed to init parser\n");
         exitAfterCleanup(-1);
     }
@@ -515,6 +526,10 @@ int main(int argc, char **argv)
         }
         close(ofd);
     }
+#ifdef REVCL_VCL_NATIVE_ABI
+    delete[] obuf;
+    delete[] ojbuf;
+#endif
     shutDownOperatingSystem();
     return 0;
 }

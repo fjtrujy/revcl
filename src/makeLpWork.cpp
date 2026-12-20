@@ -160,6 +160,9 @@ bool disposeLpWork(InstructionStream *stream)
 
 bool keepLpWork(InstructionStream *stream)
 {
+#ifdef REVCL_VCL_NATIVE_ABI
+    stream->retireTable(stream->savedTable);
+#endif
     stream->savedTable = 0;
     return true;
 }

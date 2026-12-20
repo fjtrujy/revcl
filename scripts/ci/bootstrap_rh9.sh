@@ -8,10 +8,24 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$root"
 
 manifest="tools/rh9/rpms.sha256"
-base_url="https://rpmfind.net/linux/redhat-archive/9/en/os/i386/RedHat/RPMS"
-update_url="https://rpmfind.net/linux/redhat-archive/updates/9/en/os/i686"
+# Historical RPMs are pinned by SHA-256; try mirrors in order until one
+# serves every package byte-identically. rpmfind.net has been intermittently
+# unreachable since late 2026; the ICM mirror carries the same RH9 archive.
+mirror_urls=(
+    "https://rpmfind.net/linux/redhat-archive/9/en/os/i386/RedHat/RPMS"
+    "https://ftp.icm.edu.pl/pub/Linux/distributions/redhat/linux/9/en/os/i386/RedHat/RPMS"
+)
+mirror_update_urls=(
+    "https://rpmfind.net/linux/redhat-archive/updates/9/en/os/i686"
+    "https://ftp.icm.edu.pl/pub/Linux/distributions/redhat/linux/updates/9/en/os/i686"
+)
 test -s "$manifest"
 mkdir -p tools/rh9/rpms
+
+# Remember the last mirror that served a package so a dead primary host is
+# skipped for the whole job instead of being retried per file.
+base_mirror=0
+update_mirror=0
 
 while read -r expected path; do
     [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || {
@@ -27,17 +41,43 @@ while read -r expected path; do
         continue
     fi
     rm -f "$path" "$path.part"
-    echo "Fetching $path"
-    url="$base_url/${path##*/}"
+    glibc_update=0
     if [[ "$path" == "tools/rh9/rpms/glibc-2.3.2-27.9.7.i686.rpm" ]]; then
-        url="$update_url/${path##*/}"
+        glibc_update=1
     fi
-    curl --fail --location --silent --show-error --retry 4 --retry-delay 2 \
-        --output "$path.part" "$url"
-    echo "$expected  $path.part" | sha256sum --check --status || {
-        echo "Downloaded RPM checksum mismatch: $path" >&2
+    if (( glibc_update )); then
+        mirrors=("${mirror_update_urls[@]}")
+        start=$update_mirror
+    else
+        mirrors=("${mirror_urls[@]}")
+        start=$base_mirror
+    fi
+    fetched=0
+    for ((i = start; i < ${#mirrors[@]}; i++)); do
+        echo "Fetching $path from ${mirrors[i]}"
+        # Historical mirrors occasionally reset TLS connections or go dark
+        # entirely. Retry transport errors and transient HTTP responses with
+        # bounded attempts; a mirror that fails here is skipped for the
+        # remaining packages so one dead host cannot stall the whole job.
+        if curl --fail --location --silent --show-error \
+            --retry 5 --retry-all-errors --retry-delay 2 \
+            --connect-timeout 20 --max-time 180 --retry-max-time 600 \
+            --output "$path.part" "${mirrors[i]}/${path##*/}" && \
+            echo "$expected  $path.part" | sha256sum --check --status; then
+            fetched=1
+            if (( glibc_update )); then
+                update_mirror=$i
+            else
+                base_mirror=$i
+            fi
+            break
+        fi
+        echo "Mirror unavailable for $path: ${mirrors[i]}" >&2
+    done
+    if (( ! fetched )); then
+        echo "All configured mirrors failed for $path" >&2
         exit 1
-    }
+    fi
     mv "$path.part" "$path"
 done < "$manifest"
 

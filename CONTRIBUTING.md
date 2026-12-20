@@ -1,8 +1,8 @@
 # Contributing to REVCL
 
 Thank you for helping reconstruct and test historical PlayStation 2 tools.
-REVCL's `main` branch contains the VCL reconstruction; `vuc` contains the
-separate, ongoing VUC reconstruction.
+REVCL contains the byte-exact VCL reconstruction in `src/` and the separate,
+byte-exact VUC reconstruction in `vuc/` under a shared CMake project.
 
 ## Source provenance and licensing
 
@@ -21,19 +21,22 @@ separate, ongoing VUC reconstruction.
   ownership or relicensing consent. If you submit someone else's work, obtain
   permission first.
 
-## VCL development (`main`)
+## VCL development
 
 Use the README's CMake presets and tests. For changes to the reconstructed
 source, verify modern native compiler checks and the historical byte-exact
 SHA-256 target whenever the historical environment is available. Describe
 whether a change preserves the exact binary or changes only modern behavior.
 
-## VUC development (`vuc`)
+## VUC development (`vuc/`)
 
-Follow `vuc/README.md` and its existing research/test workflows. Original
+Follow `vuc/README.md` for the production build and the frozen research
+archive. Original
 VUC ZIPs must be obtained separately and verified against the recorded
 checksums. Distinguish exact function matches from partial candidates in
-reports; don't describe the whole VUC binary as matched until verified.
+historical research reports. Both whole executables are now byte-exact.
+Run the `historical-vuc` preset (or `scripts/ci/verify-vuc.sh`) to protect the
+VUC SHA, and the shared native CTest suite for portability changes.
 
 ## Pull requests
 

@@ -11,7 +11,7 @@
 #include "instStream.h"
 #include "Program.h"
 
-typedef bool (*wrangleFunc)(ScheduleTable *, int *);
+#include "wrangleFunc.h"
 
 
 static inline void dumpOptInstruction(Instr *instruction)
@@ -339,6 +339,9 @@ bool InstructionStream::setOptTable(ScheduleTable *scheduleTable)
     }
     scheduleTable->clearClones();
     old->clearClones();
+#ifdef REVCL_VCL_NATIVE_ABI
+    retireTable(old);
+#endif
     workTablePtr = scheduleTable;
     optimizedTable = scheduleTable;
     if (scheduleTable->optimizerIndex >= 0)

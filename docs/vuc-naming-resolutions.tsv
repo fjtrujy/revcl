@@ -1,0 +1,37 @@
+file_or_owner	old_name	new_name	evidence
+ArenaMem	p	currentChunk	Arena construction, teardown and bump-allocation accesses
+InstrArena	p	currentChunk	Instruction arena construction, teardown and allocation
+Instruction	reserved	sourceLine	AddLineComment writes and AsmOutput_Emit reads matching field
+Instruction	0-3	InstructionKind	Add, AddB, AddL and AddLineComment construct distinct kind values
+ASTExpr/ASTStmt/ASTDecl/ASTLVal	generic discriminants	semantic nested enumerators	Parser construction and matching consumers preserve original integer values
+ASTBinExpr/ASTUnExpr	op	operatorKind	Parser actions and operator dispatch agree on original values
+IR::BinOp/IR::UnOp	op	operation	Clang owner-qualified declaration and member references
+IR::Ref	p	pointer	Pointer storage, dereference and copy operations
+Type	ambiguous flags	isConstant,unsizedArray,isUnsigned	Parser type construction and binder/semantic consumers
+IR node kinds	numeric discriminants	IRKinds.h	Translate constructors and owner-qualified comparisons/case labels
+Type flags	0x100,0x400,0x800,0x1000,0x2000,0x3c00,0x3c04	TypeFlags.h	Array grammar actions, component symbol registration and semantic/translation masks
+Instruction	int kind	InstructionKind kind	Four known discriminants, compile-time storage-width check and full ELF gate
+MLTempString	conflicting Set declaration	MLTempString *Set	Original implementation return type and shared declaration
+AST base and diagnostic stack	multiple partial declarations	ASTNode.h and MatchStack.h	Original ASTNode and MatchStack layout, exact ELF
+AST classes and symbol entries	incompatible derived type views	AST.h and SymbolTableEntry.h	Original parser RTTI, ASTDecl pointer list, consumer casts, exact ELF
+Type and ASTNodeList	multiple definitions	Type.h and ASTNodeList.h	Original constructor and allocation contracts, whole ELF identity
+IR fragments and modules	incompatible reconstructed views	IRFragment(s).h and IRModule(s).h	Original RTTI names and member layouts, exact ELF
+IR operators	TypedOperator_Data and false Sub_Data casts	IROperators.h and kind-checked actual subclasses	Original operator constructors and discriminants, exact linked ELF and sanitizer suite
+IR statements and call metadata	partial per-unit statement views	IRStatement.h, IRStatements.h, IRCallInfo.h	Original statement types, full call metadata and exact ELF
+IR register	partial register and Ref views	IRRegister.h	Original value-taking constructor and actual condition pointer
+IR expressions and unary operators	partial per-unit views and raw type words	shared IR expression and operator headers	Original pointer types, constructor reference parameters and RTTI order
+IR types	partial per-unit type views	IRTypes.h	Original Float4-before-Float declaration order and reference-taking scalar constructor, exact ELF
+ASTFuncDecl	extra	reservedWord	Unreferenced original layout word; meaning not established
+yyFlexLexer	lp	yy_lp	Actual generator field from shared lexer definition
+SymbolTable and lexer	partial declarations	SymbolTable.h and FlexLexer.h	Original full layouts, exact ELF
+MLHashTable	conflicting primary definitions	MLHashTable.h and MLStringHashTable.h	Original string-intern specialization and nonthrow cleanup symbol
+InstructionList	partial Translate declaration	Instruction.h	Canonical complete declaration, exact ELF
+AST type encoding	0-6 and raw component bits	ASTTypeKind and TypeFlagShift	Original grammar, Type constructors, semantic and translator dispatch
+AST discriminants	unnamed -1 switch label	Invalid and InvalidLValue	Existing invalid sentinel branches, exact whole ELF
+IR operators and fragments	integer kind storage	BinaryOperatorKind, UnaryOperatorKind, FragmentKind	Original four-byte storage and constructor signatures; whole ELF exact
+IR base constructors	integer discriminant parameters	typed discriminant parameters	All six constructors accept their existing enums; original field storage preserved
+Type fields	component, width	arrayLength, componentBits	Original fixed array length and shifted XYZW component selection, verified grammar and generated actions
+IR floating types	channel, width	channels, selectedComponents	Assembly mask and selected component semantics recovered from translator and assembler
+IR assembly masks	0, 1, 2, 4, 8, 15	ChannelMask enumerators	Distinct unshifted assembly register mask domain, exact ELF
+Binder and Semant type stream operators	tn	tn (protected original symbol)	Static local symbols _ZZrsRSiR4TypeE2tn and _ZZlsRSo4TypeE2tn; rename rejected by complete ELF SHA
+ASTStmt::Kind and ASTBinExpr::Operator	If,Do,Eq,Gt,Lt,Or	IfStmt,DoStmt,Equal,GreaterThan,LessThan,LogicalOr	Census enum-review discriminants flagged by the short-name heuristic; integer values preserved, all parser/binder/semantic/translator dispatch updated in AST.h, Binder.cpp, Printer.cpp, Semant.cpp, Translate.cpp, vuc_compiler.cpp, ScriptParserExact.y and checked-in script_parser.cpp

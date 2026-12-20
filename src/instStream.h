@@ -8,6 +8,9 @@
 #include "Instr.h"
 #include "statCounts.h"
 #include "linkList.h"
+#ifdef REVCL_VCL_NATIVE_ABI
+#include <vector>
+#endif
 
 class ScheduleTable;
 class Instr;
@@ -126,6 +129,12 @@ public:
     ScheduleTable *workTablePtr;  // work table
     ScheduleTable *emissionTable;  // tidied work table
     ScheduleTable *savedTable;  // saved work table
+#ifdef REVCL_VCL_NATIVE_ABI
+    // Superseded dynamic tables may still be referenced by clone images.
+    // Keep ownership until this stream is destroyed.
+    std::vector<ScheduleTable *> retiredTables;
+    void retireTable(ScheduleTable *table);
+#endif
     short outputLocationCount;
     unsigned char visitState;      // visit mode (0 unvisited, 1 active, 2 visited, 3 end match, 4 dead end)
     char pendingHazardBroadcast;

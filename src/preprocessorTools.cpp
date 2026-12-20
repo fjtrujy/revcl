@@ -120,7 +120,11 @@ char *runSinglePreprocessor(int tool, char *buf, int *len, int argFirst, int arg
                 close(fdIn);
                 *len = 0;
                 fdIn = -1;
+#ifdef REVCL_VCL_NATIVE_ABI
+                free(buf);
+#else
                 delete[] buf;
+#endif
                 buf = 0;
                 sprintf(outName, "vclo_%s", preprocessorTool->name);
                 fdOut = createTemporaryFile(outName, outPath);
@@ -160,10 +164,18 @@ char *runSinglePreprocessor(int tool, char *buf, int *len, int argFirst, int arg
     }
     if (!preprocessingSucceeded) {
         if (result)
+#ifdef REVCL_VCL_NATIVE_ABI
+            free(result);
+#else
             delete[] result;
+#endif
         result = 0;
         if (buf)
+#ifdef REVCL_VCL_NATIVE_ABI
+            free(buf);
+#else
             delete[] buf;
+#endif
         *len = 0;
     }
     return result;
