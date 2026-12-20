@@ -42,7 +42,7 @@ void Print(ASTStmt *node,std::ostream &output)
     if (!node) return;
     switch (node->kind) {
     case ASTStmt::Invalid: return;
-    case ASTStmt::If: {
+    case ASTStmt::IfStmt: {
         ScopedNode scope(node);
         ASTIfStmt *stmt=static_cast<ASTIfStmt *>(node);
         output << "if(";
@@ -55,7 +55,7 @@ void Print(ASTStmt *node,std::ostream &output)
         }
         break;
     }
-    case ASTStmt::Do: {
+    case ASTStmt::DoStmt: {
         ScopedNode scope(node);
         ASTDoStmt *stmt=static_cast<ASTDoStmt *>(node);
         output << "while ";

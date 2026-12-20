@@ -148,7 +148,7 @@ void Check(ASTStmt *node)
     {
     case ASTStmt::Invalid:
         return;
-    case ASTStmt::If:
+    case ASTStmt::IfStmt:
     {
         ScopedNode scope(node);
         ASTIfStmt *conditional = static_cast<ASTIfStmt *>(node);
@@ -158,7 +158,7 @@ void Check(ASTStmt *node)
             Check(conditional->otherwise);
         break;
     }
-    case ASTStmt::Do:
+    case ASTStmt::DoStmt:
     {
         ScopedNode scope(node);
         ASTDoStmt *doLoop = static_cast<ASTDoStmt *>(node);

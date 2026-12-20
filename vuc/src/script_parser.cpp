@@ -1145,7 +1145,7 @@ case 11:
     break;}
 case 12:
 #line 120 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Eq)); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Equal)); ;
     break;}
 case 13:
 #line 121 "/work/vuc/src/ScriptParserExact.y"
@@ -1157,7 +1157,7 @@ case 14:
     break;}
 case 15:
 #line 123 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Or)); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::LogicalOr)); ;
     break;}
 case 16:
 #line 124 "/work/vuc/src/ScriptParserExact.y"
@@ -1169,11 +1169,11 @@ case 17:
     break;}
 case 18:
 #line 126 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Gt)); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::GreaterThan)); ;
     break;}
 case 19:
 #line 127 "/work/vuc/src/ScriptParserExact.y"
-{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::Lt)); ;
+{ yyval.expr=VUC_OWN_AST(new ASTBinExpr(yyvsp[-2].expr,yyvsp[0].expr,ASTBinExpr::LessThan)); ;
     break;}
 case 20:
 #line 128 "/work/vuc/src/ScriptParserExact.y"

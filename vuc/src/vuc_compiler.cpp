@@ -109,12 +109,12 @@ bool CheckDepth(const ASTStmt *stmt, unsigned depth)
     if (!stmt) return true;
     if (depth > MaxAstDepth) return false;
     switch (stmt->kind) {
-    case ASTStmt::If: {
+    case ASTStmt::IfStmt: {
         const ASTIfStmt *conditional = static_cast<const ASTIfStmt *>(stmt);
         return CheckDepth(conditional->condition, depth + 1) &&
                CheckDepth(conditional->body, depth + 1) && CheckDepth(conditional->otherwise, depth + 1);
     }
-    case ASTStmt::Do: {
+    case ASTStmt::DoStmt: {
         const ASTDoStmt *loop = static_cast<const ASTDoStmt *>(stmt);
         return CheckDepth(loop->condition, depth + 1) && CheckDepth(loop->body, depth + 1);
     }

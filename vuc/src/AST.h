@@ -57,14 +57,14 @@ struct ASTBinExpr : ASTExpr
         Sub = 1,
         Mul = 2,
         Div = 3,
-        Eq = 4,
+        Equal = 4,
         NEq = 5,
-        Gt = 6,
-        Lt = 7,
+        GreaterThan = 6,
+        LessThan = 7,
         Gte = 8,
         Lte = 9,
         And = 10,
-        Or = 11,
+        LogicalOr = 11,
         BitwiseAnd = 12,
         BitwiseOr = 13
     };
@@ -233,8 +233,8 @@ struct ASTStmt : ASTNode
     enum Kind
     {
         Invalid = -1,
-        If = 0,
-        Do = 1,
+        IfStmt = 0,
+        DoStmt = 1,
         For = 2,
         Assign = 3,
         Block = 4,
@@ -253,7 +253,7 @@ struct ASTIfStmt : ASTStmt
     ASTExpr *condition;
     ASTStmt *body, *otherwise;
     ASTIfStmt(ASTExpr *test, ASTStmt *thenBody, ASTStmt *elseBody = 0)
-        : ASTStmt(If, test->line), condition(test), body(thenBody), otherwise(elseBody)
+        : ASTStmt(IfStmt, test->line), condition(test), body(thenBody), otherwise(elseBody)
     {
     }
 };
@@ -263,7 +263,7 @@ struct ASTDoStmt : ASTStmt
     ASTStmt *body;
     SymbolTableEntry *loop;
     ASTDoStmt(ASTExpr *test, ASTStmt *loopBody)
-        : ASTStmt(Do, test->line), condition(test), body(loopBody)
+        : ASTStmt(DoStmt, test->line), condition(test), body(loopBody)
     {
     }
 };

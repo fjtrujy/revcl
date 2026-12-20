@@ -216,7 +216,7 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
     {
     case ASTStmt::Invalid:
         return;
-    case ASTStmt::If:
+    case ASTStmt::IfStmt:
     {
         ScopedNode scope(node);
         ASTIfStmt *conditional = static_cast<ASTIfStmt *>(node);
@@ -226,7 +226,7 @@ void Bind(ASTStmt *node, SymbolTable &symbols)
             Bind(conditional->otherwise, symbols);
         break;
     }
-    case ASTStmt::Do:
+    case ASTStmt::DoStmt:
     {
         ScopedNode scope(node);
         ASTDoStmt *doLoop = static_cast<ASTDoStmt *>(node);

@@ -34,3 +34,4 @@ Type fields	component, width	arrayLength, componentBits	Original fixed array len
 IR floating types	channel, width	channels, selectedComponents	Assembly mask and selected component semantics recovered from translator and assembler
 IR assembly masks	0, 1, 2, 4, 8, 15	ChannelMask enumerators	Distinct unshifted assembly register mask domain, exact ELF
 Binder and Semant type stream operators	tn	tn (protected original symbol)	Static local symbols _ZZrsRSiR4TypeE2tn and _ZZlsRSo4TypeE2tn; rename rejected by complete ELF SHA
+ASTStmt::Kind and ASTBinExpr::Operator	If,Do,Eq,Gt,Lt,Or	IfStmt,DoStmt,Equal,GreaterThan,LessThan,LogicalOr	Census enum-review discriminants flagged by the short-name heuristic; integer values preserved, all parser/binder/semantic/translator dispatch updated in AST.h, Binder.cpp, Printer.cpp, Semant.cpp, Translate.cpp, vuc_compiler.cpp, ScriptParserExact.y and checked-in script_parser.cpp

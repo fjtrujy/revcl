@@ -121,7 +121,7 @@ inline IR::Operator_Data *Translate(ASTBinExpr::Operator operatorKind, Type type
         IR::Type_Data *operandType = Translate(type, channels, allocation);
         return VUC_OWN(new IR::Div_Data(operandType));
     }
-    case ASTBinExpr::Eq:
+    case ASTBinExpr::Equal:
     {
         IR::Type_Data *operandType = Translate(type, channels, allocation);
         return VUC_OWN(new IR::Eq_Data(operandType));
@@ -131,12 +131,12 @@ inline IR::Operator_Data *Translate(ASTBinExpr::Operator operatorKind, Type type
         IR::Type_Data *operandType = Translate(type, channels, allocation);
         return VUC_OWN(new IR::NEq_Data(operandType));
     }
-    case ASTBinExpr::Gt:
+    case ASTBinExpr::GreaterThan:
     {
         IR::Type_Data *operandType = Translate(type, channels, allocation);
         return VUC_OWN(new IR::Gt_Data(operandType));
     }
-    case ASTBinExpr::Lt:
+    case ASTBinExpr::LessThan:
     {
         IR::Type_Data *operandType = Translate(type, channels, allocation);
         return VUC_OWN(new IR::Lt_Data(operandType));
@@ -153,7 +153,7 @@ inline IR::Operator_Data *Translate(ASTBinExpr::Operator operatorKind, Type type
     }
     case ASTBinExpr::And:
         return VUC_OWN(new IR::And_Data());
-    case ASTBinExpr::Or:
+    case ASTBinExpr::LogicalOr:
         return VUC_OWN(new IR::Or_Data());
     case ASTBinExpr::BitwiseAnd:
         return VUC_OWN(new IR::BitwiseAnd_Data());
@@ -263,7 +263,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
         {
         case ASTStmt::Invalid:
             return 0;
-        case ASTStmt::If:
+        case ASTStmt::IfStmt:
         {
             ScopedNode scope(node);
             ASTIfStmt *conditional = static_cast<ASTIfStmt *>(node);
@@ -272,7 +272,7 @@ IR::Stmt_Data *Translate(ASTStmt *node)
             Stmt_Data *otherwise = Translate(conditional->otherwise);
             return MakeIf(conditional->line, condition, body, otherwise);
         }
-        case ASTStmt::Do:
+        case ASTStmt::DoStmt:
         {
             ScopedNode scope(node);
             ASTDoStmt *doLoop = static_cast<ASTDoStmt *>(node);
